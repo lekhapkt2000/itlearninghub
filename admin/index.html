@@ -292,6 +292,12 @@
     .ck-sum-ok .ck-bar i{background:var(--ok-accent)}
     .ck-sum-bad .ck-bar i{background:var(--danger-accent)}
     .ck-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px}
+    .ck-att-list{display:grid;gap:6px;margin:0 0 10px;padding:0;list-style:none;font-size:13px}
+    .ck-att-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+    .ck-att-list li small{color:var(--muted)}
+    .ck-att-list .ck-att-empty{color:var(--muted);border-style:dashed}
+    .ck-att-list .link-btn{margin-left:auto}
+    .ck-att-add{display:inline-block;cursor:pointer}
     .ck-st-items{display:grid;gap:6px}
     .ck-st-items .check-row{font-size:13px}
     .ck-st-items small{color:var(--muted)}
@@ -664,6 +670,7 @@
           <div class="row-actions">
             <button type="button" class="outline-button btn-sm" id="ck-import-btn">Nhập file Moodle (CSV)</button>
             <button type="button" class="outline-button btn-sm" id="ck-jimp-btn">Nhập nhận xét (JSON)</button>
+            <button type="button" class="outline-button btn-sm" id="ck-pdf-btn">Tải PDF nhận xét</button>
             <button type="button" class="outline-button btn-sm" id="ck-export">Tải Excel</button>
             <button type="button" class="primary-button btn-sm" id="ck-status-btn">Gửi email tình hình nộp <span>›</span></button>
           </div>
@@ -930,6 +937,13 @@
         <p class="field-hint ck-fmt">Định dạng: <code># Tiêu đề</code> mở một mục, mỗi dòng là một ý, <code>**chữ**</code> in đậm, mở đầu dòng bằng <code>[Cao]</code> <code>[TB]</code> <code>[Thấp]</code> để gắn nhãn ưu tiên. Điểm và ghi chú riêng không bao giờ được gửi.</p>
         <p class="field-hint" id="ck-fb-hint"></p>
       </div>
+      <div class="field ck-att">
+        <label>TÀI LIỆU NHẬN XÉT ĐÍNH KÈM (PDF)</label>
+        <ul class="ck-att-list" id="ck-att-list"></ul>
+        <label class="outline-button btn-sm ck-att-add" for="ck-att-file">+ Thêm PDF</label>
+        <input type="file" id="ck-att-file" accept="application/pdf,.pdf" multiple hidden>
+        <p class="field-hint">Ví dụ 3 file: Góp ý chỉnh sửa, Tóm tắt đề tài dự kiến viết, Khảo sát dữ liệu để thực hiện đề tài. Tối đa 5 file, mỗi file 15 MB. Tải lên chỉ lưu nháp; PDF được gửi kèm email khi bấm "Lưu &amp; gửi email", và nhóm tải lại được trên cổng sinh viên.</p>
+      </div>
       <p class="msg" id="ck-msg"></p>
       <div class="modal-actions">
         <button type="button" class="outline-button" id="ck-cancel">Hủy</button>
@@ -953,6 +967,21 @@
         <button type="button" class="outline-button" id="ck-st-cancel">Hủy</button>
         <button type="button" class="outline-button" id="ck-st-preview">Xem trước</button>
         <button type="button" class="primary-button" id="ck-st-send">Gửi <span>›</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist: bulk upload of feedback PDFs (e.g. 3 per group) -->
+  <div class="modal-overlay" id="ck-pdf-overlay">
+    <div class="modal-card" style="max-width:860px;max-height:calc(100vh - 40px);overflow:auto">
+      <h3>Tải PDF nhận xét cho các nhóm</h3>
+      <p style="margin-bottom:14px">Chọn cùng lúc mọi PDF của mọi nhóm. Tên file bắt đầu bằng tên nhóm, ví dụ <code>TRION_tom_tat_de_tai.pdf</code>, <code>TRION_gop_y_capnhat.pdf</code>, <code>TRION_khao_sat_du_lieu.pdf</code>; hệ thống tự nhận nhóm và loại tài liệu, dòng nào chưa khớp thì chọn nhóm bằng tay. PDF chỉ được lưu nháp, chưa gửi email.</p>
+      <div class="field"><label for="ck-pdf-item">GẮN VÀO FILE</label><select id="ck-pdf-item"></select></div>
+      <div class="field"><label for="ck-pdf-files">CÁC FILE PDF</label><input type="file" id="ck-pdf-files" accept="application/pdf,.pdf" multiple></div>
+      <div id="ck-pdf-preview" class="ck-imp-preview" style="max-height:none"></div>
+      <div class="modal-actions">
+        <button type="button" class="outline-button" id="ck-pdf-cancel">Hủy</button>
+        <button type="button" class="primary-button" id="ck-pdf-ok" disabled>Tải lên</button>
       </div>
     </div>
   </div>
@@ -2904,6 +2933,7 @@
       var fs = ckFbState(ownE);
       var rv = ckReviewed(g, it);
       if (rv) inner += '<small class="ck-reviewed-tag">✉ ' + esc(rv.label) + '</small>';
+      if (ownE && (ownE.attachments || []).length) inner += '<small class="ck-fbtag">📎 ' + ownE.attachments.length + ' PDF nhận xét</small>';
       if (fs === 'draft' || fs === 'edited') inner += '<small class="ck-fbtag ck-fb-' + fs + '">' + CK_FB_LABEL[fs] + '</small>';
       return '<td class="ck-cell"><button type="button" class="ck-btn ck-' + s.st + (rv ? ' ck-reviewed' : '') + '" data-ck="' + esc(groupCodeOf(g)) + '|' + esc(it.id) + '"' + (note ? ' title="' + esc(note) + '"' : '') + '>' + inner + '</button></td>';
     }
@@ -3037,6 +3067,7 @@
         ? 'Đã gửi lúc ' + esc(fmtTime(own.feedbackSentAt)) + ' tới ' + esc(String(own.feedbackSentTo).split(',').length) + ' thành viên.' + (fs === 'edited' ? ' Nội dung đã sửa sau lần gửi đó.' : '')
         : 'Email gửi tới cả nhóm, kèm tên file và thời gian nộp. Nhận xét chỉ gửi khi bạn bấm "Lưu & gửi email".';
       $('ck-msg').textContent = '';
+      renderCkAttachments();
       syncCkFbEnabled();
       $('ck-overlay').classList.add('show');
       (s.e ? $('ck-fb') : $('ck-time')).focus();
@@ -3045,12 +3076,210 @@
     function syncCkFbEnabled() {
       $('ck-fb').disabled = !$('ck-done').checked;
       $('ck-send').disabled = !$('ck-done').checked;
+      $('ck-att-file').disabled = !$('ck-done').checked;
     }
+
+    /* Feedback PDFs (e.g. 3 per group after week 5) */
+
+    var CK_ATT_KINDS = [
+      { re: /gop[_\s-]?y|chinh[_\s-]?sua|feedback|review/i, label: 'Góp ý chỉnh sửa' },
+      { re: /tom[_\s-]?tat|summary/i, label: 'Tóm tắt đề tài dự kiến viết' },
+      { re: /khao[_\s-]?sat|du[_\s-]?lieu|data/i, label: 'Khảo sát dữ liệu để thực hiện đề tài' }
+    ];
+    function ckAttKind(name) {
+      var p = plain(name);
+      for (var i = 0; i < CK_ATT_KINDS.length; i++) if (CK_ATT_KINDS[i].re.test(p)) return i;
+      return CK_ATT_KINDS.length;
+    }
+    function ckAttLabel(name) { var k = ckAttKind(name); return k < CK_ATT_KINDS.length ? CK_ATT_KINDS[k].label : 'Tài liệu nhận xét'; }
+    function ckAttSorted(list) {
+      return (list || []).slice().sort(function (a, b) { return (ckAttKind(a.name) - ckAttKind(b.name)) || String(a.name).localeCompare(String(b.name)); });
+    }
+    function ckFmtBytes(n) { n = Number(n) || 0; return n >= 1048576 ? (Math.round(n / 104857.6) / 10) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+
+    function ckEditingHasAtt() {
+      var ed = ck.editing;
+      var own = ed ? (ck.entries[ed.code] || {})[ed.itemId] : null;
+      return !!(own && (own.attachments || []).length);
+    }
+
+    function renderCkAttachments() {
+      var ed = ck.editing;
+      var own = ed ? (ck.entries[ed.code] || {})[ed.itemId] : null;
+      var list = ckAttSorted(own && own.attachments);
+      $('ck-att-list').innerHTML = list.length
+        ? list.map(function (a) {
+            var sent = own.feedbackSentAt && a.at <= own.feedbackSentAt;
+            return '<li><span class="ref-badge ' + (sent ? 'ok' : 'warn') + '">' + (sent ? 'đã gửi' : 'nháp') + '</span>' +
+              '<b>' + esc(ckAttLabel(a.name)) + '</b> · ' + esc(a.name) + ' <small>(' + ckFmtBytes(a.size) + ')</small>' +
+              '<button type="button" class="link-btn btn-danger-text" data-att-del="' + esc(a.id) + '">Xóa</button></li>';
+          }).join('')
+        : '<li class="ck-att-empty">Chưa có PDF nào.</li>';
+    }
+
+    function readFileBase64(file) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { resolve(String(r.result).replace(/^data:[^,]*,/, '')); };
+        r.onerror = function () { reject(new Error('Không đọc được ' + file.name)); };
+        r.readAsDataURL(file);
+      });
+    }
+
+    // Uploads files one by one (each request stays small); stops at the first error.
+    function uploadCkAttachments(jobs, onProgress) {
+      var done = 0;
+      return jobs.reduce(function (p, job) {
+        return p.then(function (ok) {
+          if (!ok) return false;
+          if (job.file.size > 15 * 1024 * 1024) { toast(job.file.name + ' lớn hơn 15 MB.', 'error'); return false; }
+          return readFileBase64(job.file).then(function (b64) {
+            return api({ action: 'uploadChecklistAttachment', groupCode: job.groupCode, itemId: job.itemId, name: job.file.name, dataBase64: b64, submittedAt: job.submittedAt || '' }, 120000);
+          }).then(function (d) {
+            if (!d.ok) { toast(job.file.name + ': ' + (d.message || 'Không tải lên được.'), 'error'); return false; }
+            setCkEntries(d.entries || []);
+            done++;
+            if (onProgress) onProgress(done, jobs.length);
+            return true;
+          });
+        });
+      }, Promise.resolve(true)).then(function (ok) { return { ok: ok, done: done }; });
+    }
+
+    $('ck-att-file').addEventListener('change', function () {
+      var ed = ck.editing;
+      var files = Array.prototype.slice.call(this.files || []);
+      this.value = '';
+      if (!ed || !files.length) return;
+      var own = (ck.entries[ed.code] || {})[ed.itemId];
+      var t = $('ck-time').value;
+      var jobs = files.map(function (f) { return { file: f, groupCode: ed.code, itemId: ed.itemId, submittedAt: !own && t ? new Date(t).toISOString() : '' }; });
+      $('ck-msg').textContent = 'Đang tải lên 0/' + jobs.length + '...';
+      $('ck-msg').className = 'msg';
+      busy(uploadCkAttachments(jobs, function (n, total) { $('ck-msg').textContent = 'Đang tải lên ' + n + '/' + total + '...'; }).then(function (r) {
+        $('ck-msg').textContent = r.done ? 'Đã tải lên ' + r.done + ' PDF (nháp, chưa gửi).' : '';
+        $('ck-msg').className = 'msg ok';
+        if (ck.editing) { ck.editing.orig.own = true; ck.editing.orig.done = true; }
+        renderCkAttachments();
+        renderChecklist();
+      }).catch(function (err) { toast(netError(err), 'error'); }));
+    });
+    $('ck-att-list').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-att-del]');
+      var ed = ck.editing;
+      if (!b || !ed) return;
+      confirmBox({ title: 'Xóa tài liệu', message: 'Xóa PDF này khỏi nhận xét của nhóm? File được chuyển vào thùng rác Google Drive.', okLabel: 'Xóa', danger: true }).then(function (y) {
+        if (!y) return;
+        busy(api({ action: 'removeChecklistAttachment', groupCode: ed.code, itemId: ed.itemId, fileId: b.dataset.attDel }).then(function (d) {
+          if (!d.ok) { toast(d.message || 'Không xóa được.', 'error'); return; }
+          setCkEntries(d.entries || []);
+          renderCkAttachments();
+          renderChecklist();
+        }).catch(function (err) { toast(netError(err), 'error'); }));
+      });
+    });
+
+    /* Bulk upload: many PDFs, group recognised from the file name prefix. */
+
+    var CK_PDF_STOP = /^(tom|tat|de|tai|gop|y|capnhat|cap|nhat|chinh|sua|khao|sat|du|lieu|nhan|xet|nhanxet|feedback|review|summary|data|v\d+|ban|final|is355|tuan\d*|week\d*)$/;
+    function ckPdfGroup(name) {
+      var base = name.replace(/(\.[a-z0-9]{2,5})+$/i, '').split(/[_\s.\-]+/)
+        .filter(function (w) { return w && !CK_PDF_STOP.test(plain(w)); }).join('_');
+      return base ? ckMatchFileName(base) : null;
+    }
+    function openCkPdf() {
+      if (!ck.loaded) { toast('Checklist chưa tải xong.', 'error'); return; }
+      var items = ckSorted();
+      // Default: the latest file at least one group handed in (week 5 -> File 4).
+      var def = items.filter(function (it) { return ckGroups().some(function (g) { return ckDone(ckStatus(g, it)); }); }).pop() || items[0];
+      $('ck-pdf-item').innerHTML = items.map(function (it, i) { return '<option value="' + esc(it.id) + '"' + (def && it.id === def.id ? ' selected' : '') + '>File ' + (i + 1) + ' · ' + esc(it.name) + '</option>'; }).join('');
+      $('ck-pdf-files').value = '';
+      ck.pdf = null;
+      renderCkPdf();
+      $('ck-pdf-overlay').classList.add('show');
+    }
+    function renderCkPdf() {
+      var p = ck.pdf;
+      var box = $('ck-pdf-preview');
+      $('ck-pdf-ok').disabled = true;
+      if (!p || !p.rows.length) { box.innerHTML = ''; return; }
+      var itemId = $('ck-pdf-item').value;
+      var groupOpts = function (sel) {
+        return '<option value="">Bỏ qua file này</option>' + ckGroups().map(function (g) {
+          var c = groupCodeOf(g);
+          return '<option value="' + esc(c) + '"' + (c === sel ? ' selected' : '') + '>' + esc(g.groupName) + ' · ' + esc(c) + '</option>';
+        }).join('');
+      };
+      var perGroup = {};
+      p.rows.forEach(function (r) { if (r.groupCode) perGroup[r.groupCode] = (perGroup[r.groupCode] || 0) + 1; });
+      var ready = 0, needMark = 0;
+      box.innerHTML = '<table class="ck-jimp"><thead><tr><th>File PDF</th><th>Loại</th><th>Nhóm</th><th>Tình trạng</th></tr></thead><tbody>' +
+        p.rows.map(function (r, i) {
+          var g = r.groupCode ? ckGroupByCode(r.groupCode) : null;
+          var cur = g ? (ck.entries[r.groupCode] || {})[itemId] : null;
+          var dup = cur && (cur.attachments || []).some(function (a) { return a.name === r.file.name; });
+          var st;
+          if (!g) st = '<span class="ck-warn">Chưa khớp nhóm</span>';
+          else if (dup) st = '<span class="ck-warn">Đã có file cùng tên, bỏ qua</span>';
+          else if (r.file.size > 15 * 1024 * 1024) st = '<span class="ck-warn">Lớn hơn 15 MB</span>';
+          else {
+            if (!ckEntry(r.groupCode, ckItem(itemId))) { needMark++; st = '<span class="ck-warn">Nhóm chưa được ghi nhận nộp file này</span>'; }
+            else st = 'Sẵn sàng';
+            ready++;
+          }
+          return '<tr><td>' + esc(r.file.name) + ' <small>(' + ckFmtBytes(r.file.size) + ')</small></td><td>' + esc(ckAttLabel(r.file.name)) + '</td>' +
+            '<td><select data-pdf-g="' + i + '">' + groupOpts(r.groupCode) + '</select>' + (r.groupCode && perGroup[r.groupCode] !== 3 ? '<br><small class="ck-warn">Nhóm này có ' + perGroup[r.groupCode] + ' file</small>' : '') + '</td><td>' + st + '</td></tr>';
+        }).join('') + '</tbody></table>' +
+        (needMark ? '<label class="check-row" style="margin-top:10px"><input type="checkbox" id="ck-pdf-mark"> Vẫn tải lên cho nhóm chưa được ghi nhận nộp (đánh dấu đã nộp lúc hiện tại). Nên dán danh sách Moodle của bài này trước để có giờ nộp thật.</label>' : '');
+      p.ready = ready;
+      $('ck-pdf-ok').disabled = !ready;
+      $('ck-pdf-ok').textContent = 'Tải lên ' + ready + ' PDF';
+    }
+    $('ck-pdf-btn').addEventListener('click', openCkPdf);
+    $('ck-pdf-cancel').addEventListener('click', function () { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; });
+    $('ck-pdf-overlay').addEventListener('click', function (e) { if (e.target === $('ck-pdf-overlay')) { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; } });
+    $('ck-pdf-item').addEventListener('change', renderCkPdf);
+    $('ck-pdf-files').addEventListener('change', function () {
+      var files = Array.prototype.slice.call(this.files || []).filter(function (f) { return /\.pdf$/i.test(f.name); });
+      ck.pdf = { rows: files.map(function (f) { var g = ckPdfGroup(f.name); return { file: f, groupCode: g ? groupCodeOf(g) : '' }; }) };
+      ck.pdf.rows.sort(function (a, b) { return String(a.groupCode).localeCompare(String(b.groupCode)) || (ckAttKind(a.file.name) - ckAttKind(b.file.name)); });
+      renderCkPdf();
+    });
+    $('ck-pdf-preview').addEventListener('change', function (e) {
+      var s = e.target.closest('[data-pdf-g]');
+      if (!s || !ck.pdf) return;
+      ck.pdf.rows[Number(s.dataset.pdfG)].groupCode = s.value;
+      renderCkPdf();
+    });
+    $('ck-pdf-ok').addEventListener('click', function () {
+      var p = ck.pdf;
+      if (!p) return;
+      var itemId = $('ck-pdf-item').value;
+      var mark = $('ck-pdf-mark') && $('ck-pdf-mark').checked;
+      var now = new Date().toISOString();
+      var jobs = p.rows.filter(function (r) {
+        if (!r.groupCode || r.file.size > 15 * 1024 * 1024) return false;
+        var cur = (ck.entries[r.groupCode] || {})[itemId];
+        if (cur && (cur.attachments || []).some(function (a) { return a.name === r.file.name; })) return false;
+        return mark || !!ckEntry(r.groupCode, ckItem(itemId));
+      }).map(function (r) {
+        var derived = ckEntry(r.groupCode, ckItem(itemId));
+        return { file: r.file, groupCode: r.groupCode, itemId: itemId, submittedAt: derived ? derived.submittedAt : now };
+      });
+      if (!jobs.length) { toast('Không có file nào tải lên được. Kiểm tra lại nhóm hoặc đánh dấu đã nộp.', 'error'); return; }
+      var btn = this;
+      btn.disabled = true;
+      busy(uploadCkAttachments(jobs, function (n, total) { btn.textContent = 'Đang tải ' + n + '/' + total + '...'; }).then(function (r) {
+        renderChecklist();
+        toast('Đã tải lên ' + r.done + '/' + jobs.length + ' PDF (nháp). Mở từng ô để xem trước, hoặc bấm "Gửi … nhận xét chưa gửi".', r.ok ? 'ok' : 'error');
+        if (r.ok) { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; } else { btn.disabled = false; renderCkPdf(); }
+      }).catch(function (err) { toast(netError(err), 'error'); btn.disabled = false; }));
+    });
 
     // none | draft (never sent) | edited (changed after sending) | sent
     var CK_FB_LABEL = { draft: 'Nhận xét chưa gửi', edited: 'Nhận xét sửa, chưa gửi lại', sent: '✉ Đã gửi nhận xét' };
     function ckFbState(e) {
-      if (!e || !e.feedback) return 'none';
+      if (!e || (!e.feedback && !(e.attachments || []).length)) return 'none';
       if (!e.feedbackSentAt) return 'draft';
       return new Date(e.feedbackAt) > new Date(e.feedbackSentAt) ? 'edited' : 'sent';
     }
@@ -3153,7 +3382,7 @@
     $('ck-send').addEventListener('click', function () {
       var ed = ck.editing;
       if (!ed) return;
-      if (!$('ck-fb').value.trim()) { $('ck-msg').textContent = 'Cần nhập nhận xét trước khi gửi.'; $('ck-msg').className = 'msg error'; $('ck-fb').focus(); return; }
+      if (!$('ck-fb').value.trim() && !ckEditingHasAtt()) { $('ck-msg').textContent = 'Cần nhập nhận xét hoặc đính kèm PDF trước khi gửi.'; $('ck-msg').className = 'msg error'; $('ck-fb').focus(); return; }
       var pair = { groupCode: ed.code, itemId: ed.itemId };
       saveCkCell().then(function (ok) {
         if (!ok) return;
@@ -3170,7 +3399,7 @@
     $('ck-preview').addEventListener('click', function () {
       var ed = ck.editing;
       if (!ed) return;
-      if (!$('ck-fb').value.trim()) { $('ck-msg').textContent = 'Cần nhập nhận xét trước khi xem trước.'; $('ck-msg').className = 'msg error'; return; }
+      if (!$('ck-fb').value.trim() && !ckEditingHasAtt()) { $('ck-msg').textContent = 'Cần nhập nhận xét hoặc đính kèm PDF trước khi xem trước.'; $('ck-msg').className = 'msg error'; return; }
       var pair = { groupCode: ed.code, itemId: ed.itemId };
       saveCkCell().then(function (ok) {
         if (!ok) return;

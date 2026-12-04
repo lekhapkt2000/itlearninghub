@@ -77,7 +77,12 @@
  *     import Moodle's "Download grading worksheet" CSV per assignment.
  *     Each handed-in file can carry a comment (columns feedback*), saved as
  *     a draft and emailed to the whole group (CC teacher) when sent.
- *     Paste, run setup(), deploy a New version.
+ * 17. Feedback PDFs (e.g. 3 per group after File 4): uploaded from the
+ *     dashboard into a private Drive folder (id in Script Property
+ *     IS355_FB_FOLDER_ID, one subfolder per group), listed in the
+ *     checklist column "attachments", attached to the feedback email and
+ *     downloadable from the student portal (own group, after sending).
+ *     Paste, run setup() (authorizes Drive), deploy a New version.
  *
  * Gotcha this file avoids: SpreadsheetApp.getActiveSpreadsheet() returns
  * null when a Web App's doGet/doPost actually runs (no active UI in
@@ -1776,7 +1781,10 @@ function groupChecklist(code, progress) {
         id: it.id, index: i + 1, name: it.name, week: it.week,
         submittedAt: e ? e.submittedAt : p ? p.timestamp : '',
         fileNames: e ? String(e.files || '').split('\n').filter(Boolean) : [],
-        reviewedAt: e && e.feedbackSentAt ? e.feedbackSentAt : ''
+        reviewedAt: e && e.feedbackSentAt ? e.feedbackSentAt : '',
+        // Only PDFs that were part of an email already sent (not drafts added afterwards).
+        attachments: e && e.feedbackSentAt ? sortAttachments(e.attachments).filter(function (a) { return a.at <= e.feedbackSentAt; })
+          .map(function (a) { return { id: a.id, name: a.name, size: a.size, label: attachLabel(a.name) }; }) : []
       };
     }),
     feedbackRounds: rounds
@@ -2926,7 +2934,7 @@ function buildFeedbackEmail(g, f, settings, includeRubric) {
 // (groups with a topic hand in the project file instead of that week's lab).
 
 var CHECKLIST_SHEET = 'IS355_CHECKLIST';
-var CHECKLIST_HEADERS = ['updated_at', 'group_code', 'item_id', 'submitted_at', 'note', 'source', 'feedback', 'feedback_at', 'feedback_sent_at', 'feedback_sent_to', 'score', 'files'];
+var CHECKLIST_HEADERS = ['updated_at', 'group_code', 'item_id', 'submitted_at', 'note', 'source', 'feedback', 'feedback_at', 'feedback_sent_at', 'feedback_sent_to', 'score', 'files', 'attachments'];
 var CHECKLIST_PROP = 'IS355_CHECKLIST_ITEMS';
 var CHECKLIST_KINDS = ['lab', 'project', 'final'];
 var C1 = 'IS355.R11.CTTT.1', C2 = 'IS355.R11.CTTT.2';
@@ -2969,7 +2977,8 @@ function readChecklistEntries() {
       note: String(r[4] || ''), source: String(r[5] || ''),
       feedback: String(r[6] || ''), feedbackAt: iso(r[7]), feedbackSentAt: iso(r[8]), feedbackSentTo: String(r[9] || ''),
       score: r[10] === '' || r[10] == null ? '' : String(r[10]),
-      files: String(r[11] || '') // Moodle file names, one per line
+      files: String(r[11] || ''), // Moodle file names, one per line
+      attachments: parseAttachments(r[12]) // feedback PDFs: [{ id, name, size, at }]
     });
   }
   return out;
@@ -3015,7 +3024,7 @@ function writeChecklistMap(map) {
   var rows = Object.keys(map).map(function (k) {
     var e = map[k];
     return [d(e.updatedAt), e.groupCode, e.itemId, d(e.submittedAt), txt(e.note), e.source || '',
-      txt(e.feedback), d(e.feedbackAt), d(e.feedbackSentAt), e.feedbackSentTo || '', e.score === '' || e.score == null ? '' : Number(e.score), txt(e.files)];
+      txt(e.feedback), d(e.feedbackAt), d(e.feedbackSentAt), e.feedbackSentTo || '', e.score === '' || e.score == null ? '' : Number(e.score), txt(e.files), (e.attachments || []).length ? JSON.stringify(e.attachments) : ''];
   });
   if (sheet.getLastRow() > 1) sheet.getRange(2, 1, sheet.getLastRow() - 1, CHECKLIST_HEADERS.length).clearContent();
   if (rows.length) sheet.getRange(2, 1, rows.length, CHECKLIST_HEADERS.length).setValues(rows);
@@ -3197,7 +3206,8 @@ function handleSaveChecklistEntries(body) {
         updatedAt: now, groupCode: g, itemId: it, submittedAt: d.toISOString(), note: String(x.note || '').trim().slice(0, 300), source: regClean(x.source, 20) || 'manual',
         feedback: prev.feedback || '', feedbackAt: prev.feedbackAt || '', feedbackSentAt: prev.feedbackSentAt || '', feedbackSentTo: prev.feedbackSentTo || '',
         score: prev.score || '',
-        files: x.files != null ? String(x.files).replace(/\r/g, '').slice(0, 1500) : prev.files || ''
+        files: x.files != null ? String(x.files).replace(/\r/g, '').slice(0, 1500) : prev.files || '',
+        attachments: prev.attachments || []
       };
       changed++;
     }
@@ -3328,12 +3338,32 @@ function renderCommentHtml(text) {
 function buildChecklistFeedbackEmail(g, item, index, e) {
   var common = readCkCommon(item.id);
   var label = 'File ' + index + ' - ' + item.name;
+  var atts = sortAttachments(e.attachments);
+  var weekText = item.week ? 'tuần ' + item.week : 'file này';
+  var intro = atts.length
+    ? 'Mình đã nhận file <b>' + htmlEsc(label) + '</b> nhóm nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>. ' +
+      'Sau khi đọc và phân tích bài nộp ' + weekText + ' của nhóm (có nhờ AI hỗ trợ để viết phản hồi rõ ràng hơn), nhóm vui lòng đọc ' + atts.length + ' file đính kèm theo thứ tự bên dưới.'
+    : 'Dưới đây là nhận xét cho file <b>' + htmlEsc(label) + '</b> nhóm đã nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>' +
+      '. Nhóm tham khảo để chỉnh sửa file này và áp dụng cho các file tiếp theo, đặc biệt là báo cáo cuối kỳ.';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
-    '<p style="margin:0 0 18px">Dưới đây là nhận xét cho file <b>' + htmlEsc(label) + '</b> nhóm đã nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>' +
-    '. Nhóm tham khảo để chỉnh sửa file này và áp dụng cho các file tiếp theo, đặc biệt là báo cáo cuối kỳ.</p>' +
+    '<p style="margin:0 0 18px">' + intro + '</p>' +
     (g.title ? '<p style="margin:0 0 18px;color:#64748b;font-size:13px">Đề tài: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
-    (/^\s*#/m.test(e.feedback) ? '' : sectionTitle('NHẬN XÉT')) +
-    renderCommentHtml(e.feedback) +
+    (e.feedback ? (/^\s*#/m.test(e.feedback) ? '' : sectionTitle('NHẬN XÉT')) + renderCommentHtml(e.feedback) : '') +
+    (atts.length
+      ? sectionTitle('TÀI LIỆU ĐÍNH KÈM') +
+        '<div style="margin:0 0 16px;padding:14px 18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:14px;line-height:1.7;color:#1e3a8a">' +
+        '<ol style="margin:0;padding-left:20px">' + atts.map(function (a) { return '<li><b>' + htmlEsc(attachLabel(a.name)) + '</b>: ' + htmlEsc(a.name) + ' (' + fmtBytes(a.size) + ')</li>'; }).join('') + '</ol>' +
+        '<div style="margin-top:10px">Đây là hướng mình muốn nhóm thực hiện để phát triển đồ án thành một bài báo (paper), có thể nộp tại một hội nghị thuộc Scopus, báo cáo online hoặc báo cáo tại hội nghị trong nước.</div>' +
+        '<div style="margin-top:6px">Nội dung các file chỉ mang tính chất tham khảo. Nhóm chọn lọc và áp dụng cho đề tài của mình.</div>' +
+        '<div style="margin-top:6px;font-size:13px;color:#475569">Các file này cũng tải lại được trên cổng Nộp tiến độ (đăng nhập bằng MSSV), mục File đồ án nhóm đã nộp.</div></div>' +
+        (CK_FINAL_DUE || CK_DEFENSE_DAY
+          ? sectionTitle('VIỆC TIẾP THEO') +
+            '<div style="margin:0 0 20px;padding:14px 18px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;font-size:14px;line-height:1.7;color:#713f12"><ul style="margin:0;padding-left:20px">' +
+            (CK_FINAL_DUE ? '<li>Hoàn thiện bản final, nộp và báo cáo vào tuần 6. Hạn nộp: <b>Trước ngày ' + CK_FINAL_DUE + '</b>.</li>' : '') +
+            (CK_DEFENSE_DAY ? '<li>Phản biện và ký tên xác nhận đồ án môn học: <b>Ngày ' + CK_DEFENSE_DAY + '</b> tại phòng học.</li>' : '') +
+            '</ul></div>'
+          : '')
+      : '') +
     (common ? '<div style="margin:26px 0 14px;border-top:1px dashed #cbd5e1"></div>' + renderCommentHtml(/^\s*#/m.test(common) ? common : '# Lưu ý chung cho tất cả các nhóm\n' + common) : '') +
     (!common && /\[(cao|tb|thấp|thap|trung bình)\]/i.test(e.feedback) ? '<p style="margin:0 0 6px;color:#64748b;font-size:13px">Ưu tiên xử lý các mục <b>Cao</b> trước.</p>' : '') +
     emailButton(SITE_URL + 'project-lab.html', 'Mở Project Lab');
@@ -3363,9 +3393,12 @@ function handleSendChecklistFeedback(body) {
     var e = map[code + '|' + id];
     var idx = -1;
     items.forEach(function (x, k) { if (x.id === id) idx = k; });
-    if (!e || !e.feedback || !groups[code] || idx === -1) continue;
+    if (!e || (!e.feedback && !(e.attachments || []).length) || !groups[code] || idx === -1) continue;
     jobs.push({ g: groups[code], e: e, mail: buildChecklistFeedbackEmail(groups[code], items[idx], idx + 1, e) });
   }
+  // Gmail rejects messages over ~25 MB: check every email's PDFs before sending anything.
+  var tooBig = jobs.filter(function (j) { return attachmentsBytes(j.e) > CK_MAIL_MAX_BYTES; })[0];
+  if (tooBig) return { ok: false, message: 'Tổng dung lượng PDF của nhóm ' + tooBig.g.groupName + ' là ' + fmtBytes(attachmentsBytes(tooBig.e)) + ', vượt giới hạn email ' + fmtBytes(CK_MAIL_MAX_BYTES) + '. Hãy nén bớt hoặc bỏ bớt file.' };
   if (!jobs.length) return { ok: false, message: 'Không có nhận xét nào để gửi (cần lưu nhận xét trước).' };
   if (body.preview) {
     var to = jobs[0].g.members.map(function (m) { return m.email; });
@@ -3376,7 +3409,10 @@ function handleSendChecklistFeedback(body) {
   jobs.forEach(function (j) {
     var to = j.g.members.map(function (m) { return m.email; });
     try {
-      MailApp.sendEmail({ to: to[0], cc: to.slice(1).concat([REG_CC_EMAIL]).join(','), subject: j.mail.subject, name: MAIL_SENDER_NAME, htmlBody: j.mail.html });
+      var mailOpts = { to: to[0], cc: to.slice(1).concat([REG_CC_EMAIL]).join(','), subject: j.mail.subject, name: MAIL_SENDER_NAME, htmlBody: j.mail.html };
+      var blobs = sortAttachments(j.e.attachments).map(function (a) { return DriveApp.getFileById(a.id).getBlob().setName(a.name); });
+      if (blobs.length) mailOpts.attachments = blobs;
+      MailApp.sendEmail(mailOpts);
       j.e.feedbackSentAt = new Date().toISOString();
       j.e.feedbackSentTo = to.join(',');
       sent++;
@@ -3402,8 +3438,146 @@ function handleSendChecklistFeedback(body) {
   return { ok: true, sent: sent, failed: jobs.length - sent, message: lastErr, entries: readChecklistEntries() };
 }
 
+/* ---------- Feedback PDFs (e.g. the 3 review PDFs returned to each group after week 5) ---------- */
+// Stored in a private Drive folder of the script owner (never shared by link).
+// Groups receive them as email attachments and can download them again from
+// the student portal after signing in, only for their own group and only once sent.
+
+var CK_ATTACH_MAX_FILES = 5;
+var CK_ATTACH_MAX_BYTES = 15 * 1024 * 1024;   // one PDF
+var CK_MAIL_MAX_BYTES = 24 * 1024 * 1024;     // all PDFs of one email
+
+// The 3 review PDFs each group gets, recognised from the file name, in reading order.
+var CK_ATTACH_KINDS = [
+  { re: /gop[_\s-]?y|chinh[_\s-]?sua|feedback|review/i, label: 'Góp ý chỉnh sửa' },
+  { re: /tom[_\s-]?tat|summary/i, label: 'Tóm tắt đề tài dự kiến viết' },
+  { re: /khao[_\s-]?sat|du[_\s-]?lieu|data/i, label: 'Khảo sát dữ liệu để thực hiện đề tài' }
+];
+// Next steps printed under the review PDFs (final round). Empty -> the box is left out.
+var CK_FINAL_DUE = '14/12/2026';
+var CK_DEFENSE_DAY = '18/12/2026';
+function attachKind(name) {
+  for (var i = 0; i < CK_ATTACH_KINDS.length; i++) if (CK_ATTACH_KINDS[i].re.test(name)) return i;
+  return CK_ATTACH_KINDS.length;
+}
+function attachLabel(name) { var k = attachKind(name); return k < CK_ATTACH_KINDS.length ? CK_ATTACH_KINDS[k].label : 'Tài liệu nhận xét'; }
+function sortAttachments(list) {
+  return (list || []).slice().sort(function (a, b) { return (attachKind(a.name) - attachKind(b.name)) || String(a.name).localeCompare(String(b.name)); });
+}
+
+function parseAttachments(v) {
+  try { var a = JSON.parse(String(v || '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function attachmentsBytes(e) {
+  return (e.attachments || []).reduce(function (s, a) { return s + (Number(a.size) || 0); }, 0);
+}
+function fmtBytes(n) {
+  n = Number(n) || 0;
+  return n >= 1048576 ? (Math.round(n / 104857.6) / 10) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+}
+
+/** Private folder IS355 feedback PDFs / <group code>, created on first use. */
+function ckAttachFolder(groupCode) {
+  var props = PropertiesService.getScriptProperties();
+  var root = null;
+  var id = props.getProperty('IS355_FB_FOLDER_ID');
+  if (id) { try { root = DriveApp.getFolderById(id); } catch (e) { root = null; } }
+  if (!root) {
+    root = DriveApp.createFolder('IS355 - Tài liệu nhận xét đồ án (riêng tư)');
+    props.setProperty('IS355_FB_FOLDER_ID', root.getId());
+  }
+  var it = root.getFoldersByName(groupCode);
+  return it.hasNext() ? it.next() : root.createFolder(groupCode);
+}
+
+/**
+ * Admin: attach one PDF to a group's file. { groupCode, itemId, name, dataBase64, submittedAt? }
+ * Saved as a draft: nothing is emailed until the comment is sent.
+ */
+function handleUploadChecklistAttachment(body) {
+  var keyError = checkAdminKey(body);
+  if (keyError) return { ok: false, message: keyError };
+  var g = regClean(body.groupCode, 12).toUpperCase();
+  var it = regClean(body.itemId, 24);
+  var name = regClean(body.name, 150).replace(/[\\\/:*?"<>|]/g, '_');
+  if (!g || !it || !name) return { ok: false, message: 'Thiếu nhóm, file hoặc tên tài liệu.' };
+  if (!/\.pdf$/i.test(name)) return { ok: false, message: 'Chỉ nhận file PDF.' };
+  var bytes;
+  try { bytes = Utilities.base64Decode(String(body.dataBase64 || '')); } catch (e) { return { ok: false, message: 'Dữ liệu file không hợp lệ.' }; }
+  if (!bytes.length) return { ok: false, message: 'File rỗng.' };
+  if (bytes.length > CK_ATTACH_MAX_BYTES) return { ok: false, message: name + ' lớn hơn ' + fmtBytes(CK_ATTACH_MAX_BYTES) + '.' };
+  if (!(bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46)) return { ok: false, message: name + ' không phải file PDF.' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var map = checklistMap();
+    var e = map[g + '|' + it];
+    if (!e) {
+      var d = new Date(body.submittedAt);
+      if (!body.submittedAt || isNaN(d)) return { ok: false, message: 'Nhóm chưa được đánh dấu đã nộp file này, đánh dấu đã nộp trước khi gửi tài liệu nhận xét.' };
+      e = map[g + '|' + it] = { updatedAt: new Date().toISOString(), groupCode: g, itemId: it, submittedAt: d.toISOString(), note: '', source: regClean(body.source, 20) || 'portal' };
+    }
+    e.attachments = e.attachments || [];
+    if (e.attachments.length >= CK_ATTACH_MAX_FILES) return { ok: false, message: 'Mỗi file đồ án đính kèm tối đa ' + CK_ATTACH_MAX_FILES + ' PDF.' };
+    if (e.attachments.some(function (a) { return a.name === name; })) return { ok: false, message: 'Đã có tài liệu tên ' + name + ' cho nhóm này, xóa bản cũ trước nếu muốn thay.' };
+    var file = ckAttachFolder(g).createFile(Utilities.newBlob(bytes, 'application/pdf', name));
+    e.attachments.push({ id: file.getId(), name: name, size: bytes.length, at: new Date().toISOString() });
+    e.feedbackAt = new Date().toISOString(); // changed after sending -> shows "chưa gửi lại"
+    writeChecklistMap(map);
+    return { ok: true, entries: readChecklistEntries() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Admin: remove one attached PDF (moved to the Drive trash). { groupCode, itemId, fileId } */
+function handleRemoveChecklistAttachment(body) {
+  var keyError = checkAdminKey(body);
+  if (keyError) return { ok: false, message: keyError };
+  var g = regClean(body.groupCode, 12).toUpperCase();
+  var it = regClean(body.itemId, 24);
+  var fileId = String(body.fileId || '');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var map = checklistMap();
+    var e = map[g + '|' + it];
+    if (!e || !(e.attachments || []).some(function (a) { return a.id === fileId; })) return { ok: false, message: 'Không tìm thấy tài liệu.' };
+    e.attachments = e.attachments.filter(function (a) { return a.id !== fileId; });
+    e.feedbackAt = new Date().toISOString();
+    try { DriveApp.getFileById(fileId).setTrashed(true); } catch (err) { /* already gone */ }
+    writeChecklistMap(map);
+    return { ok: true, entries: readChecklistEntries() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Student (session): download a feedback PDF of their own group, once it was emailed.
+ * { token, fileId } -> { name, dataBase64 }
+ */
+function handleDownloadFeedbackFile(body) {
+  var sid = sessionStudent(body.token);
+  if (!sid) return { ok: false, code: 'session', message: 'Phiên đăng nhập đã hết hạn. Vui lòng xác thực OTP lại.' };
+  var g = groupOfStudent(sid);
+  if (!g) return { ok: false, message: 'Bạn chưa thuộc nhóm nào.' };
+  var fileId = String(body.fileId || '');
+  var att = null;
+  readChecklistEntries().forEach(function (e) {
+    if (e.groupCode !== g.groupCode || !e.feedbackSentAt) return;
+    (e.attachments || []).forEach(function (a) { if (a.id === fileId) att = a; });
+  });
+  if (!att) return { ok: false, message: 'Không tìm thấy tài liệu này cho nhóm của bạn.' };
+  var blob = DriveApp.getFileById(att.id).getBlob();
+  return { ok: true, name: att.name, dataBase64: Utilities.base64Encode(blob.getBytes()) };
+}
+
 // doPost routes for the smart features (admin ones check the key themselves).
 var SMART_ACTIONS = {
+  uploadChecklistAttachment: handleUploadChecklistAttachment,
+  removeChecklistAttachment: handleRemoveChecklistAttachment,
+  downloadFeedbackFile: handleDownloadFeedbackFile,
   checklistAdmin: handleChecklistAdmin,
   saveChecklistItems: handleSaveChecklistItems,
   saveChecklistEntries: handleSaveChecklistEntries,

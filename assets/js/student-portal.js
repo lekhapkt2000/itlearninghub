@@ -55,7 +55,8 @@
     ckHint: 'Recorded from your group\'s Moodle submissions. It is updated in batches, so it can lag behind Moodle by a few days. If a file you handed in is missing here, check its status on Moodle first.',
     ckCount: function (a, b) { return a + '/' + b + ' files recorded'; }, ckFile: 'File', ckWeek: 'Week',
     ckDone: 'Handed in', ckNotYet: 'Not recorded yet', ckReviewed: 'Comments emailed', ckRounds: 'Progress feedback emailed to your group',
-    ckEmpty: 'No files recorded yet.'
+    ckEmpty: 'No files recorded yet.', ckAtt: 'Review PDFs (read and use them to improve the project before the final report):',
+    ckAttNote: 'This is the suggested direction for turning the project into a paper for a Scopus-indexed conference (online or in Vietnam). These files are for reference: Pick what fits and apply it to your project. Finish the final version, submit and present it in week 6 (due before 14/12/2026); review and signed confirmation on 18/12/2026 in the classroom.'
   } : {
     signInTitle: 'Đăng nhập bằng MSSV',
     signInHint: 'Hệ thống gửi mã 6 số tới email trường (MSSV@gm.uit.edu.vn). Phiên đăng nhập giữ 6 giờ trên trình duyệt này.',
@@ -94,7 +95,8 @@
     ckHint: 'Ghi nhận từ các bài nộp trên Moodle của nhóm. Dữ liệu được cập nhật theo đợt nên có thể chậm hơn Moodle vài ngày. Nếu thấy thiếu file đã nộp, kiểm tra lại trạng thái bài nộp trên Moodle trước.',
     ckCount: function (a, b) { return 'Đã ghi nhận ' + a + '/' + b + ' file'; }, ckFile: 'File', ckWeek: 'Tuần',
     ckDone: 'Đã nộp', ckNotYet: 'Chưa ghi nhận', ckReviewed: 'Đã gửi nhận xét qua email', ckRounds: 'Góp ý tiến độ đã gửi qua email cho nhóm',
-    ckEmpty: 'Chưa có file nào được ghi nhận.'
+    ckEmpty: 'Chưa có file nào được ghi nhận.', ckAtt: 'Tài liệu nhận xét (đọc để cải tiến đề tài trước khi nộp báo cáo cuối kỳ):',
+    ckAttNote: 'Đây là hướng phát triển đồ án thành một bài báo (paper) để nộp hội nghị thuộc Scopus, báo cáo online hoặc trong nước. Nội dung chỉ mang tính chất tham khảo, nhóm chọn lọc và áp dụng cho đề tài của mình. Hoàn thiện bản final, nộp và báo cáo vào tuần 6 (hạn nộp trước 14/12/2026); phản biện và ký tên xác nhận đồ án môn học ngày 18/12/2026 tại phòng học.'
   };
 
   var authEl = document.getElementById('pt-auth');
@@ -279,7 +281,12 @@
         (ok
           ? '<span class="pt-file-when">✓ ' + T.ckDone + ': ' + esc(fmt(f.submittedAt)) + '</span>' +
             (f.fileNames.length ? '<span class="pt-file-names">' + f.fileNames.map(esc).join('<br>') + '</span>' : '') +
-            (f.reviewedAt ? '<span class="pt-file-rv">✉ ' + T.ckReviewed + ' ' + esc(fmt(f.reviewedAt)) + '</span>' : '')
+            (f.reviewedAt ? '<span class="pt-file-rv">✉ ' + T.ckReviewed + ' ' + esc(fmt(f.reviewedAt)) + '</span>' : '') +
+            ((f.attachments || []).length
+              ? '<span class="pt-file-att"><b>' + T.ckAtt + '</b>' + f.attachments.map(function (a) {
+                  return '<button type="button" class="pt-att-dl" data-att="' + esc(a.id) + '" data-name="' + esc(a.name) + '">⬇ ' + esc(a.label || a.name) + ' <small>' + esc(a.name) + '</small></button>';
+                }).join('') + '<small class="pt-att-note">' + T.ckAttNote + '</small></span>'
+              : '')
           : '<span class="pt-file-when pt-muted">' + T.ckNotYet + '</span>') +
         '</div></li>';
     }).join('');
@@ -355,7 +362,31 @@
     };
   }
 
+  // Feedback PDFs come from the server only for the signed-in student's own group.
+  function downloadAttachment(btn) {
+    var label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = T.loading;
+    post({ action: 'downloadFeedbackFile', token: session.token, fileId: btn.dataset.att }).then(function (r) {
+      if (!r.ok) { alert(r.message); if (r.code === 'session') { clearSession(); boot(); } return; }
+      var bin = atob(r.dataBase64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      a.download = r.name || btn.dataset.name || 'nhan-xet.pdf';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }).catch(function () { alert(T.netErr); })
+      .finally(function () { btn.disabled = false; btn.innerHTML = label; });
+  }
+
   function bindProgress() {
+    mainEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-att]');
+      if (b && PAGE === 'progress') downloadAttachment(b);
+    });
     mainEl.addEventListener('input', function (e) {
       if (e.target.matches('[data-pct]')) updateContribTotal(e.target.closest('[data-ms]'));
     });

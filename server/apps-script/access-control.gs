@@ -83,6 +83,9 @@
  *     checklist column "attachments", attached to the feedback email and
  *     downloadable from the student portal (own group, after sending).
  *     Paste, run setup() (authorizes Drive), deploy a New version.
+ * 18. Announcement (dashboard > Checklist > Gửi thông báo chung): one
+ *     email per registered group (topic not rejected), CC + reply-to the
+ *     course email, logged as "announcement" in IS355_EMAIL_LOG.
  *
  * Gotcha this file avoids: SpreadsheetApp.getActiveSpreadsheet() returns
  * null when a Web App's doGet/doPost actually runs (no active UI in
@@ -3142,6 +3145,67 @@ function handleSendFileStatus(body) {
   return { ok: true, sent: sent, failed: jobs.length - sent, message: lastErr, statusMails: readLastFileStatusMails() };
 }
 
+/**
+ * Announcement email to every registered group (topic not rejected), one email per group.
+ * content: lines before the first "# Heading" are lead paragraphs; the rest uses the
+ * comment format of renderCommentHtml (# heading, - bullet, [Cao] badge, **bold**).
+ */
+function buildAnnouncementEmail(g, subject, content) {
+  var lines = String(content || '').replace(/\r/g, '').split('\n');
+  var first = -1;
+  for (var i = 0; i < lines.length; i++) if (/^#{1,3}\s+/.test(lines[i].trim())) { first = i; break; }
+  var lead = (first === -1 ? lines : lines.slice(0, first)).join('\n').split(/\n\s*\n/)
+    .map(function (p) { return p.trim(); }).filter(Boolean);
+  var body = first === -1 ? '' : lines.slice(first).join('\n');
+  var inline = function (s) { return htmlEsc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); };
+  var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
+    lead.map(function (p) { return '<p style="margin:0 0 16px">' + inline(p) + '</p>'; }).join('') +
+    (body ? renderCommentHtml(body) : '') +
+    (g.title ? '<p style="margin:0 0 6px;color:#64748b;font-size:13px">Đề tài của nhóm: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
+    '<p style="margin:0;color:#64748b;font-size:13px">Nếu có thắc mắc, nhóm trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.</p>' +
+    emailButton(SITE_URL + 'tien-do.html', 'Mở cổng Nộp tiến độ');
+  return {
+    subject: subject + ' - Nhóm ' + g.groupName,
+    html: emailShell(subject, subject.replace(/^\[IS355\]\s*/, ''), html, 'Email từ hệ thống IS355 - IT Learning Hub. Nhóm có thể trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.')
+  };
+}
+
+/** Admin: { subject, content, groupCodes?, preview, previewCode } -> one email per group, CC + replyTo the course email. */
+function handleSendAnnouncement(body) {
+  var keyError = checkAdminKey(body);
+  if (keyError) return { ok: false, message: keyError };
+  var subject = regClean(body.subject, 150);
+  var content = String(body.content || '').replace(/\r/g, '').trim().slice(0, 12000);
+  if (!subject) return { ok: false, message: 'Cần nhập tiêu đề email.' };
+  if (!content) return { ok: false, message: 'Cần nhập nội dung email.' };
+  if (!/^\[IS355\]/.test(subject)) subject = '[IS355] ' + subject;
+  var wanted = Array.isArray(body.groupCodes) ? body.groupCodes.map(function (c) { return String(c).toUpperCase(); }) : null;
+  var groups = readGroups().groups.filter(function (g) { return g.reviewStatus !== 'rejected' && (!wanted || wanted.indexOf(g.groupCode) !== -1); });
+  if (!groups.length) return { ok: false, message: 'Không có nhóm nào để gửi.' };
+  if (body.preview) {
+    var pick = groups.filter(function (g) { return g.groupCode === String(body.previewCode || '').toUpperCase(); })[0] || groups[0];
+    var m = buildAnnouncementEmail(pick, subject, content);
+    return { ok: true, count: groups.length, subject: m.subject, html: m.html, groupName: pick.groupName,
+      recipients: pick.members.map(function (x) { return x.email; }).concat([REG_CC_EMAIL]) };
+  }
+  if (groups.length > MailApp.getRemainingDailyQuota()) return { ok: false, message: 'Không đủ hạn mức email hôm nay.' };
+  var sent = 0, lastErr = '';
+  groups.forEach(function (g) {
+    var mail = buildAnnouncementEmail(g, subject, content);
+    var to = g.members.map(function (x) { return x.email; });
+    var ids = g.members.map(function (x) { return x.studentId; });
+    try {
+      MailApp.sendEmail({ to: to[0], cc: to.slice(1).concat([REG_CC_EMAIL]).join(','), replyTo: REG_CC_EMAIL, subject: mail.subject, name: MAIL_SENDER_NAME, htmlBody: mail.html });
+      sent++;
+      logMail('announcement', g.groupCode, ids, to, mail.subject, 'sent');
+    } catch (err) {
+      lastErr = mailErrorMessage(err);
+      logMail('announcement', g.groupCode, ids, to, mail.subject, 'failed: ' + lastErr);
+    }
+  });
+  return { ok: true, sent: sent, failed: groups.length - sent, message: lastErr };
+}
+
 /** Admin: replace the item list (names, weeks, lab/project, per-class open/due). */
 function handleSaveChecklistItems(body) {
   var keyError = checkAdminKey(body);
@@ -3586,6 +3650,7 @@ var SMART_ACTIONS = {
   saveChecklistCommon: handleSaveChecklistCommon,
   importChecklistFeedback: handleImportChecklistFeedback,
   sendFileStatus: handleSendFileStatus,
+  sendAnnouncement: handleSendAnnouncement,
   resolveRef: handleResolveRef,
   verifyOtp: handleVerifyOtp,
   portalState: handlePortalState,

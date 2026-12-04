@@ -672,6 +672,7 @@
             <button type="button" class="outline-button btn-sm" id="ck-jimp-btn">Nhập nhận xét (JSON)</button>
             <button type="button" class="outline-button btn-sm" id="ck-pdf-btn">Tải PDF nhận xét</button>
             <button type="button" class="outline-button btn-sm" id="ck-export">Tải Excel</button>
+            <button type="button" class="outline-button btn-sm" id="ck-ann-btn">Gửi thông báo chung</button>
             <button type="button" class="primary-button btn-sm" id="ck-status-btn">Gửi email tình hình nộp <span>›</span></button>
           </div>
         </div>
@@ -950,6 +951,28 @@
         <button type="button" class="outline-button" id="ck-preview">Xem trước email</button>
         <button type="button" class="outline-button" id="ck-save">Lưu</button>
         <button type="button" class="primary-button" id="ck-send">Lưu &amp; gửi email <span>›</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist: announcement to every registered group -->
+  <div class="modal-overlay" id="ck-ann-overlay">
+    <div class="modal-card" style="max-width:720px;max-height:calc(100vh - 40px);overflow:auto">
+      <h3>Gửi thông báo chung cho các nhóm</h3>
+      <p style="margin-bottom:14px">Mỗi nhóm đã đăng ký đồ án (trừ đề tài không duyệt) nhận 1 email riêng, gửi tới cả nhóm, CC và nhận trả lời ở email môn học. Nội dung tự lưu nháp trên máy này.</p>
+      <div class="field"><label for="ck-ann-subject">TIÊU ĐỀ</label><input type="text" id="ck-ann-subject" maxlength="150"></div>
+      <div class="field">
+        <label for="ck-ann-content">NỘI DUNG</label>
+        <textarea id="ck-ann-content" class="plain" rows="18" style="font-family:var(--font-mono,Consolas,monospace);font-size:13px"></textarea>
+        <p class="field-hint">Đoạn đầu (trước dòng # đầu tiên) là lời mở đầu. <code># Tiêu đề</code> mở một mục, <code>- dòng</code> là một gạch đầu dòng, <code>[Cao]</code> ở đầu dòng thêm nhãn ưu tiên, <code>**chữ**</code> in đậm.</p>
+      </div>
+      <p class="field-hint" id="ck-ann-summary" style="margin:-6px 0 14px"></p>
+      <div class="field"><label for="ck-ann-preview-group">XEM TRƯỚC EMAIL CỦA NHÓM</label><select id="ck-ann-preview-group"></select></div>
+      <div class="modal-actions">
+        <button type="button" class="outline-button" id="ck-ann-reset">Khôi phục mẫu</button>
+        <button type="button" class="outline-button" id="ck-ann-cancel">Hủy</button>
+        <button type="button" class="outline-button" id="ck-ann-preview">Xem trước</button>
+        <button type="button" class="primary-button" id="ck-ann-send">Gửi <span>›</span></button>
       </div>
     </div>
   </div>
@@ -3684,6 +3707,92 @@
             ck.statusMails = r.statusMails || ck.statusMails;
             renderChecklist();
             $('ck-st-overlay').classList.remove('show');
+            toast('Đã gửi ' + r.sent + ' email' + (r.failed ? ', lỗi ' + r.failed + ': ' + r.message : '') + '.', r.failed ? 'error' : 'ok');
+          });
+        });
+      }).catch(function (err) { toast(netError(err), 'error'); }));
+    });
+
+    /* Announcement to every registered group */
+
+    var CK_ANN_SUBJECT = '[IS355] Thông báo công việc và lịch hoàn thành đồ án môn học';
+    var CK_ANN_CONTENT = [
+      'Ngày kết thúc chính thức của đồ án môn học là **18/12/2026**: Các nhóm lên lớp để xác nhận đồ án và ký tên. Từ nay đến ngày đó, các nhóm thực hiện các công việc dưới đây.',
+      '',
+      '# 1. Hoàn thiện báo cáo tuần 5',
+      '- Viết đúng theo kết quả nhóm chạy được, không cần tự vẽ lại cho kết quả đẹp hơn.',
+      '- Kết quả tốt thì nhận xét điểm tốt. Kết quả chưa tốt thì đưa ra lý do và lập luận để giải thích.',
+      '- Viết theo template yêu cầu, sau đó nộp vào mục nộp bài tuần 5 trên Moodle.',
+      '',
+      '# 2. Nhận review và phát triển bản final',
+      '- Sau khi nhận bài tuần 5, mình sẽ review cho từng nhóm và đề xuất hướng cải tiến.',
+      '- Nhóm dựa vào phần review để rà soát và phát triển bản final của đồ án môn học.',
+      '- Nhóm nào có ý tưởng tốt sẽ được hỗ trợ submit paper tại một hội nghị quốc tế thuộc Scopus, có thể báo cáo online.',
+      '',
+      '# 3. Ngày 18/12/2026: Xác nhận đồ án và ký tên',
+      '- Các bạn lên lớp để xác nhận đồ án và ký tên.',
+      '- Nộp bản final của đồ án (nơi nộp sẽ được tạo trên website môn học sau).',
+      '- Nộp source code của đồ án.',
+      '- Nộp mã nguồn báo cáo dạng file .zip, biên dịch được trên Overleaf.',
+      '',
+      '# Lưu ý về hình ảnh trong báo cáo',
+      '- [Cao] Hình ảnh không được dùng AI để tạo ra (ảnh AI-generated).',
+      '- Có thể dùng AI hỗ trợ viết code để vẽ hình (sơ đồ pipeline, biểu đồ kết quả), miễn là hình được sinh ra từ code thực thi được.'
+    ].join('\n');
+    function ckAnnSave() {
+      try { localStorage.setItem('admin:ck-ann', JSON.stringify({ s: $('ck-ann-subject').value, c: $('ck-ann-content').value })); } catch (e) {}
+    }
+    function ckAnnSummary() {
+      var n = ckGroups().length;
+      $('ck-ann-summary').innerHTML = 'Sẽ gửi <b>' + n + '</b> email cho <b>' + n + '</b> nhóm đã đăng ký (không tính đề tài không duyệt).';
+      $('ck-ann-send').disabled = !n;
+    }
+    function ckAnnPayload(extra) {
+      var p = { action: 'sendAnnouncement', subject: $('ck-ann-subject').value.trim(), content: $('ck-ann-content').value.trim(), groupCodes: ckGroups().map(groupCodeOf) };
+      Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
+      return p;
+    }
+    function openCkAnn() {
+      var draft = null;
+      try { draft = JSON.parse(localStorage.getItem('admin:ck-ann') || 'null'); } catch (e) { draft = null; }
+      $('ck-ann-subject').value = draft && draft.s ? draft.s : CK_ANN_SUBJECT;
+      $('ck-ann-content').value = draft && draft.c ? draft.c : CK_ANN_CONTENT;
+      $('ck-ann-preview-group').innerHTML = ckGroups().map(function (g) {
+        return '<option value="' + esc(groupCodeOf(g)) + '">' + esc(g.groupName) + ' · ' + esc(groupCodeOf(g)) + '</option>';
+      }).join('');
+      ckAnnSummary();
+      $('ck-ann-overlay').classList.add('show');
+    }
+    $('ck-ann-btn').addEventListener('click', openCkAnn);
+    $('ck-ann-subject').addEventListener('input', ckAnnSave);
+    $('ck-ann-content').addEventListener('input', ckAnnSave);
+    $('ck-ann-reset').addEventListener('click', function () {
+      $('ck-ann-subject').value = CK_ANN_SUBJECT;
+      $('ck-ann-content').value = CK_ANN_CONTENT;
+      try { localStorage.removeItem('admin:ck-ann'); } catch (e) {}
+    });
+    $('ck-ann-cancel').addEventListener('click', function () { $('ck-ann-overlay').classList.remove('show'); });
+    $('ck-ann-overlay').addEventListener('click', function (e) { if (e.target === $('ck-ann-overlay')) $('ck-ann-overlay').classList.remove('show'); });
+    $('ck-ann-preview').addEventListener('click', function () {
+      busy(api(ckAnnPayload({ preview: true, previewCode: $('ck-ann-preview-group').value })).then(function (d) {
+        if (!d.ok) { toast(d.message || 'Không tạo được email.', 'error'); return; }
+        showMailPreview(d.subject, 'Xem trước, chưa gửi. Nhóm ' + d.groupName + ' · Gửi tới: ' + d.recipients.join(', '), d.html);
+      }).catch(function (err) { toast(netError(err), 'error'); }));
+    });
+    $('ck-ann-send').addEventListener('click', function () {
+      busy(api(ckAnnPayload({ preview: true, previewCode: $('ck-ann-preview-group').value })).then(function (d) {
+        if (!d.ok) { toast(d.message || 'Không tạo được email.', 'error'); return; }
+        showMailPreview(d.subject, 'Mẫu cho nhóm ' + d.groupName + '. Các nhóm khác nhận cùng nội dung, chỉ khác tên nhóm.', d.html);
+        return confirmBox({
+          title: 'Gửi thông báo chung',
+          message: 'Gửi <b>' + d.count + '</b> email (mỗi nhóm 1 email, gửi tới cả nhóm và CC email môn học)?',
+          okLabel: 'Gửi ' + d.count + ' email'
+        }).then(function (y) {
+          $('mail-overlay').classList.remove('show');
+          if (!y) return;
+          return api(ckAnnPayload(), 180000).then(function (r) {
+            if (!r.ok) { toast(r.message || 'Không gửi được.', 'error'); return; }
+            $('ck-ann-overlay').classList.remove('show');
             toast('Đã gửi ' + r.sent + ' email' + (r.failed ? ', lỗi ' + r.failed + ': ' + r.message : '') + '.', r.failed ? 'error' : 'ok');
           });
         });

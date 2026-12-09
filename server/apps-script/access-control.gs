@@ -86,6 +86,12 @@
  * 18. Announcement (dashboard > Checklist > Gửi thông báo chung): one
  *     email per registered group (topic not rejected), CC + reply-to the
  *     course email, logged as "announcement" in IS355_EMAIL_LOG.
+ * 19. Conference paper (dashboard > Paper hội nghị): for groups that handed
+ *     in week 6. Each PDF version gets a private link (tien-do.html#paper=),
+ *     stored in IS355_PAPER_HOI_NGHI + the private Drive folder of step 17.
+ *     Invitation / reminder emails can be previewed; the leader agrees or
+ *     declines (with a reason) and the whole group gets an email either way.
+ *     Paste, run setup(), deploy a New version.
  *
  * Gotcha this file avoids: SpreadsheetApp.getActiveSpreadsheet() returns
  * null when a Web App's doGet/doPost actually runs (no active UI in
@@ -3638,17 +3644,23 @@ function handleDownloadFeedbackFile(body) {
   return { ok: true, name: att.name, dataBase64: Utilities.base64Encode(blob.getBytes()) };
 }
 
-// IS355 conference invitations. Each upload has its own link and consent record.
+// IS355 conference invitations. Each saved PDF gets its own private link
+// (tien-do.html#paper=<invite>) and its own answer record; saving a new PDF
+// retires the previous link. Only the group leader answers (agree or decline).
 var PAPER_SHEET = 'IS355_PAPER_HOI_NGHI';
 var PAPER_HEADERS = ['group_code', 'invitation', 'record_json'];
 var PAPER_TERMS = {
   vi: [
     'Giữ bí mật nội dung bản thảo và đường dẫn riêng của nhóm. Không đăng công khai hoặc chia sẻ ra ngoài nhóm khi chưa có sự đồng ý của người hướng dẫn.',
+    'Kiểm tra họ tên, thứ tự tác giả và thông tin đơn vị trong bản thảo. Nếu cần sửa, phản hồi qua email trước khi xác nhận.',
+    'Phối hợp chỉnh sửa bài theo nhận xét phản biện trong thời hạn hội nghị yêu cầu.',
     'Nếu bài được chấp nhận, nhóm chịu trách nhiệm báo cáo trực tuyến đối với hội nghị tổ chức trực tuyến hoặc báo cáo trực tiếp tại hội nghị tổ chức ở TP.HCM.',
     'Người hướng dẫn thực hành tài trợ 100% phí đăng ký hội nghị.'
   ],
   en: [
     'Keep the manuscript and the group’s private link confidential. Do not publish or share them outside the group without the supervisor’s permission.',
+    'Check the author names, author order and affiliations in the manuscript. If anything needs fixing, reply by email before confirming.',
+    'Help revise the paper according to the reviewers’ comments within the deadline set by the conference.',
     'If the paper is accepted, the group is responsible for presenting online at an online conference or in person at a conference held in Ho Chi Minh City.',
     'The practice supervisor covers 100% of the conference registration fee.'
   ]
@@ -3658,12 +3670,14 @@ function paperSheet() {
   return getOrCreateSheet(PAPER_SHEET, PAPER_HEADERS);
 }
 
+/** { GROUPCODE: { row, invite, record } }, the newest row of each group wins. */
 function latestPapers() {
   var out = Object.create(null);
   var sheet = getSpreadsheet().getSheetByName(PAPER_SHEET);
   if (!sheet) return out;
   var rows = sheet.getDataRange().getValues();
   for (var i = 1; i < rows.length; i++) {
+    if (!rows[i][0]) continue;
     out[rows[i][0]] = { row: i + 1, invite: rows[i][1], record: JSON.parse(rows[i][2]) };
   }
   return out;
@@ -3673,18 +3687,24 @@ function paperLink(invite) {
   return SITE_URL + 'tien-do.html#paper=' + invite;
 }
 
+/** What every member of the group may see. */
 function paperDetails(p) {
   var r = p.record;
   return {
-    conference: r.conference, website: r.website, name: r.name, createdAt: r.createdAt,
-    consentAt: r.consentAt || '', terms: r.terms
+    conference: r.conference, website: r.website, title: r.title || '', name: r.name, size: r.size || 0,
+    message: r.message || '', respondBy: r.respondBy || '', createdAt: r.createdAt, sentAt: r.sentAt || '',
+    downloadedAt: r.downloadedAt || '', consentAt: r.consentAt || '', consentByName: r.consentByName || '',
+    declinedAt: r.declinedAt || '', declineByName: r.declineByName || '', declineReason: r.declineReason || '',
+    terms: r.terms
   };
 }
 
 function paperAdminDetails(p) {
+  var r = p.record;
   return Object.assign(paperDetails(p), {
-    invite: p.invite, link: p.record.revokedAt ? '' : paperLink(p.invite),
-    consentBy: p.record.consentBy || '', sentAt: p.record.sentAt || '', revokedAt: p.record.revokedAt || ''
+    invite: p.invite, link: r.revokedAt ? '' : paperLink(p.invite), consentBy: r.consentBy || '',
+    declineBy: r.declineBy || '', sentCount: r.sentCount || (r.sentAt ? 1 : 0), viewedAt: r.viewedAt || '',
+    revokedAt: r.revokedAt || ''
   });
 }
 
@@ -3714,8 +3734,10 @@ function handlePaperAdmin(body) {
   return {
     ok: true,
     groups: groups.filter(function (g) { return eligible[g.groupCode] || papers[g.groupCode]; }).map(function (g) {
+      var leader = g.members.filter(function (m) { return m.role === 'Leader'; })[0];
       return {
         groupCode: g.groupCode, groupName: g.groupName, title: g.title, eligible: !!eligible[g.groupCode],
+        members: g.members.length, leader: leader ? leader.fullName : '',
         paper: papers[g.groupCode] ? paperAdminDetails(papers[g.groupCode]) : null
       };
     })
@@ -3734,18 +3756,40 @@ function withPaperLock(work) {
   }
 }
 
+/** Conference, website, paper title, reply deadline and note from the dashboard form. */
+function paperInfoFromBody(body) {
+  var conference = regClean(body.conference, 200);
+  var website = String(body.website || '').trim();
+  if (!conference || !isHttpsUrl(website) || website.length > 1000) {
+    return { error: 'Nhập tên hội nghị và đường dẫn website HTTPS hợp lệ.' };
+  }
+  var respondBy = '';
+  if (body.respondBy) {
+    var d = new Date(body.respondBy);
+    if (isNaN(d.getTime())) return { error: 'Hạn phản hồi không hợp lệ.' };
+    respondBy = d.toISOString();
+  }
+  return {
+    conference: conference, website: website, title: regClean(body.title, 300), respondBy: respondBy,
+    message: String(body.message || '').replace(/\r/g, '').trim().slice(0, 2000)
+  };
+}
+
+/**
+ * Admin: { groupCode, previousInvite, conference, website, title, respondBy, message, name?, dataBase64? }
+ * With a PDF: a new version and a new private link. Without: edits the info of
+ * the current invitation (same link) as long as the group has not agreed yet.
+ */
 function handleSavePaper(body) {
   var error = checkAdminKey(body);
   if (error) return { ok: false, message: error };
-  var groupCode = String(body.groupCode || '');
-  var conference = regClean(body.conference, 200);
-  var website = String(body.website || '').trim();
-  var name = regClean(body.name, 180).replace(/[\\\/:*?"<>|]/g, '_');
-  if (!conference || !isHttpsUrl(website) || website.length > 1000) {
-    return { ok: false, message: 'Nhập tên hội nghị và đường dẫn website HTTPS hợp lệ.' };
-  }
+  var groupCode = regClean(body.groupCode, 12).toUpperCase();
+  var info = paperInfoFromBody(body);
+  if (info.error) return { ok: false, message: info.error };
   var encoded = String(body.dataBase64 || '');
-  if (!/\.pdf$/i.test(name) || !encoded || encoded.length > Math.ceil(CK_ATTACH_MAX_BYTES / 3) * 4) {
+  if (!encoded) return updatePaperInfo(groupCode, String(body.previousInvite || ''), info);
+  var name = regClean(body.name, 180).replace(/[\\\/:*?"<>|]/g, '_');
+  if (!/\.pdf$/i.test(name) || encoded.length > Math.ceil(CK_ATTACH_MAX_BYTES / 3) * 4) {
     return { ok: false, message: 'Chọn một file PDF tối đa 15 MB.' };
   }
   var bytes;
@@ -3762,20 +3806,32 @@ function handleSavePaper(body) {
     if (!g || !paperEligibleGroups([g]).length) {
       return { ok: false, message: 'Chưa ghi nhận bài nộp tuần 6 của nhóm.' };
     }
-    var sheet = paperSheet();
     var invite = Utilities.getUuid().replace(/-/g, '');
-    var file = DriveApp.createFile(Utilities.newBlob(bytes, 'application/pdf', name));
-    var record = {
-      conference: conference, website: website, name: name, fileId: file.getId(), terms: PAPER_TERMS,
-      createdAt: new Date().toISOString()
-    };
+    // Same private Drive folder as the feedback PDFs (never shared by link).
+    var file = ckAttachFolder(groupCode).createFile(Utilities.newBlob(bytes, 'application/pdf', name));
+    var record = Object.assign({
+      name: name, size: bytes.length, fileId: file.getId(), terms: PAPER_TERMS, createdAt: new Date().toISOString()
+    }, info);
     try {
-      sheet.appendRow([groupCode, invite, JSON.stringify(record)]);
+      paperSheet().appendRow([groupCode, invite, JSON.stringify(record)]);
     } catch (err) {
       file.setTrashed(true);
       throw err;
     }
     return { ok: true, paper: paperAdminDetails({ invite: invite, record: record }) };
+  });
+}
+
+function updatePaperInfo(groupCode, previousInvite, info) {
+  return withPaperLock(function () {
+    var p = latestPapers()[groupCode];
+    if (!p) return { ok: false, message: 'Chọn file PDF bản paper cuối.' };
+    if (p.invite !== previousInvite) return { ok: false, message: 'Bản paper đã thay đổi. Tải lại danh sách trước khi lưu.' };
+    if (p.record.revokedAt) return { ok: false, message: 'Lời mời đã bị thu hồi. Chọn file PDF để tạo lời mời mới.' };
+    if (p.record.consentAt) return { ok: false, message: 'Nhóm đã đồng ý nộp bản này. Muốn đổi thông tin, hãy tải lên bản PDF mới.' };
+    Object.assign(p.record, info);
+    updatePaper(p);
+    return { ok: true, paper: paperAdminDetails(p) };
   });
 }
 
@@ -3787,7 +3843,7 @@ function manageCurrentPaper(body, work) {
   var error = checkAdminKey(body);
   if (error) return { ok: false, message: error };
   return withPaperLock(function () {
-    var p = latestPapers()[String(body.groupCode || '')];
+    var p = latestPapers()[regClean(body.groupCode, 12).toUpperCase()];
     if (!p || p.invite !== body.invite || p.record.revokedAt) {
       return { ok: false, message: 'Lời mời đã thay đổi hoặc bị thu hồi. Tải lại danh sách.' };
     }
@@ -3795,24 +3851,160 @@ function manageCurrentPaper(body, work) {
   });
 }
 
+/* ---------- Paper emails ---------- */
+
+function paperInfoTable(r, g) {
+  var row = function (label, value) {
+    return '<tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;width:130px;vertical-align:top">' + label + '</td>' +
+      '<td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;font-size:13px;color:#0f172a">' + value + '</td></tr>';
+  };
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:10px;border-collapse:separate;overflow:hidden;margin-bottom:22px">' +
+    row('Tên bài báo', '<b>' + htmlEsc(r.title || g.title) + '</b>') +
+    row('Hội nghị', htmlEsc(r.conference)) +
+    row('Website', '<a href="' + htmlEsc(r.website) + '" style="color:#2563eb;word-break:break-all">' + htmlEsc(r.website) + '</a>') +
+    row('Bản thảo', '<span style="font-family:Consolas,Menlo,monospace;font-size:12px;word-break:break-all">' + htmlEsc(r.name) + '</span>' + (r.size ? ' (' + fmtBytes(r.size) + ')' : '')) +
+    (r.respondBy ? row('Hạn phản hồi', '<b style="color:#b45309">' + htmlEsc(formatVnTime(r.respondBy)) + '</b>') : '') +
+    '</table>';
+}
+
+function paperList(items, ordered) {
+  var tag = ordered ? 'ol' : 'ul';
+  return '<' + tag + ' style="margin:0 0 22px;padding-left:22px;font-size:14px;line-height:1.75;color:#0f172a">' +
+    items.map(function (x) { return '<li style="margin-bottom:6px">' + x + '</li>'; }).join('') + '</' + tag + '>';
+}
+
+var PAPER_MAIL_FOOTER = 'Email từ hệ thống IS355 - IT Learning Hub. Nhóm có thể trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.';
+
+function buildPaperInviteEmail(g, p) {
+  var r = p.record;
+  var link = paperLink(p.invite);
+  var leader = g.members.filter(function (m) { return m.role === 'Leader'; })[0];
+  var due = r.respondBy ? ' trước <b>' + htmlEsc(formatVnTime(r.respondBy)) + '</b>' : ' sớm';
+  var intro;
+  if (r.declinedAt) {
+    intro = '<p style="margin:0 0 18px">Nhóm đã phản hồi <b>chưa muốn nộp paper</b>. Email này gửi lại lời mời để nhóm cân nhắc thêm. Nếu nhóm đổi ý, trưởng nhóm mở đường dẫn bên dưới và chọn <b>Đồng ý nộp paper</b>' + due + '.</p>';
+  } else if (r.sentAt) {
+    intro = '<p style="margin:0 0 18px">Đây là email <b>nhắc lại</b> lời mời nộp paper hội nghị. Hệ thống chưa ghi nhận phản hồi của nhóm. Nhóm vui lòng xem bản paper và phản hồi' + due + '.</p>';
+  } else {
+    intro = '<p style="margin:0 0 10px">Đồ án của nhóm có kết quả tốt và được chọn để phát triển thành <b>bài báo khoa học (paper)</b> nộp hội nghị.</p>' +
+      '<p style="margin:0 0 18px">Bản paper cuối đã được người hướng dẫn thực hành chỉnh sửa từ báo cáo của nhóm. Trước khi nộp, cả nhóm cần đọc lại bản thảo và trưởng nhóm xác nhận thay mặt nhóm' + due + '.</p>';
+  }
+  var steps = [
+    'Mở đường dẫn riêng bên dưới, đăng nhập bằng MSSV và mã OTP gửi về email trường.',
+    'Tải bản paper cuối, đọc kỹ nội dung, kiểm tra họ tên, thứ tự tác giả và thông tin đơn vị.',
+    'Cả nhóm trao đổi, thống nhất và đọc các cam kết khi nộp.',
+    'Trưởng nhóm' + (leader ? ' <b>' + htmlEsc(leader.fullName) + '</b>' : '') + ' chọn <b>Đồng ý nộp paper</b>, hoặc <b>Nhóm chưa muốn nộp</b> kèm lý do.'
+  ];
+  var html =
+    '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' + intro +
+    '<div style="margin:0 0 22px;padding:18px 20px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe">' +
+    '<div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#1d4ed8">HỘI NGHỊ DỰ KIẾN</div>' +
+    '<div style="margin-top:4px;font-size:17px;font-weight:800;line-height:1.4;color:#1e3a8a">' + htmlEsc(r.conference) + '</div>' +
+    '<div style="margin-top:6px;font-size:13px"><a href="' + htmlEsc(r.website) + '" style="color:#2563eb">Xem website hội nghị &#8599;</a></div>' +
+    (r.respondBy ? '<div style="margin-top:10px;font-size:13px;color:#92400e">Hạn phản hồi: <b>' + htmlEsc(formatVnTime(r.respondBy)) + '</b></div>' : '') +
+    '</div>' +
+    sectionTitle('THÔNG TIN BÀI BÁO') + paperInfoTable(r, g) +
+    (r.message ? sectionTitle('LỜI NHẮN') +
+      '<div style="margin:0 0 22px;padding:14px 16px;border-left:3px solid #2563eb;background:#f8fafc;border-radius:0 8px 8px 0;white-space:pre-line;font-size:14px;color:#0f172a">' + htmlEsc(r.message) + '</div>' : '') +
+    sectionTitle('CÁC BƯỚC CẦN LÀM') + paperList(steps, true) +
+    sectionTitle('CAM KẾT KHI ĐỒNG Ý NỘP') + paperList(r.terms.vi.map(htmlEsc), true) +
+    emailButton(link, 'Xem paper và phản hồi') +
+    '<div style="margin:24px 0 0;padding:12px 14px;border-radius:8px;background:#fffbeb;border-left:3px solid #d97706;color:#78350f;font-size:12.5px;line-height:1.65">' +
+    'Đường dẫn này là riêng của nhóm và chỉ mở được sau khi thành viên nhóm đăng nhập bằng OTP. Vui lòng không chuyển tiếp email này ra ngoài nhóm.</div>' +
+    '<p style="margin:12px 0 0;color:#64748b;font-size:12px;word-break:break-all">Nếu nút không mở được, sao chép đường dẫn: ' + htmlEsc(link) + '</p>';
+  var subject = r.sentAt
+    ? '[IS355] Nhắc phản hồi lời mời nộp paper - Nhóm ' + g.groupName
+    : '[IS355] Mời nhóm ' + g.groupName + ' nộp paper hội nghị';
+  var text = 'Chào nhóm ' + g.groupName + ' (' + g.groupCode + '),\n\n' +
+    'Lời mời nộp paper hội nghị: ' + r.conference + ' (' + r.website + ').\n' +
+    'Tên bài báo: ' + (r.title || g.title) + '\n' +
+    (r.respondBy ? 'Hạn phản hồi: ' + formatVnTime(r.respondBy) + '\n' : '') +
+    (r.message ? '\nLời nhắn: ' + r.message + '\n' : '') +
+    '\nĐăng nhập bằng OTP email trường để xem paper. Trưởng nhóm xác nhận thay mặt nhóm.\n' + link +
+    '\n\nĐường dẫn này là riêng của nhóm, vui lòng không chia sẻ ra ngoài nhóm.';
+  return {
+    subject: subject, text: text, reminder: !!r.sentAt,
+    html: emailShell('Lời mời nộp paper hội nghị ' + r.conference, r.sentAt ? 'Nhắc phản hồi lời mời nộp paper' : 'Lời mời nộp paper hội nghị', html, PAPER_MAIL_FOOTER)
+  };
+}
+
+function buildPaperDecisionEmail(g, p, agreed) {
+  var r = p.record;
+  var who = agreed ? r.consentByName + ' (' + r.consentBy + ')' : r.declineByName + ' (' + r.declineBy + ')';
+  var when = formatVnTime(agreed ? r.consentAt : r.declinedAt);
+  var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>';
+  if (agreed) {
+    html += '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#f0fdf4;border:1px solid #86efac">' +
+      '<div style="font-size:15px;font-weight:800;letter-spacing:.04em;color:#15803d">&#10003; NHÓM ĐỒNG Ý NỘP PAPER</div>' +
+      '<div style="margin-top:6px;font-size:13.5px;color:#166534">Trưởng nhóm <b>' + htmlEsc(who) + '</b> đã xác nhận thay mặt cả nhóm lúc <b>' + htmlEsc(when) + '</b>.</div></div>' +
+      sectionTitle('THÔNG TIN BÀI BÁO') + paperInfoTable(Object.assign({}, r, { respondBy: '' }), g) +
+      sectionTitle('BƯỚC TIẾP THEO') + paperList([
+        'Người hướng dẫn thực hành hoàn tất thủ tục nộp bài trên hệ thống của hội nghị và thông báo cho nhóm mã bài (submission ID).',
+        'Theo dõi email trường để phản hồi kịp thời khi có kết quả phản biện hoặc yêu cầu chỉnh sửa.',
+        'Tiếp tục giữ bí mật bản thảo cho đến khi bài được công bố chính thức.'
+      ], false) +
+      sectionTitle('CAM KẾT NHÓM ĐÃ ĐỒNG Ý') + paperList(r.terms.vi.map(htmlEsc), true);
+  } else {
+    html += '<div style="margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d">' +
+      '<div style="font-size:15px;font-weight:800;letter-spacing:.04em;color:#b45309">NHÓM CHƯA MUỐN NỘP PAPER</div>' +
+      '<div style="margin-top:6px;font-size:13.5px;color:#78350f">Trưởng nhóm <b>' + htmlEsc(who) + '</b> đã phản hồi lúc <b>' + htmlEsc(when) + '</b>.</div></div>' +
+      sectionTitle('LÝ DO') +
+      '<div style="margin:0 0 22px;padding:14px 16px;border-left:3px solid #d97706;background:#f8fafc;border-radius:0 8px 8px 0;white-space:pre-line;font-size:14px;color:#0f172a">' + htmlEsc(r.declineReason) + '</div>' +
+      sectionTitle('THÔNG TIN BÀI BÁO') + paperInfoTable(r, g) +
+      '<p style="margin:0 0 6px">Nếu nhóm đổi ý khi lời mời còn hiệu lực, trưởng nhóm mở lại đường dẫn riêng và chọn <b>Đồng ý nộp paper</b>.</p>';
+  }
+  html += emailButton(paperLink(p.invite), 'Mở trang paper của nhóm');
+  var subject = agreed
+    ? '[IS355] Xác nhận đồng ý nộp paper - Nhóm ' + g.groupName
+    : '[IS355] Phản hồi lời mời nộp paper - Nhóm ' + g.groupName;
+  return {
+    subject: subject,
+    html: emailShell(agreed ? 'Nhóm đã đồng ý nộp paper ' + r.conference : 'Nhóm chưa muốn nộp paper', agreed ? 'Xác nhận đồng ý nộp paper' : 'Phản hồi lời mời nộp paper', html, PAPER_MAIL_FOOTER)
+  };
+}
+
+/** Emails the leader's answer to the whole group (CC course email). Never fails the answer itself. */
+function sendPaperDecisionEmail(g, p, agreed) {
+  var mail = buildPaperDecisionEmail(g, p, agreed);
+  var to = g.members.map(function (m) { return studentEmail(m.studentId); });
+  var ids = g.members.map(function (m) { return m.studentId; });
+  try {
+    MailApp.sendEmail({ to: to.join(','), cc: REG_CC_EMAIL, replyTo: REG_CC_EMAIL, subject: mail.subject, name: MAIL_SENDER_NAME, htmlBody: mail.html });
+    logMail(agreed ? 'paper_consent' : 'paper_decline', g.groupCode, ids, to, mail.subject, 'sent');
+    return true;
+  } catch (err) {
+    logMail(agreed ? 'paper_consent' : 'paper_decline', g.groupCode, ids, to, mail.subject, 'failed: ' + mailErrorMessage(err));
+    return false;
+  }
+}
+
+/** Admin: { groupCode, invite, preview? } -> invitation (or reminder) to the whole group, CC course email. */
 function handleSendPaperInvitation(body) {
   return manageCurrentPaper(body, function (p) {
-    var g = findGroup(body.groupCode);
+    var g = findGroup(regClean(body.groupCode, 12).toUpperCase());
     if (!g || !g.members.length) return { ok: false, message: 'Không tìm thấy thành viên nhóm.' };
-    var recipients = g.members.map(function (m) { return studentEmail(m.studentId); });
-    var subject = '[IS355] Mời nhóm xem bản paper và xác nhận nộp hội nghị';
-    var link = paperLink(p.invite);
-    var intro = 'Bản paper cuối do người hướng dẫn thực hành chỉnh sửa đã sẵn sàng để nhóm xem trước khi nộp hội nghị.';
-    var instruction = 'Đăng nhập bằng OTP email trường để xem paper và thông tin hội nghị. Trưởng nhóm xác nhận sau khi đã thống nhất với các thành viên. Vui lòng giữ riêng đường dẫn này.';
-    var html = emailShell(intro, 'Mời nhóm xem bản paper', '<p>' + htmlEsc(intro) + '</p><p>' + htmlEsc(instruction) + '</p>' +
-      emailButton(link, 'Mở lời mời riêng', '#1d4ed8'));
+    if (p.record.consentAt) return { ok: false, message: 'Nhóm đã đồng ý nộp, không cần gửi lại lời mời.' };
+    var mail = buildPaperInviteEmail(g, p);
+    var to = g.members.map(function (m) { return studentEmail(m.studentId); });
+    var ids = g.members.map(function (m) { return m.studentId; });
+    if (body.preview) {
+      return { ok: true, subject: mail.subject, html: mail.html, reminder: mail.reminder, recipients: to.concat([REG_CC_EMAIL]) };
+    }
     try {
       MailApp.sendEmail({
-        to: recipients.join(','), subject: subject, name: MAIL_SENDER_NAME, replyTo: REG_CC_EMAIL,
-        body: intro + '\n\n' + instruction + '\n\n' + link, htmlBody: html
+        to: to.join(','), cc: REG_CC_EMAIL, replyTo: REG_CC_EMAIL, subject: mail.subject, name: MAIL_SENDER_NAME,
+        body: mail.text, htmlBody: mail.html
       });
-    } catch (err) { return { ok: false, message: mailErrorMessage(err) }; }
-    p.record.sentAt = new Date().toISOString();
+    } catch (err) {
+      var m = mailErrorMessage(err);
+      logMail('paper_invite', g.groupCode, ids, to, mail.subject, 'failed: ' + m);
+      return { ok: false, message: m };
+    }
+    logMail('paper_invite', g.groupCode, ids, to, mail.subject, 'sent');
+    var now = new Date().toISOString();
+    p.record.sentCount = (p.record.sentCount || (p.record.sentAt ? 1 : 0)) + 1;
+    p.record.firstSentAt = p.record.firstSentAt || p.record.sentAt || now;
+    p.record.sentAt = now;
     updatePaper(p);
     return { ok: true, paper: paperAdminDetails(p) };
   });
@@ -3838,8 +4030,20 @@ function paperForStudent(body) {
   return { ok: true, paper: p, group: g, member: member };
 }
 
+/** Student access that also stamps, once, when the group first opened the link or downloaded the PDF. */
+function paperAccessAndTouch(body, field) {
+  return withPaperLock(function () {
+    var access = paperForStudent(body);
+    if (access.ok && !access.paper.record[field]) {
+      access.paper.record[field] = new Date().toISOString();
+      updatePaper(access.paper);
+    }
+    return access;
+  });
+}
+
 function handlePaperState(body) {
-  var access = paperForStudent(body);
+  var access = paperAccessAndTouch(body, 'viewedAt');
   if (!access.ok) return access;
   var m = access.member;
   return {
@@ -3850,27 +4054,57 @@ function handlePaperState(body) {
 }
 
 function handleDownloadPaper(body) {
-  var access = paperForStudent(body);
+  var access = paperAccessAndTouch(body, 'downloadedAt');
   if (!access.ok) return access;
   var r = access.paper.record;
   var bytes = DriveApp.getFileById(r.fileId).getBlob().getBytes();
   return { ok: true, name: r.name, dataBase64: Utilities.base64Encode(bytes) };
 }
 
+/** Leader (session): agree to submit. The whole group gets a confirmation email. */
 function handleConsentToPaper(body) {
   if (body.agreed !== true) return { ok: false, message: 'Cần xác nhận các cam kết trước khi đồng ý nộp.' };
-  return withPaperLock(function () {
+  var fresh = null;
+  var result = withPaperLock(function () {
     var access = paperForStudent(body);
     if (!access.ok) return access;
     if (access.member.role !== 'Leader') return { ok: false, message: 'Trưởng nhóm là người xác nhận thay mặt nhóm.' };
-    var p = access.paper;
-    if (!p.record.consentAt) {
-      p.record.consentAt = new Date().toISOString();
-      p.record.consentBy = access.member.studentId;
-      updatePaper(p);
+    var r = access.paper.record;
+    if (!r.consentAt) {
+      r.consentAt = new Date().toISOString();
+      r.consentBy = access.member.studentId;
+      r.consentByName = access.member.fullName;
+      delete r.declinedAt; delete r.declineBy; delete r.declineByName; delete r.declineReason;
+      updatePaper(access.paper);
+      fresh = access;
     }
-    return { ok: true, consentAt: p.record.consentAt };
+    return { ok: true, consentAt: r.consentAt, consentByName: r.consentByName || '' };
   });
+  if (fresh) result.emailed = sendPaperDecisionEmail(fresh.group, fresh.paper, true);
+  return result;
+}
+
+/** Leader (session): the group does not want to submit (reason required). Can still agree later. */
+function handleDeclinePaper(body) {
+  var reason = String(body.reason || '').replace(/\r/g, '').trim().slice(0, 1000);
+  if (reason.length < 5) return { ok: false, message: 'Cần ghi lý do để người hướng dẫn nắm được tình hình của nhóm.' };
+  var fresh = null;
+  var result = withPaperLock(function () {
+    var access = paperForStudent(body);
+    if (!access.ok) return access;
+    if (access.member.role !== 'Leader') return { ok: false, message: 'Trưởng nhóm là người phản hồi thay mặt nhóm.' };
+    var r = access.paper.record;
+    if (r.consentAt) return { ok: false, message: 'Nhóm đã đồng ý nộp bản này. Nếu cần thay đổi, vui lòng trả lời email xác nhận.' };
+    r.declinedAt = new Date().toISOString();
+    r.declineBy = access.member.studentId;
+    r.declineByName = access.member.fullName;
+    r.declineReason = reason;
+    updatePaper(access.paper);
+    fresh = access;
+    return { ok: true, declinedAt: r.declinedAt, declineByName: r.declineByName, declineReason: reason };
+  });
+  if (fresh) result.emailed = sendPaperDecisionEmail(fresh.group, fresh.paper, false);
+  return result;
 }
 
 // doPost routes for the smart features (admin ones check the key themselves).
@@ -3882,6 +4116,7 @@ var SMART_ACTIONS = {
   paperState: handlePaperState,
   downloadPaper: handleDownloadPaper,
   consentToPaper: handleConsentToPaper,
+  declinePaper: handleDeclinePaper,
   uploadChecklistAttachment: handleUploadChecklistAttachment,
   removeChecklistAttachment: handleRemoveChecklistAttachment,
   downloadFeedbackFile: handleDownloadFeedbackFile,

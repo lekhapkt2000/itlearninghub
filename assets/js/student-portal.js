@@ -13,26 +13,52 @@
   var SESSION_KEY = 'is355:portal-session';
   var PAPER = EN ? {
     title: 'Conference paper invitation',
-    intro: 'Sign in to review the final manuscript and the proposed conference. The group leader can confirm after discussing the submission with the group.',
-    invalid: 'This invitation is no longer active or belongs to another group.',
-    website: 'Visit the conference website',
-    download: 'Download the final manuscript',
-    terms: 'Submission commitments',
-    pledge: 'I confirm that my group has reviewed this version, agrees to the commitments above, and authorizes the practice supervisor to submit it to this conference.',
-    submit: 'Agree to submit',
-    pending: 'The group leader can confirm on behalf of the group.',
-    done: 'The group agreed to submit on '
+    intro: 'Your group’s project has been selected to be developed into a paper for a scientific conference. Sign in with your student ID to read the final manuscript and the proposed conference. After the group has agreed, the group leader answers on behalf of the group.',
+    invalid: 'This invitation is no longer active or belongs to another group. If you have just received a newer email, open the link in that email.',
+    eyebrow: 'CONFERENCE PAPER', conference: 'Proposed conference', website: 'Conference website',
+    state: { wait: 'Waiting for the leader', agreed: 'Agreed to submit', declined: 'Not submitting for now' },
+    respondBy: 'Reply by', daysLeft: function (n) { return n <= 0 ? 'due today' : n + (n === 1 ? ' day' : ' days') + ' left'; }, overdue: 'past the reply date',
+    steps: ['Invitation received', 'Read the manuscript', 'Leader answers', 'Submission to the conference'],
+    stepNotes: { invited: 'Sent ', read: 'Downloaded by the group', readTodo: 'Download and read it in full', answerTodo: 'After the group agrees', next: 'Done by the practice supervisor' },
+    note: 'Note from the practice supervisor',
+    file: 'Final manuscript', fileHint: 'For your group only: please do not share it outside the group.', download: 'Download PDF', downloading: 'Downloading...',
+    members: 'Group members', leader: 'Leader',
+    terms: 'Commitments when agreeing to submit', termsHint: 'Tick each commitment after the group has discussed it.',
+    pledge: 'I confirm that my group has read this version, agrees to all the commitments above, and authorizes the practice supervisor to submit it to this conference.',
+    submit: 'Agree to submit the paper', declineOpen: 'Our group does not want to submit',
+    declineTitle: 'Tell us why the group does not want to submit', declineHint: 'For example: The group needs more time, a member disagrees, the group wants a different conference... The whole group and the course email receive this answer.',
+    declineSend: 'Send answer', cancel: 'Cancel', confirmDecline: 'Send this answer? The group leader can still agree later while the invitation is active.',
+    pendingMember: function (n) { return 'The group leader' + (n ? ' (' + n + ')' : '') + ' answers on behalf of the group. After reading the manuscript, discuss it with your leader.'; },
+    done: function (who, when) { return (who ? who + ' agreed' : 'The group agreed') + ' to submit on behalf of the group on ' + when + '.'; },
+    doneNext: 'The practice supervisor will complete the submission and email the group the submission ID. Keep an eye on your school email for review results.',
+    declined: function (who, when) { return (who || 'The group leader') + ' answered on ' + when + ' that the group does not want to submit for now.'; },
+    declinedMore: 'If the group changes its mind while this invitation is active, the leader can still agree below.',
+    reason: 'Reason', emailed: 'A confirmation email was sent to the whole group.', notEmailed: 'Saved, but the confirmation email could not be sent.',
+    help: 'Questions? Reply to the invitation email or write to khalvd@uit.edu.vn.'
   } : {
     title: 'Lời mời nộp paper hội nghị',
-    intro: 'Đăng nhập để xem bản paper cuối do người hướng dẫn thực hành chỉnh sửa và thông tin hội nghị dự kiến. Trưởng nhóm xác nhận sau khi đã thống nhất với các thành viên.',
-    invalid: 'Đường dẫn đã hết hiệu lực hoặc không thuộc nhóm của bạn.',
-    website: 'Xem website hội nghị',
-    download: 'Tải bản paper cuối',
-    terms: 'Cam kết khi đồng ý nộp',
-    pledge: 'Tôi xác nhận cả nhóm đã xem phiên bản này, đồng ý với các cam kết trên và đồng ý để người hướng dẫn thực hành nộp bài cho hội nghị này.',
-    submit: 'Đồng ý nộp paper',
-    pending: 'Trưởng nhóm xác nhận thay mặt cả nhóm.',
-    done: 'Nhóm đã đồng ý nộp vào '
+    intro: 'Đồ án của nhóm được chọn để phát triển thành bài báo (paper) nộp hội nghị khoa học. Đăng nhập bằng MSSV để đọc bản paper cuối và thông tin hội nghị dự kiến. Sau khi cả nhóm thống nhất, trưởng nhóm phản hồi thay mặt nhóm.',
+    invalid: 'Đường dẫn đã hết hiệu lực hoặc không thuộc nhóm của bạn. Nếu nhóm vừa nhận email mới hơn, hãy mở đường dẫn trong email đó.',
+    eyebrow: 'PAPER HỘI NGHỊ', conference: 'Hội nghị dự kiến', website: 'Website hội nghị',
+    state: { wait: 'Chờ trưởng nhóm phản hồi', agreed: 'Đã đồng ý nộp', declined: 'Chưa muốn nộp' },
+    respondBy: 'Hạn phản hồi', daysLeft: function (n) { return n <= 0 ? 'Hết hạn trong hôm nay' : 'Còn ' + n + ' ngày'; }, overdue: 'Đã quá hạn phản hồi',
+    steps: ['Nhận lời mời', 'Đọc bản paper', 'Trưởng nhóm phản hồi', 'Nộp hội nghị'],
+    stepNotes: { invited: 'Gửi lúc ', read: 'Nhóm đã tải bản PDF', readTodo: 'Tải và đọc kỹ toàn bộ', answerTodo: 'Sau khi cả nhóm thống nhất', next: 'Người hướng dẫn thực hành thực hiện' },
+    note: 'Lời nhắn của người hướng dẫn thực hành',
+    file: 'Bản paper cuối', fileHint: 'Chỉ dùng trong nhóm, vui lòng không chia sẻ ra ngoài.', download: 'Tải PDF', downloading: 'Đang tải...',
+    members: 'Thành viên nhóm', leader: 'Trưởng nhóm',
+    terms: 'Cam kết khi đồng ý nộp', termsHint: 'Đánh dấu từng cam kết sau khi cả nhóm đã trao đổi.',
+    pledge: 'Tôi xác nhận cả nhóm đã đọc phiên bản này, đồng ý với tất cả cam kết trên và đồng ý để người hướng dẫn thực hành nộp bài cho hội nghị này.',
+    submit: 'Đồng ý nộp paper', declineOpen: 'Nhóm chưa muốn nộp',
+    declineTitle: 'Cho biết lý do nhóm chưa muốn nộp', declineHint: 'Ví dụ: Nhóm cần thêm thời gian, có thành viên chưa đồng ý, nhóm muốn chọn hội nghị khác... Cả nhóm và email môn học sẽ nhận phản hồi này.',
+    declineSend: 'Gửi phản hồi', cancel: 'Hủy', confirmDecline: 'Gửi phản hồi này? Trưởng nhóm vẫn có thể đồng ý sau đó khi lời mời còn hiệu lực.',
+    pendingMember: function (n) { return 'Trưởng nhóm' + (n ? ' (' + n + ')' : '') + ' phản hồi thay mặt cả nhóm. Sau khi đọc bản paper, hãy trao đổi với trưởng nhóm.'; },
+    done: function (who, when) { return (who ? who + ' đã' : 'Nhóm đã') + ' đồng ý nộp thay mặt nhóm lúc ' + when + '.'; },
+    doneNext: 'Người hướng dẫn thực hành sẽ hoàn tất thủ tục nộp bài và gửi mã bài (submission ID) qua email. Nhóm theo dõi email trường để nhận kết quả phản biện.',
+    declined: function (who, when) { return (who || 'Trưởng nhóm') + ' đã phản hồi lúc ' + when + ': Nhóm chưa muốn nộp paper.'; },
+    declinedMore: 'Nếu nhóm đổi ý khi lời mời còn hiệu lực, trưởng nhóm vẫn có thể đồng ý ở bên dưới.',
+    reason: 'Lý do', emailed: 'Email xác nhận đã gửi tới cả nhóm.', notEmailed: 'Đã lưu phản hồi, nhưng chưa gửi được email xác nhận.',
+    help: 'Có thắc mắc? Trả lời email mời hoặc gửi tới khalvd@uit.edu.vn.'
   };
   var TRACKS = { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' };
 
@@ -260,24 +286,97 @@
   function renderPaper() {
     if (!me) { mainEl.innerHTML = ''; return; }
     var p = me.paper;
+    var g = me.group || { members: [] };
     var terms = p.terms[EN ? 'en' : 'vi'];
-    mainEl.innerHTML = '<section class="reg-card"><div class="reg-card-head"><h2>' + esc(p.conference) + '</h2></div>' +
-      '<p><a href="' + esc(p.website) + '" target="_blank" rel="noopener noreferrer">' + PAPER.website + ' ↗</a></p>' +
-      '<button type="button" class="outline-button" id="pt-paper-download">' + PAPER.download + ' · ' + esc(p.name) + '</button>' +
-      '<h3>' + PAPER.terms + '</h3><ul class="q-list">' + terms.map(function (term) { return '<li>' + esc(term) + '</li>'; }).join('') + '</ul>' +
-      (p.consentAt ? '<p class="pt-msg ok" role="status">' + PAPER.done + esc(fmt(p.consentAt)) + '.</p>' :
-        me.canConsent ? '<form id="pt-paper-consent"><label class="pt-pledge"><input type="checkbox" required> <span>' + PAPER.pledge + '</span></label>' +
-          '<div class="reg-actions"><button type="submit" class="primary-button">' + PAPER.submit + ' <span>›</span></button></div></form>' :
-          '<p class="pt-muted">' + PAPER.pending + '</p>') +
-      '<p class="pt-msg" role="status" id="pt-paper-message"></p></section>';
+    var leader = (g.members || []).filter(function (m) { return m.leader; })[0];
+    var stateKey = p.consentAt ? 'agreed' : p.declinedAt ? 'declined' : 'wait';
+    var stateCls = { agreed: 'approved', declined: 'revise', wait: 'pending' }[stateKey];
+    var dateOnly = { day: '2-digit', month: '2-digit', year: 'numeric' };
+
+    var deadline = '';
+    if (p.respondBy && !p.consentAt) {
+      var left = Math.ceil((new Date(p.respondBy).getTime() - Date.now()) / 86400000);
+      var past = new Date(p.respondBy).getTime() < Date.now();
+      deadline = '<div class="pp-deadline' + (past ? ' is-past' : left <= 2 ? ' is-soon' : '') + '">' + PAPER.respondBy + ': <b>' + esc(fmt(p.respondBy)) + '</b> · ' +
+        (past ? PAPER.overdue : PAPER.daysLeft(left - 1)) + '</div>';
+    }
+
+    var answered = p.consentAt || p.declinedAt;
+    var steps = [
+      ['done', PAPER.steps[0], p.sentAt ? PAPER.stepNotes.invited + fmt(p.sentAt, dateOnly) : ''],
+      [p.downloadedAt ? 'done' : 'now', PAPER.steps[1], p.downloadedAt ? PAPER.stepNotes.read : PAPER.stepNotes.readTodo],
+      [p.consentAt ? 'done' : p.declinedAt ? 'bad' : p.downloadedAt ? 'now' : '', PAPER.steps[2], answered ? fmt(p.consentAt || p.declinedAt, dateOnly) : PAPER.stepNotes.answerTodo],
+      [p.consentAt ? 'now' : '', PAPER.steps[3], PAPER.stepNotes.next]
+    ];
+
+    var html =
+      '<section class="reg-card pp-hero">' +
+      '<div class="pp-hero-top"><span class="pp-eyebrow">' + PAPER.eyebrow + (g.groupName ? ' · ' + esc(g.groupName) : '') + '</span>' +
+      '<span class="tl-review tl-review-' + stateCls + '">' + PAPER.state[stateKey] + '</span></div>' +
+      '<h2 class="pp-title">' + esc(p.title || g.title || '') + '</h2>' +
+      '<div class="pp-conf"><span class="pt-muted">' + PAPER.conference + '</span><b>' + esc(p.conference) + '</b>' +
+      '<a href="' + esc(p.website) + '" target="_blank" rel="noopener noreferrer">' + PAPER.website + ' ↗</a></div>' +
+      deadline +
+      '<ol class="pp-steps">' + steps.map(function (s) {
+        return '<li class="' + s[0] + '"><b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span></li>';
+      }).join('') + '</ol></section>';
+
+    if (p.message) {
+      html += '<section class="pp-note"><b>' + PAPER.note + '</b><p>' + esc(p.message) + '</p></section>';
+    }
+
+    html += '<div class="pp-grid">' +
+      '<section class="reg-card pp-file"><div class="pp-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>PDF</span></div>' +
+      '<div class="pp-file-body"><span class="pt-muted pt-small">' + PAPER.file + '</span><b>' + esc(p.name) + '</b>' +
+      '<span class="pt-muted pt-small">' + (p.size ? (p.size / 1048576).toFixed(1) + ' MB · ' : '') + esc(fmt(p.createdAt, dateOnly)) + '</span>' +
+      '<button type="button" class="primary-button" id="pt-paper-download">' + PAPER.download + ' <span>↓</span></button>' +
+      '<small class="pt-muted">' + PAPER.fileHint + '</small></div></section>' +
+      '<section class="reg-card pp-members"><span class="pt-muted pt-small">' + PAPER.members + '</span><ul>' +
+      (g.members || []).map(function (m) {
+        return '<li><span class="pp-avatar">' + esc(String(m.fullName || '?').trim().split(/\s+/).pop().charAt(0)) + '</span><span>' + esc(m.fullName) +
+          (m.leader ? ' <em class="pp-leader">' + PAPER.leader + '</em>' : '') + '<small>' + esc(m['class']) + '</small></span></li>';
+      }).join('') + '</ul></section></div>';
+
+    html += '<section class="reg-card pp-terms"><div class="reg-card-head"><h2>' + PAPER.terms + '</h2></div>';
+    if (p.consentAt) {
+      html += '<div class="pp-result ok"><b>✓ ' + esc(PAPER.done(p.consentByName, fmt(p.consentAt))) + '</b><p>' + PAPER.doneNext + '</p></div>' +
+        '<ol class="pp-term-list">' + terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>';
+    } else {
+      if (p.declinedAt) {
+        html += '<div class="pp-result warn"><b>' + esc(PAPER.declined(p.declineByName, fmt(p.declinedAt))) + '</b>' +
+          (p.declineReason ? '<p><span class="pt-muted">' + PAPER.reason + ':</span> ' + esc(p.declineReason) + '</p>' : '') +
+          (me.canConsent ? '<p>' + PAPER.declinedMore + '</p>' : '') + '</div>';
+      }
+      if (me.canConsent) {
+        html += '<p class="reg-card-hint">' + PAPER.termsHint + '</p><form id="pt-paper-consent">' +
+          terms.map(function (t, i) {
+            return '<label class="pt-pledge pp-term"><input type="checkbox" data-term="' + i + '"> <span><b>' + (i + 1) + '.</b> ' + esc(t) + '</span></label>';
+          }).join('') +
+          '<label class="pt-pledge pp-final"><input type="checkbox" data-term="final"> <span>' + PAPER.pledge + '</span></label>' +
+          '<div class="reg-actions pp-actions"><button type="submit" class="primary-button" id="pt-paper-agree" disabled>' + PAPER.submit + ' <span>›</span></button>' +
+          (p.declinedAt ? '' : '<button type="button" class="outline-button" id="pt-paper-decline-open">' + PAPER.declineOpen + '</button>') + '</div></form>' +
+          '<form id="pt-paper-decline" class="pp-decline" hidden><label class="reg-field"><span>' + PAPER.declineTitle + '</span>' +
+          '<textarea id="pt-paper-reason" rows="3" maxlength="1000" required></textarea><small class="pt-muted">' + PAPER.declineHint + '</small></label>' +
+          '<div class="reg-actions pp-actions"><button type="submit" class="outline-button">' + PAPER.declineSend + '</button>' +
+          '<button type="button" class="link-copy" id="pt-paper-decline-cancel">' + PAPER.cancel + '</button></div></form>';
+      } else {
+        html += '<ol class="pp-term-list">' + terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+          '<p class="pp-wait">' + esc(PAPER.pendingMember(leader ? leader.fullName : '')) + '</p>';
+      }
+    }
+    html += '<p class="pt-msg" role="status" id="pt-paper-message"></p><p class="pt-muted pt-small pp-help">' + PAPER.help + '</p></section>';
+    mainEl.innerHTML = html;
 
     var status = document.getElementById('pt-paper-message');
     var download = document.getElementById('pt-paper-download');
     var form = document.getElementById('pt-paper-consent');
+    var declineForm = document.getElementById('pt-paper-decline');
 
     async function act(button, action, payload, success) {
       var token = session.token;
+      var label = button.innerHTML;
       button.disabled = true;
+      if (action === 'downloadPaper') button.textContent = PAPER.downloading;
       msg(status, T.loading, true);
       try {
         var r = await postPaper(action, payload);
@@ -288,19 +387,55 @@
         msg(status, '', true);
         success(r);
       } catch (e) { msg(status, T.netErr, false); }
-      finally { button.disabled = false; }
+      finally { button.disabled = false; button.innerHTML = label; }
     }
 
     download.addEventListener('click', function () {
-      act(download, 'downloadPaper', {}, function (r) { savePdf(r.dataBase64, r.name); });
-    });
-    if (form) form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      act(form.querySelector('button'), 'consentToPaper', { agreed: form.querySelector('input').checked }, function (r) {
-        p.consentAt = r.consentAt;
-        renderPaper();
+      act(download, 'downloadPaper', {}, function (r) {
+        savePdf(r.dataBase64, r.name);
+        if (!p.downloadedAt) { p.downloadedAt = new Date().toISOString(); renderPaper(); }
       });
     });
+    if (form) {
+      var boxes = form.querySelectorAll('input[type=checkbox]');
+      var agree = document.getElementById('pt-paper-agree');
+      form.addEventListener('change', function () {
+        agree.disabled = Array.prototype.some.call(boxes, function (b) { return !b.checked; });
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (agree.disabled) return;
+        act(agree, 'consentToPaper', { agreed: true }, function (r) {
+          p.consentAt = r.consentAt;
+          p.consentByName = r.consentByName;
+          p.declinedAt = '';
+          renderPaper();
+          msg(document.getElementById('pt-paper-message'), r.emailed === false ? PAPER.notEmailed : PAPER.emailed, r.emailed !== false);
+        });
+      });
+      var openDecline = document.getElementById('pt-paper-decline-open');
+      if (openDecline) openDecline.addEventListener('click', function () {
+        declineForm.hidden = false;
+        openDecline.hidden = true;
+        document.getElementById('pt-paper-reason').focus();
+      });
+      document.getElementById('pt-paper-decline-cancel').addEventListener('click', function () {
+        declineForm.hidden = true;
+        if (openDecline) openDecline.hidden = false;
+      });
+      declineForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var reason = document.getElementById('pt-paper-reason').value.trim();
+        if (!reason || !window.confirm(PAPER.confirmDecline)) return;
+        act(declineForm.querySelector('button[type=submit]'), 'declinePaper', { reason: reason }, function (r) {
+          p.declinedAt = r.declinedAt;
+          p.declineByName = r.declineByName;
+          p.declineReason = r.declineReason;
+          renderPaper();
+          msg(document.getElementById('pt-paper-message'), r.emailed === false ? PAPER.notEmailed : PAPER.emailed, r.emailed !== false);
+        });
+      });
+    }
   }
 
   /* ---------- Progress ---------- */

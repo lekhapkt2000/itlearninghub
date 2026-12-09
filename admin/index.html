@@ -127,8 +127,31 @@
     .badge-warn{background:var(--warn-bg);color:var(--warn-text)}
     .row-actions{display:flex;gap:6px}
     #paper-invite .row-actions{flex-wrap:wrap}
-    #paper-form{margin-top:22px}
+    #paper-form{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
     #paper-message:not(:empty){margin-bottom:12px}
+    .paper-stats{margin-bottom:20px}
+    .paper-stats .stat strong{font-size:30px}
+    .paper-detail{margin-top:20px}
+    .paper-table td.wrap{max-width:320px}
+    .paper-table tr.is-active{background:var(--tint)}
+    .paper-table .sub{display:block;color:var(--muted);font-size:11.5px;white-space:normal}
+    .paper-act{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:11.5px}
+    .paper-act .yes{color:var(--ok-text);font-weight:700}
+    .paper-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .paper-head h3{margin:4px 0 2px}
+    .paper-head .eyebrow{margin:0}
+    .paper-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none;counter-reset:ps}
+    .paper-steps li{position:relative;padding:10px 12px 10px 38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);font-size:12px;line-height:1.45;counter-increment:ps}
+    .paper-steps li::before{content:counter(ps);position:absolute;left:10px;top:10px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:11px;font-weight:800}
+    .paper-steps li b{display:block;color:var(--ink);font-size:12.5px}
+    .paper-steps li.done{border-color:var(--ok-border);background:var(--ok-bg)}
+    .paper-steps li.done::before{content:'✓';background:var(--ok-accent);color:#fff}
+    .paper-steps li.bad{border-color:var(--danger-border);background:var(--danger-bg)}
+    .paper-steps li.bad::before{content:'!';background:var(--danger-accent);color:#fff}
+    .paper-answer{margin:0 0 16px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.6;white-space:pre-line}
+    .paper-answer.ok{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+    .paper-answer.bad{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text)}
+    @media(max-width:900px){.paper-steps{grid-template-columns:1fr 1fr}}
     .table-foot{padding:12px 0 2px;color:var(--muted);font-size:12px}
 
     /* Groups */
@@ -724,35 +747,53 @@
           <div><p class="eyebrow">IS355 · ĐỒ ÁN TUẦN 6</p><h1>Paper hội nghị</h1></div>
           <button type="button" class="outline-button" id="paper-refresh">Tải lại danh sách</button>
         </div>
-        <p class="field-hint">Chọn nhóm đã nộp bài tuần 6 để gửi bản paper cuối và thông tin hội nghị dự kiến có kỷ yếu được lập chỉ mục Scopus.</p>
+        <p class="field-hint">Mời các nhóm đã nộp bài tuần 6 xem bản paper cuối và xác nhận nộp hội nghị. Mỗi bản PDF có một link riêng, chỉ thành viên nhóm mở được sau khi đăng nhập OTP. Trưởng nhóm đồng ý hoặc từ chối (kèm lý do), cả nhóm nhận email xác nhận và email môn học được CC.</p>
         <p class="msg" role="status" id="paper-message"></p>
+        <div class="grid-4 paper-stats" id="paper-stats"></div>
         <div class="card">
-          <div class="field">
-            <label for="paper-group">NHÓM ĐỒ ÁN</label>
-            <select id="paper-group"></select>
-          </div>
+          <h3>Các nhóm <span class="chip chip-muted" id="paper-count">0</span></h3>
           <p class="field-hint" id="paper-empty" hidden>Chưa có nhóm nào được ghi nhận đã nộp bài tuần 6.</p>
-          <div id="paper-detail" hidden>
-            <p id="paper-topic" class="settings-note"></p>
-            <p id="paper-status"></p>
-            <div id="paper-invite" hidden>
-              <div class="field"><label for="paper-link">LINK RIÊNG CỦA NHÓM</label><input type="url" id="paper-link" readonly></div>
-              <div class="row-actions">
-                <button type="button" class="outline-button btn-sm" id="paper-copy">Sao chép link</button>
-                <button type="button" class="outline-button btn-sm" id="paper-send">Gửi email mời nhóm</button>
-                <button type="button" class="outline-button btn-sm" id="paper-revoke">Thu hồi lời mời</button>
-              </div>
+          <div class="table-wrap"><table class="paper-table">
+            <thead><tr><th>Nhóm</th><th>Hội nghị</th><th>Trạng thái</th><th>Hạn phản hồi</th><th>Hoạt động của nhóm</th><th></th></tr></thead>
+            <tbody id="paper-rows"></tbody>
+          </table></div>
+          <div class="field" hidden><label for="paper-group">NHÓM ĐỒ ÁN</label><select id="paper-group"></select></div>
+        </div>
+        <div class="card paper-detail" id="paper-detail" hidden>
+          <div class="paper-head">
+            <div>
+              <p class="eyebrow" id="paper-code"></p>
+              <h3 id="paper-name"></h3>
+              <p id="paper-topic" class="settings-note"></p>
             </div>
-            <form id="paper-form">
-              <h3>Bản paper cuối và hội nghị dự kiến</h3>
-              <div class="field-row">
-                <div class="field"><label for="paper-conference">TÊN HỘI NGHỊ</label><input type="text" id="paper-conference" maxlength="200" required></div>
-                <div class="field"><label for="paper-website">WEBSITE HỘI NGHỊ</label><input type="url" id="paper-website" placeholder="https://" maxlength="1000" required></div>
-              </div>
-              <div class="field"><label for="paper-file">BẢN PDF CUỐI (TỐI ĐA 15 MB)</label><input type="file" id="paper-file" accept=".pdf,application/pdf" required></div>
-              <button type="submit" class="primary-button" id="paper-save">Lưu PDF và tạo link riêng <span>›</span></button>
-            </form>
+            <span class="badge" id="paper-badge"></span>
           </div>
+          <ol class="paper-steps" id="paper-steps"></ol>
+          <div id="paper-answer"></div>
+          <p class="field-hint" id="paper-status"></p>
+          <div id="paper-invite" hidden>
+            <div class="field"><label for="paper-link">LINK RIÊNG CỦA NHÓM</label><input type="url" id="paper-link" readonly></div>
+            <div class="row-actions">
+              <button type="button" class="outline-button btn-sm" id="paper-copy">Sao chép link</button>
+              <button type="button" class="outline-button btn-sm" id="paper-preview">Xem trước email</button>
+              <button type="button" class="primary-button btn-sm" id="paper-send">Gửi email mời nhóm</button>
+              <button type="button" class="outline-button btn-sm btn-danger-outline" id="paper-revoke">Thu hồi lời mời</button>
+            </div>
+          </div>
+          <form id="paper-form">
+            <h3 id="paper-form-title">Bản paper cuối và hội nghị dự kiến</h3>
+            <div class="field-row">
+              <div class="field"><label for="paper-conference">TÊN HỘI NGHỊ</label><input type="text" id="paper-conference" maxlength="200" required placeholder="Ví dụ: The 15th International Conference on ..."></div>
+              <div class="field"><label for="paper-website">WEBSITE HỘI NGHỊ</label><input type="url" id="paper-website" placeholder="https://" maxlength="1000" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="paper-title">TÊN BÀI BÁO</label><input type="text" id="paper-title" maxlength="300" placeholder="Để trống sẽ dùng tên đề tài của nhóm"></div>
+              <div class="field"><label for="paper-respond">HẠN PHẢN HỒI CỦA NHÓM</label><input type="date" id="paper-respond"><p class="field-hint">Tính đến 23:59 ngày được chọn. Để trống nếu không đặt hạn.</p></div>
+            </div>
+            <div class="field"><label for="paper-note">LỜI NHẮN CHO NHÓM (KHÔNG BẮT BUỘC)</label><textarea id="paper-note" class="plain" rows="3" maxlength="2000" placeholder="Hiện trong email mời và trên trang paper của nhóm."></textarea></div>
+            <div class="field"><label for="paper-file">BẢN PDF CUỐI (TỐI ĐA 15 MB)</label><input type="file" id="paper-file" accept=".pdf,application/pdf"><p class="field-hint" id="paper-file-hint"></p></div>
+            <button type="submit" class="primary-button" id="paper-save">Lưu PDF và tạo link riêng <span>›</span></button>
+          </form>
         </div>
       </section>
 
@@ -3208,36 +3249,135 @@
       $('paper-message').className = 'msg' + (error ? ' error' : '');
     }
 
+    function paperOverdue(p) {
+      return !!(p && p.respondBy && !p.consentAt && !p.declinedAt && new Date(p.respondBy).getTime() < Date.now());
+    }
+
+    function paperState(g) {
+      var p = g.paper;
+      if (!p) return { key: 'none', label: g.eligible ? 'Chưa mời' : 'Chưa nộp tuần 6', cls: 'badge-muted' };
+      if (p.revokedAt) return { key: 'revoked', label: 'Đã thu hồi', cls: 'badge-muted' };
+      if (p.consentAt) return { key: 'agreed', label: 'Đã đồng ý nộp', cls: 'badge-ok' };
+      if (p.declinedAt) return { key: 'declined', label: 'Chưa muốn nộp', cls: 'badge-danger' };
+      if (!p.sentAt) return { key: 'draft', label: 'Chưa gửi email', cls: 'badge-warn' };
+      if (paperOverdue(p)) return { key: 'overdue', label: 'Quá hạn phản hồi', cls: 'badge-danger' };
+      return { key: 'waiting', label: 'Chờ phản hồi', cls: 'badge-info' };
+    }
+
+    function ymdOf(iso) {
+      var d = new Date(iso);
+      if (isNaN(d)) return '';
+      var vn = new Date(d.getTime() + 7 * 3600000);
+      return vn.toISOString().slice(0, 10);
+    }
+
+    function renderPaperStats() {
+      var count = function (keys) { return paperGroups.filter(function (g) { return keys.indexOf(paperState(g).key) !== -1; }).length; };
+      var eligible = paperGroups.filter(function (g) { return g.eligible; }).length;
+      var stats = [
+        [eligible, 'Nhóm đã nộp tuần 6'],
+        [count(['waiting', 'overdue', 'agreed', 'declined']), 'Đã gửi lời mời'],
+        [count(['agreed']), 'Đã đồng ý nộp'],
+        [count(['waiting', 'overdue', 'draft']), 'Đang chờ (chưa gửi / chưa phản hồi)']
+      ];
+      $('paper-stats').innerHTML = stats.map(function (s, i) {
+        return '<div class="stat' + (i === 2 && s[0] ? ' hl' : '') + '"><strong>' + s[0] + '</strong><span>' + esc(s[1]) + '</span></div>';
+      }).join('');
+    }
+
+    function renderPaperRows() {
+      var current = $('paper-group').value;
+      $('paper-count').textContent = paperGroups.length;
+      $('paper-rows').innerHTML = paperGroups.map(function (g) {
+        var p = g.paper, st = paperState(g);
+        var act = !p || p.revokedAt ? '<span>-</span>' :
+          '<span class="' + (p.viewedAt ? 'yes' : '') + '">' + (p.viewedAt ? '✓ Đã mở link' : 'Chưa mở link') + '</span>' +
+          '<span class="' + (p.downloadedAt ? 'yes' : '') + '">' + (p.downloadedAt ? '✓ Đã tải PDF' : 'Chưa tải PDF') + '</span>';
+        return '<tr data-paper-row="' + esc(g.groupCode) + '"' + (g.groupCode === current ? ' class="is-active"' : '') + '>' +
+          '<td class="wrap"><b>' + esc(g.groupName) + '</b> <code>' + esc(g.groupCode) + '</code><span class="sub">' + esc(g.title || '') + '</span></td>' +
+          '<td class="wrap">' + (p ? esc(p.conference) : '<span class="sub">-</span>') + '</td>' +
+          '<td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' + (p && p.sentCount > 1 && !p.consentAt ? '<span class="sub">Đã gửi ' + p.sentCount + ' lần</span>' : '') + '</td>' +
+          '<td>' + (p && p.respondBy ? esc(fmtTime(p.respondBy)) : '<span class="sub">-</span>') + '</td>' +
+          '<td><div class="paper-act">' + act + '</div></td>' +
+          '<td><button type="button" class="outline-button btn-sm" data-paper-open="' + esc(g.groupCode) + '">' + (p && !p.revokedAt ? 'Quản lý' : g.eligible ? 'Tạo lời mời' : 'Xem') + '</button></td></tr>';
+      }).join('');
+    }
+
     function renderPaperDetail() {
       var g = selectedPaperGroup();
       var p = g && g.paper;
+      var live = p && !p.revokedAt;
       $('paper-detail').hidden = !g;
-      $('paper-form').hidden = !g || !g.eligible;
-      $('paper-invite').hidden = !p || !p.link;
-      $('paper-topic').textContent = g ? g.title : '';
-      $('paper-link').value = p ? p.link : '';
-      $('paper-conference').value = p ? p.conference : '';
-      $('paper-website').value = p ? p.website : '';
-      $('paper-file').value = '';
+      renderPaperRows();
+      if (!g) return;
+      var st = paperState(g);
+      $('paper-code').textContent = 'NHÓM ' + g.groupCode + ' · ' + g.members + ' THÀNH VIÊN' + (g.leader ? ' · TRƯỞNG NHÓM ' + g.leader.toUpperCase() : '');
+      $('paper-name').textContent = g.groupName;
+      $('paper-topic').textContent = g.title || '';
+      $('paper-badge').className = 'badge ' + st.cls;
+      $('paper-badge').textContent = st.label;
+
+      var steps = [
+        ['Lưu bản PDF', p ? fmtTime(p.createdAt) : 'Chưa có', !!p],
+        ['Gửi email mời', live && p.sentAt ? fmtTime(p.sentAt) + (p.sentCount > 1 ? ' (' + p.sentCount + ' lần)' : '') : 'Chưa gửi', !!(live && p.sentAt)],
+        ['Nhóm mở link', live && p.viewedAt ? fmtTime(p.viewedAt) : 'Chưa mở', !!(live && p.viewedAt)],
+        ['Nhóm tải PDF', live && p.downloadedAt ? fmtTime(p.downloadedAt) : 'Chưa tải', !!(live && p.downloadedAt)],
+        [p && p.declinedAt ? 'Chưa muốn nộp' : 'Trưởng nhóm đồng ý', live && p.consentAt ? fmtTime(p.consentAt) : live && p.declinedAt ? fmtTime(p.declinedAt) : paperOverdue(p) ? 'Quá hạn' : 'Chưa phản hồi', live && p.consentAt ? 'done' : live && p.declinedAt ? 'bad' : '']
+      ];
+      $('paper-steps').innerHTML = steps.map(function (s) {
+        var cls = s[2] === 'bad' ? 'bad' : s[2] ? 'done' : '';
+        return '<li class="' + cls + '"><b>' + esc(s[0]) + '</b>' + esc(s[1]) + '</li>';
+      }).join('');
+
+      $('paper-answer').innerHTML = !live ? '' : p.consentAt
+        ? '<div class="paper-answer ok">Trưởng nhóm <b>' + esc(p.consentByName || '') + '</b> (MSSV ' + esc(p.consentBy) + ') đã đồng ý nộp lúc ' + esc(fmtTime(p.consentAt)) + '. Cả nhóm đã nhận email xác nhận.</div>'
+        : p.declinedAt
+          ? '<div class="paper-answer bad">Trưởng nhóm <b>' + esc(p.declineByName || '') + '</b> (MSSV ' + esc(p.declineBy) + ') phản hồi chưa muốn nộp lúc ' + esc(fmtTime(p.declinedAt)) + '.\nLý do: ' + esc(p.declineReason) + '</div>'
+          : '';
+
       var status = [];
       if (p) {
-        status.push(p.name + ' · Đã lưu ' + fmtTime(p.createdAt));
+        status.push('File: ' + p.name + (p.size ? ' (' + (p.size / 1048576).toFixed(1).replace('.', ',') + ' MB)' : ''));
         if (p.revokedAt) status.push('Đã thu hồi ' + fmtTime(p.revokedAt));
-        else status.push(p.sentAt ? 'Đã gửi email ' + fmtTime(p.sentAt) : 'Chưa gửi email');
-        status.push(p.consentAt ? 'Đã đồng ý ' + fmtTime(p.consentAt) + ' (MSSV ' + p.consentBy + ')' : 'Chưa có xác nhận của nhóm');
-      } else if (g) status.push('Chưa chọn nhóm này để mời nộp paper.');
-      if (g && !g.eligible) status.push('Cần ghi nhận bài nộp tuần 6 để tạo bản mới.');
+      } else status.push(g.eligible ? 'Nhóm chưa có lời mời. Điền thông tin và chọn file PDF bên dưới.' : 'Cần ghi nhận bài nộp tuần 6 để tạo lời mời.');
       $('paper-status').textContent = status.join(' · ');
+
+      $('paper-invite').hidden = !live;
+      $('paper-link').value = live ? p.link : '';
+      $('paper-send').hidden = $('paper-preview').hidden = !!(live && p.consentAt);
+      $('paper-send').textContent = live && p.sentAt ? 'Gửi email nhắc' : 'Gửi email mời nhóm';
+
+      // Without a new PDF the form edits the current invitation (same link), until the group agrees.
+      var canEdit = live && !p.consentAt;
+      $('paper-form').hidden = !g.eligible;
+      $('paper-form-title').textContent = canEdit ? 'Thông tin lời mời' : live ? 'Tạo bản paper mới' : 'Bản paper cuối và hội nghị dự kiến';
+      $('paper-conference').value = p ? p.conference : '';
+      $('paper-website').value = p ? p.website : '';
+      $('paper-title').value = p ? p.title : '';
+      $('paper-title').placeholder = g.title ? 'Để trống sẽ dùng tên đề tài: ' + g.title : 'Tên bài báo';
+      $('paper-respond').value = p && p.respondBy ? ymdOf(p.respondBy) : '';
+      $('paper-note').value = p ? p.message : '';
+      $('paper-file').value = '';
+      $('paper-file-hint').textContent = canEdit
+        ? 'Để trống nếu chỉ sửa thông tin (giữ nguyên link). Chọn PDF mới sẽ tạo link mới, link cũ hết hiệu lực.'
+        : live ? 'Nhóm đã đồng ý bản hiện tại. Bản PDF mới sẽ tạo link mới và nhóm cần xác nhận lại.' : 'Bắt buộc khi tạo lời mời.';
+      updatePaperSaveLabel();
+    }
+
+    function updatePaperSaveLabel() {
+      var g = selectedPaperGroup();
+      var p = g && g.paper;
+      var canEdit = p && !p.revokedAt && !p.consentAt;
+      $('paper-save').innerHTML = (canEdit && !$('paper-file').files.length ? 'Lưu thông tin' : p && !p.revokedAt ? 'Lưu bản PDF mới và tạo link mới' : 'Lưu PDF và tạo link riêng') + ' <span>›</span>';
     }
 
     function renderPaperGroups(code) {
       $('paper-group').innerHTML = '<option value="">Chọn nhóm</option>' + paperGroups.map(function (g) {
-        var p = g.paper;
-        var status = !p ? '' : p.revokedAt ? ' · Đã thu hồi' : p.consentAt ? ' · Đã đồng ý' : ' · Chờ xác nhận';
-        return '<option value="' + esc(g.groupCode) + '">' + esc(g.groupCode + ' · ' + g.groupName + status) + '</option>';
+        return '<option value="' + esc(g.groupCode) + '">' + esc(g.groupCode) + '</option>';
       }).join('');
       $('paper-group').value = code || '';
       $('paper-empty').hidden = !!paperGroups.length;
+      renderPaperStats();
       renderPaperDetail();
     }
 
@@ -3245,17 +3385,17 @@
       if (papersBusy || !state.key) return;
       papersBusy = true;
       var key = state.key;
-      var controls = $('view-papers').querySelectorAll('button, input, select');
+      var controls = $('view-papers').querySelectorAll('button, input, select, textarea');
       controls.forEach(function (el) { el.disabled = true; });
       paperMessage('Đang xử lý…');
       try {
         var apply = await work(key);
-        if (state.key === key) apply();
+        if (state.key === key && apply) apply();
       } catch (err) {
         if (state.key === key) paperMessage(err.message || netError(err), true);
       } finally {
         papersBusy = false;
-        controls.forEach(function (el) { el.disabled = false; });
+        $('view-papers').querySelectorAll('button, input, select, textarea').forEach(function (el) { el.disabled = false; });
       }
     }
 
@@ -3288,11 +3428,25 @@
       });
     }
 
+    function previewPaperMail(g) {
+      return api({ action: 'sendPaperInvitation', key: state.key, groupCode: g.groupCode, invite: g.paper.invite, preview: true })
+        .then(function (d) {
+          if (!d.ok) { paperMessage(d.message || 'Không tạo được email.', true); return null; }
+          showMailPreview(d.subject, 'Xem trước, chưa gửi. Gửi tới: ' + d.recipients.join(', '), d.html);
+          return d;
+        });
+    }
+
     $('paper-refresh').addEventListener('click', loadPapers);
-    $('paper-group').addEventListener('change', function () {
+    $('paper-rows').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-paper-open]');
+      if (!b) return;
+      $('paper-group').value = b.dataset.paperOpen;
       paperMessage('');
       renderPaperDetail();
+      $('paper-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    $('paper-file').addEventListener('change', updatePaperSaveLabel);
     $('paper-copy').addEventListener('click', async function () {
       var input = $('paper-link');
       try {
@@ -3308,27 +3462,50 @@
       e.preventDefault();
       var g = selectedPaperGroup();
       var file = $('paper-file').files[0];
-      if (!g || !g.eligible || !file) return;
-      if (!/\.pdf$/i.test(file.name) || file.size > 15 * 1024 * 1024) {
+      if (!g || !g.eligible) return;
+      var p = g.paper;
+      var canEdit = p && !p.revokedAt && !p.consentAt;
+      if (!file && !canEdit) { paperMessage('Chọn file PDF bản paper cuối.', true); return; }
+      if (file && (!/\.pdf$/i.test(file.name) || file.size > 15 * 1024 * 1024)) {
         paperMessage('Chọn một file PDF tối đa 15 MB.', true);
         return;
       }
+      var respond = $('paper-respond').value;
       var body = {
-        action: 'savePaper', previousInvite: g.paper ? g.paper.invite : '',
-        conference: $('paper-conference').value.trim(), website: $('paper-website').value.trim(), name: file.name
+        action: 'savePaper', previousInvite: p ? p.invite : '',
+        conference: $('paper-conference').value.trim(), website: $('paper-website').value.trim(),
+        title: $('paper-title').value.trim(), message: $('paper-note').value.trim(),
+        respondBy: respond ? respond + 'T23:59:00+07:00' : ''
       };
-      if (g.paper && !await confirmBox({
-        title: 'Tạo bản paper mới?', message: 'Link cũ sẽ hết hiệu lực. Nhóm cần xác nhận lại với bản mới.', okLabel: 'Lưu bản mới'
+      if (file) body.name = file.name;
+      if (file && p && !p.revokedAt && !await confirmBox({
+        title: 'Tạo bản paper mới?', message: 'Link cũ sẽ hết hiệu lực. Bạn cần gửi lại email để nhóm xem và xác nhận bản mới.', okLabel: 'Lưu bản mới'
       })) return;
-      savePaperAction(g, body, 'Đã lưu bản paper và tạo link riêng. Bạn có thể gửi email mời nhóm.', file);
+      savePaperAction(g, body, file
+        ? 'Đã lưu bản paper và tạo link riêng. Bấm "Xem trước email" rồi gửi lời mời cho nhóm.'
+        : 'Đã cập nhật thông tin lời mời, link giữ nguyên.', file);
+    });
+    $('paper-preview').addEventListener('click', function () {
+      var g = selectedPaperGroup();
+      if (!g || !g.paper || !g.paper.link) return;
+      runPaperTask(async function () {
+        await previewPaperMail(g).catch(function (err) { throw new Error(netError(err)); });
+        return function () { if (!$('paper-message').classList.contains('error')) paperMessage(''); };
+      });
     });
     $('paper-send').addEventListener('click', async function () {
       var g = selectedPaperGroup();
-      if (!g || !g.paper || !g.paper.link) return;
-      if (!await confirmBox({
-        title: 'Gửi email mời nhóm?', message: 'Link riêng sẽ được gửi tới email trường của các thành viên nhóm ' + esc(g.groupName) + '.', okLabel: 'Gửi email'
-      })) return;
-      savePaperAction(g, { action: 'sendPaperInvitation', invite: g.paper.invite }, 'Đã gửi link riêng qua email trường.');
+      if (!g || !g.paper || !g.paper.link || papersBusy) return;
+      var d = await previewPaperMail(g).catch(function (err) { paperMessage(netError(err), true); return null; });
+      if (!d) return;
+      var ok = await confirmBox({
+        title: d.reminder ? 'Gửi email nhắc?' : 'Gửi email mời nhóm?',
+        message: 'Gửi tới ' + g.members + ' thành viên nhóm <b>' + esc(g.groupName) + '</b> qua email trường, CC email môn học.',
+        okLabel: d.reminder ? 'Gửi email nhắc' : 'Gửi email mời'
+      });
+      $('mail-overlay').classList.remove('show');
+      if (!ok) return;
+      savePaperAction(g, { action: 'sendPaperInvitation', invite: g.paper.invite }, d.reminder ? 'Đã gửi email nhắc cho nhóm.' : 'Đã gửi lời mời qua email trường của nhóm.');
     });
     $('paper-revoke').addEventListener('click', async function () {
       var g = selectedPaperGroup();

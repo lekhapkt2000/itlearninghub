@@ -7,9 +7,33 @@
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzl_MDfTRkxNExa--NscWG4HPI7ioAN0QImDGLDyk66UFuXaUo1Zrwi_qvwoIjrS5Vu/exec';
   var root = document.getElementById('portal');
   if (!root) return;
-  var PAGE = root.dataset.portal; // progress | findgroup | defense
+  var paperHash = root.dataset.portal === 'progress' && location.hash.indexOf('#paper=') === 0 ? location.hash : '';
+  var PAGE = paperHash ? 'paper' : root.dataset.portal;
   var EN = document.documentElement.lang === 'en';
   var SESSION_KEY = 'is355:portal-session';
+  var PAPER = EN ? {
+    title: 'Conference paper invitation',
+    intro: 'Sign in to review the final manuscript and the proposed conference. The group leader can confirm after discussing the submission with the group.',
+    invalid: 'This invitation is no longer active or belongs to another group.',
+    website: 'Visit the conference website',
+    download: 'Download the final manuscript',
+    terms: 'Submission commitments',
+    pledge: 'I confirm that my group has reviewed this version, agrees to the commitments above, and authorizes the practice supervisor to submit it to this conference.',
+    submit: 'Agree to submit',
+    pending: 'The group leader can confirm on behalf of the group.',
+    done: 'The group agreed to submit on '
+  } : {
+    title: 'Lời mời nộp paper hội nghị',
+    intro: 'Đăng nhập để xem bản paper cuối do người hướng dẫn thực hành chỉnh sửa và thông tin hội nghị dự kiến. Trưởng nhóm xác nhận sau khi đã thống nhất với các thành viên.',
+    invalid: 'Đường dẫn đã hết hiệu lực hoặc không thuộc nhóm của bạn.',
+    website: 'Xem website hội nghị',
+    download: 'Tải bản paper cuối',
+    terms: 'Cam kết khi đồng ý nộp',
+    pledge: 'Tôi xác nhận cả nhóm đã xem phiên bản này, đồng ý với các cam kết trên và đồng ý để người hướng dẫn thực hành nộp bài cho hội nghị này.',
+    submit: 'Đồng ý nộp paper',
+    pending: 'Trưởng nhóm xác nhận thay mặt cả nhóm.',
+    done: 'Nhóm đã đồng ý nộp vào '
+  };
   var TRACKS = { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' };
 
   var T = EN ? {
@@ -204,12 +228,79 @@
 
   function loadMe() {
     authEl.innerHTML = '<div class="pt-userbar"><span class="pt-muted">' + T.loading + '</span></div>';
+    if (PAGE === 'paper') {
+      return postPaper('paperState').then(function (r) {
+        if (r.code === 'session') { clearSession(); boot(); return; }
+        if (!r.ok) {
+          // Keep the session so a student can sign out and switch accounts.
+          authEl.innerHTML = '<div class="pt-userbar"><span role="status">' + esc(r.code === 'invitation' ? PAPER.invalid : r.message) + '</span>' +
+            '<button type="button" class="outline-button" id="pt-logout">' + T.signOut + '</button></div>';
+          document.getElementById('pt-logout').addEventListener('click', function () { clearSession(); boot(); });
+          return;
+        }
+        me = r;
+        renderUserBar();
+        renderPaper();
+      }).catch(function () { authEl.innerHTML = '<div class="inline-warning">' + T.netErr + '</div>'; });
+    }
     return post({ action: 'portalState', token: session.token }).then(function (r) {
       if (!r.ok) { clearSession(); renderLogin(); if (PAGE !== 'progress') renderPage(); return; }
       me = r;
       renderUserBar();
       renderPage();
     }).catch(function () { authEl.innerHTML = '<div class="inline-warning">' + T.netErr + '</div>'; });
+  }
+
+  /* ---------- Conference paper invitation ---------- */
+
+  function postPaper(action, payload) {
+    return post(Object.assign({ action: action, token: session.token, invite: paperHash.slice('#paper='.length) }, payload));
+  }
+
+  function renderPaper() {
+    if (!me) { mainEl.innerHTML = ''; return; }
+    var p = me.paper;
+    var terms = p.terms[EN ? 'en' : 'vi'];
+    mainEl.innerHTML = '<section class="reg-card"><div class="reg-card-head"><h2>' + esc(p.conference) + '</h2></div>' +
+      '<p><a href="' + esc(p.website) + '" target="_blank" rel="noopener noreferrer">' + PAPER.website + ' ↗</a></p>' +
+      '<button type="button" class="outline-button" id="pt-paper-download">' + PAPER.download + ' · ' + esc(p.name) + '</button>' +
+      '<h3>' + PAPER.terms + '</h3><ul class="q-list">' + terms.map(function (term) { return '<li>' + esc(term) + '</li>'; }).join('') + '</ul>' +
+      (p.consentAt ? '<p class="pt-msg ok" role="status">' + PAPER.done + esc(fmt(p.consentAt)) + '.</p>' :
+        me.canConsent ? '<form id="pt-paper-consent"><label class="pt-pledge"><input type="checkbox" required> <span>' + PAPER.pledge + '</span></label>' +
+          '<div class="reg-actions"><button type="submit" class="primary-button">' + PAPER.submit + ' <span>›</span></button></div></form>' :
+          '<p class="pt-muted">' + PAPER.pending + '</p>') +
+      '<p class="pt-msg" role="status" id="pt-paper-message"></p></section>';
+
+    var status = document.getElementById('pt-paper-message');
+    var download = document.getElementById('pt-paper-download');
+    var form = document.getElementById('pt-paper-consent');
+
+    async function act(button, action, payload, success) {
+      var token = session.token;
+      button.disabled = true;
+      msg(status, T.loading, true);
+      try {
+        var r = await postPaper(action, payload);
+        if (!session || session.token !== token) return;
+        if (r.code === 'session') { clearSession(); boot(); return; }
+        if (r.code === 'invitation') { me = null; renderPaper(); loadMe(); return; }
+        if (!r.ok) { msg(status, r.message, false); return; }
+        msg(status, '', true);
+        success(r);
+      } catch (e) { msg(status, T.netErr, false); }
+      finally { button.disabled = false; }
+    }
+
+    download.addEventListener('click', function () {
+      act(download, 'downloadPaper', {}, function (r) { savePdf(r.dataBase64, r.name); });
+    });
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      act(form.querySelector('button'), 'consentToPaper', { agreed: form.querySelector('input').checked }, function (r) {
+        p.consentAt = r.consentAt;
+        renderPaper();
+      });
+    });
   }
 
   /* ---------- Progress ---------- */
@@ -362,6 +453,18 @@
     };
   }
 
+  function savePdf(encoded, name) {
+    var bin = atob(encoded);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
   // Feedback PDFs come from the server only for the signed-in student's own group.
   function downloadAttachment(btn) {
     var label = btn.innerHTML;
@@ -369,15 +472,7 @@
     btn.textContent = T.loading;
     post({ action: 'downloadFeedbackFile', token: session.token, fileId: btn.dataset.att }).then(function (r) {
       if (!r.ok) { alert(r.message); if (r.code === 'session') { clearSession(); boot(); } return; }
-      var bin = atob(r.dataBase64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-      a.download = r.name || btn.dataset.name || 'nhan-xet.pdf';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      savePdf(r.dataBase64, r.name || btn.dataset.name || 'nhan-xet.pdf');
     }).catch(function () { alert(T.netErr); })
       .finally(function () { btn.disabled = false; btn.innerHTML = label; });
   }
@@ -583,6 +678,7 @@
 
   function renderPage() {
     if (PAGE === 'progress') renderProgress();
+    else if (PAGE === 'paper') renderPaper();
     else if (PAGE === 'findgroup') renderFindGroup();
     else renderDefense();
   }
@@ -594,6 +690,20 @@
     if (PAGE === 'defense') loadDefense();
   }
 
+  if (root.dataset.portal === 'progress') {
+    window.addEventListener('hashchange', function () {
+      if (paperHash || location.hash.indexOf('#paper=') === 0) location.reload();
+    });
+  }
+  if (PAGE === 'paper') {
+    document.title = PAPER.title + ' · IS355';
+    document.querySelector('.week-header h1').textContent = PAPER.title;
+    document.querySelector('.week-tag').textContent = 'PROJECT LAB · IS355';
+    document.querySelector('.week-meta').style.display = 'none';
+    document.querySelector('.breadcrumb').lastChild.textContent = PAPER.title;
+    root.querySelector('.reg-intro').textContent = PAPER.intro;
+    document.querySelectorAll('.lang-switch a').forEach(function (a) { a.hash = paperHash; });
+  }
   if (PAGE === 'progress') bindProgress();
   if (PAGE === 'findgroup') bindFindGroup();
   if (PAGE === 'defense') bindDefense();

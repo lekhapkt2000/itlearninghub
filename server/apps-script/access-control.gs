@@ -353,6 +353,7 @@ function setup() {
   ensureSheetWithHeaders(ss, FEEDBACK_SHEET, FEEDBACK_HEADERS);
   smartSetup(ss);
   ensureSheetWithHeaders(ss, CHECKLIST_SHEET, CHECKLIST_HEADERS);
+  ensureSheetWithHeaders(ss, PAPER_SHEET, PAPER_HEADERS);
   Logger.log('Setup complete.');
 }
 
@@ -3637,8 +3638,250 @@ function handleDownloadFeedbackFile(body) {
   return { ok: true, name: att.name, dataBase64: Utilities.base64Encode(blob.getBytes()) };
 }
 
+// IS355 conference invitations. Each upload has its own link and consent record.
+var PAPER_SHEET = 'IS355_PAPER_HOI_NGHI';
+var PAPER_HEADERS = ['group_code', 'invitation', 'record_json'];
+var PAPER_TERMS = {
+  vi: [
+    'Giữ bí mật nội dung bản thảo và đường dẫn riêng của nhóm. Không đăng công khai hoặc chia sẻ ra ngoài nhóm khi chưa có sự đồng ý của người hướng dẫn.',
+    'Nếu bài được chấp nhận, nhóm chịu trách nhiệm báo cáo trực tuyến đối với hội nghị tổ chức trực tuyến hoặc báo cáo trực tiếp tại hội nghị tổ chức ở TP.HCM.',
+    'Người hướng dẫn thực hành tài trợ 100% phí đăng ký hội nghị.'
+  ],
+  en: [
+    'Keep the manuscript and the group’s private link confidential. Do not publish or share them outside the group without the supervisor’s permission.',
+    'If the paper is accepted, the group is responsible for presenting online at an online conference or in person at a conference held in Ho Chi Minh City.',
+    'The practice supervisor covers 100% of the conference registration fee.'
+  ]
+};
+
+function paperSheet() {
+  return getOrCreateSheet(PAPER_SHEET, PAPER_HEADERS);
+}
+
+function latestPapers() {
+  var out = Object.create(null);
+  var sheet = getSpreadsheet().getSheetByName(PAPER_SHEET);
+  if (!sheet) return out;
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    out[rows[i][0]] = { row: i + 1, invite: rows[i][1], record: JSON.parse(rows[i][2]) };
+  }
+  return out;
+}
+
+function paperLink(invite) {
+  return SITE_URL + 'tien-do.html#paper=' + invite;
+}
+
+function paperDetails(p) {
+  var r = p.record;
+  return {
+    conference: r.conference, website: r.website, name: r.name, createdAt: r.createdAt,
+    consentAt: r.consentAt || '', terms: r.terms
+  };
+}
+
+function paperAdminDetails(p) {
+  return Object.assign(paperDetails(p), {
+    invite: p.invite, link: p.record.revokedAt ? '' : paperLink(p.invite),
+    consentBy: p.record.consentBy || '', sentAt: p.record.sentAt || '', revokedAt: p.record.revokedAt || ''
+  });
+}
+
+// Accept Moodle records or the final project submission in the student portal.
+function paperEligibleGroups(groups) {
+  var checklist = checklistMap();
+  var weekSix = readChecklistItems().filter(function (item) { return item.week === 6 && item.kind === 'final'; });
+  var progress = latestProgress();
+  return groups.filter(function (g) {
+    var submitted = weekSix.some(function (item) {
+      var entry = checklist[g.groupCode + '|' + item.id];
+      return entry && entry.submittedAt;
+    });
+    return submitted || Object.keys(progress[g.groupCode] || {}).some(function (id) {
+      return !!progress[g.groupCode][id].final;
+    });
+  });
+}
+
+function handlePaperAdmin(body) {
+  var error = checkAdminKey(body);
+  if (error) return { ok: false, message: error };
+  var papers = latestPapers();
+  var groups = readGroups().groups;
+  var eligible = Object.create(null);
+  paperEligibleGroups(groups).forEach(function (g) { eligible[g.groupCode] = true; });
+  return {
+    ok: true,
+    groups: groups.filter(function (g) { return eligible[g.groupCode] || papers[g.groupCode]; }).map(function (g) {
+      return {
+        groupCode: g.groupCode, groupName: g.groupName, title: g.title, eligible: !!eligible[g.groupCode],
+        paper: papers[g.groupCode] ? paperAdminDetails(papers[g.groupCode]) : null
+      };
+    })
+  };
+}
+
+function withPaperLock(work) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var result = work();
+    if (result.ok) SpreadsheetApp.flush();
+    return result;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSavePaper(body) {
+  var error = checkAdminKey(body);
+  if (error) return { ok: false, message: error };
+  var groupCode = String(body.groupCode || '');
+  var conference = regClean(body.conference, 200);
+  var website = String(body.website || '').trim();
+  var name = regClean(body.name, 180).replace(/[\\\/:*?"<>|]/g, '_');
+  if (!conference || !isHttpsUrl(website) || website.length > 1000) {
+    return { ok: false, message: 'Nhập tên hội nghị và đường dẫn website HTTPS hợp lệ.' };
+  }
+  var encoded = String(body.dataBase64 || '');
+  if (!/\.pdf$/i.test(name) || !encoded || encoded.length > Math.ceil(CK_ATTACH_MAX_BYTES / 3) * 4) {
+    return { ok: false, message: 'Chọn một file PDF tối đa 15 MB.' };
+  }
+  var bytes;
+  try { bytes = Utilities.base64Decode(encoded); } catch (e) { return { ok: false, message: 'Dữ liệu PDF không hợp lệ.' }; }
+  if (bytes.length > CK_ATTACH_MAX_BYTES || bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46 || bytes[4] !== 0x2d) {
+    return { ok: false, message: 'File không phải PDF hợp lệ hoặc vượt quá 15 MB.' };
+  }
+  return withPaperLock(function () {
+    var existing = latestPapers()[groupCode];
+    if (String(body.previousInvite || '') !== (existing ? existing.invite : '')) {
+      return { ok: false, message: 'Bản paper đã thay đổi. Tải lại danh sách trước khi lưu.' };
+    }
+    var g = findGroup(groupCode);
+    if (!g || !paperEligibleGroups([g]).length) {
+      return { ok: false, message: 'Chưa ghi nhận bài nộp tuần 6 của nhóm.' };
+    }
+    var sheet = paperSheet();
+    var invite = Utilities.getUuid().replace(/-/g, '');
+    var file = DriveApp.createFile(Utilities.newBlob(bytes, 'application/pdf', name));
+    var record = {
+      conference: conference, website: website, name: name, fileId: file.getId(), terms: PAPER_TERMS,
+      createdAt: new Date().toISOString()
+    };
+    try {
+      sheet.appendRow([groupCode, invite, JSON.stringify(record)]);
+    } catch (err) {
+      file.setTrashed(true);
+      throw err;
+    }
+    return { ok: true, paper: paperAdminDetails({ invite: invite, record: record }) };
+  });
+}
+
+function updatePaper(p) {
+  paperSheet().getRange(p.row, 3).setValue(JSON.stringify(p.record));
+}
+
+function manageCurrentPaper(body, work) {
+  var error = checkAdminKey(body);
+  if (error) return { ok: false, message: error };
+  return withPaperLock(function () {
+    var p = latestPapers()[String(body.groupCode || '')];
+    if (!p || p.invite !== body.invite || p.record.revokedAt) {
+      return { ok: false, message: 'Lời mời đã thay đổi hoặc bị thu hồi. Tải lại danh sách.' };
+    }
+    return work(p);
+  });
+}
+
+function handleSendPaperInvitation(body) {
+  return manageCurrentPaper(body, function (p) {
+    var g = findGroup(body.groupCode);
+    if (!g || !g.members.length) return { ok: false, message: 'Không tìm thấy thành viên nhóm.' };
+    var recipients = g.members.map(function (m) { return studentEmail(m.studentId); });
+    var subject = '[IS355] Mời nhóm xem bản paper và xác nhận nộp hội nghị';
+    var link = paperLink(p.invite);
+    var intro = 'Bản paper cuối do người hướng dẫn thực hành chỉnh sửa đã sẵn sàng để nhóm xem trước khi nộp hội nghị.';
+    var instruction = 'Đăng nhập bằng OTP email trường để xem paper và thông tin hội nghị. Trưởng nhóm xác nhận sau khi đã thống nhất với các thành viên. Vui lòng giữ riêng đường dẫn này.';
+    var html = emailShell(intro, 'Mời nhóm xem bản paper', '<p>' + htmlEsc(intro) + '</p><p>' + htmlEsc(instruction) + '</p>' +
+      emailButton(link, 'Mở lời mời riêng', '#1d4ed8'));
+    try {
+      MailApp.sendEmail({
+        to: recipients.join(','), subject: subject, name: MAIL_SENDER_NAME, replyTo: REG_CC_EMAIL,
+        body: intro + '\n\n' + instruction + '\n\n' + link, htmlBody: html
+      });
+    } catch (err) { return { ok: false, message: mailErrorMessage(err) }; }
+    p.record.sentAt = new Date().toISOString();
+    updatePaper(p);
+    return { ok: true, paper: paperAdminDetails(p) };
+  });
+}
+
+function handleRevokePaper(body) {
+  return manageCurrentPaper(body, function (p) {
+    p.record.revokedAt = new Date().toISOString();
+    updatePaper(p);
+    return { ok: true, paper: paperAdminDetails(p) };
+  });
+}
+
+function paperForStudent(body) {
+  var sid = sessionStudent(body.token);
+  if (!sid) return { ok: false, code: 'session', message: 'Phiên đăng nhập đã hết hạn. Vui lòng xác thực OTP lại.' };
+  var g = groupOfStudent(sid);
+  var p = g && /^[a-f0-9]{32}$/.test(String(body.invite || '')) && latestPapers()[g.groupCode];
+  if (!p || p.invite !== body.invite || p.record.revokedAt) {
+    return { ok: false, code: 'invitation', message: 'Đường dẫn không còn hiệu lực hoặc không thuộc nhóm của bạn.' };
+  }
+  var member = g.members.find(function (m) { return m.studentId === sid; });
+  return { ok: true, paper: p, group: g, member: member };
+}
+
+function handlePaperState(body) {
+  var access = paperForStudent(body);
+  if (!access.ok) return access;
+  var m = access.member;
+  return {
+    ok: true, paper: paperDetails(access.paper), canConsent: m.role === 'Leader',
+    student: { studentId: m.studentId, fullName: m.fullName, 'class': m['class'] },
+    group: publicGroupSummary(access.group)
+  };
+}
+
+function handleDownloadPaper(body) {
+  var access = paperForStudent(body);
+  if (!access.ok) return access;
+  var r = access.paper.record;
+  var bytes = DriveApp.getFileById(r.fileId).getBlob().getBytes();
+  return { ok: true, name: r.name, dataBase64: Utilities.base64Encode(bytes) };
+}
+
+function handleConsentToPaper(body) {
+  if (body.agreed !== true) return { ok: false, message: 'Cần xác nhận các cam kết trước khi đồng ý nộp.' };
+  return withPaperLock(function () {
+    var access = paperForStudent(body);
+    if (!access.ok) return access;
+    if (access.member.role !== 'Leader') return { ok: false, message: 'Trưởng nhóm là người xác nhận thay mặt nhóm.' };
+    var p = access.paper;
+    if (!p.record.consentAt) {
+      p.record.consentAt = new Date().toISOString();
+      p.record.consentBy = access.member.studentId;
+      updatePaper(p);
+    }
+    return { ok: true, consentAt: p.record.consentAt };
+  });
+}
+
 // doPost routes for the smart features (admin ones check the key themselves).
 var SMART_ACTIONS = {
+  paperAdmin: handlePaperAdmin,
+  savePaper: handleSavePaper,
+  sendPaperInvitation: handleSendPaperInvitation,
+  revokePaper: handleRevokePaper,
+  paperState: handlePaperState,
+  downloadPaper: handleDownloadPaper,
+  consentToPaper: handleConsentToPaper,
   uploadChecklistAttachment: handleUploadChecklistAttachment,
   removeChecklistAttachment: handleRemoveChecklistAttachment,
   downloadFeedbackFile: handleDownloadFeedbackFile,

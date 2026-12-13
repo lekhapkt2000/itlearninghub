@@ -857,6 +857,7 @@
             <button type="button" class="outline-button" id="df-final-pdf">PDF nhận xét cuối kỳ</button>
             <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Trang lịch công khai ↗</a>
             <button type="button" class="outline-button" id="df-remind">Gửi nhắc lịch (36 giờ tới)</button>
+            <button type="button" class="primary-button" id="df-send-confirmations">Gửi email cho các nhóm</button>
           </div>
         </div>
         <div class="card settings-bar">
@@ -1698,13 +1699,14 @@
       };
     }
 
-    function showMailPreview(subject, sub, html, send) {
+    function showMailPreview(subject, sub, html, send, sendLabel) {
       $('mail-subject').textContent = subject;
       $('mail-sub').textContent = sub;
       $('mail-frame').srcdoc = html;
       $('mail-actions').hidden = !send;
       $('mail-send').disabled = false;
       $('mail-send').onclick = send || null;
+      $('mail-send').textContent = sendLabel || 'Gửi email cho nhóm';
       $('mail-overlay').classList.add('show');
     }
     $('mail-close').addEventListener('click', function () { $('mail-overlay').classList.remove('show'); });
@@ -4730,24 +4732,49 @@
       var request = { action: 'sendDefenseConfirmation', slotId: slot.id, expectedGroupCode: slot.groupCode };
       return busy(api(Object.assign({ preview: true }, request)).then(function (draft) {
         if (!draft.ok) { toast(draft.message || 'Không tạo được bản xem trước.', 'error'); return; }
-        var recipients = 'Gửi tới ' + draft.recipients.join(', ') + ' · CC giảng viên ' + draft.teacherCc;
+        var recipients = 'Gửi tới ' + draft.recipients.join(', ') + ' · CC ' + draft.teacherCc;
         if (draft.sentAt) recipients += ' · Đã gửi bản này lúc ' + defenseTime(draft.sentAt) + ', ' + defenseDate(draft.sentAt);
-        showMailPreview(draft.subject, recipients, draft.html, draft.sentAt ? null : function () {
-          var button = this;
-          button.disabled = true;
-          return busy(apiOnce(Object.assign({ key: state.key, previewId: draft.previewId }, request), 30000).then(function (result) {
-            if (!result.ok) { toast(result.message || 'Không gửi được email.', 'error'); return; }
-            $('mail-overlay').classList.remove('show');
-            toast(result.alreadySent ? 'Email xác nhận này đã được gửi.' : 'Đã gửi email xác nhận lịch cho nhóm.');
-            return loadIs355();
-          }).catch(function (err) {
-            toast(netError(err) + ' Mở lại bản xem trước để kiểm tra trạng thái gửi.', 'error');
-            $('mail-overlay').classList.remove('show');
-            return loadIs355();
-          }).finally(function () { button.disabled = false; }));
-        });
+        var payload = draft.sentAt ? null : Object.assign({ previewId: draft.previewId }, request);
+        showDefenseMailPreview(draft, recipients, payload, 'Gửi email cho nhóm', 30000);
       }).catch(function (err) { toast(netError(err), 'error'); }));
     }
+
+    function showDefenseMailPreview(draft, detail, payload, label, timeout) {
+      showMailPreview(draft.subject, detail, draft.html, payload ? function () {
+        var button = this;
+        button.disabled = true;
+        return busy(apiOnce(Object.assign({ key: state.key }, payload), timeout).then(function (result) {
+          if (!result.ok) { toast(result.message || 'Không gửi được email.', 'error'); return; }
+          $('mail-overlay').classList.remove('show');
+          if (result.failures) {
+            var message = 'Đã gửi ' + result.sent + ' nhóm.';
+            if (result.skipped) message += ' Đã gửi trước đó ' + result.skipped + ' nhóm.';
+            if (result.failures.length) {
+              message += ' Chưa gửi được cho ' + result.failures.map(function (failure) { return failure.group; }).join(', ') + '. ' + result.failures[0].message;
+            }
+            toast(message, result.failures.length ? 'error' : 'ok');
+          } else {
+            toast(result.alreadySent ? 'Email xác nhận này đã được gửi.' : 'Đã gửi email xác nhận lịch cho nhóm.');
+          }
+          return loadIs355();
+        }).catch(function (err) {
+          toast(netError(err) + ' Mở lại bản xem trước để kiểm tra trạng thái gửi.', 'error');
+          $('mail-overlay').classList.remove('show');
+          return loadIs355();
+        }).finally(function () { button.disabled = false; }));
+      } : null, label);
+    }
+
+    $('df-send-confirmations').addEventListener('click', function () {
+      var action = 'sendDefenseConfirmations';
+      busy(api({ action: action, preview: true }).then(function (draft) {
+        if (!draft.ok) { toast(draft.message || 'Không tạo được bản xem trước.', 'error'); return; }
+        var names = draft.groups.map(function (group) { return group.name; }).join(', ');
+        var detail = 'Mẫu email cho nhóm đầu tiên. Mỗi nhóm nhận email riêng theo lịch của mình. ' +
+          'Danh sách gửi gồm ' + draft.groups.length + ' nhóm · ' + names + ' · CC ' + draft.teacherCc;
+        showDefenseMailPreview(draft, detail, { action: action, groups: draft.groups }, 'Gửi email cho ' + draft.groups.length + ' nhóm', 120000);
+      }).catch(function (err) { toast(netError(err), 'error'); }));
+    });
 
     function openFinalFeedback(groupCode) {
       var ready = ck.loaded ? Promise.resolve() : loadChecklist();

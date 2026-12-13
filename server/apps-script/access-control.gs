@@ -2548,6 +2548,7 @@ function buildDefenseEmail(g, slot, isReminder) {
   ];
   var change = slot.bookedBy === 'admin' ? 'Nếu cần đổi lịch, nhóm vui lòng phản hồi email này.' :
     'Nếu cần đổi lịch, nhóm có thể chọn khung giờ khác khi đăng ký đang mở hoặc phản hồi email này.';
+  var contact = 'Nếu có thắc mắc, vui lòng liên hệ qua email ' + REG_CC_EMAIL + ' hoặc Zalo cá nhân.';
   var url = SITE_URL + 'lich-bao-ve.html';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b>,</p>' +
     '<p style="margin:0 0 16px">' + intro + '</p>' +
@@ -2558,14 +2559,15 @@ function buildDefenseEmail(g, slot, isReminder) {
     (g.title ? '<p style="margin:0 0 18px"><b>Đề tài</b> · ' + htmlEsc(g.title) + '</p>' : '') +
     sectionTitle('CHUẨN BỊ TRƯỚC BUỔI BÁO CÁO') +
     '<ul style="margin:0 0 18px;padding-left:20px">' + checklist.map(function (step) { return '<li>' + htmlEsc(step) + '</li>'; }).join('') + '</ul>' +
-    '<p style="margin:0">' + htmlEsc(change) + '</p>' + emailButton(url, 'Xem lịch báo cáo');
+    '<p style="margin:0 0 8px">' + htmlEsc(change) + '</p>' + '<p style="margin:0">' + htmlEsc(contact) + '</p>' +
+    emailButton(url, 'Xem lịch báo cáo');
   var recipients = g.members.map(function (m) { return String(m.email || '').trim().toLowerCase(); })
     .filter(function (email, i, all) { return /^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]+$/.test(email) && email !== REG_CC_EMAIL && all.indexOf(email) === i; });
   return {
     subject: '[IS355] ' + heading + ' - Nhóm ' + regClean(g.groupName, 100) + ' - ' + date(slot.start),
     html: emailShell(when, heading, html, 'IS355 · IT Learning Hub'),
     text: ['Chào nhóm ' + g.groupName + ',', '', intro, when, room ? 'Địa điểm · ' + room : ''].concat(phases,
-      ['', g.title ? 'Đề tài · ' + g.title : '', 'Chuẩn bị trước buổi báo cáo'], checklist, ['', change, 'Xem lịch báo cáo · ' + url]).join('\n'),
+      ['', g.title ? 'Đề tài · ' + g.title : '', 'Chuẩn bị trước buổi báo cáo'], checklist, ['', change, contact, 'Xem lịch báo cáo · ' + url]).join('\n'),
     recipients: recipients
   };
 }
@@ -2585,6 +2587,29 @@ function sendDefenseEmail(g, slot, isReminder) {
   deliverDefenseEmail(g, buildDefenseEmail(g, slot, isReminder), isReminder ? 'defense-reminder' : 'defense');
 }
 
+function isUpcomingDefenseSlot(slot, now) {
+  var start = new Date(slot.start).getTime();
+  return start > now && new Date(slot.end).getTime() > start;
+}
+
+function defenseConfirmationJob(group, slot) {
+  var mail = buildDefenseEmail(group, slot, false);
+  var previewId = 'D' + hashCode(JSON.stringify([slot.id, slot.groupCode, slot.bookedAt, REG_CC_EMAIL, mail]));
+  return { group: group, slot: slot, mail: mail, previewId: previewId };
+}
+
+function deliverDefenseConfirmation(job) {
+  try {
+    deliverDefenseEmail(job.group, job.mail, 'defense-confirmation');
+  } catch (err) {
+    return { ok: false, message: mailErrorMessage(err) };
+  }
+  var sentAt = new Date();
+  getSheet(DEFENSE_SHEET).getRange(job.slot.row, DEFENSE_HEADERS.indexOf('confirmation_id') + 1, 1, 2).setValues([[job.previewId, sentAt]]);
+  SpreadsheetApp.flush();
+  return { ok: true, sentAt: sentAt.toISOString() };
+}
+
 /** Admin: preview or deliver the exact confirmation for the group's current slot. */
 function handleSendDefenseConfirmation(body) {
   var keyError = checkAdminKey(body);
@@ -2594,14 +2619,15 @@ function handleSendDefenseConfirmation(body) {
     if (!slot || !slot.groupCode || slot.groupCode !== body.expectedGroupCode) {
       return { ok: false, message: 'Phân công lịch cho nhóm hoặc tải lại lịch đã thay đổi trước khi gửi.' };
     }
-    if (!(new Date(slot.start).getTime() > Date.now()) || !(new Date(slot.end) > new Date(slot.start))) {
+    if (!isUpcomingDefenseSlot(slot, Date.now())) {
       return { ok: false, message: 'Khung giờ đã qua hoặc không hợp lệ.' };
     }
     var group = findGroup(slot.groupCode);
     if (!group) return { ok: false, message: 'Không tìm thấy nhóm trong danh sách đăng ký.' };
-    var mail = buildDefenseEmail(group, slot, false);
+    var job = defenseConfirmationJob(group, slot);
+    var mail = job.mail;
     if (!mail.recipients.length) return { ok: false, message: 'Nhóm chưa có địa chỉ email hợp lệ.' };
-    var previewId = 'D' + hashCode(JSON.stringify([slot.id, slot.groupCode, slot.bookedAt, REG_CC_EMAIL, mail]));
+    var previewId = job.previewId;
     var alreadySent = slot.confirmationId === previewId;
     if (body.preview === true) {
       return { ok: true, subject: mail.subject, html: mail.html, recipients: mail.recipients, teacherCc: REG_CC_EMAIL,
@@ -2609,14 +2635,58 @@ function handleSendDefenseConfirmation(body) {
     }
     if (body.previewId !== previewId) return { ok: false, message: 'Lịch, nội dung hoặc người nhận đã thay đổi. Vui lòng xem trước email mới.' };
     if (alreadySent) return { ok: true, alreadySent: true, sentAt: slot.confirmationSentAt };
-    try {
-      deliverDefenseEmail(group, mail, 'defense-confirmation');
-    } catch (err) {
-      return { ok: false, message: mailErrorMessage(err) };
+    return deliverDefenseConfirmation(job);
+  });
+}
+
+/** Admin: send individual confirmations to the groups in the reviewed batch. */
+function handleSendDefenseConfirmations(body) {
+  var keyError = checkAdminKey(body);
+  if (keyError) return { ok: false, message: keyError };
+  return withDefenseLock(function () {
+    var groups = Object.create(null), jobsBySlot = Object.create(null), seen = Object.create(null);
+    readGroups().groups.forEach(function (group) { groups[group.groupCode] = group; });
+    var now = Date.now();
+    var jobs = readSlots(true).reduce(function (list, slot) {
+      var group = groups[slot.groupCode];
+      if (!group || seen[slot.groupCode] || !isUpcomingDefenseSlot(slot, now)) return list;
+      seen[slot.groupCode] = true;
+      var job = defenseConfirmationJob(group, slot);
+      if (!job.mail.recipients.length) return list;
+      jobsBySlot[slot.id] = job;
+      if (!slot.confirmationSentAt) list.push(job);
+      return list;
+    }, []);
+    if (body.preview === true) {
+      if (!jobs.length) return { ok: false, message: 'Không có nhóm nào có lịch sắp tới, có email hợp lệ và chưa được gửi xác nhận.' };
+      return { ok: true, subject: jobs[0].mail.subject, html: jobs[0].mail.html, teacherCc: REG_CC_EMAIL,
+        groups: jobs.map(function (job) {
+          return { slotId: job.slot.id, previewId: job.previewId, name: job.group.groupName };
+        }) };
     }
-    var sentAt = new Date();
-    getSheet(DEFENSE_SHEET).getRange(slot.row, DEFENSE_HEADERS.indexOf('confirmation_id') + 1, 1, 2).setValues([[previewId, sentAt]]);
-    return { ok: true, sentAt: sentAt.toISOString() };
+    if (!Array.isArray(body.groups) || !body.groups.length) return { ok: false, message: 'Vui lòng xem trước danh sách email.' };
+    var selected = Object.create(null);
+    var matches = body.groups.every(function (pair) {
+      var job = pair && jobsBySlot[pair.slotId];
+      if (!job || job.previewId !== pair.previewId || selected[pair.slotId]) return false;
+      selected[pair.slotId] = true;
+      return true;
+    });
+    if (!matches) return { ok: false, message: 'Lịch, nội dung hoặc người nhận đã thay đổi. Vui lòng xem trước danh sách mới.' };
+    var pending = jobs.filter(function (job) { return selected[job.slot.id]; });
+    var recipientCount = pending.reduce(function (count, job) { return count + job.mail.recipients.length + 1; }, 0);
+    if (recipientCount) {
+      try {
+        if (recipientCount > MailApp.getRemainingDailyQuota()) return { ok: false, message: 'Không đủ hạn mức email để gửi cho tất cả nhóm đã chọn.' };
+      } catch (err) { return { ok: false, message: mailErrorMessage(err) }; }
+    }
+    var sent = 0, failures = [];
+    pending.forEach(function (job) {
+      var result = deliverDefenseConfirmation(job);
+      if (result.ok) sent++;
+      else failures.push({ group: job.group.groupName, message: result.message });
+    });
+    return { ok: true, sent: sent, skipped: body.groups.length - pending.length, failures: failures };
   });
 }
 
@@ -4307,6 +4377,7 @@ var SMART_ACTIONS = {
   manageSlots: handleManageSlots,
   bookSlot: handleBookSlot,
   sendDefenseConfirmation: handleSendDefenseConfirmation,
+  sendDefenseConfirmations: handleSendDefenseConfirmations,
   sendDefenseReminders: handleSendDefenseReminders,
   aiReviewDraft: handleAiReviewDraft,
   feedbackAdmin: handleFeedbackAdmin,

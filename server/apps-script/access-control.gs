@@ -2532,7 +2532,9 @@ function buildDefenseEmail(g, slot, isReminder) {
   var arrival = new Date(new Date(slot.start).getTime() - 10 * 60000);
   var arriveAt = time(arrival) + (date(arrival) !== date(slot.start) ? ' ngày ' + date(arrival) : '');
   var heading = isReminder ? 'Nhắc lịch báo cáo đồ án cuối kỳ' : 'Xác nhận lịch báo cáo đồ án cuối kỳ';
-  var intro = isReminder ? 'Mình nhắc nhóm về lịch báo cáo đồ án cuối kỳ dưới đây.' : 'Lịch báo cáo đồ án cuối kỳ của nhóm như sau.';
+  var intro = 'Lịch và phương án báo cáo đồ án cuối kỳ đã được chốt. ' + (isReminder
+    ? 'Nhóm lưu ý giờ có mặt, khung giờ trình bày và các yêu cầu dưới đây.'
+    : 'Nhóm vui lòng chuẩn bị theo khung giờ và các yêu cầu dưới đây.');
   var room = String(slot.room || '').trim();
   var online = isHttpsUrl(room);
   var place = online ? '<a href="' + htmlEsc(room) + '">Mở liên kết báo cáo</a>' : htmlEsc(room);

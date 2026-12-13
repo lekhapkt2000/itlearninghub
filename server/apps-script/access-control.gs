@@ -565,7 +565,7 @@ function handleRosterAdmin(body) {
     milestones: readMilestones(),
     progress: latestProgress(),
     finalLate: readFinalLate(),
-    slots: readSlots(),
+    slots: readSlots(true),
     defenseOpen: prop('IS355_DEFENSE_OPEN') === '1',
     findGroupPosts: Object.keys(readProfiles()).length,
     aiEnabled: !!prop('ANTHROPIC_API_KEY'),
@@ -1424,7 +1424,8 @@ var FINAL_LATE_PROP = 'IS355_FINAL_LATE';
 var FINDGROUP_SHEET = 'IS355_TIM_NHOM';
 var FINDGROUP_HEADERS = ['updated_at', 'student_id', 'type', 'tracks', 'skills', 'note', 'needed'];
 var DEFENSE_SHEET = 'IS355_LICH_BAO_VE';
-var DEFENSE_HEADERS = ['slot_id', 'start', 'end', 'room', 'group_code', 'booked_at', 'booked_by', 'reminded'];
+var DEFENSE_HEADERS = ['slot_id', 'start', 'end', 'room', 'group_code', 'booked_at', 'booked_by', 'reminded',
+  'confirmation_id', 'confirmation_sent_at'];
 var DEFENSE_SLOT_MINUTES = 15;
 var DEFENSE_PREP_MINUTES = 5;
 
@@ -2357,7 +2358,7 @@ function handleFindGroupBoard() {
 /* 5. Defense schedule                                                 */
 /* ------------------------------------------------------------------ */
 
-function readSlots() {
+function readSlots(includeConfirmation) {
   var rows = getOrCreateSheet(DEFENSE_SHEET, DEFENSE_HEADERS).getDataRange().getValues();
   var h = rows[0];
   var col = function (n) { return h.indexOf(n); };
@@ -2369,13 +2370,18 @@ function readSlots() {
     var start = iso(r[col('start')]);
     var end = iso(r[col('end')]);
     var startMs = new Date(start).getTime();
-    out.push({
+    var slot = {
       row: i + 1, id: String(r[col('slot_id')]), start: start, end: end,
       presentationStart: new Date(end).getTime() - startMs === DEFENSE_SLOT_MINUTES * 60000
         ? new Date(startMs + DEFENSE_PREP_MINUTES * 60000).toISOString() : '',
       room: String(r[col('room')] || ''), groupCode: String(r[col('group_code')] || '').toUpperCase(),
       bookedAt: iso(r[col('booked_at')]), bookedBy: String(r[col('booked_by')] || ''), reminded: String(r[col('reminded')] || '')
-    });
+    };
+    if (includeConfirmation) {
+      slot.confirmationId = String(r[col('confirmation_id')] || '');
+      slot.confirmationSentAt = iso(r[col('confirmation_sent_at')]);
+    }
+    out.push(slot);
   }
   out.sort(function (a, b) { return a.start.localeCompare(b.start); });
   return out;
@@ -2448,7 +2454,7 @@ function manageSlots(body) {
       if (conflictingSlots.some(function (slot) { return s < new Date(slot.end) && e > new Date(slot.start); })) {
         return { ok: false, message: 'Khung giờ bị trùng với lịch đã có. Kiểm tra giờ bắt đầu và phòng.' };
       }
-      rows.push(['S' + Utilities.getUuid().slice(0, 6).toUpperCase(), s, e, room, '', '', '', '']);
+      rows.push(['S' + Utilities.getUuid().slice(0, 6).toUpperCase(), s, e, room, '', '', '', '', '', '']);
     }
     sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, DEFENSE_HEADERS.length).setValues(rows);
     return { ok: true, added: rows.length };
@@ -2459,7 +2465,7 @@ function manageSlots(body) {
     return { ok: false, message: 'Khung giờ đã thay đổi. Tải lại danh sách rồi thử lại.' };
   }
   if (op === 'delete') { sheet.deleteRow(slot.row); return { ok: true }; }
-  if (op === 'unbook') { sheet.getRange(slot.row, 5, 1, 4).setValues([['', '', '', '']]); return { ok: true }; }
+  if (op === 'unbook') { sheet.getRange(slot.row, 5, 1, 6).clearContent(); return { ok: true }; }
   if (op === 'assign') {
     var group = findGroup(String(body.groupCode || '').trim().toUpperCase());
     if (!group || group.reviewStatus !== 'approved') return { ok: false, message: 'Chỉ phân công nhóm có đề tài đã được duyệt.' };
@@ -2486,10 +2492,10 @@ function assignDefenseSlot(sheet, slots, slot, groupCode, bookedBy) {
   // Write the move in one range so a group cannot lose its previous slot halfway through.
   var rows = previous.map(function (s) { return s.row; }).concat(slot.row);
   var first = Math.min.apply(null, rows);
-  var range = sheet.getRange(first, 5, Math.max.apply(null, rows) - first + 1, 4);
+  var range = sheet.getRange(first, 5, Math.max.apply(null, rows) - first + 1, 6);
   var values = range.getValues();
-  previous.forEach(function (s) { values[s.row - first] = ['', '', '', '']; });
-  values[slot.row - first] = [groupCode, new Date(), bookedBy, ''];
+  previous.forEach(function (s) { values[s.row - first] = ['', '', '', '', '', '']; });
+  values[slot.row - first] = [groupCode, new Date(), bookedBy, '', '', ''];
   range.setValues(values);
   return { ok: true, changed: true };
 }
@@ -2518,26 +2524,100 @@ function handleBookSlot(body) {
   return { ok: true, slot: { id: slot.id, start: slot.start, end: slot.end, room: slot.room }, emailSent: emailSent };
 }
 
-function sendDefenseEmail(g, slot, isReminder) {
+function buildDefenseEmail(g, slot, isReminder) {
   var timezone = 'Asia/Ho_Chi_Minh';
   var time = function (iso) { return Utilities.formatDate(new Date(iso), timezone, 'HH:mm'); };
-  var when = Utilities.formatDate(new Date(slot.start), timezone, 'dd/MM/yyyy') + ' · ' + time(slot.start) + ' - ' + time(slot.end) + ' (UTC+7)';
+  var date = function (iso) { return Utilities.formatDate(new Date(iso), timezone, 'dd/MM/yyyy'); };
+  var when = date(slot.start) + ' · ' + time(slot.start) + '–' + time(slot.end) + (date(slot.end) !== date(slot.start) ? ' ngày ' + date(slot.end) : '') + ' (giờ Việt Nam)';
+  var arrival = new Date(new Date(slot.start).getTime() - 10 * 60000);
+  var arriveAt = time(arrival) + (date(arrival) !== date(slot.start) ? ' ngày ' + date(arrival) : '');
+  var heading = isReminder ? 'Nhắc lịch báo cáo đồ án cuối kỳ' : 'Xác nhận lịch báo cáo đồ án cuối kỳ';
+  var intro = isReminder ? 'Mình nhắc nhóm về khung giờ báo cáo đồ án cuối kỳ đã lưu.' :
+    slot.bookedBy === 'admin' ? 'Giảng viên đã phân công khung giờ báo cáo đồ án cuối kỳ cho nhóm.' : 'Đây là khung giờ báo cáo đồ án cuối kỳ nhóm đã đăng ký.';
+  var phases = slot.presentationStart ? [
+    time(slot.start) + '–' + time(slot.presentationStart) + ' · Chuẩn bị (' + DEFENSE_PREP_MINUTES + ' phút)',
+    time(slot.presentationStart) + '–' + time(slot.end) + ' · Trình bày (' + (DEFENSE_SLOT_MINUTES - DEFENSE_PREP_MINUTES) + ' phút)'
+  ] : [];
+  var checklist = [
+    'Có mặt hoặc vào phòng họp lúc ' + arriveAt + ', trước khung giờ 10 phút.',
+    'Nhóm có thể trình bày bằng tiếng Việt hoặc tiếng Anh.',
+    'Slide viết bằng tiếng Anh, tối đa 12 slide, tính cả 1 slide trang bìa.',
+    'Chuẩn bị báo cáo PDF và kiểm tra bản demo trên testnet trước buổi báo cáo.'
+  ];
+  var change = slot.bookedBy === 'admin' ? 'Nếu cần đổi lịch, nhóm vui lòng phản hồi email này để liên hệ giảng viên.' :
+    'Nếu cần đổi lịch, nhóm có thể chọn khung giờ khác khi đăng ký đang mở hoặc phản hồi email này để liên hệ giảng viên.';
+  var url = SITE_URL + 'lich-bao-ve.html';
+  var room = String(slot.room || '').trim();
+  var place = isHttpsUrl(room) ? '<a href="' + htmlEsc(room) + '">Mở phòng họp trực tuyến</a>' : htmlEsc(room);
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b>,</p>' +
-    '<p style="margin:0 0 16px">' + (isReminder ? 'Nhắc lịch: Nhóm sẽ <b>bảo vệ đồ án</b> vào thời gian dưới đây.' : 'Nhóm đã đăng ký <b>lịch bảo vệ đồ án</b> thành công.') + '</p>' +
+    '<p style="margin:0 0 16px">' + intro + '</p>' +
     '<div style="margin:0 0 18px;padding:16px 18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe">' +
     '<div style="font-size:18px;font-weight:800;color:#1d4ed8">' + htmlEsc(when) + '</div>' +
-    (slot.presentationStart ? '<div>Chuẩn bị (5 phút): ' + time(slot.start) + ' - ' + time(slot.presentationStart) +
-      '<br>Trình bày (10 phút): ' + time(slot.presentationStart) + ' - ' + time(slot.end) + '</div>' : '') +
-    (slot.room ? '<div style="margin-top:4px;font-size:14px;color:#1e3a8a">Địa điểm: <b>' + htmlEsc(slot.room) + '</b></div>' : '') + '</div>' +
-    '<p style="margin:0 0 6px"><b>Đề tài:</b> ' + htmlEsc(g.title) + '</p>' +
-    '<p style="margin:0 0 16px;color:#64748b;font-size:13px">Mang theo slide, demo chạy được trên testnet và báo cáo PDF. Có mặt trước khung giờ 10 phút. ' +
-    (slot.bookedBy === 'admin' ? 'Liên hệ giảng viên nếu cần đổi lịch.' : 'Muốn đổi lịch, vào trang lịch bảo vệ chọn khung giờ khác khi còn mở đăng ký.') + '</p>' +
-    emailButton(SITE_URL + 'lich-bao-ve.html', 'Xem lịch bảo vệ');
-  var to = g.members.map(function (m) { return m.email; });
-  var subject = '[IS355] ' + (isReminder ? 'Nhắc lịch bảo vệ' : 'Xác nhận lịch bảo vệ') + ' - Nhóm ' + g.groupName + ' - ' + when;
-  MailApp.sendEmail({ to: to[0], cc: to.slice(1).concat(REG_CC_EMAIL).join(','), subject: subject, name: MAIL_SENDER_NAME,
-    htmlBody: emailShell(when, isReminder ? 'Nhắc lịch bảo vệ đồ án' : 'Xác nhận lịch bảo vệ đồ án', html) });
-  logMail(isReminder ? 'defense-reminder' : 'defense', g.groupCode, g.members.map(function (m) { return m.studentId; }), to, subject, 'sent');
+    (room ? '<div style="margin:4px 0;color:#1e3a8a">Địa điểm · <b>' + place + '</b></div>' : '') +
+    (phases.length ? '<div style="margin-top:8px">' + phases.map(htmlEsc).join('<br>') + '</div>' : '') + '</div>' +
+    (g.title ? '<p style="margin:0 0 18px"><b>Đề tài</b> · ' + htmlEsc(g.title) + '</p>' : '') +
+    sectionTitle('CHUẨN BỊ TRƯỚC BUỔI BÁO CÁO') +
+    '<ul style="margin:0 0 18px;padding-left:20px">' + checklist.map(function (step) { return '<li>' + htmlEsc(step) + '</li>'; }).join('') + '</ul>' +
+    '<p style="margin:0">' + htmlEsc(change) + '</p>' + emailButton(url, 'Xem lịch báo cáo');
+  var recipients = g.members.map(function (m) { return String(m.email || '').trim().toLowerCase(); })
+    .filter(function (email, i, all) { return /^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]+$/.test(email) && email !== REG_CC_EMAIL && all.indexOf(email) === i; });
+  return {
+    subject: '[IS355] ' + heading + ' - Nhóm ' + regClean(g.groupName, 100) + ' - ' + date(slot.start),
+    html: emailShell(when, heading, html, 'IS355 · IT Learning Hub'),
+    text: ['Chào nhóm ' + g.groupName + ',', '', intro, when, room ? 'Địa điểm · ' + room : ''].concat(phases,
+      ['', g.title ? 'Đề tài · ' + g.title : '', 'Chuẩn bị trước buổi báo cáo'], checklist, ['', change, 'Xem lịch báo cáo · ' + url]).join('\n'),
+    recipients: recipients
+  };
+}
+
+function deliverDefenseEmail(g, mail, type) {
+  if (!mail.recipients.length) throw new Error('Nhóm chưa có địa chỉ email hợp lệ.');
+  MailApp.sendEmail({ to: mail.recipients[0], cc: mail.recipients.slice(1).concat(REG_CC_EMAIL).join(','), replyTo: REG_CC_EMAIL,
+    subject: mail.subject, name: MAIL_SENDER_NAME, body: mail.text, htmlBody: mail.html });
+  try {
+    logMail(type, g.groupCode, g.members.map(function (m) { return m.studentId; }), mail.recipients, mail.subject, 'sent');
+  } catch (err) {
+    Logger.log('Defense email log failed for ' + g.groupCode + ': ' + err.message);
+  }
+}
+
+function sendDefenseEmail(g, slot, isReminder) {
+  deliverDefenseEmail(g, buildDefenseEmail(g, slot, isReminder), isReminder ? 'defense-reminder' : 'defense');
+}
+
+/** Admin: preview or deliver the exact confirmation for the group's current slot. */
+function handleSendDefenseConfirmation(body) {
+  var keyError = checkAdminKey(body);
+  if (keyError) return { ok: false, message: keyError };
+  return withDefenseLock(function () {
+    var slot = readSlots(true).filter(function (s) { return s.id === String(body.slotId); })[0];
+    if (!slot || !slot.groupCode || slot.groupCode !== body.expectedGroupCode) {
+      return { ok: false, message: 'Phân công lịch cho nhóm hoặc tải lại lịch đã thay đổi trước khi gửi.' };
+    }
+    if (!(new Date(slot.start).getTime() > Date.now()) || !(new Date(slot.end) > new Date(slot.start))) {
+      return { ok: false, message: 'Khung giờ đã qua hoặc không hợp lệ.' };
+    }
+    var group = findGroup(slot.groupCode);
+    if (!group) return { ok: false, message: 'Không tìm thấy nhóm trong danh sách đăng ký.' };
+    var mail = buildDefenseEmail(group, slot, false);
+    if (!mail.recipients.length) return { ok: false, message: 'Nhóm chưa có địa chỉ email hợp lệ.' };
+    var previewId = 'D' + hashCode(JSON.stringify([slot.id, slot.groupCode, slot.bookedAt, REG_CC_EMAIL, mail]));
+    var alreadySent = slot.confirmationId === previewId;
+    if (body.preview === true) {
+      return { ok: true, subject: mail.subject, html: mail.html, recipients: mail.recipients, teacherCc: REG_CC_EMAIL,
+        previewId: previewId, sentAt: alreadySent ? slot.confirmationSentAt : '' };
+    }
+    if (body.previewId !== previewId) return { ok: false, message: 'Lịch, nội dung hoặc người nhận đã thay đổi. Vui lòng xem trước email mới.' };
+    if (alreadySent) return { ok: true, alreadySent: true, sentAt: slot.confirmationSentAt };
+    try {
+      deliverDefenseEmail(group, mail, 'defense-confirmation');
+    } catch (err) {
+      return { ok: false, message: mailErrorMessage(err) };
+    }
+    var sentAt = new Date();
+    getSheet(DEFENSE_SHEET).getRange(slot.row, DEFENSE_HEADERS.indexOf('confirmation_id') + 1, 1, 2).setValues([[previewId, sentAt]]);
+    return { ok: true, sentAt: sentAt.toISOString() };
+  });
 }
 
 /**
@@ -4226,6 +4306,7 @@ var SMART_ACTIONS = {
   defenseBoard: handleDefenseBoard,
   manageSlots: handleManageSlots,
   bookSlot: handleBookSlot,
+  sendDefenseConfirmation: handleSendDefenseConfirmation,
   sendDefenseReminders: handleSendDefenseReminders,
   aiReviewDraft: handleAiReviewDraft,
   feedbackAdmin: handleFeedbackAdmin,

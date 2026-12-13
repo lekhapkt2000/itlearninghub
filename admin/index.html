@@ -217,7 +217,8 @@
     .review-preview{display:flex;flex-direction:column;gap:10px;min-width:0}
     .preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);font-size:12.5px;font-weight:700}
     #rv-frame,.mail-frame{width:100%;min-height:520px;flex:1;border:1px solid var(--line);border-radius:12px;background:#f1f5f9}
-    .mail-frame{margin:16px 24px 24px;width:calc(100% - 48px);min-height:62vh}
+    .mail-frame{margin:16px 24px 24px;width:calc(100% - 48px);min-height:0;flex:0 1 62vh}
+    .mail-actions{padding:0 24px 20px}
     .rv-history{font-size:12px;color:var(--muted)}
     .rv-history details{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
     .rv-history summary{cursor:pointer;color:var(--primary);font-weight:700}
@@ -1003,6 +1004,9 @@
         <button type="button" class="icon-btn" id="mail-close" aria-label="Đóng">✕</button>
       </div>
       <iframe id="mail-frame" class="mail-frame" title="Xem trước email" sandbox=""></iframe>
+      <div class="modal-actions mail-actions" id="mail-actions" hidden>
+        <button type="button" class="primary-button" id="mail-send">Gửi email cho nhóm</button>
+      </div>
     </div>
   </div>
 
@@ -1691,10 +1695,13 @@
       };
     }
 
-    function showMailPreview(subject, sub, html) {
+    function showMailPreview(subject, sub, html, send) {
       $('mail-subject').textContent = subject;
       $('mail-sub').textContent = sub;
       $('mail-frame').srcdoc = html;
+      $('mail-actions').hidden = !send;
+      $('mail-send').disabled = false;
+      $('mail-send').onclick = send || null;
       $('mail-overlay').classList.add('show');
     }
     $('mail-close').addEventListener('click', function () { $('mail-overlay').classList.remove('show'); });
@@ -4641,11 +4648,14 @@
         var assignment = !s.groupCode && groupOptions && s.presentationStart && new Date(s.start).getTime() > Date.now()
           ? '<select aria-label="Nhóm cho khung ' + esc(day + ' ' + defenseTime(s.start)) + '" data-slot-group><option value="">Chọn nhóm</option>' + groupOptions + '</select>' +
             '<button type="button" class="outline-button btn-sm" data-slot-op="assign" data-slot="' + esc(s.id) + '">Phân công</button>' : '';
+        var preview = g && new Date(s.start).getTime() > Date.now()
+          ? '<button type="button" class="outline-button btn-sm" data-slot-op="preview" data-slot="' + esc(s.id) + '">Xem trước email</button>' : '';
         return dayRow + '<tr><td><b>' + esc(defenseTime(s.start)) + ' - ' + esc(defenseTime(s.end)) + '</b>' +
           (s.presentationStart ? '<br><small>Trình bày từ ' + esc(defenseTime(s.presentationStart)) + '</small>' : '') + '</td><td>' + esc(s.room) + '</td>' +
           '<td>' + (s.groupCode ? '<b>' + esc(g ? g.groupName : s.groupCode) + '</b><br><small>' + (s.bookedBy === 'admin' ? 'Giảng viên phân công' : 'Nhóm tự chọn') + '</small>' +
-            (g && g.title ? '<br><span style="color:var(--muted);white-space:normal">' + esc(g.title) + '</span>' : '') : '<span style="color:var(--muted)">Trống</span>') + '</td>' +
-          '<td><div class="row-actions">' + assignment + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Gỡ nhóm</button>' : '') +
+            (g && g.title ? '<br><span style="color:var(--muted);white-space:normal">' + esc(g.title) + '</span>' : '') +
+            (s.confirmationSentAt ? '<br><small>Đã gửi email xác nhận · ' + esc(defenseDate(s.confirmationSentAt) + ', ' + defenseTime(s.confirmationSentAt)) + '</small>' : '') : '<span style="color:var(--muted)">Trống</span>') + '</td>' +
+          '<td><div class="row-actions">' + assignment + preview + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Gỡ nhóm</button>' : '') +
           '<button type="button" class="outline-button btn-sm btn-danger-outline" data-slot-op="delete" data-slot="' + esc(s.id) + '">Xóa</button></div></td></tr>';
       }).join('');
       updateSlotPreview();
@@ -4677,12 +4687,36 @@
       }).catch(function (err) { toast(netError(err), 'error'); }));
     });
 
+    function previewDefenseConfirmation(slot) {
+      var request = { action: 'sendDefenseConfirmation', slotId: slot.id, expectedGroupCode: slot.groupCode };
+      return busy(api(Object.assign({ preview: true }, request)).then(function (draft) {
+        if (!draft.ok) { toast(draft.message || 'Không tạo được bản xem trước.', 'error'); return; }
+        var recipients = 'Gửi tới ' + draft.recipients.join(', ') + ' · CC giảng viên ' + draft.teacherCc;
+        if (draft.sentAt) recipients += ' · Đã gửi bản này lúc ' + defenseTime(draft.sentAt) + ', ' + defenseDate(draft.sentAt);
+        showMailPreview(draft.subject, recipients, draft.html, draft.sentAt ? null : function () {
+          var button = this;
+          button.disabled = true;
+          return busy(apiOnce(Object.assign({ key: state.key, previewId: draft.previewId }, request), 30000).then(function (result) {
+            if (!result.ok) { toast(result.message || 'Không gửi được email.', 'error'); return; }
+            $('mail-overlay').classList.remove('show');
+            toast(result.alreadySent ? 'Email xác nhận này đã được gửi.' : 'Đã gửi email xác nhận lịch cho nhóm.');
+            return loadIs355();
+          }).catch(function (err) {
+            toast(netError(err) + ' Mở lại bản xem trước để kiểm tra trạng thái gửi.', 'error');
+            $('mail-overlay').classList.remove('show');
+            return loadIs355();
+          }).finally(function () { button.disabled = false; }));
+        });
+      }).catch(function (err) { toast(netError(err), 'error'); }));
+    }
+
     $('df-tbody').addEventListener('click', function (e) {
       var b = e.target.closest('[data-slot-op]');
       if (!b) return;
       var op = b.dataset.slotOp, id = b.dataset.slot;
       var slot = state.slots.find(function (s) { return s.id === id; });
       if (!slot) return;
+      if (op === 'preview') return previewDefenseConfirmation(slot);
       var payload = { action: 'manageSlots', op: op, slotId: id, expectedGroupCode: slot.groupCode };
       var group, previous;
       if (op === 'assign') {

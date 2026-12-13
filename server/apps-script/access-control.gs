@@ -1425,6 +1425,8 @@ var FINDGROUP_SHEET = 'IS355_TIM_NHOM';
 var FINDGROUP_HEADERS = ['updated_at', 'student_id', 'type', 'tracks', 'skills', 'note', 'needed'];
 var DEFENSE_SHEET = 'IS355_LICH_BAO_VE';
 var DEFENSE_HEADERS = ['slot_id', 'start', 'end', 'room', 'group_code', 'booked_at', 'booked_by', 'reminded'];
+var DEFENSE_SLOT_MINUTES = 15;
+var DEFENSE_PREP_MINUTES = 5;
 
 var DEFAULT_MILESTONES = [
   { id: 'M1', name: 'Thiết kế & Smart Contract', desc: 'Repo GitHub và smart contract đã deploy lên Sepolia testnet.', deadline: '' },
@@ -1788,13 +1790,13 @@ function groupChecklist(code, progress) {
       var e = map[code + '|' + it.id];
       var p = !e && it.portal ? (progress || {})[it.portal] : null;
       return {
-        id: it.id, index: i + 1, name: it.name, week: it.week,
+        id: it.id, index: i + 1, name: it.name, week: it.week, kind: it.kind,
         submittedAt: e ? e.submittedAt : p ? p.timestamp : '',
         fileNames: e ? String(e.files || '').split('\n').filter(Boolean) : [],
         reviewedAt: e && e.feedbackSentAt ? e.feedbackSentAt : '',
         // Only PDFs that were part of an email already sent (not drafts added afterwards).
         attachments: e && e.feedbackSentAt ? sortAttachments(e.attachments).filter(function (a) { return a.at <= e.feedbackSentAt; })
-          .map(function (a) { return { id: a.id, name: a.name, size: a.size, label: attachLabel(a.name) }; }) : []
+          .map(function (a) { return { id: a.id, name: a.name, size: a.size, label: attachLabel(a.name, it.kind) }; }) : []
       };
     }),
     feedbackRounds: rounds
@@ -2362,9 +2364,15 @@ function readSlots() {
   var out = [];
   for (var i = 1; i < rows.length; i++) {
     var r = rows[i];
+    if (!r[col('slot_id')]) continue;
     var iso = function (v) { return v instanceof Date ? v.toISOString() : String(v || ''); };
+    var start = iso(r[col('start')]);
+    var end = iso(r[col('end')]);
+    var startMs = new Date(start).getTime();
     out.push({
-      row: i + 1, id: String(r[col('slot_id')]), start: iso(r[col('start')]), end: iso(r[col('end')]),
+      row: i + 1, id: String(r[col('slot_id')]), start: start, end: end,
+      presentationStart: new Date(end).getTime() - startMs === DEFENSE_SLOT_MINUTES * 60000
+        ? new Date(startMs + DEFENSE_PREP_MINUTES * 60000).toISOString() : '',
       room: String(r[col('room')] || ''), groupCode: String(r[col('group_code')] || '').toUpperCase(),
       bookedAt: iso(r[col('booked_at')]), bookedBy: String(r[col('booked_by')] || ''), reminded: String(r[col('reminded')] || '')
     });
@@ -2386,85 +2394,144 @@ function handleDefenseBoard() {
     open: prop('IS355_DEFENSE_OPEN') === '1',
     slots: readSlots().map(function (s) {
       var g = groups[s.groupCode];
-      return { id: s.id, start: s.start, end: s.end, room: s.room, groupCode: s.groupCode, groupName: g ? g.groupName : '', title: g ? g.title : '' };
+      return { id: s.id, start: s.start, end: s.end, presentationStart: s.presentationStart, room: s.room,
+        groupCode: s.groupCode, assigned: s.bookedBy === 'admin', groupName: g ? g.groupName : '', title: g ? g.title : '' };
     })
   };
 }
 
-/** Admin: add a run of slots, delete one, clear a booking, or open/close booking. */
+function withDefenseLock(work) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var result = work();
+    SpreadsheetApp.flush();
+    return result;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Admin: create slots, assign or move a group, or manage student bookings. */
 function handleManageSlots(body) {
   var keyError = checkAdminKey(body);
   if (keyError) return { ok: false, message: keyError };
+  return withDefenseLock(function () { return manageSlots(body); });
+}
+
+function manageSlots(body) {
   var sheet = getOrCreateSheet(DEFENSE_SHEET, DEFENSE_HEADERS);
   var op = String(body.op || '');
   if (op === 'open') {
     PropertiesService.getScriptProperties().setProperty('IS355_DEFENSE_OPEN', body.open ? '1' : '0');
     return { ok: true, open: !!body.open };
   }
+  var slots = readSlots();
   if (op === 'add') {
     var start = new Date(body.start);
-    var minutes = Math.max(5, Math.min(180, Number(body.duration) || 20));
-    var count = Math.max(1, Math.min(40, Number(body.count) || 1));
-    var gap = Math.max(0, Math.min(60, Number(body.gap) || 0));
-    if (isNaN(start.getTime())) return { ok: false, message: 'Giờ bắt đầu không hợp lệ.' };
+    var count = Number(body.count == null ? 1 : body.count);
+    var gap = Number(body.gap || 0);
+    if (!body.start || isNaN(start.getTime())) return { ok: false, message: 'Giờ bắt đầu không hợp lệ.' };
+    if (!Number.isInteger(count) || count < 1 || count > 40 || !Number.isInteger(gap) || gap < 0 || gap > 60) {
+      return { ok: false, message: 'Nhập từ 1 đến 40 khung giờ và thời gian nghỉ từ 0 đến 60 phút.' };
+    }
     var room = regClean(body.room, 120);
+    var roomKey = room.toLowerCase();
+    var conflictingSlots = slots.filter(function (slot) {
+      var other = slot.room.trim().toLowerCase();
+      return !roomKey || !other || roomKey === other;
+    });
     var rows = [];
     for (var i = 0; i < count; i++) {
-      var s = new Date(start.getTime() + i * (minutes + gap) * 60000);
-      var e = new Date(s.getTime() + minutes * 60000);
+      var s = new Date(start.getTime() + i * (DEFENSE_SLOT_MINUTES + gap) * 60000);
+      var e = new Date(s.getTime() + DEFENSE_SLOT_MINUTES * 60000);
+      if (conflictingSlots.some(function (slot) { return s < new Date(slot.end) && e > new Date(slot.start); })) {
+        return { ok: false, message: 'Khung giờ bị trùng với lịch đã có. Kiểm tra giờ bắt đầu và phòng.' };
+      }
       rows.push(['S' + Utilities.getUuid().slice(0, 6).toUpperCase(), s, e, room, '', '', '', '']);
     }
     sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, DEFENSE_HEADERS.length).setValues(rows);
     return { ok: true, added: rows.length };
   }
-  var slot = readSlots().filter(function (s) { return s.id === String(body.slotId); })[0];
+  var slot = slots.filter(function (s) { return s.id === String(body.slotId); })[0];
   if (!slot) return { ok: false, message: 'Không tìm thấy khung giờ.' };
+  if ((op === 'delete' || op === 'unbook') && body.expectedGroupCode != null && slot.groupCode !== body.expectedGroupCode) {
+    return { ok: false, message: 'Khung giờ đã thay đổi. Tải lại danh sách rồi thử lại.' };
+  }
   if (op === 'delete') { sheet.deleteRow(slot.row); return { ok: true }; }
   if (op === 'unbook') { sheet.getRange(slot.row, 5, 1, 4).setValues([['', '', '', '']]); return { ok: true }; }
+  if (op === 'assign') {
+    var group = findGroup(String(body.groupCode || '').trim().toUpperCase());
+    if (!group || group.reviewStatus !== 'approved') return { ok: false, message: 'Chỉ phân công nhóm có đề tài đã được duyệt.' };
+    if (!slot.presentationStart) return { ok: false, message: 'Chọn một khung báo cáo dài đúng 15 phút.' };
+    if (new Date(slot.start).getTime() <= Date.now()) return { ok: false, message: 'Khung giờ này đã qua.' };
+    // Compare with what the dashboard showed before moving a group.
+    var previous = slots.filter(function (s) { return s.groupCode === group.groupCode; })[0];
+    if ((previous ? previous.id : '') !== String(body.previousSlotId || '') &&
+        !(slot.groupCode === group.groupCode && slot.bookedBy === 'admin')) {
+      return { ok: false, message: 'Lịch của nhóm đã thay đổi. Tải lại danh sách rồi thử lại.' };
+    }
+    return assignDefenseSlot(sheet, slots, slot, group.groupCode, 'admin');
+  }
   return { ok: false, message: 'Thao tác không hợp lệ.' };
+}
+
+function assignDefenseSlot(sheet, slots, slot, groupCode, bookedBy) {
+  if (slot.groupCode && slot.groupCode !== groupCode) return { ok: false, message: 'Khung giờ đã có nhóm khác.' };
+  var previous = slots.filter(function (s) { return s.groupCode === groupCode; });
+  if (bookedBy !== 'admin' && previous.some(function (s) { return s.bookedBy === 'admin'; })) {
+    return { ok: false, message: 'Giảng viên đã phân công lịch cho nhóm. Vui lòng liên hệ giảng viên nếu cần đổi.' };
+  }
+  if (previous.length === 1 && previous[0].id === slot.id && slot.bookedBy === bookedBy) return { ok: true, changed: false };
+  // Write the move in one range so a group cannot lose its previous slot halfway through.
+  var rows = previous.map(function (s) { return s.row; }).concat(slot.row);
+  var first = Math.min.apply(null, rows);
+  var range = sheet.getRange(first, 5, Math.max.apply(null, rows) - first + 1, 4);
+  var values = range.getValues();
+  previous.forEach(function (s) { values[s.row - first] = ['', '', '', '']; });
+  values[slot.row - first] = [groupCode, new Date(), bookedBy, ''];
+  range.setValues(values);
+  return { ok: true, changed: true };
 }
 
 /** Student (session): book (or move to) a slot for my group. Approved topics only. */
 function handleBookSlot(body) {
   var sid = sessionStudent(body.token);
   if (!sid) return { ok: false, code: 'session', message: 'Phiên đăng nhập đã hết hạn. Vui lòng xác thực OTP lại.' };
-  if (prop('IS355_DEFENSE_OPEN') !== '1') return { ok: false, message: 'Chưa mở đăng ký lịch bảo vệ.' };
   var g = groupOfStudent(sid);
   if (!g) return { ok: false, message: 'Bạn chưa thuộc nhóm nào.' };
   if (g.reviewStatus !== 'approved') return { ok: false, message: 'Chỉ nhóm có đề tài đã được duyệt mới đăng ký lịch bảo vệ.' };
 
-  var lock = LockService.getScriptLock();
-  lock.waitLock(20000);
   var slot;
-  try {
+  var result = withDefenseLock(function () {
+    if (prop('IS355_DEFENSE_OPEN') !== '1') return { ok: false, message: 'Chưa mở đăng ký lịch bảo vệ.' };
     var sheet = getOrCreateSheet(DEFENSE_SHEET, DEFENSE_HEADERS);
     var slots = readSlots();
     slot = slots.filter(function (s) { return s.id === String(body.slotId); })[0];
     if (!slot) return { ok: false, message: 'Không tìm thấy khung giờ.' };
     if (new Date(slot.start).getTime() < Date.now()) return { ok: false, message: 'Khung giờ này đã qua.' };
-    if (slot.groupCode && slot.groupCode !== g.groupCode) return { ok: false, message: 'Khung giờ này đã có nhóm khác chọn.' };
-    // Free the group's previous slot, if any.
-    slots.forEach(function (s) {
-      if (s.groupCode === g.groupCode && s.id !== slot.id) sheet.getRange(s.row, 5, 1, 4).setValues([['', '', '', '']]);
-    });
-    sheet.getRange(slot.row, 5, 1, 4).setValues([[g.groupCode, new Date(), sid, '']]);
-  } finally {
-    lock.releaseLock();
-  }
+    return assignDefenseSlot(sheet, slots, slot, g.groupCode, sid);
+  });
+  if (!result.ok) return result;
   var emailSent = false;
   try { sendDefenseEmail(g, slot, false); emailSent = true; } catch (e) { Logger.log('Defense email failed: ' + e.message); }
   return { ok: true, slot: { id: slot.id, start: slot.start, end: slot.end, room: slot.room }, emailSent: emailSent };
 }
 
 function sendDefenseEmail(g, slot, isReminder) {
-  var when = formatVnTime(slot.start) + ' - ' + Utilities.formatDate(new Date(slot.end), Session.getScriptTimeZone() || 'Asia/Ho_Chi_Minh', 'HH:mm');
+  var timezone = 'Asia/Ho_Chi_Minh';
+  var time = function (iso) { return Utilities.formatDate(new Date(iso), timezone, 'HH:mm'); };
+  var when = Utilities.formatDate(new Date(slot.start), timezone, 'dd/MM/yyyy') + ' · ' + time(slot.start) + ' - ' + time(slot.end) + ' (UTC+7)';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b>,</p>' +
     '<p style="margin:0 0 16px">' + (isReminder ? 'Nhắc lịch: Nhóm sẽ <b>bảo vệ đồ án</b> vào thời gian dưới đây.' : 'Nhóm đã đăng ký <b>lịch bảo vệ đồ án</b> thành công.') + '</p>' +
     '<div style="margin:0 0 18px;padding:16px 18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe">' +
     '<div style="font-size:18px;font-weight:800;color:#1d4ed8">' + htmlEsc(when) + '</div>' +
+    (slot.presentationStart ? '<div>Chuẩn bị (5 phút): ' + time(slot.start) + ' - ' + time(slot.presentationStart) +
+      '<br>Trình bày (10 phút): ' + time(slot.presentationStart) + ' - ' + time(slot.end) + '</div>' : '') +
     (slot.room ? '<div style="margin-top:4px;font-size:14px;color:#1e3a8a">Địa điểm: <b>' + htmlEsc(slot.room) + '</b></div>' : '') + '</div>' +
     '<p style="margin:0 0 6px"><b>Đề tài:</b> ' + htmlEsc(g.title) + '</p>' +
-    '<p style="margin:0 0 16px;color:#64748b;font-size:13px">Chuẩn bị: Slide, demo chạy được trên testnet, báo cáo PDF. Có mặt trước giờ bảo vệ 10 phút. Muốn đổi lịch, vào trang lịch bảo vệ chọn khung giờ khác (khi còn mở đăng ký).</p>' +
+    '<p style="margin:0 0 16px;color:#64748b;font-size:13px">Mang theo slide, demo chạy được trên testnet và báo cáo PDF. Có mặt trước khung giờ 10 phút. ' +
+    (slot.bookedBy === 'admin' ? 'Liên hệ giảng viên nếu cần đổi lịch.' : 'Muốn đổi lịch, vào trang lịch bảo vệ chọn khung giờ khác khi còn mở đăng ký.') + '</p>' +
     emailButton(SITE_URL + 'lich-bao-ve.html', 'Xem lịch bảo vệ');
   var to = g.members.map(function (m) { return m.email; });
   var subject = '[IS355] ' + (isReminder ? 'Nhắc lịch bảo vệ' : 'Xác nhận lịch bảo vệ') + ' - Nhóm ' + g.groupName + ' - ' + when;
@@ -2481,15 +2548,19 @@ function sendDefenseEmail(g, slot, isReminder) {
 function sendDefenseReminders() {
   var groups = {};
   readGroups().groups.forEach(function (g) { groups[g.groupCode] = g; });
-  var sheet = getOrCreateSheet(DEFENSE_SHEET, DEFENSE_HEADERS);
   var now = Date.now(), sent = 0;
   readSlots().forEach(function (s) {
     var t = new Date(s.start).getTime();
     if (!s.groupCode || s.reminded || t < now || t - now > 36 * 3600 * 1000 || !groups[s.groupCode]) return;
     try {
-      sendDefenseEmail(groups[s.groupCode], s, true);
-      sheet.getRange(s.row, DEFENSE_HEADERS.indexOf('reminded') + 1).setValue(new Date());
-      sent++;
+      var delivered = withDefenseLock(function () {
+        var current = readSlots().filter(function (slot) { return slot.id === s.id; })[0];
+        if (!current || current.groupCode !== s.groupCode || current.bookedAt !== s.bookedAt || current.reminded) return false;
+        sendDefenseEmail(groups[current.groupCode], current, true);
+        getSheet(DEFENSE_SHEET).getRange(current.row, DEFENSE_HEADERS.indexOf('reminded') + 1).setValue(new Date());
+        return true;
+      });
+      if (delivered) sent++;
     } catch (e) { Logger.log('Reminder failed for ' + s.groupCode + ': ' + e.message); }
   });
   Logger.log('Defense reminders sent: ' + sent);
@@ -3410,10 +3481,12 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
   var common = readCkCommon(item.id);
   var label = 'File ' + index + ' - ' + item.name;
   var atts = sortAttachments(e.attachments);
+  var finalReport = item.kind === 'final';
   var weekText = item.week ? 'tuần ' + item.week : 'file này';
   var intro = atts.length
     ? 'Mình đã nhận file <b>' + htmlEsc(label) + '</b> nhóm nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>. ' +
-      'Sau khi đọc và phân tích bài nộp ' + weekText + ' của nhóm (có nhờ AI hỗ trợ để viết phản hồi rõ ràng hơn), nhóm vui lòng đọc ' + atts.length + ' file đính kèm theo thứ tự bên dưới.'
+      (finalReport ? 'Nhóm vui lòng đọc kỹ nhận xét trong PDF đính kèm và cố gắng hoàn thiện đồ án để chuẩn bị cho buổi báo cáo ngày <b>' + CK_DEFENSE_DAY + '</b>.' :
+        'Sau khi đọc và phân tích bài nộp ' + weekText + ' của nhóm (có nhờ AI hỗ trợ để viết phản hồi rõ ràng hơn), nhóm vui lòng đọc ' + atts.length + ' file đính kèm theo thứ tự bên dưới.')
     : 'Dưới đây là nhận xét cho file <b>' + htmlEsc(label) + '</b> nhóm đã nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>' +
       '. Nhóm tham khảo để chỉnh sửa file này và áp dụng cho các file tiếp theo, đặc biệt là báo cáo cuối kỳ.';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
@@ -3423,11 +3496,11 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
     (atts.length
       ? sectionTitle('TÀI LIỆU ĐÍNH KÈM') +
         '<div style="margin:0 0 16px;padding:14px 18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:14px;line-height:1.7;color:#1e3a8a">' +
-        '<ol style="margin:0;padding-left:20px">' + atts.map(function (a) { return '<li><b>' + htmlEsc(attachLabel(a.name)) + '</b>: ' + htmlEsc(a.name) + ' (' + fmtBytes(a.size) + ')</li>'; }).join('') + '</ol>' +
-        '<div style="margin-top:10px">Đây là hướng mình muốn nhóm thực hiện để phát triển đồ án thành một bài báo (paper), có thể nộp tại một hội nghị thuộc Scopus, báo cáo online hoặc báo cáo tại hội nghị trong nước.</div>' +
-        '<div style="margin-top:6px">Nội dung các file chỉ mang tính chất tham khảo. Nhóm chọn lọc và áp dụng cho đề tài của mình.</div>' +
-        '<div style="margin-top:6px;font-size:13px;color:#475569">Các file này cũng tải lại được trên cổng Nộp tiến độ (đăng nhập bằng MSSV), mục File đồ án nhóm đã nộp.</div></div>' +
-        (CK_FINAL_DUE || CK_DEFENSE_DAY
+        '<ol style="margin:0;padding-left:20px">' + atts.map(function (a) { return '<li><b>' + htmlEsc(attachLabel(a.name, item.kind)) + '</b> · ' + htmlEsc(a.name) + ' (' + fmtBytes(a.size) + ')</li>'; }).join('') + '</ol>' +
+        (finalReport ? '' : '<div style="margin-top:10px">Đây là hướng mình muốn nhóm thực hiện để phát triển đồ án thành một bài báo (paper), có thể nộp tại một hội nghị thuộc Scopus, báo cáo online hoặc báo cáo tại hội nghị trong nước.</div>' +
+          '<div style="margin-top:6px">Nội dung các file chỉ mang tính chất tham khảo. Nhóm chọn lọc và áp dụng cho đề tài của mình.</div>') +
+        '<div style="margin-top:6px;font-size:13px;color:#475569">Nhóm có thể tải lại PDF trên cổng Nộp tiến độ (đăng nhập bằng MSSV), mục File đồ án nhóm đã nộp.</div></div>' +
+        (!finalReport && (CK_FINAL_DUE || CK_DEFENSE_DAY)
           ? sectionTitle('VIỆC TIẾP THEO') +
             '<div style="margin:0 0 20px;padding:14px 18px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;font-size:14px;line-height:1.7;color:#713f12"><ul style="margin:0;padding-left:20px">' +
             (CK_FINAL_DUE ? '<li>Hoàn thiện bản final, nộp và báo cáo vào tuần 6. Hạn nộp: <b>Trước ngày ' + CK_FINAL_DUE + '</b>.</li>' : '') +
@@ -3435,9 +3508,16 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
             '</ul></div>'
           : '')
       : '') +
+    (finalReport ? sectionTitle('BÁO CÁO ĐỒ ÁN NGÀY ' + CK_DEFENSE_DAY) +
+      '<div style="margin:0 0 20px;padding:14px 18px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;font-size:14px;line-height:1.7;color:#713f12"><ul style="margin:0;padding-left:20px">' +
+      '<li>Mỗi nhóm có <b>15 phút</b>, gồm <b>5 phút chuẩn bị</b> và <b>10 phút báo cáo</b>.</li>' +
+      '<li>Nhóm có thể trình bày bằng <b>tiếng Việt hoặc tiếng Anh</b>.</li>' +
+      '<li>Slide phải viết bằng <b>tiếng Anh</b>, tối đa <b>12 slide</b>, đã bao gồm <b>1 slide trang bìa</b>.</li>' +
+      '</ul></div>' : '') +
     (common ? '<div style="margin:26px 0 14px;border-top:1px dashed #cbd5e1"></div>' + renderCommentHtml(/^\s*#/m.test(common) ? common : '# Lưu ý chung cho tất cả các nhóm\n' + common) : '') +
     (!common && /\[(cao|tb|thấp|thap|trung bình)\]/i.test(e.feedback) ? '<p style="margin:0 0 6px;color:#64748b;font-size:13px">Ưu tiên xử lý các mục <b>Cao</b> trước.</p>' : '') +
-    emailButton(SITE_URL + 'project-lab.html', 'Mở Project Lab');
+    (finalReport ? emailButton(SITE_URL + 'tien-do.html#da-nop', 'Mở cổng Nộp tiến độ') :
+      emailButton(SITE_URL + 'project-lab.html', 'Mở Project Lab'));
   return {
     subject: '[IS355] Nhận xét ' + label + ' - Nhóm ' + g.groupName,
     html: emailShell('Nhận xét ' + label + ' cho nhóm ' + g.groupName, 'Nhận xét file đồ án', html)
@@ -3531,7 +3611,11 @@ function attachKind(name) {
   for (var i = 0; i < CK_ATTACH_KINDS.length; i++) if (CK_ATTACH_KINDS[i].re.test(name)) return i;
   return CK_ATTACH_KINDS.length;
 }
-function attachLabel(name) { var k = attachKind(name); return k < CK_ATTACH_KINDS.length ? CK_ATTACH_KINDS[k].label : 'Tài liệu nhận xét'; }
+function attachLabel(name, kind) {
+  if (kind === 'final') return 'Nhận xét báo cáo cuối kỳ';
+  var k = attachKind(name);
+  return k < CK_ATTACH_KINDS.length ? CK_ATTACH_KINDS[k].label : 'Tài liệu nhận xét';
+}
 function sortAttachments(list) {
   return (list || []).slice().sort(function (a, b) { return (attachKind(a.name) - attachKind(b.name)) || String(a.name).localeCompare(String(b.name)); });
 }

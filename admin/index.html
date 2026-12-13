@@ -850,7 +850,7 @@
       <!-- Defense -->
       <section class="view" id="view-defense">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Lịch bảo vệ</h1></div>
+          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Lịch báo cáo cuối kỳ</h1></div>
           <div class="row-actions">
             <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Trang lịch công khai ↗</a>
             <button type="button" class="outline-button" id="df-remind">Gửi nhắc lịch (36 giờ tới)</button>
@@ -862,17 +862,20 @@
             <span class="chip" id="df-state">-</span>
             <button type="button" class="outline-button btn-sm" id="df-toggle">-</button>
           </div>
-          <p class="settings-note">Chỉ nhóm có đề tài <b>Đã duyệt</b> mới chọn được lịch. Nhóm tự chọn hoặc đổi khung giờ trên trang lịch bảo vệ, có email xác nhận (CC giảng viên). Để tự nhắc trước 1 ngày, chạy hàm <code>installDefenseReminderTrigger()</code> một lần trong Apps Script.</p>
+          <p class="settings-note">Giảng viên có thể phân công lịch cho nhóm có đề tài đã duyệt ở từng khung giờ. Khi mở đăng ký, các nhóm chưa được giảng viên phân công có thể tự chọn lịch.</p>
         </div>
         <div class="split">
           <div class="card">
             <h3>Tạo khung giờ</h3>
-            <div class="field"><label for="df-start">BẮT ĐẦU</label><input type="datetime-local" id="df-start"></div>
+            <p class="field-hint">Mỗi nhóm có 15 phút, gồm 5 phút chuẩn bị và 10 phút trình bày.</p>
             <div class="field-row">
-              <div class="field"><label for="df-duration">MỖI NHÓM (PHÚT)</label><input type="number" id="df-duration" value="20" min="5" max="180"></div>
-              <div class="field"><label for="df-gap">NGHỈ GIỮA (PHÚT)</label><input type="number" id="df-gap" value="5" min="0" max="60"></div>
+              <div class="field"><label for="df-date">NGÀY BÁO CÁO</label><input type="date" id="df-date" value="2026-12-18"></div>
+              <div class="field"><label for="df-start">GIỜ BẮT ĐẦU (UTC+7)</label><input type="time" id="df-start"></div>
             </div>
-            <div class="field"><label for="df-count">SỐ KHUNG GIỜ</label><input type="number" id="df-count" value="8" min="1" max="40"></div>
+            <div class="field-row">
+              <div class="field"><label for="df-count">SỐ KHUNG GIỜ</label><input type="number" id="df-count" value="8" min="1" max="40"></div>
+              <div class="field"><label for="df-gap">NGHỈ GIỮA (PHÚT)</label><input type="number" id="df-gap" value="0" min="0" max="60"></div>
+            </div>
             <div class="field"><label for="df-room">PHÒNG / LINK</label><input type="text" id="df-room" maxlength="120" placeholder="Ví dụ: Phòng B4.12 hoặc link Google Meet"></div>
             <p class="field-hint" id="df-preview"></p>
             <button type="button" class="primary-button btn-full" id="df-add">Tạo khung giờ <span>›</span></button>
@@ -1080,7 +1083,7 @@
   <div class="modal-overlay" id="ck-pdf-overlay">
     <div class="modal-card" style="max-width:860px;max-height:calc(100vh - 40px);overflow:auto">
       <h3>Tải PDF nhận xét cho các nhóm</h3>
-      <p style="margin-bottom:14px">Chọn cùng lúc mọi PDF của mọi nhóm. Tên file bắt đầu bằng tên nhóm, ví dụ <code>TRION_tom_tat_de_tai.pdf</code>, <code>TRION_gop_y_capnhat.pdf</code>, <code>TRION_khao_sat_du_lieu.pdf</code>; hệ thống tự nhận nhóm và loại tài liệu, dòng nào chưa khớp thì chọn nhóm bằng tay. PDF chỉ được lưu nháp, chưa gửi email.</p>
+      <p style="margin-bottom:14px">Với báo cáo cuối kỳ, chọn một PDF nhận xét cho mỗi nhóm. Bạn có thể tải PDF của nhiều nhóm cùng lúc. Đặt tên file bắt đầu bằng tên nhóm, ví dụ <code>TRION_nhan_xet.pdf</code>. Chọn nhóm bằng tay nếu hệ thống chưa khớp. PDF được lưu nháp để xem trước khi gửi.</p>
       <div class="field"><label for="ck-pdf-item">GẮN VÀO FILE</label><select id="ck-pdf-item"></select></div>
       <div class="field"><label for="ck-pdf-files">CÁC FILE PDF</label><input type="file" id="ck-pdf-files" accept="application/pdf,.pdf" multiple></div>
       <div id="ck-pdf-preview" class="ck-imp-preview" style="max-height:none"></div>
@@ -3200,7 +3203,11 @@
       for (var i = 0; i < CK_ATT_KINDS.length; i++) if (CK_ATT_KINDS[i].re.test(p)) return i;
       return CK_ATT_KINDS.length;
     }
-    function ckAttLabel(name) { var k = ckAttKind(name); return k < CK_ATT_KINDS.length ? CK_ATT_KINDS[k].label : 'Tài liệu nhận xét'; }
+    function ckAttLabel(name, item) {
+      if (item && item.kind === 'final') return 'Nhận xét báo cáo cuối kỳ';
+      var k = ckAttKind(name);
+      return k < CK_ATT_KINDS.length ? CK_ATT_KINDS[k].label : 'Tài liệu nhận xét';
+    }
     function ckAttSorted(list) {
       return (list || []).slice().sort(function (a, b) { return (ckAttKind(a.name) - ckAttKind(b.name)) || String(a.name).localeCompare(String(b.name)); });
     }
@@ -3220,7 +3227,7 @@
         ? list.map(function (a) {
             var sent = own.feedbackSentAt && a.at <= own.feedbackSentAt;
             return '<li><span class="ref-badge ' + (sent ? 'ok' : 'warn') + '">' + (sent ? 'đã gửi' : 'nháp') + '</span>' +
-              '<b>' + esc(ckAttLabel(a.name)) + '</b> · ' + esc(a.name) + ' <small>(' + ckFmtBytes(a.size) + ')</small>' +
+              '<b>' + esc(ckAttLabel(a.name, ckItem(ed.itemId))) + '</b> · ' + esc(a.name) + ' <small>(' + ckFmtBytes(a.size) + ')</small>' +
               '<button type="button" class="link-btn btn-danger-text" data-att-del="' + esc(a.id) + '">Xóa</button></li>';
           }).join('')
         : '<li class="ck-att-empty">Chưa có PDF nào.</li>';
@@ -3594,6 +3601,8 @@
       $('ck-pdf-ok').disabled = true;
       if (!p || !p.rows.length) { box.innerHTML = ''; return; }
       var itemId = $('ck-pdf-item').value;
+      var item = ckItem(itemId);
+      var expected = item && item.kind === 'final' ? 1 : 3;
       var groupOpts = function (sel) {
         return '<option value="">Bỏ qua file này</option>' + ckGroups().map(function (g) {
           var c = groupCodeOf(g);
@@ -3613,12 +3622,12 @@
           else if (dup) st = '<span class="ck-warn">Đã có file cùng tên, bỏ qua</span>';
           else if (r.file.size > 15 * 1024 * 1024) st = '<span class="ck-warn">Lớn hơn 15 MB</span>';
           else {
-            if (!ckEntry(r.groupCode, ckItem(itemId))) { needMark++; st = '<span class="ck-warn">Nhóm chưa được ghi nhận nộp file này</span>'; }
+            if (!ckEntry(r.groupCode, item)) { needMark++; st = '<span class="ck-warn">Nhóm chưa được ghi nhận nộp file này</span>'; }
             else st = 'Sẵn sàng';
             ready++;
           }
-          return '<tr><td>' + esc(r.file.name) + ' <small>(' + ckFmtBytes(r.file.size) + ')</small></td><td>' + esc(ckAttLabel(r.file.name)) + '</td>' +
-            '<td><select data-pdf-g="' + i + '">' + groupOpts(r.groupCode) + '</select>' + (r.groupCode && perGroup[r.groupCode] !== 3 ? '<br><small class="ck-warn">Nhóm này có ' + perGroup[r.groupCode] + ' file</small>' : '') + '</td><td>' + st + '</td></tr>';
+          return '<tr><td>' + esc(r.file.name) + ' <small>(' + ckFmtBytes(r.file.size) + ')</small></td><td>' + esc(ckAttLabel(r.file.name, item)) + '</td>' +
+            '<td><select data-pdf-g="' + i + '">' + groupOpts(r.groupCode) + '</select>' + (r.groupCode && perGroup[r.groupCode] !== expected ? '<br><small class="ck-warn">Nhóm này có ' + perGroup[r.groupCode] + ' file</small>' : '') + '</td><td>' + st + '</td></tr>';
         }).join('') + '</tbody></table>' +
         (needMark ? '<label class="check-row" style="margin-top:10px"><input type="checkbox" id="ck-pdf-mark"> Vẫn tải lên cho nhóm chưa được ghi nhận nộp (đánh dấu đã nộp lúc hiện tại). Nên dán danh sách Moodle của bài này trước để có giờ nộp thật.</label>' : '');
       p.ready = ready;
@@ -4595,50 +4604,73 @@
 
     /* ---------- Defense schedule ---------- */
 
+    function fmtDefense(iso, options) {
+      return new Date(iso).toLocaleString('vi-VN', Object.assign({ timeZone: 'Asia/Ho_Chi_Minh' }, options));
+    }
+    function defenseTime(iso) { return fmtDefense(iso, { hour: '2-digit', minute: '2-digit' }); }
+    function defenseDate(iso) { return fmtDefense(iso, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }); }
+
     function renderDefense() {
       var slots = state.slots;
       var groupsByCode = {};
       state.groups.forEach(function (g) { groupsByCode[groupCodeOf(g)] = g; });
       var booked = slots.filter(function (s) { return s.groupCode; }).length;
       $('nav-defense').textContent = booked + '/' + slots.length;
-      $('df-chip').textContent = slots.length + ' khung · ' + booked + ' đã chọn';
+      $('df-chip').textContent = slots.length + ' khung · ' + booked + ' đã có nhóm';
       $('df-state').textContent = state.defenseOpen ? 'Đang mở' : 'Đang đóng';
       $('df-state').className = 'chip ' + (state.defenseOpen ? 'chip-ok' : 'chip-warn');
       $('df-toggle').textContent = state.defenseOpen ? 'Đóng đăng ký lịch' : 'Mở đăng ký lịch';
       $('df-empty').hidden = slots.length > 0;
       var approved = state.groups.filter(function (g) { return g.reviewStatus === 'approved'; });
-      var noSlot = approved.filter(function (g) { return !slots.some(function (s) { return s.groupCode === groupCodeOf(g); }); });
+      var byGroup = Object.create(null);
+      slots.forEach(function (s) { if (s.groupCode && !byGroup[s.groupCode]) byGroup[s.groupCode] = s; });
+      var noSlot = approved.filter(function (g) { return !byGroup[groupCodeOf(g)]; });
+      var groupOptions = approved.map(function (g) {
+        var code = groupCodeOf(g);
+        return '<option value="' + esc(code) + '">' + esc(g.groupName + ' · ' + code) + (byGroup[code] ? ' (đổi lịch)' : '') + '</option>';
+      }).join('');
       $('df-foot').innerHTML = approved.length
-        ? '<b>' + noSlot.length + '</b>/' + approved.length + ' nhóm đã duyệt chưa chọn lịch' + (noSlot.length ? ': ' + noSlot.map(function (g) { return esc(g.groupName); }).join(', ') : '') + '.'
+        ? '<b>' + noSlot.length + '</b>/' + approved.length + ' nhóm đã duyệt chưa có lịch' + (noSlot.length ? ' · ' + noSlot.map(function (g) { return esc(g.groupName); }).join(', ') : '') + '.'
         : 'Chưa có nhóm nào được duyệt đề tài.';
       var lastDay = '';
       $('df-tbody').innerHTML = slots.map(function (s) {
         var g = groupsByCode[s.groupCode];
-        var day = fmtDay(s.start);
+        var day = defenseDate(s.start);
         var dayRow = day !== lastDay ? '<tr><td colspan="4" style="background:var(--bg);font-weight:800;color:var(--primary-ink)">' + esc(day) + '</td></tr>' : '';
         lastDay = day;
-        return dayRow + '<tr><td><b>' + esc(fmtHm(s.start)) + ' - ' + esc(fmtHm(s.end)) + '</b></td><td>' + esc(s.room) + '</td>' +
-          '<td>' + (g ? '<b>' + esc(g.groupName) + '</b> <code>' + esc(s.groupCode) + '</code><br><span style="color:var(--muted);white-space:normal">' + esc(g.title) + '</span>' : '<span style="color:var(--muted)">Trống</span>') + '</td>' +
-          '<td><div class="row-actions">' + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Hủy chọn</button>' : '') +
+        var assignment = !s.groupCode && groupOptions && s.presentationStart && new Date(s.start).getTime() > Date.now()
+          ? '<select aria-label="Nhóm cho khung ' + esc(day + ' ' + defenseTime(s.start)) + '" data-slot-group><option value="">Chọn nhóm</option>' + groupOptions + '</select>' +
+            '<button type="button" class="outline-button btn-sm" data-slot-op="assign" data-slot="' + esc(s.id) + '">Phân công</button>' : '';
+        return dayRow + '<tr><td><b>' + esc(defenseTime(s.start)) + ' - ' + esc(defenseTime(s.end)) + '</b>' +
+          (s.presentationStart ? '<br><small>Trình bày từ ' + esc(defenseTime(s.presentationStart)) + '</small>' : '') + '</td><td>' + esc(s.room) + '</td>' +
+          '<td>' + (s.groupCode ? '<b>' + esc(g ? g.groupName : s.groupCode) + '</b><br><small>' + (s.bookedBy === 'admin' ? 'Giảng viên phân công' : 'Nhóm tự chọn') + '</small>' +
+            (g && g.title ? '<br><span style="color:var(--muted);white-space:normal">' + esc(g.title) + '</span>' : '') : '<span style="color:var(--muted)">Trống</span>') + '</td>' +
+          '<td><div class="row-actions">' + assignment + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Gỡ nhóm</button>' : '') +
           '<button type="button" class="outline-button btn-sm btn-danger-outline" data-slot-op="delete" data-slot="' + esc(s.id) + '">Xóa</button></div></td></tr>';
       }).join('');
       updateSlotPreview();
     }
 
-    function updateSlotPreview() {
-      var v = $('df-start').value;
-      if (!v) { $('df-preview').textContent = ''; return; }
-      var start = new Date(v);
-      var dur = Number($('df-duration').value) || 20, gap = Number($('df-gap').value) || 0, n = Number($('df-count').value) || 1;
-      var end = new Date(start.getTime() + (n * dur + (n - 1) * gap) * 60000);
-      $('df-preview').textContent = 'Sẽ tạo ' + n + ' khung, từ ' + fmtHm(start.toISOString()) + ' đến ' + fmtHm(end.toISOString()) + ' ngày ' + fmtDay(start.toISOString()) + '.';
+    function defenseDraft() {
+      var start = new Date($('df-date').value + 'T' + $('df-start').value + ':00+07:00');
+      var count = Number($('df-count').value), gap = Number($('df-gap').value);
+      if (isNaN(start.getTime()) || !Number.isInteger(count) || count < 1 || count > 40 || !Number.isInteger(gap) || gap < 0 || gap > 60) return null;
+      return { start: start, count: count, gap: gap };
     }
-    ['df-start', 'df-duration', 'df-gap', 'df-count'].forEach(function (id) { $(id).addEventListener('input', updateSlotPreview); });
+
+    function updateSlotPreview() {
+      var draft = defenseDraft();
+      if (!draft) { $('df-preview').textContent = ''; return; }
+      var end = new Date(draft.start.getTime() + (draft.count * 15 + (draft.count - 1) * draft.gap) * 60000);
+      var day = defenseDate(draft.start), endDay = defenseDate(end);
+      $('df-preview').textContent = 'Sẽ tạo ' + draft.count + ' khung. ' + day + ', ' + defenseTime(draft.start) + ' đến ' + defenseTime(end) + (day !== endDay ? ' (' + endDay + ')' : '') + '.';
+    }
+    ['df-date', 'df-start', 'df-gap', 'df-count'].forEach(function (id) { $(id).addEventListener('input', updateSlotPreview); });
 
     $('df-add').addEventListener('click', function () {
-      var v = $('df-start').value;
-      if (!v) { toast('Chọn giờ bắt đầu trước.', 'error'); return; }
-      busy(api({ action: 'manageSlots', op: 'add', start: new Date(v).toISOString(), duration: $('df-duration').value, gap: $('df-gap').value, count: $('df-count').value, room: $('df-room').value.trim() }).then(function (data) {
+      var draft = defenseDraft();
+      if (!draft) { toast('Kiểm tra ngày, giờ bắt đầu, số khung và thời gian nghỉ.', 'error'); return; }
+      busy(api({ action: 'manageSlots', op: 'add', start: draft.start.toISOString(), gap: draft.gap, count: draft.count, room: $('df-room').value.trim() }).then(function (data) {
         if (!data.ok) { toast(data.message || 'Không tạo được.', 'error'); return; }
         toast('Đã tạo ' + data.added + ' khung giờ.');
         return loadIs355();
@@ -4649,14 +4681,27 @@
       var b = e.target.closest('[data-slot-op]');
       if (!b) return;
       var op = b.dataset.slotOp, id = b.dataset.slot;
+      var slot = state.slots.find(function (s) { return s.id === id; });
+      if (!slot) return;
+      var payload = { action: 'manageSlots', op: op, slotId: id, expectedGroupCode: slot.groupCode };
+      var group, previous;
+      if (op === 'assign') {
+        payload.groupCode = b.closest('tr').querySelector('[data-slot-group]').value;
+        group = state.groups.find(function (g) { return groupCodeOf(g) === payload.groupCode; });
+        if (!group) { toast('Chọn nhóm cần phân công.', 'error'); return; }
+        previous = state.slots.find(function (s) { return s.groupCode === payload.groupCode; });
+        payload.previousSlotId = previous ? previous.id : '';
+      }
       confirmBox({
-        title: op === 'delete' ? 'Xóa khung giờ' : 'Hủy lịch của nhóm',
-        message: op === 'delete' ? 'Xóa khung giờ này? Nếu đã có nhóm chọn, nhóm sẽ phải chọn lại.' : 'Gỡ nhóm khỏi khung giờ này để nhóm khác có thể chọn?',
-        okLabel: op === 'delete' ? 'Xóa' : 'Hủy chọn', danger: op === 'delete'
+        title: group ? (previous ? 'Đổi lịch báo cáo' : 'Phân công lịch báo cáo') : op === 'delete' ? 'Xóa khung giờ' : 'Gỡ nhóm',
+        message: group ? 'Xếp nhóm <b>' + esc(group.groupName) + '</b> vào khung <b>' + esc(defenseDate(slot.start) + ', ' + defenseTime(slot.start) + ' - ' + defenseTime(slot.end)) + '</b>?' +
+          (previous ? ' Khung cũ của nhóm sẽ được giải phóng.' : '') : op === 'delete' ? 'Xóa khung giờ này khỏi lịch công khai?' : 'Gỡ nhóm khỏi khung giờ này?',
+        okLabel: group ? 'Lưu phân công' : op === 'delete' ? 'Xóa' : 'Gỡ nhóm', danger: !group
       }).then(function (y) {
         if (!y) return;
-        busy(api({ action: 'manageSlots', op: op, slotId: id }).then(function (data) {
-          if (!data.ok) { toast(data.message || 'Không thực hiện được.', 'error'); return; }
+        busy(api(payload).then(function (data) {
+          if (!data.ok) { toast(data.message || 'Không thực hiện được.', 'error'); return loadIs355(); }
+          if (group) toast('Đã lưu lịch báo cáo cho nhóm ' + group.groupName + '.');
           return loadIs355();
         }).catch(function (err) { toast(netError(err), 'error'); }));
       });

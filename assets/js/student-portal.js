@@ -85,7 +85,8 @@
     fgUngrouped: function (n) { return n + ' students on the class list have no group yet.'; }, fgContact: 'Contact', fgNeeds: function (n, m) { return 'Needs ' + n + ' more (' + m + '/6 members)'; },
     fgMatch: 'Good match', fgFilter: 'All topics', fgSearch: 'Search name, skill, note...', fgSignInToPost: 'Sign in to post or update your own listing.',
     // defense
-    dfClosed: 'Booking is not open yet. The schedule below is for reference.', dfOpenHint: 'Only groups with an approved topic can book. Choosing another slot moves your booking.',
+    dfClosed: 'Check the schedule below for your group’s assigned time.', dfOpenHint: 'Groups with an approved topic can book or move their own slot while booking is open.',
+    dfAssigned: 'Your instructor assigned this slot. Contact them if you need to change it.', dfPrep: 'Preparation (5 min)', dfPresent: 'Presentation (10 min)',
     dfNotApproved: 'Your topic is not approved yet, so you cannot book a slot.', dfBook: 'Choose this slot', dfYours: 'Your group', dfFree: 'Available', dfTaken: 'Taken',
     dfBooked: 'Booked. A confirmation email was sent to your group.', dfEmpty: 'The defense schedule has not been published yet.', dfMine: 'Your defense slot:',
     // final submission
@@ -106,6 +107,8 @@
     ckCount: function (a, b) { return a + '/' + b + ' files recorded'; }, ckFile: 'File', ckWeek: 'Week',
     ckDone: 'Handed in', ckNotYet: 'Not recorded yet', ckReviewed: 'Comments emailed', ckRounds: 'Progress feedback emailed to your group',
     ckEmpty: 'No files recorded yet.', ckAtt: 'Review PDFs (read and use them to improve the project before the final report):',
+    ckAttFinal: 'Final report feedback',
+    ckAttFinalNote: 'Read the feedback and use it to improve your project for the presentation on 18 December 2026. Each group has 15 minutes (5 minutes to prepare and 10 minutes to present). You may present in Vietnamese or English. Slides must be in English, with a maximum of 12 slides including one title slide.',
     ckAttNote: 'This is the suggested direction for turning the project into a paper for a Scopus-indexed conference (online or in Vietnam). These files are for reference: Pick what fits and apply it to your project. Finish the final version, submit and present it in week 6 (due before 14/12/2026); review and signed confirmation on 18/12/2026 in the classroom.'
   } : {
     signInTitle: 'Đăng nhập bằng MSSV',
@@ -127,7 +130,8 @@
     fgSave: 'Lưu tin', fgRemove: 'Gỡ tin', fgSaved: 'Đã lưu tin.', fgRemoved: 'Đã gỡ tin.', fgEmpty: 'Chưa có tin nào.',
     fgUngrouped: function (n) { return 'Còn ' + n + ' sinh viên trong danh sách lớp chưa có nhóm.'; }, fgContact: 'Liên hệ', fgNeeds: function (n, m) { return 'Cần thêm ' + n + ' người (' + m + '/6 thành viên)'; },
     fgMatch: 'Phù hợp với bạn', fgFilter: 'Mọi chủ đề', fgSearch: 'Tìm tên, kỹ năng, ghi chú...', fgSignInToPost: 'Đăng nhập để đăng hoặc sửa tin của bạn.',
-    dfClosed: 'Chưa mở đăng ký lịch bảo vệ. Lịch bên dưới để tham khảo.', dfOpenHint: 'Chỉ nhóm có đề tài đã duyệt mới chọn được lịch. Chọn khung giờ khác sẽ đổi lịch của nhóm.',
+    dfClosed: 'Xem giờ báo cáo được phân công cho nhóm trong lịch bên dưới.', dfOpenHint: 'Nhóm có đề tài đã duyệt có thể tự chọn hoặc đổi lịch khi đăng ký đang mở.',
+    dfAssigned: 'Khung giờ này do giảng viên phân công. Liên hệ giảng viên nếu cần đổi lịch.', dfPrep: 'Chuẩn bị (5 phút)', dfPresent: 'Trình bày (10 phút)',
     dfNotApproved: 'Đề tài của nhóm chưa được duyệt nên chưa chọn lịch được.', dfBook: 'Chọn khung này', dfYours: 'Nhóm bạn', dfFree: 'Còn trống', dfTaken: 'Đã có nhóm',
     dfBooked: 'Đã chọn lịch. Email xác nhận đã gửi tới cả nhóm.', dfEmpty: 'Lịch bảo vệ chưa được công bố.', dfMine: 'Lịch bảo vệ của nhóm:',
     fnTag: 'Nộp bài cuối kỳ', fnNotApproved: 'Chỉ nhóm có đề tài đã được duyệt mới nộp được bài cuối kỳ.',
@@ -146,6 +150,8 @@
     ckCount: function (a, b) { return 'Đã ghi nhận ' + a + '/' + b + ' file'; }, ckFile: 'File', ckWeek: 'Tuần',
     ckDone: 'Đã nộp', ckNotYet: 'Chưa ghi nhận', ckReviewed: 'Đã gửi nhận xét qua email', ckRounds: 'Góp ý tiến độ đã gửi qua email cho nhóm',
     ckEmpty: 'Chưa có file nào được ghi nhận.', ckAtt: 'Tài liệu nhận xét (đọc để cải tiến đề tài trước khi nộp báo cáo cuối kỳ):',
+    ckAttFinal: 'Nhận xét báo cáo cuối kỳ',
+    ckAttFinalNote: 'Nhóm đọc kỹ nhận xét và cố gắng hoàn thiện đồ án cho buổi báo cáo ngày 18/12/2026. Mỗi nhóm có 15 phút (5 phút chuẩn bị, 10 phút báo cáo). Nhóm có thể trình bày bằng tiếng Việt hoặc tiếng Anh. Slide viết bằng tiếng Anh, tối đa 12 slide, đã bao gồm 1 slide trang bìa.',
     ckAttNote: 'Đây là hướng phát triển đồ án thành một bài báo (paper) để nộp hội nghị thuộc Scopus, báo cáo online hoặc trong nước. Nội dung chỉ mang tính chất tham khảo, nhóm chọn lọc và áp dụng cho đề tài của mình. Hoàn thiện bản final, nộp và báo cáo vào tuần 6 (hạn nộp trước 14/12/2026); phản biện và ký tên xác nhận đồ án môn học ngày 18/12/2026 tại phòng học.'
   };
 
@@ -501,6 +507,7 @@
     var done = ck.files.filter(function (f) { return f.submittedAt; }).length;
     var rows = ck.files.map(function (f) {
       var ok = !!f.submittedAt;
+      var finalReport = f.kind === 'final';
       return '<li class="pt-file' + (ok ? ' is-done' : '') + '">' +
         '<div class="pt-file-no">' + T.ckFile + ' ' + f.index + (f.week ? '<small>' + T.ckWeek + ' ' + esc(f.week) + '</small>' : '') + '</div>' +
         '<div class="pt-file-body"><b>' + esc(f.name) + '</b>' +
@@ -510,8 +517,8 @@
             (f.reviewedAt ? '<span class="pt-file-rv">✉ ' + T.ckReviewed + ' ' + esc(fmt(f.reviewedAt)) + '</span>' : '') +
             ((f.attachments || []).length
               ? '<span class="pt-file-att"><b>' + T.ckAtt + '</b>' + f.attachments.map(function (a) {
-                  return '<button type="button" class="pt-att-dl" data-att="' + esc(a.id) + '" data-name="' + esc(a.name) + '">⬇ ' + esc(a.label || a.name) + ' <small>' + esc(a.name) + '</small></button>';
-                }).join('') + '<small class="pt-att-note">' + T.ckAttNote + '</small></span>'
+                  return '<button type="button" class="pt-att-dl" data-att="' + esc(a.id) + '" data-name="' + esc(a.name) + '">⬇ ' + esc(finalReport ? T.ckAttFinal : a.label || a.name) + ' <small>' + esc(a.name) + '</small></button>';
+                }).join('') + '<small class="pt-att-note">' + (finalReport ? T.ckAttFinalNote : T.ckAttNote) + '</small></span>'
               : '')
           : '<span class="pt-file-when pt-muted">' + T.ckNotYet + '</span>') +
         '</div></li>';
@@ -756,18 +763,27 @@
 
   var defense = null;
 
+  function defenseTime(iso) {
+    return fmt(iso, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+  }
+
+  function defenseDate(iso) {
+    return fmt(iso, { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
+  }
+
   function renderDefense() {
     if (!defense) { mainEl.innerHTML = '<p class="tl-status">' + T.loading + '</p>'; return; }
     var myCode = me && me.group ? me.group.groupCode : '';
-    var canBook = defense.open && me && me.group && me.group.reviewStatus === 'approved';
-    var head = !defense.open ? '<div class="inline-warning">' + T.dfClosed + '</div>'
-      : '<div class="inline-warning">' + T.dfOpenHint + (me && me.group && me.group.reviewStatus !== 'approved' ? ' <b>' + T.dfNotApproved + '</b>' : '') + '</div>';
     var mine = defense.slots.filter(function (s) { return myCode && s.groupCode === myCode; })[0];
-    if (mine) head += '<div class="pt-mine">' + T.dfMine + ' <b>' + esc(fmt(mine.start, { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })) + ', ' + esc(fmt(mine.start, { hour: '2-digit', minute: '2-digit' })) + ' - ' + esc(fmt(mine.end, { hour: '2-digit', minute: '2-digit' })) + '</b>' + (mine.room ? ' · ' + esc(mine.room) : '') + '</div>';
+    var assigned = mine && mine.assigned;
+    var canBook = defense.open && !assigned && me && me.group && me.group.reviewStatus === 'approved';
+    var head = assigned || !defense.open ? '<div class="inline-warning">' + (assigned ? T.dfAssigned : T.dfClosed) + '</div>'
+      : '<div class="inline-warning">' + T.dfOpenHint + (me && me.group && me.group.reviewStatus !== 'approved' ? ' <b>' + T.dfNotApproved + '</b>' : '') + '</div>';
+    if (mine) head += '<div class="pt-mine">' + T.dfMine + ' <b>' + esc(defenseDate(mine.start)) + ', ' + esc(defenseTime(mine.start)) + ' - ' + esc(defenseTime(mine.end)) + '</b>' + (mine.room ? ' · ' + esc(mine.room) : '') + '</div>';
     if (!defense.slots.length) { mainEl.innerHTML = head + '<p class="tl-empty">' + T.dfEmpty + '</p>'; return; }
     var days = {}, order = [];
     defense.slots.forEach(function (s) {
-      var d = fmt(s.start, { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+      var d = defenseDate(s.start);
       if (!days[d]) { days[d] = []; order.push(d); }
       days[d].push(s);
     });
@@ -775,8 +791,11 @@
       return '<h2 class="pt-h2">' + esc(d) + '</h2><div class="pt-slots">' + days[d].map(function (s) {
         var isMine = myCode && s.groupCode === myCode;
         var past = new Date(s.start).getTime() < Date.now();
+        var start = esc(defenseTime(s.start)), end = esc(defenseTime(s.end));
+        var presentation = s.presentationStart ? esc(defenseTime(s.presentationStart)) : '';
         return '<div class="pt-slot' + (isMine ? ' mine' : s.groupCode ? ' taken' : '') + '">' +
-          '<div class="pt-slot-time">' + esc(fmt(s.start, { hour: '2-digit', minute: '2-digit' })) + ' - ' + esc(fmt(s.end, { hour: '2-digit', minute: '2-digit' })) + '</div>' +
+          '<div class="pt-slot-time">' + start + ' - ' + end + '</div>' +
+          (presentation ? '<div class="pt-muted pt-small">' + T.dfPrep + ' · ' + start + ' - ' + presentation + '<br>' + T.dfPresent + ' · ' + presentation + ' - ' + end + '</div>' : '') +
           (s.room ? '<div class="pt-muted pt-small">' + esc(s.room) + '</div>' : '') +
           (s.groupCode ? '<div class="pt-slot-group"><b>' + esc(isMine ? T.dfYours + ': ' : '') + esc(s.groupName) + '</b><span>' + esc(s.title) + '</span></div>'
             : '<div class="pt-muted">' + T.dfFree + '</div>') +

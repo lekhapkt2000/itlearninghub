@@ -853,6 +853,7 @@
         <div class="view-head">
           <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Lịch báo cáo cuối kỳ</h1></div>
           <div class="row-actions">
+            <button type="button" class="outline-button" id="df-final-pdf">PDF nhận xét cuối kỳ</button>
             <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Trang lịch công khai ↗</a>
             <button type="button" class="outline-button" id="df-remind">Gửi nhắc lịch (36 giờ tới)</button>
           </div>
@@ -883,9 +884,10 @@
           </div>
           <div class="card">
             <h3>Lịch <span class="chip chip-muted" id="df-chip">0 khung</span></h3>
+            <p class="field-hint">Sau khi phân công nhóm, bấm <b>Xem trước email lịch</b> để kiểm tra nội dung và gửi email xác nhận.</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Nhóm</th><th></th></tr></thead>
+                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Nhóm</th><th>Thao tác</th></tr></thead>
                 <tbody id="df-tbody"></tbody>
               </table>
             </div>
@@ -2948,12 +2950,12 @@
     /* ---------- IS355: submission checklist ---------- */
 
     // Teacher's record of which group handed in which Moodle assignment, and when.
-    var ck = { loaded: false, loading: false, items: [], entries: {}, itemsDraft: null, editing: null, imp: null };
+    var ck = { loaded: false, loading: null, items: [], entries: {}, itemsDraft: null, editing: null, imp: null };
     var CK_KINDS = { lab: 'Lab', project: 'Đồ án', final: 'Cuối kỳ' };
 
     function loadChecklist(silent) {
-      ck.loading = true;
-      var p = api({ action: 'checklistAdmin' }).then(function (d) {
+      if (ck.loading) return ck.loading;
+      ck.loading = api({ action: 'checklistAdmin' }).then(function (d) {
         if (!d.ok) { if (!silent) toast(d.message || 'Không tải được checklist.', 'error'); return; }
         ck.loaded = true;
         ck.items = d.items || [];
@@ -2962,8 +2964,8 @@
         setCkEntries(d.entries || []);
         renderChecklist();
       }).catch(function (err) { if (!silent) toast(netError(err), 'error'); })
-        .finally(function () { ck.loading = false; });
-      return silent ? p : busy(p);
+        .finally(function () { ck.loading = null; });
+      return silent ? ck.loading : busy(ck.loading);
     }
 
     function setCkEntries(list) {
@@ -3130,7 +3132,7 @@
       $('ck-thead').innerHTML = '<tr><th>Nhóm</th><th>Đã nộp</th>' + items.map(function (it, i) {
         var ok = 0;
         all.forEach(function (g) { if (ckDone(ckStatus(g, it))) ok++; });
-        return '<th class="ck-item"><span style="color:var(--primary-ink)">File ' + (i + 1) + (it.week ? ' · Tuần ' + esc(it.week) : '') + '</span><br>' + esc(it.name) +
+        return '<th class="ck-item" data-ck-item="' + esc(it.id) + '" tabindex="-1"><span style="color:var(--primary-ink)">File ' + (i + 1) + (it.week ? ' · Tuần ' + esc(it.week) : '') + '</span><br>' + esc(it.name) +
           '<small>' + ok + '/' + all.length + ' nhóm đã nộp</small>' +
           '<button type="button" class="link-btn" data-ck-import="' + esc(it.id) + '">Nhập CSV</button></th>';
       }).join('') + '</tr>';
@@ -4648,14 +4650,16 @@
         var assignment = !s.groupCode && groupOptions && s.presentationStart && new Date(s.start).getTime() > Date.now()
           ? '<select aria-label="Nhóm cho khung ' + esc(day + ' ' + defenseTime(s.start)) + '" data-slot-group><option value="">Chọn nhóm</option>' + groupOptions + '</select>' +
             '<button type="button" class="outline-button btn-sm" data-slot-op="assign" data-slot="' + esc(s.id) + '">Phân công</button>' : '';
-        var preview = g && new Date(s.start).getTime() > Date.now()
-          ? '<button type="button" class="outline-button btn-sm" data-slot-op="preview" data-slot="' + esc(s.id) + '">Xem trước email</button>' : '';
+        var canPreview = g && new Date(s.start).getTime() > Date.now();
+        var preview = '<button type="button" class="outline-button btn-sm" data-slot-op="preview" data-slot="' + esc(s.id) + '"' +
+          (canPreview ? '' : ' disabled') + '>Xem trước email lịch</button>';
+        var feedback = g && g.reviewStatus !== 'rejected' ? '<button type="button" class="outline-button btn-sm" data-slot-op="feedback" data-slot="' + esc(s.id) + '">PDF nhận xét</button>' : '';
         return dayRow + '<tr><td><b>' + esc(defenseTime(s.start)) + ' - ' + esc(defenseTime(s.end)) + '</b>' +
           (s.presentationStart ? '<br><small>Trình bày từ ' + esc(defenseTime(s.presentationStart)) + '</small>' : '') + '</td><td>' + esc(s.room) + '</td>' +
           '<td>' + (s.groupCode ? '<b>' + esc(g ? g.groupName : s.groupCode) + '</b><br><small>' + (s.bookedBy === 'admin' ? 'Giảng viên phân công' : 'Nhóm tự chọn') + '</small>' +
             (g && g.title ? '<br><span style="color:var(--muted);white-space:normal">' + esc(g.title) + '</span>' : '') +
             (s.confirmationSentAt ? '<br><small>Đã gửi email xác nhận · ' + esc(defenseDate(s.confirmationSentAt) + ', ' + defenseTime(s.confirmationSentAt)) + '</small>' : '') : '<span style="color:var(--muted)">Trống</span>') + '</td>' +
-          '<td><div class="row-actions">' + assignment + preview + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Gỡ nhóm</button>' : '') +
+          '<td><div class="row-actions">' + assignment + preview + feedback + (s.groupCode ? '<button type="button" class="outline-button btn-sm" data-slot-op="unbook" data-slot="' + esc(s.id) + '">Gỡ nhóm</button>' : '') +
           '<button type="button" class="outline-button btn-sm btn-danger-outline" data-slot-op="delete" data-slot="' + esc(s.id) + '">Xóa</button></div></td></tr>';
       }).join('');
       updateSlotPreview();
@@ -4710,6 +4714,26 @@
       }).catch(function (err) { toast(netError(err), 'error'); }));
     }
 
+    function openFinalFeedback(groupCode) {
+      var ready = ck.loaded ? Promise.resolve() : loadChecklist();
+      return ready.then(function () {
+        if (!ck.loaded) return;
+        var items = ckSorted();
+        var finalItem = items.find(function (item) { return item.week === 6 && item.kind === 'final'; }) ||
+          items.find(function (item) { return item.kind === 'final'; });
+        if (!finalItem) { toast('Checklist chưa có mục báo cáo cuối kỳ.', 'error'); return; }
+        showView('checklist');
+        if (groupCode) { openCkCell(groupCode, finalItem.id); return; }
+        var heading = Array.prototype.find.call($('ck-thead').querySelectorAll('[data-ck-item]'), function (el) { return el.dataset.ckItem === finalItem.id; });
+        if (heading) {
+          heading.scrollIntoView({ block: 'nearest', inline: 'end' });
+          heading.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    $('df-final-pdf').addEventListener('click', function () { openFinalFeedback(); });
+
     $('df-tbody').addEventListener('click', function (e) {
       var b = e.target.closest('[data-slot-op]');
       if (!b) return;
@@ -4717,6 +4741,7 @@
       var slot = state.slots.find(function (s) { return s.id === id; });
       if (!slot) return;
       if (op === 'preview') return previewDefenseConfirmation(slot);
+      if (op === 'feedback') return openFinalFeedback(slot.groupCode);
       var payload = { action: 'manageSlots', op: op, slotId: id, expectedGroupCode: slot.groupCode };
       var group, previous;
       if (op === 'assign') {

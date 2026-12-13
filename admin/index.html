@@ -698,7 +698,8 @@
           <div class="row-actions">
             <button type="button" class="outline-button btn-sm" id="ck-import-btn">Nhập file Moodle (CSV)</button>
             <button type="button" class="outline-button btn-sm" id="ck-jimp-btn">Nhập nhận xét (JSON)</button>
-            <button type="button" class="outline-button btn-sm" id="ck-pdf-btn">Tải PDF nhận xét</button>
+            <button type="button" class="outline-button btn-sm" id="ck-pdf-btn">Tải PDF theo bài</button>
+            <button type="button" class="outline-button btn-sm" id="ck-final-pdf">Tải PDF cuối kỳ · Tuần 6</button>
             <button type="button" class="outline-button btn-sm" id="ck-export">Tải Excel</button>
             <button type="button" class="outline-button btn-sm" id="ck-ann-btn">Gửi thông báo chung</button>
             <button type="button" class="primary-button btn-sm" id="ck-status-btn">Gửi email tình hình nộp <span>›</span></button>
@@ -1034,7 +1035,7 @@
         <ul class="ck-att-list" id="ck-att-list"></ul>
         <label class="outline-button btn-sm ck-att-add" for="ck-att-file">+ Thêm PDF</label>
         <input type="file" id="ck-att-file" accept="application/pdf,.pdf" multiple hidden>
-        <p class="field-hint">Ví dụ 3 file: Góp ý chỉnh sửa, Tóm tắt đề tài dự kiến viết, Khảo sát dữ liệu để thực hiện đề tài. Tối đa 5 file, mỗi file 15 MB. Tải lên chỉ lưu nháp; PDF được gửi kèm email khi bấm "Lưu &amp; gửi email", và nhóm tải lại được trên cổng sinh viên.</p>
+        <p class="field-hint" id="ck-att-hint"></p>
       </div>
       <p class="msg" id="ck-msg"></p>
       <div class="modal-actions">
@@ -1088,8 +1089,8 @@
   <!-- Checklist: bulk upload of feedback PDFs (e.g. 3 per group) -->
   <div class="modal-overlay" id="ck-pdf-overlay">
     <div class="modal-card" style="max-width:860px;max-height:calc(100vh - 40px);overflow:auto">
-      <h3>Tải PDF nhận xét cho các nhóm</h3>
-      <p style="margin-bottom:14px">Với báo cáo cuối kỳ, chọn một PDF nhận xét cho mỗi nhóm. Bạn có thể tải PDF của nhiều nhóm cùng lúc. Đặt tên file bắt đầu bằng tên nhóm, ví dụ <code>TRION_nhan_xet.pdf</code>. Chọn nhóm bằng tay nếu hệ thống chưa khớp. PDF được lưu nháp để xem trước khi gửi.</p>
+      <h3 id="ck-pdf-title">Tải PDF nhận xét cho các nhóm</h3>
+      <p style="margin-bottom:14px">Đặt tên PDF bắt đầu bằng tên nhóm, ví dụ <code>TRION_nhan_xet.pdf</code>. Chọn nhóm bằng tay nếu hệ thống chưa khớp. PDF được lưu nháp để xem trước khi gửi.</p>
       <div class="field"><label for="ck-pdf-item">GẮN VÀO FILE</label><select id="ck-pdf-item"></select></div>
       <div class="field"><label for="ck-pdf-files">CÁC FILE PDF</label><input type="file" id="ck-pdf-files" accept="application/pdf,.pdf" multiple></div>
       <div id="ck-pdf-preview" class="ck-imp-preview" style="max-height:none"></div>
@@ -2974,6 +2975,10 @@
     }
 
     function ckGroups() { return state.groups.filter(function (g) { return g.reviewStatus !== 'rejected'; }); }
+    function ckFinalReport() {
+      var reports = ck.items.filter(function (it) { return Number(it.week) === 6 && it.kind === 'final'; });
+      return reports.find(function (it) { return it.id === 'f5-report'; }) || (reports.length === 1 ? reports[0] : null);
+    }
     function ckClassOf(g) {
       var ms = g.members || [];
       var l = ms.filter(function (m) { return m.role === 'Leader'; })[0] || ms[0];
@@ -3123,8 +3128,12 @@
         '<span class="chip chip-ok">' + handed + ' file đã nộp</span>' +
         '<span class="chip chip-ok">' + full + ' nhóm đủ ' + total + '/' + total + ' file</span></div>' +
         (function () {
-          var n = ckUnsentPairs(all).length;
-          return n ? '<div class="settings-item"><button type="button" class="primary-button btn-sm" id="ck-send-all">Gửi ' + n + ' nhận xét chưa gửi <span>›</span></button></div>' : '';
+          var pending = ckPendingFeedback();
+          if (!pending.final.length && !pending.other.length) return '';
+          return '<div class="settings-item">' +
+            (pending.final.length ? '<button type="button" class="primary-button btn-sm" id="ck-send-final">Gửi ' + pending.final.length + ' nhận xét cuối kỳ · Tuần 6</button>' : '') +
+            (pending.other.length ? '<button type="button" class="outline-button btn-sm" id="ck-send-all">Gửi ' + pending.other.length + ' nhận xét các bài khác</button>' : '') +
+            '</div>';
         })() +
         '<p class="settings-note">Mỗi ô ghi thời gian nộp và tên file đã nộp trên Moodle. Bảng chỉ ghi nhận đã nộp hay chưa, không so với hạn nộp.</p>';
 
@@ -3132,7 +3141,7 @@
       $('ck-thead').innerHTML = '<tr><th>Nhóm</th><th>Đã nộp</th>' + items.map(function (it, i) {
         var ok = 0;
         all.forEach(function (g) { if (ckDone(ckStatus(g, it))) ok++; });
-        return '<th class="ck-item" data-ck-item="' + esc(it.id) + '" tabindex="-1"><span style="color:var(--primary-ink)">File ' + (i + 1) + (it.week ? ' · Tuần ' + esc(it.week) : '') + '</span><br>' + esc(it.name) +
+        return '<th class="ck-item"><span style="color:var(--primary-ink)">File ' + (i + 1) + (it.week ? ' · Tuần ' + esc(it.week) : '') + '</span><br>' + esc(it.name) +
           '<small>' + ok + '/' + all.length + ' nhóm đã nộp</small>' +
           '<button type="button" class="link-btn" data-ck-import="' + esc(it.id) + '">Nhập CSV</button></th>';
       }).join('') + '</tr>';
@@ -3170,7 +3179,9 @@
       var s = ckStatus(g, it);
       var own = (ck.entries[code] || {})[itemId];
       ck.editing = { code: code, itemId: itemId };
-      $('ck-title').textContent = g.groupName + ' · ' + it.name;
+      $('ck-title').textContent = g.groupName + ' · ' + (it.week ? 'Tuần ' + it.week + ' · ' : '') + it.name;
+      $('ck-att-hint').textContent = (it.kind === 'final' && Number(it.week) === 6 ? 'Tải một PDF nhận xét báo cáo cuối kỳ cho nhóm. ' : '') +
+        'Mỗi PDF tối đa 15 MB. Tệp tải lên được lưu nháp. Bấm “Lưu & gửi email” để gửi kèm PDF cho nhóm.';
       $('ck-sub').innerHTML = esc(ckClassOf(g)) +
         (ckFileList(own).length ? '<br>File đã nộp: <b>' + ckFileList(own).map(esc).join('</b>, <b>') + '</b>' : '') +
         (s.e && s.e.source === 'portal' && !own ? '<br>Đang lấy thời gian từ cổng Nộp tiến độ. Lưu ở đây sẽ ghi đè.' : '') +
@@ -3593,14 +3604,19 @@
         .filter(function (w) { return w && !CK_PDF_STOP.test(plain(w)); }).join('_');
       return base ? ckMatchFileName(base) : null;
     }
-    function openCkPdf() {
+    function openCkPdf(finalItemId) {
       if (!ck.loaded) { toast('Checklist chưa tải xong.', 'error'); return; }
       var items = ckSorted();
-      // Default: the latest file at least one group handed in (week 5 -> File 4).
-      var def = items.filter(function (it) { return ckGroups().some(function (g) { return ckDone(ckStatus(g, it)); }); }).pop() || items[0];
-      $('ck-pdf-item').innerHTML = items.map(function (it, i) { return '<option value="' + esc(it.id) + '"' + (def && it.id === def.id ? ' selected' : '') + '>File ' + (i + 1) + ' · ' + esc(it.name) + '</option>'; }).join('');
+      $('ck-pdf-title').textContent = finalItemId ? 'Tải PDF nhận xét cuối kỳ · Tuần 6' : 'Tải PDF nhận xét theo bài';
+      var selector = $('ck-pdf-item');
+      selector.innerHTML = (finalItemId ? '' : '<option value="">Chọn bài cần đính kèm</option>') + items.map(function (it, i) {
+        if (finalItemId && finalItemId !== it.id) return '';
+        return '<option value="' + esc(it.id) + '">File ' + (i + 1) + (it.week ? ' · Tuần ' + esc(it.week) : '') + ' · ' + esc(it.name) + '</option>';
+      }).join('');
+      selector.value = finalItemId || '';
+      selector.disabled = !!finalItemId;
       $('ck-pdf-files').value = '';
-      ck.pdf = null;
+      ck.pdf = { finalItemId: finalItemId || '', rows: [] };
       renderCkPdf();
       $('ck-pdf-overlay').classList.add('show');
     }
@@ -3609,8 +3625,9 @@
       var box = $('ck-pdf-preview');
       $('ck-pdf-ok').disabled = true;
       if (!p || !p.rows.length) { box.innerHTML = ''; return; }
-      var itemId = $('ck-pdf-item').value;
+      var itemId = p.finalItemId || $('ck-pdf-item').value;
       var item = ckItem(itemId);
+      if (!item) { box.textContent = 'Chọn bài cần đính kèm PDF.'; return; }
       var expected = item && item.kind === 'final' ? 1 : 3;
       var groupOpts = function (sel) {
         return '<option value="">Bỏ qua file này</option>' + ckGroups().map(function (g) {
@@ -3643,13 +3660,14 @@
       $('ck-pdf-ok').disabled = !ready;
       $('ck-pdf-ok').textContent = 'Tải lên ' + ready + ' PDF';
     }
-    $('ck-pdf-btn').addEventListener('click', openCkPdf);
+    $('ck-pdf-btn').addEventListener('click', function () { openCkPdf(); });
     $('ck-pdf-cancel').addEventListener('click', function () { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; });
     $('ck-pdf-overlay').addEventListener('click', function (e) { if (e.target === $('ck-pdf-overlay')) { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; } });
     $('ck-pdf-item').addEventListener('change', renderCkPdf);
     $('ck-pdf-files').addEventListener('change', function () {
       var files = Array.prototype.slice.call(this.files || []).filter(function (f) { return /\.pdf$/i.test(f.name); });
-      ck.pdf = { rows: files.map(function (f) { var g = ckPdfGroup(f.name); return { file: f, groupCode: g ? groupCodeOf(g) : '' }; }) };
+      if (!ck.pdf) return;
+      ck.pdf.rows = files.map(function (f) { var g = ckPdfGroup(f.name); return { file: f, groupCode: g ? groupCodeOf(g) : '' }; });
       ck.pdf.rows.sort(function (a, b) { return String(a.groupCode).localeCompare(String(b.groupCode)) || (ckAttKind(a.file.name) - ckAttKind(b.file.name)); });
       renderCkPdf();
     });
@@ -3662,16 +3680,21 @@
     $('ck-pdf-ok').addEventListener('click', function () {
       var p = ck.pdf;
       if (!p) return;
-      var itemId = $('ck-pdf-item').value;
+      var itemId = p.finalItemId || $('ck-pdf-item').value;
+      var item = ckItem(itemId);
+      if (!item || (p.finalItemId && (Number(item.week) !== 6 || item.kind !== 'final'))) {
+        toast('Chưa có mục hợp lệ để đính kèm PDF. Hãy kiểm tra lại bài nộp.', 'error');
+        return;
+      }
       var mark = $('ck-pdf-mark') && $('ck-pdf-mark').checked;
       var now = new Date().toISOString();
       var jobs = p.rows.filter(function (r) {
         if (!r.groupCode || r.file.size > 15 * 1024 * 1024) return false;
         var cur = (ck.entries[r.groupCode] || {})[itemId];
         if (cur && (cur.attachments || []).some(function (a) { return a.name === r.file.name; })) return false;
-        return mark || !!ckEntry(r.groupCode, ckItem(itemId));
+        return mark || !!ckEntry(r.groupCode, item);
       }).map(function (r) {
-        var derived = ckEntry(r.groupCode, ckItem(itemId));
+        var derived = ckEntry(r.groupCode, item);
         return { file: r.file, groupCode: r.groupCode, itemId: itemId, submittedAt: derived ? derived.submittedAt : now };
       });
       if (!jobs.length) { toast('Không có file nào tải lên được. Kiểm tra lại nhóm hoặc đánh dấu đã nộp.', 'error'); return; }
@@ -3679,7 +3702,8 @@
       btn.disabled = true;
       busy(uploadCkAttachments(jobs, function (n, total) { btn.textContent = 'Đang tải ' + n + '/' + total + '...'; }).then(function (r) {
         renderChecklist();
-        toast('Đã tải lên ' + r.done + '/' + jobs.length + ' PDF (nháp). Mở từng ô để xem trước, hoặc bấm "Gửi … nhận xét chưa gửi".', r.ok ? 'ok' : 'error');
+        toast('Đã tải lên ' + r.done + '/' + jobs.length + ' PDF nháp. ' +
+          (p.finalItemId ? 'Bấm “Gửi nhận xét cuối kỳ · Tuần 6” để xem trước và gửi.' : 'Mở ô của nhóm để xem trước và gửi.'), r.ok ? 'ok' : 'error');
         if (r.ok) { $('ck-pdf-overlay').classList.remove('show'); ck.pdf = null; } else { btn.disabled = false; renderCkPdf(); }
       }).catch(function (err) { toast(netError(err), 'error'); btn.disabled = false; }));
     });
@@ -3701,6 +3725,15 @@
         });
       });
       return out;
+    }
+
+    function ckPendingFeedback() {
+      var finalItem = ckFinalReport();
+      var pending = { final: [], other: [] };
+      ckUnsentPairs().forEach(function (pair) {
+        (finalItem && pair.itemId === finalItem.id ? pending.final : pending.other).push(pair);
+      });
+      return pending;
     }
 
     // Preview the first email, confirm, then send. Resolves true when at least one email went out.
@@ -3799,8 +3832,10 @@
       });
     });
     $('ck-summary').addEventListener('click', function (e) {
-      if (!e.target.closest('#ck-send-all')) return;
-      var pairs = ckUnsentPairs();
+      var final = e.target.closest('#ck-send-final');
+      if (!final && !e.target.closest('#ck-send-all')) return;
+      var pending = ckPendingFeedback();
+      var pairs = final ? pending.final : pending.other;
       if (pairs.length) sendCkFeedback(pairs);
     });
     // Save, then show exactly what the group will receive (common notes included). Sends nothing.
@@ -4718,21 +4753,16 @@
       var ready = ck.loaded ? Promise.resolve() : loadChecklist();
       return ready.then(function () {
         if (!ck.loaded) return;
-        var items = ckSorted();
-        var finalItem = items.find(function (item) { return item.week === 6 && item.kind === 'final'; }) ||
-          items.find(function (item) { return item.kind === 'final'; });
-        if (!finalItem) { toast('Checklist chưa có mục báo cáo cuối kỳ.', 'error'); return; }
+        var finalItem = ckFinalReport();
+        if (!finalItem) { toast('Không xác định được mục Final Report · Tuần 6 trong Checklist.', 'error'); return; }
         showView('checklist');
         if (groupCode) { openCkCell(groupCode, finalItem.id); return; }
-        var heading = Array.prototype.find.call($('ck-thead').querySelectorAll('[data-ck-item]'), function (el) { return el.dataset.ckItem === finalItem.id; });
-        if (heading) {
-          heading.scrollIntoView({ block: 'nearest', inline: 'end' });
-          heading.focus({ preventScroll: true });
-        }
+        openCkPdf(finalItem.id);
       });
     }
 
     $('df-final-pdf').addEventListener('click', function () { openFinalFeedback(); });
+    $('ck-final-pdf').addEventListener('click', function () { openFinalFeedback(); });
 
     $('df-tbody').addEventListener('click', function (e) {
       var b = e.target.closest('[data-slot-op]');

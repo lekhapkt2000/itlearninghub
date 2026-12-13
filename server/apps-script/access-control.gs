@@ -2532,23 +2532,23 @@ function buildDefenseEmail(g, slot, isReminder) {
   var arrival = new Date(new Date(slot.start).getTime() - 10 * 60000);
   var arriveAt = time(arrival) + (date(arrival) !== date(slot.start) ? ' ngày ' + date(arrival) : '');
   var heading = isReminder ? 'Nhắc lịch báo cáo đồ án cuối kỳ' : 'Xác nhận lịch báo cáo đồ án cuối kỳ';
-  var intro = isReminder ? 'Mình nhắc nhóm về khung giờ báo cáo đồ án cuối kỳ đã lưu.' :
-    slot.bookedBy === 'admin' ? 'Giảng viên đã phân công khung giờ báo cáo đồ án cuối kỳ cho nhóm.' : 'Đây là khung giờ báo cáo đồ án cuối kỳ nhóm đã đăng ký.';
+  var intro = isReminder ? 'Mình nhắc nhóm về lịch báo cáo đồ án cuối kỳ dưới đây.' : 'Lịch báo cáo đồ án cuối kỳ của nhóm như sau.';
+  var room = String(slot.room || '').trim();
+  var online = isHttpsUrl(room);
+  var place = online ? '<a href="' + htmlEsc(room) + '">Mở liên kết báo cáo</a>' : htmlEsc(room);
   var phases = slot.presentationStart ? [
     time(slot.start) + '–' + time(slot.presentationStart) + ' · Chuẩn bị (' + DEFENSE_PREP_MINUTES + ' phút)',
     time(slot.presentationStart) + '–' + time(slot.end) + ' · Trình bày (' + (DEFENSE_SLOT_MINUTES - DEFENSE_PREP_MINUTES) + ' phút)'
   ] : [];
   var checklist = [
-    'Có mặt hoặc vào phòng họp lúc ' + arriveAt + ', trước khung giờ 10 phút.',
+    (room && !online ? 'Nhóm vui lòng có mặt tại phòng học lúc ' : 'Nhóm vui lòng sẵn sàng lúc ') + arriveAt + ', trước khung giờ 10 phút.',
     'Nhóm có thể trình bày bằng tiếng Việt hoặc tiếng Anh.',
     'Slide viết bằng tiếng Anh, tối đa 12 slide, tính cả 1 slide trang bìa.',
     'Chuẩn bị sẵn báo cáo PDF.'
   ];
-  var change = slot.bookedBy === 'admin' ? 'Nếu cần đổi lịch, nhóm vui lòng phản hồi email này để liên hệ giảng viên.' :
-    'Nếu cần đổi lịch, nhóm có thể chọn khung giờ khác khi đăng ký đang mở hoặc phản hồi email này để liên hệ giảng viên.';
+  var change = slot.bookedBy === 'admin' ? 'Nếu cần đổi lịch, nhóm vui lòng phản hồi email này.' :
+    'Nếu cần đổi lịch, nhóm có thể chọn khung giờ khác khi đăng ký đang mở hoặc phản hồi email này.';
   var url = SITE_URL + 'lich-bao-ve.html';
-  var room = String(slot.room || '').trim();
-  var place = isHttpsUrl(room) ? '<a href="' + htmlEsc(room) + '">Mở phòng họp trực tuyến</a>' : htmlEsc(room);
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b>,</p>' +
     '<p style="margin:0 0 16px">' + intro + '</p>' +
     '<div style="margin:0 0 18px;padding:16px 18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe">' +

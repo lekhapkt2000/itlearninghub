@@ -2544,7 +2544,7 @@ function buildDefenseEmail(g, slot, isReminder) {
     (room && !online ? 'Nhóm vui lòng có mặt tại phòng học lúc ' : 'Nhóm vui lòng sẵn sàng lúc ') + arriveAt + ', trước khung giờ 10 phút.',
     'Nhóm có thể trình bày bằng tiếng Việt hoặc tiếng Anh.',
     'Slide viết bằng tiếng Anh, tối đa 12 slide, tính cả 1 slide trang bìa.',
-    'Chuẩn bị sẵn báo cáo PDF.'
+    'Chuẩn bị sẵn báo cáo PDF. (Không cần in)'
   ];
   var change = slot.bookedBy === 'admin' ? 'Nếu cần đổi lịch, nhóm vui lòng phản hồi email này.' :
     'Nếu cần đổi lịch, nhóm có thể chọn khung giờ khác khi đăng ký đang mở hoặc phản hồi email này.';

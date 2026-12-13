@@ -1428,6 +1428,7 @@ var DEFENSE_HEADERS = ['slot_id', 'start', 'end', 'room', 'group_code', 'booked_
   'confirmation_id', 'confirmation_sent_at'];
 var DEFENSE_SLOT_MINUTES = 15;
 var DEFENSE_PREP_MINUTES = 5;
+var DEFENSE_CONFIRMED_INTRO = 'Lịch và phương án báo cáo đồ án cuối kỳ đã được chốt.';
 
 var DEFAULT_MILESTONES = [
   { id: 'M1', name: 'Thiết kế & Smart Contract', desc: 'Repo GitHub và smart contract đã deploy lên Sepolia testnet.', deadline: '' },
@@ -2532,7 +2533,7 @@ function buildDefenseEmail(g, slot, isReminder) {
   var arrival = new Date(new Date(slot.start).getTime() - 10 * 60000);
   var arriveAt = time(arrival) + (date(arrival) !== date(slot.start) ? ' ngày ' + date(arrival) : '');
   var heading = isReminder ? 'Nhắc lịch báo cáo đồ án cuối kỳ' : 'Xác nhận lịch báo cáo đồ án cuối kỳ';
-  var intro = 'Lịch và phương án báo cáo đồ án cuối kỳ đã được chốt. ' + (isReminder
+  var intro = DEFENSE_CONFIRMED_INTRO + ' ' + (isReminder
     ? 'Nhóm lưu ý giờ có mặt, khung giờ trình bày và các yêu cầu dưới đây.'
     : 'Nhóm vui lòng chuẩn bị theo khung giờ và các yêu cầu dưới đây.');
   var room = String(slot.room || '').trim();
@@ -3642,6 +3643,7 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
     : 'Dưới đây là nhận xét cho file <b>' + htmlEsc(label) + '</b> nhóm đã nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>' +
       '. Nhóm tham khảo để chỉnh sửa file này và áp dụng cho các file tiếp theo, đặc biệt là báo cáo cuối kỳ.';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
+    (finalReport ? '<p style="margin:0 0 14px">' + DEFENSE_CONFIRMED_INTRO + '</p>' : '') +
     '<p style="margin:0 0 18px">' + intro + '</p>' +
     (g.title ? '<p style="margin:0 0 18px;color:#64748b;font-size:13px">Đề tài: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
     (e.feedback ? (/^\s*#/m.test(e.feedback) ? '' : sectionTitle('NHẬN XÉT')) + renderCommentHtml(e.feedback) : '') +

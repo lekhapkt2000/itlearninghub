@@ -441,7 +441,7 @@
       <button type="button" class="ad-nav" data-view="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5l1.5 1.5 3-3"/><path d="M8 15l1.5 1.5 3-3"/><path d="M15 9h1.5M15 15.5h1.5"/></svg>Checklist bài nộp<span class="count" id="nav-checklist">0</span></button>
       <button type="button" class="ad-nav" data-view="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg>Paper hội nghị</button>
       <button type="button" class="ad-nav" data-view="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>Góp ý tiến độ<span class="count" id="nav-feedback">0</span></button>
-      <button type="button" class="ad-nav" data-view="defense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Lịch bảo vệ<span class="count" id="nav-defense">0</span></button>
+      <button type="button" class="ad-nav" data-view="defense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Báo cáo cuối kỳ<span class="count" id="nav-defense" hidden>0</span></button>
 
       <p class="ad-side-label">LIÊN KẾT</p>
       <a class="ad-nav" href="../courses/is355/dang-ky-de-tai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Form đăng ký đề tài<span class="ext">↗</span></a>
@@ -681,6 +681,7 @@
 
         <div class="card">
           <h3>Tiến độ từng nhóm</h3>
+          <p class="field-hint">Để chấm phần trình bày, tìm nhóm và bấm <b>Mở video đã nộp</b> trong cột <b>Bài cuối</b>.</p>
           <div class="table-wrap">
             <table class="pg-table">
               <thead id="pg-thead"></thead>
@@ -852,15 +853,21 @@
       <!-- Defense -->
       <section class="view" id="view-defense">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Lịch báo cáo cuối kỳ</h1></div>
+          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Báo cáo cuối kỳ qua video</h1></div>
           <div class="row-actions">
             <button type="button" class="outline-button" id="df-final-pdf">PDF nhận xét cuối kỳ</button>
-            <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Trang lịch công khai ↗</a>
-            <button type="button" class="outline-button" id="df-remind">Gửi nhắc lịch (36 giờ tới)</button>
-            <button type="button" class="primary-button" id="df-send-confirmations">Gửi email cho các nhóm</button>
+            <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Hướng dẫn cho sinh viên ↗</a>
+            <button type="button" class="primary-button" id="df-announcement">Soạn email đổi hình thức báo cáo</button>
           </div>
         </div>
-        <div class="card settings-bar">
+        <div class="card" style="margin-bottom:20px">
+          <h3>Video các nhóm đã nộp</h3>
+          <p class="field-hint">Mở bảng Tiến độ đồ án, tìm nhóm rồi chọn <b>Mở video đã nộp</b> trong cột <b>Bài cuối</b>.</p>
+          <button type="button" class="outline-button" id="df-videos">Xem bài nộp của các nhóm</button>
+        </div>
+        <button type="button" id="df-remind" hidden>Gửi nhắc lịch (36 giờ tới)</button>
+        <button type="button" id="df-send-confirmations" hidden>Gửi email xác nhận lịch</button>
+        <div class="card settings-bar" hidden>
           <div class="settings-item">
             <span class="settings-label">ĐĂNG KÝ LỊCH</span>
             <span class="chip" id="df-state">-</span>
@@ -868,7 +875,7 @@
           </div>
           <p class="settings-note">Giảng viên có thể phân công lịch cho nhóm có đề tài đã duyệt ở từng khung giờ. Khi mở đăng ký, các nhóm chưa được giảng viên phân công có thể tự chọn lịch.</p>
         </div>
-        <div class="split">
+        <div class="split" hidden>
           <div class="card">
             <h3>Tạo khung giờ</h3>
             <p class="field-hint">Mỗi nhóm có 15 phút, gồm 5 phút chuẩn bị và 10 phút trình bày.</p>
@@ -2845,7 +2852,7 @@
           (m.deadline ? '<span style="text-transform:none;letter-spacing:0">Hạn ' + esc(fmtDay(m.deadline)) + '</span>' : '') +
           (m.final && isPast(m) ? '<span class="ref-badge ' + (late.all ? 'warn' : 'muted') + '">' + (late.all ? 'Đang mở nộp trễ cho tất cả' : 'Đã khóa' + (late.groups.length ? ', mở trễ ' + late.groups.length + ' nhóm' : '')) + '</span>' +
             '<button type="button" class="link-btn" style="margin:0" data-late-all="' + (late.all ? '0' : '1') + '">' + (late.all ? 'Khóa lại tất cả' : 'Mở nộp trễ cho tất cả') + '</button>' : '') +
-          (missing ? '<button type="button" class="link-btn" style="margin:0" data-remind-ms="' + esc(m.id) + '">Nhắc ' + missing + ' nhóm chưa nộp</button>' : '') +
+          (!m.final && missing ? '<button type="button" class="link-btn" style="margin:0" data-remind-ms="' + esc(m.id) + '">Nhắc ' + missing + ' nhóm chưa nộp</button>' : '') +
           '</div></th>';
       }).join('') + '</tr>';
       $('pg-tbody').innerHTML = groups.map(function (g) {
@@ -2863,7 +2870,7 @@
           }
           if (!s) {
             if (m.final && g.reviewStatus !== 'approved') return '<td class="pg-cell"><span style="color:var(--muted)">Đề tài chưa duyệt, chưa nộp được</span></td>';
-            return '<td class="pg-cell"><span class="pg-missing">' + (isPast(m) ? 'Trễ hạn, chưa nộp' : 'Chưa nộp') + '</span>' +
+            return '<td class="pg-cell"><span class="pg-missing">' + (m.final ? 'Chưa gửi link trên cổng' : isPast(m) ? 'Trễ hạn, chưa nộp' : 'Chưa nộp') + '</span>' +
               (lateCtl ? '<div class="pg-actions">' + lateCtl + '</div>' : '') + '</td>';
           }
           var link = function (u, label) { return u ? '<div>' + label + ': <a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https:\/\//, '').slice(0, 48)) + '</a></div>' : ''; };
@@ -2874,7 +2881,8 @@
             (fin && who ? '<div style="color:var(--muted)">Người nộp: ' + esc(who.fullName) + '</div>' : '') +
             link(s.github, 'GitHub') +
             (fin
-              ? link(s.docs, 'Báo cáo') + link(fin.slides, 'Slide') + link(fin.video, 'Video') + link(s.demo, 'DApp') +
+              ? (/^https:\/\//i.test(fin.video || '') ? '<div><a href="' + esc(fin.video) + '" target="_blank" rel="noopener"><b>Mở video đã nộp ↗</b></a></div>' : '') +
+                link(s.docs, 'Báo cáo') + link(fin.slides, 'Slide') + link(s.demo, 'DApp') +
                 '<div class="pg-contrib">' + (fin.contributions || []).map(function (c) {
                   return '<div title="' + esc(c.tasks) + '"><b>' + esc(c.percent) + '%</b><span>' + esc(c.fullName) + ': ' + esc(c.tasks) + '</span></div>';
                 }).join('') + '</div>' +
@@ -4161,8 +4169,29 @@
       '- [Cao] Hình ảnh không được dùng AI để tạo ra (ảnh AI-generated).',
       '- Có thể dùng AI hỗ trợ viết code để vẽ hình (sơ đồ pipeline, biểu đồ kết quả), miễn là hình được sinh ra từ code thực thi được.'
     ].join('\n');
+    var CK_ANN_VIDEO_SUBJECT = '[IS355] Thay đổi hình thức báo cáo cuối kỳ';
+    var CK_ANN_VIDEO_CONTENT = [
+      'Sau khi thông báo lịch báo cáo cuối kỳ, mình nhận được một số góp ý về thời gian chuẩn bị và lịch đi làm của các bạn. Để các nhóm có thêm thời gian chuẩn bị và chủ động sắp xếp lịch cá nhân, lớp mình sẽ chuyển sang báo cáo qua video.',
+      '',
+      '# Nộp bài chính trên Moodle',
+      '- Mỗi nhóm quay video trình bày đồ án và tải lên Google Drive.',
+      '- Cài đặt quyền xem trên Google Drive để mình có thể mở video khi chấm.',
+      '- Chèn đường dẫn video vào báo cáo cuối kỳ (PDF), rồi nộp báo cáo PDF kèm mã nguồn LaTeX trên Moodle của môn học.',
+      '- https://courses.uit.edu.vn/course/view.php?id=678',
+      '',
+      '# Gửi thêm link trên cổng IS355 (tùy chọn)',
+      '- Nhóm có thể gửi thêm các đường dẫn đồ án ở mốc Bài cuối, gồm GitHub, báo cáo PDF, slide và video báo cáo, để mình tiện mở khi chấm.',
+      '',
+      '# Chấm phần trình bày',
+      '- Mình sẽ chấm phần trình bày dựa trên video dẫn trong báo cáo PDF nộp trên Moodle.',
+      '- Nếu nhóm đã nộp video có đầy đủ phần trình bày, nhóm có thể dùng lại video đó.',
+      '',
+      'Cảm ơn các bạn đã góp ý. Chúc các nhóm chuẩn bị tốt!'
+    ].join('\n');
+    var ckAnnStorageKey = 'admin:ck-ann';
+    var ckAnnTemplate = { s: CK_ANN_SUBJECT, c: CK_ANN_CONTENT };
     function ckAnnSave() {
-      try { localStorage.setItem('admin:ck-ann', JSON.stringify({ s: $('ck-ann-subject').value, c: $('ck-ann-content').value })); } catch (e) {}
+      try { localStorage.setItem(ckAnnStorageKey, JSON.stringify({ s: $('ck-ann-subject').value, c: $('ck-ann-content').value })); } catch (e) {}
     }
     function ckAnnSummary() {
       var n = ckGroups().length;
@@ -4174,24 +4203,31 @@
       Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
       return p;
     }
-    function openCkAnn() {
+    function openCkAnn(video) {
+      ckAnnStorageKey = video ? 'admin:ck-ann-video' : 'admin:ck-ann';
+      ckAnnTemplate = video ? { s: CK_ANN_VIDEO_SUBJECT, c: CK_ANN_VIDEO_CONTENT } : { s: CK_ANN_SUBJECT, c: CK_ANN_CONTENT };
       var draft = null;
-      try { draft = JSON.parse(localStorage.getItem('admin:ck-ann') || 'null'); } catch (e) { draft = null; }
-      $('ck-ann-subject').value = draft && draft.s ? draft.s : CK_ANN_SUBJECT;
-      $('ck-ann-content').value = draft && draft.c ? draft.c : CK_ANN_CONTENT;
+      try { draft = JSON.parse(localStorage.getItem(ckAnnStorageKey) || 'null'); } catch (e) { draft = null; }
+      $('ck-ann-subject').value = draft && draft.s ? draft.s : ckAnnTemplate.s;
+      $('ck-ann-content').value = draft && draft.c ? draft.c : ckAnnTemplate.c;
       $('ck-ann-preview-group').innerHTML = ckGroups().map(function (g) {
         return '<option value="' + esc(groupCodeOf(g)) + '">' + esc(g.groupName) + ' · ' + esc(groupCodeOf(g)) + '</option>';
       }).join('');
       ckAnnSummary();
       $('ck-ann-overlay').classList.add('show');
     }
-    $('ck-ann-btn').addEventListener('click', openCkAnn);
+    $('ck-ann-btn').addEventListener('click', function () { openCkAnn(false); });
+    $('df-announcement').addEventListener('click', function () { openCkAnn(true); });
+    $('df-videos').addEventListener('click', function () {
+      showView('progress');
+      $('pg-thead').scrollIntoView({ block: 'start' });
+    });
     $('ck-ann-subject').addEventListener('input', ckAnnSave);
     $('ck-ann-content').addEventListener('input', ckAnnSave);
     $('ck-ann-reset').addEventListener('click', function () {
-      $('ck-ann-subject').value = CK_ANN_SUBJECT;
-      $('ck-ann-content').value = CK_ANN_CONTENT;
-      try { localStorage.removeItem('admin:ck-ann'); } catch (e) {}
+      $('ck-ann-subject').value = ckAnnTemplate.s;
+      $('ck-ann-content').value = ckAnnTemplate.c;
+      try { localStorage.removeItem(ckAnnStorageKey); } catch (e) {}
     });
     $('ck-ann-cancel').addEventListener('click', function () { $('ck-ann-overlay').classList.remove('show'); });
     $('ck-ann-overlay').addEventListener('click', function (e) { if (e.target === $('ck-ann-overlay')) $('ck-ann-overlay').classList.remove('show'); });

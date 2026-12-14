@@ -94,12 +94,15 @@
     fnOpen: function (d) { return 'You can resubmit until the deadline' + (d ? ' (' + d + ')' : '') + '; the latest submission is graded. After the deadline the form locks.'; },
     fnLocked: function (d) { return 'The deadline (' + d + ') has passed, so the final submission is locked.'; },
     fnLateOpen: 'The deadline has passed but your group has been allowed to submit late. Anything you submit now is recorded as a late submission.',
-    fnLate: 'Late', fnReport: 'Project report (PDF)', fnSlides: 'Presentation slides', fnVideo: 'Demo video (about 5-10 minutes)', fnDapp: 'Deployed DApp link',
+    fnLate: 'Late', fnReport: 'Project report (PDF)', fnSlides: 'Presentation slides', fnVideo: 'Presentation video', fnDapp: 'Deployed DApp link',
+    fnVideoHint: 'Use the same Google Drive video link as in the PDF report you submit on Moodle.',
+    fnMoodleHint: 'Submit the PDF report and its LaTeX source files on Moodle ↗',
+    fnSupplemental: 'Moodle is the official submission channel. You can also share your project links using the optional form below.',
     fnOptional: 'optional', fnLinkHint: 'Google Drive / OneDrive links must be shared as "Anyone with the link", or the check below fails.',
     fnGithubHint: 'Public repo with a README at the root: setup, configuration, deploy, running the DApp and the AI part, demo.',
     fnContrib: 'Member contributions', fnContribHint: 'Percentages must add up to 100%. Write the main tasks each member did.',
     fnPct: '%', fnTasks: 'Main tasks', fnTotal: 'Total', fnPledge: 'Our group confirms this is our own work. We did not copy another group\'s work, and every source, library or code sample we used is cited in the report.',
-    fnNote: 'Note', fnSubmit: 'Submit final project', fnSubmitted: 'Submitted. A confirmation email was sent to the whole group.', fnSubmittedNoMail: 'Submitted, but the confirmation email could not be sent.',
+    fnNote: 'Note', fnSubmit: 'Share project links', fnSubmitted: 'Links saved. A confirmation email was sent to the whole group.', fnSubmittedNoMail: 'Links saved, but the confirmation email could not be sent.',
     readme: 'README', readmeOk: 'found', links: { report: 'Report', slides: 'Slides', video: 'Video', demo: 'DApp' }, linkOk: 'opens without signing in',
     // handed-in project files (from Moodle)
     ckTitle: 'Project files your group has handed in',
@@ -138,12 +141,15 @@
     fnOpen: function (d) { return 'Nhóm nộp lại được đến hết hạn' + (d ? ' (' + d + ')' : '') + ', bản nộp mới nhất được dùng để chấm điểm. Sau hạn, form sẽ khóa.'; },
     fnLocked: function (d) { return 'Đã hết hạn nộp đồ án (' + d + '), form đã khóa.'; },
     fnLateOpen: 'Đã quá hạn nhưng nhóm được mở lại để nộp trễ. Bài nộp từ bây giờ sẽ được ghi nhận là nộp trễ.',
-    fnLate: 'Nộp trễ', fnReport: 'Báo cáo đồ án (PDF)', fnSlides: 'Slide thuyết trình', fnVideo: 'Video demo (khoảng 5-10 phút)', fnDapp: 'Link DApp đã deploy',
+    fnLate: 'Nộp trễ', fnReport: 'Báo cáo đồ án (PDF)', fnSlides: 'Slide thuyết trình', fnVideo: 'Video báo cáo', fnDapp: 'Link DApp đã deploy',
+    fnVideoHint: 'Dùng cùng đường dẫn Google Drive đã chèn trong báo cáo PDF nộp trên Moodle.',
+    fnMoodleHint: 'Nộp báo cáo PDF kèm mã nguồn LaTeX trên Moodle ↗',
+    fnSupplemental: 'Moodle là nơi nộp bài chính. Nhóm có thể dùng biểu mẫu bên dưới để gửi thêm các đường dẫn đồ án.',
     fnOptional: 'không bắt buộc', fnLinkHint: 'Link Google Drive / OneDrive phải chia sẻ ở chế độ "Bất kỳ ai có đường liên kết", nếu không phần kiểm tra bên dưới sẽ báo lỗi.',
     fnGithubHint: 'Repo công khai, có README ở thư mục gốc: Cài đặt, cấu hình, deploy, chạy DApp, chạy AI, demo.',
     fnContrib: 'Đóng góp của thành viên', fnContribHint: 'Tổng tỉ lệ phải bằng 100%. Ghi các công việc chính mỗi thành viên đã làm.',
     fnPct: '%', fnTasks: 'Công việc chính', fnTotal: 'Tổng', fnPledge: 'Nhóm cam kết sản phẩm nộp là bài làm của nhóm, không sao chép bài làm của nhóm khác; mọi tài liệu, thư viện và mã nguồn tham khảo đều được trích dẫn trong báo cáo.',
-    fnNote: 'Ghi chú thêm', fnSubmit: 'Nộp đồ án', fnSubmitted: 'Đã nộp. Email xác nhận đã gửi tới cả nhóm.', fnSubmittedNoMail: 'Đã nộp, nhưng chưa gửi được email xác nhận.',
+    fnNote: 'Ghi chú thêm', fnSubmit: 'Gửi link đồ án', fnSubmitted: 'Đã lưu link. Email xác nhận đã gửi tới cả nhóm.', fnSubmittedNoMail: 'Đã lưu link. Hệ thống chưa gửi được email xác nhận.',
     readme: 'README', readmeOk: 'Có', links: { report: 'Báo cáo', slides: 'Slide', video: 'Video', demo: 'DApp' }, linkOk: 'Mở được không cần đăng nhập',
     ckTitle: 'File đồ án nhóm đã nộp',
     ckHint: 'Ghi nhận từ các bài nộp trên Moodle của nhóm. Dữ liệu được cập nhật theo đợt nên có thể chậm hơn Moodle vài ngày. Nếu thấy thiếu file đã nộp, kiểm tra lại trạng thái bài nộp trên Moodle trước.',
@@ -554,14 +560,14 @@
         '<label class="reg-field"><input type="text" maxlength="300" data-tasks value="' + val(c.tasks) + '" placeholder="' + T.fnTasks + '" aria-label="' + esc(mb.fullName) + ' - ' + T.fnTasks + '"></label></div>';
     }).join('');
     var opt = ' <small>(' + T.fnOptional + ')</small>';
-    return head + notice +
+    return head + '<p class="reg-card-hint">' + T.fnSupplemental + ' <a href="https://courses.uit.edu.vn/course/view.php?id=678" target="_blank" rel="noopener">' + T.fnMoodleHint + '</a></p>' + notice +
       '<fieldset class="pt-fieldset"' + (f.open ? '' : ' disabled') + '>' +
       '<div class="reg-grid">' +
       '<label class="reg-field reg-span"><span>' + T.github + ' <i>*</i></span><input type="url" data-f="github" placeholder="https://github.com/user/repo" value="' + val(s && s.github) + '"><small class="reg-count" style="align-self:flex-start">' + T.fnGithubHint + '</small></label>' +
       '<label class="reg-field reg-span"><span>' + T.contracts + ' <i>*</i></span><textarea data-f="contracts" rows="2" placeholder="0x..." class="pt-mono">' + esc(s ? s.contracts.join('\n') : '') + '</textarea><small class="reg-count" style="align-self:flex-start">' + T.contractsHint + '</small></label>' +
       '<label class="reg-field"><span>' + T.fnReport + ' <i>*</i></span><input type="url" data-f="docs" placeholder="https://" value="' + val(s && s.docs) + '"></label>' +
       '<label class="reg-field"><span>' + T.fnSlides + ' <i>*</i></span><input type="url" data-f="slides" placeholder="https://" value="' + val(fin && fin.slides) + '"></label>' +
-      '<label class="reg-field"><span>' + T.fnVideo + ' <i>*</i></span><input type="url" data-f="video" placeholder="https://youtu.be/..." value="' + val(fin && fin.video) + '"></label>' +
+      '<label class="reg-field"><span>' + T.fnVideo + ' <i>*</i></span><input type="url" data-f="video" placeholder="https://drive.google.com/..." value="' + val(fin && fin.video) + '"><small class="reg-count" style="align-self:flex-start">' + T.fnVideoHint + '</small></label>' +
       '<label class="reg-field"><span>' + T.fnDapp + opt + '</span><input type="url" data-f="demo" placeholder="https://" value="' + val(s && s.demo) + '"></label>' +
       '<p class="reg-count reg-span" style="align-self:flex-start;margin:-6px 0 0">' + T.fnLinkHint + '</p>' +
       '</div>' +

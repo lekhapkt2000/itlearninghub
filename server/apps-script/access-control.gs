@@ -64,7 +64,7 @@
  *     from the dashboard). Paste, run setup(), deploy a New version.
  * 15. Final submission = the milestone flagged "Bài cuối" on the dashboard
  *     (default M3). Only approved groups can submit; it needs GitHub (with
- *     README), Sepolia contract(s), report PDF, slides, video demo, each
+ *     README), Sepolia contract(s), report PDF, slides, presentation video, each
  *     member's contribution (sum 100%) and an integrity pledge, stored in
  *     IS355_TIEN_DO.final_json. Locked after the deadline unless reopened
  *     from the dashboard (Script Property IS355_FINAL_LATE); submissions
@@ -566,7 +566,7 @@ function handleRosterAdmin(body) {
     progress: latestProgress(),
     finalLate: readFinalLate(),
     slots: readSlots(true),
-    defenseOpen: prop('IS355_DEFENSE_OPEN') === '1',
+    defenseOpen: !DEFENSE_VIDEO_ONLY && prop('IS355_DEFENSE_OPEN') === '1',
     findGroupPosts: Object.keys(readProfiles()).length,
     aiEnabled: !!prop('ANTHROPIC_API_KEY'),
     etherscanEnabled: !!prop('ETHERSCAN_API_KEY')
@@ -1125,6 +1125,7 @@ function sendConfirmationEmail(g) {
 /* ------------------------------------------------------------------ */
 
 var SITE_URL = 'https://itlearninghub.io.vn/courses/is355/';
+var IS355_MOODLE_URL = 'https://courses.uit.edu.vn/course/view.php?id=678';
 var REVIEW_MAX_ITEMS = 15;
 var REMINDER_MAX_PER_RUN = 150;
 
@@ -1428,12 +1429,14 @@ var DEFENSE_HEADERS = ['slot_id', 'start', 'end', 'room', 'group_code', 'booked_
   'confirmation_id', 'confirmation_sent_at'];
 var DEFENSE_SLOT_MINUTES = 15;
 var DEFENSE_PREP_MINUTES = 5;
+var DEFENSE_VIDEO_ONLY = true;
+var DEFENSE_VIDEO_NOTICE = 'Các nhóm báo cáo cuối kỳ qua video. Tải video lên Google Drive, cấp quyền xem cho giảng viên và chèn đường dẫn vào báo cáo cuối kỳ.';
 var DEFENSE_CONFIRMED_INTRO = 'Lịch và phương án báo cáo đồ án cuối kỳ đã được chốt.';
 
 var DEFAULT_MILESTONES = [
   { id: 'M1', name: 'Thiết kế & Smart Contract', desc: 'Repo GitHub và smart contract đã deploy lên Sepolia testnet.', deadline: '' },
   { id: 'M2', name: 'Prototype giữa kỳ', desc: 'DApp/Dashboard chạy được, đã tích hợp phần dữ liệu/AI.', deadline: '' },
-  { id: 'M3', name: 'Hoàn thiện & nộp sản phẩm', desc: 'Đủ 5 sản phẩm: Source code + README, báo cáo PDF, slide, video demo 5-10 phút và smart contract trên Sepolia.', deadline: '', final: true }
+  { id: 'M3', name: 'Hoàn thiện & nộp sản phẩm', desc: 'Đủ 5 sản phẩm: Source code + README, báo cáo PDF, slide, video báo cáo và smart contract trên Sepolia.', deadline: '', final: true }
 ];
 var SKILLS = ['Solidity/Vyper', 'Web3/Backend', 'Python/ML', 'Phân tích dữ liệu', 'Frontend/DApp', 'Báo cáo & thuyết trình'];
 var SEPOLIA_RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
@@ -1758,7 +1761,7 @@ function handlePortalState(body) {
     progress: g ? latestProgress()[g.groupCode] || {} : {},
     profile: readProfiles()[sid] || null,
     defense: g ? myDefenseSlot(g.groupCode) : null,
-    defenseOpen: prop('IS355_DEFENSE_OPEN') === '1',
+    defenseOpen: !DEFENSE_VIDEO_ONLY && prop('IS355_DEFENSE_OPEN') === '1',
     skills: SKILLS
   };
   var fm = finalMilestone();
@@ -1891,7 +1894,7 @@ function submitFinal(body, sid, g, ms) {
   for (var i = 0; i < contracts.length; i++) {
     if (!/^0x[a-fA-F0-9]{40}$/.test(contracts[i])) return { ok: false, message: 'Địa chỉ contract không hợp lệ: ' + contracts[i] };
   }
-  var required = [[report, 'báo cáo PDF'], [slides, 'slide thuyết trình'], [video, 'video demo']];
+  var required = [[report, 'báo cáo PDF'], [slides, 'slide thuyết trình'], [video, 'video báo cáo']];
   for (var j = 0; j < required.length; j++) {
     if (!isHttpsUrl(required[j][0])) return { ok: false, message: 'Cần link ' + required[j][1] + ' bắt đầu bằng https://' };
   }
@@ -1946,7 +1949,7 @@ function finalIssues(check) {
     if (!c.deployed) out.push('Contract ' + short + ': ' + (c.error || 'Không có contract trên Sepolia.'));
     else if (c.verified === false) out.push('Contract ' + short + ': Chưa verify source trên Etherscan.');
   });
-  var labels = { report: 'Báo cáo PDF', slides: 'Slide', video: 'Video demo', demo: 'DApp' };
+  var labels = { report: 'Báo cáo PDF', slides: 'Slide', video: 'Video báo cáo', demo: 'DApp' };
   Object.keys(check.links || {}).forEach(function (k) {
     if (check.links[k] && !check.links[k].ok) out.push(labels[k] + ': ' + check.links[k].error);
   });
@@ -1963,17 +1966,18 @@ function buildFinalEmail(g, ms, s, sid) {
     ['Smart contract (Sepolia)', s.contracts.map(function (c) { return '<a href="https://sepolia.etherscan.io/address/' + c + '" style="color:#2563eb;font-family:Consolas,monospace">' + c + '</a>'; }).join('<br>')],
     ['Báo cáo PDF', a(s.docs)],
     ['Slide thuyết trình', a(fin.slides)],
-    ['Video demo', a(fin.video)]
+    ['Video báo cáo', a(fin.video)]
   ];
   if (s.demo) rows.push(['DApp', a(s.demo)]);
   var issues = finalIssues(s.check);
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
-    '<p style="margin:0 0 16px">Hệ thống đã ghi nhận bài nộp đồ án cuối kỳ của nhóm lúc <b>' + htmlEsc(formatVnTime(s.timestamp)) + '</b>' +
+    '<p style="margin:0 0 16px">Cổng IS355 đã ghi nhận các đường dẫn đồ án nhóm gửi thêm lúc <b>' + htmlEsc(formatVnTime(s.timestamp)) + '</b>' +
     (submitter ? ', người nộp: <b>' + htmlEsc(submitter.fullName) + '</b> (' + htmlEsc(submitter.studentId) + ')' : '') + '.</p>' +
+    '<p style="margin:0 0 16px">Nhóm nộp bài chính trên <a href="' + IS355_MOODLE_URL + '">Moodle của môn học</a>, gồm báo cáo PDF có link video và mã nguồn LaTeX.</p>' +
     (fin.late
       ? '<div style="margin:0 0 18px;padding:12px 14px;border-radius:8px;background:#fffbeb;border-left:3px solid #d97706;color:#78350f;font-size:13px">Bài được nộp sau hạn (' + htmlEsc(formatVnTime(ms.deadline)) + ') nên được ghi nhận là <b>Nộp trễ</b>.</div>'
       : '') +
-    sectionTitle('SẢN PHẨM ĐÃ NỘP') +
+    sectionTitle('ĐƯỜNG DẪN ĐÃ GỬI') +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px">' +
     rows.map(function (r) { return '<tr><td style="' + cell + ';width:38%;font-weight:600;color:#0f172a">' + r[0] + '</td><td style="' + cell + '">' + r[1] + '</td></tr>'; }).join('') +
     '</table>' +
@@ -1990,12 +1994,12 @@ function buildFinalEmail(g, ms, s, sid) {
       : '<div style="margin:0 0 18px;padding:12px 14px;border-radius:8px;background:#f0fdf4;border-left:3px solid #16a34a;color:#166534;font-size:13px">Tất cả mục đều đạt: Repo có README, contract đã deploy, các link mở được mà không cần đăng nhập.</div>') +
     (s.note ? '<p style="margin:0 0 16px"><b>Ghi chú của nhóm:</b> ' + htmlEsc(s.note) + '</p>' : '') +
     '<p style="margin:0;color:#64748b;font-size:13px">' + (fin.late
-      ? 'Nếu cần sửa, nhóm nộp lại khi form còn mở. Bản nộp mới nhất được dùng để chấm điểm.'
-      : 'Nhóm có thể nộp lại trước hạn' + (ms.deadline ? ' (' + htmlEsc(formatVnTime(ms.deadline)) + ')' : '') + ', bản nộp mới nhất được dùng để chấm điểm. Sau hạn, form sẽ khóa.') + '</p>' +
-    emailButton(SITE_URL + 'tien-do.html', 'Xem bài nộp');
+      ? 'Nếu cần sửa các đường dẫn, nhóm có thể gửi lại khi biểu mẫu còn mở.'
+      : 'Nhóm có thể cập nhật các đường dẫn trên cổng trước hạn của biểu mẫu' + (ms.deadline ? ' (' + htmlEsc(formatVnTime(ms.deadline)) + ')' : '') + '.') + '</p>' +
+    emailButton(SITE_URL + 'tien-do.html', 'Xem các đường dẫn đã gửi');
   return {
-    subject: '[IS355] Xác nhận nộp đồ án' + (fin.late ? ' (nộp trễ)' : '') + ' - Nhóm ' + g.groupName,
-    html: emailShell('Đã ghi nhận bài nộp đồ án cuối kỳ của nhóm ' + g.groupName, 'Xác nhận nộp đồ án cuối kỳ', html)
+    subject: '[IS355] Xác nhận đã nhận link đồ án - Nhóm ' + g.groupName,
+    html: emailShell('Đã ghi nhận các đường dẫn đồ án của nhóm ' + g.groupName, 'Xác nhận đã nhận link đồ án', html)
   };
 }
 
@@ -2237,10 +2241,11 @@ function handleRemindMilestone(body) {
   if (keyError) return { ok: false, message: keyError };
   var ms = readMilestones().filter(function (m) { return m.id === String(body.milestone); })[0];
   if (!ms) return { ok: false, message: 'Mốc không hợp lệ.' };
+  if (ms.final) return { ok: false, message: 'Các nhóm nộp bài cuối kỳ trên Moodle. Việc gửi thêm đường dẫn trên cổng là tùy chọn.' };
   var progress = latestProgress();
   var groups = readGroups().groups.filter(function (g) {
     return (!body.groupCodes || body.groupCodes.indexOf(g.groupCode) !== -1) && !(progress[g.groupCode] || {})[ms.id] &&
-      (ms.final ? g.reviewStatus === 'approved' : g.reviewStatus !== 'rejected');
+      g.reviewStatus !== 'rejected';
   });
   if (!groups.length) return { ok: false, message: 'Tất cả nhóm đã nộp mốc này.' };
   var message = String(body.message || '').trim().slice(0, 2000);
@@ -2389,11 +2394,13 @@ function readSlots(includeConfirmation) {
 }
 
 function myDefenseSlot(code) {
+  if (DEFENSE_VIDEO_ONLY) return null;
   return readSlots().filter(function (s) { return s.groupCode === code; })[0] || null;
 }
 
 /** Public: schedule with booked group names/titles. */
 function handleDefenseBoard() {
+  if (DEFENSE_VIDEO_ONLY) return { ok: true, open: false, slots: [], message: DEFENSE_VIDEO_NOTICE };
   var groups = {};
   readGroups().groups.forEach(function (g) { groups[g.groupCode] = g; });
   return {
@@ -2423,6 +2430,7 @@ function withDefenseLock(work) {
 function handleManageSlots(body) {
   var keyError = checkAdminKey(body);
   if (keyError) return { ok: false, message: keyError };
+  if (DEFENSE_VIDEO_ONLY) return { ok: false, message: DEFENSE_VIDEO_NOTICE };
   return withDefenseLock(function () { return manageSlots(body); });
 }
 
@@ -2511,6 +2519,7 @@ function handleBookSlot(body) {
 
   var slot;
   var result = withDefenseLock(function () {
+    if (DEFENSE_VIDEO_ONLY) return { ok: false, message: DEFENSE_VIDEO_NOTICE };
     if (prop('IS355_DEFENSE_OPEN') !== '1') return { ok: false, message: 'Chưa mở đăng ký lịch bảo vệ.' };
     var sheet = getOrCreateSheet(DEFENSE_SHEET, DEFENSE_HEADERS);
     var slots = readSlots();
@@ -2617,6 +2626,7 @@ function deliverDefenseConfirmation(job) {
 function handleSendDefenseConfirmation(body) {
   var keyError = checkAdminKey(body);
   if (keyError) return { ok: false, message: keyError };
+  if (DEFENSE_VIDEO_ONLY) return { ok: false, message: DEFENSE_VIDEO_NOTICE };
   return withDefenseLock(function () {
     var slot = readSlots(true).filter(function (s) { return s.id === String(body.slotId); })[0];
     if (!slot || !slot.groupCode || slot.groupCode !== body.expectedGroupCode) {
@@ -2646,6 +2656,7 @@ function handleSendDefenseConfirmation(body) {
 function handleSendDefenseConfirmations(body) {
   var keyError = checkAdminKey(body);
   if (keyError) return { ok: false, message: keyError };
+  if (DEFENSE_VIDEO_ONLY) return { ok: false, message: DEFENSE_VIDEO_NOTICE };
   return withDefenseLock(function () {
     var groups = Object.create(null), jobsBySlot = Object.create(null), seen = Object.create(null);
     readGroups().groups.forEach(function (group) { groups[group.groupCode] = group; });
@@ -2699,6 +2710,7 @@ function handleSendDefenseConfirmations(body) {
  * installDefenseReminderTrigger(), or from the dashboard.
  */
 function sendDefenseReminders() {
+  if (DEFENSE_VIDEO_ONLY) return 0;
   var groups = {};
   readGroups().groups.forEach(function (g) { groups[g.groupCode] = g; });
   var now = Date.now(), sent = 0;
@@ -3391,7 +3403,7 @@ function buildAnnouncementEmail(g, subject, content) {
   var inline = function (s) { return htmlEsc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); };
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
     lead.map(function (p) { return '<p style="margin:0 0 16px">' + inline(p) + '</p>'; }).join('') +
-    (body ? renderCommentHtml(body) : '') +
+    (body ? renderCommentHtml(body).replace(IS355_MOODLE_URL, '<a href="' + IS355_MOODLE_URL + '">Mở Moodle của môn học</a>') : '') +
     (g.title ? '<p style="margin:0 0 6px;color:#64748b;font-size:13px">Đề tài của nhóm: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
     '<p style="margin:0;color:#64748b;font-size:13px">Nếu có thắc mắc, nhóm trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.</p>' +
     emailButton(SITE_URL + 'tien-do.html', 'Mở cổng Nộp tiến độ');
@@ -3638,12 +3650,12 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
   var weekText = item.week ? 'tuần ' + item.week : 'file này';
   var intro = atts.length
     ? 'Mình đã nhận file <b>' + htmlEsc(label) + '</b> nhóm nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>. ' +
-      (finalReport ? 'Nhóm vui lòng đọc kỹ nhận xét trong PDF đính kèm và cố gắng hoàn thiện đồ án để chuẩn bị cho buổi báo cáo ngày <b>' + CK_DEFENSE_DAY + '</b>.' :
+      (finalReport ? 'Nhóm vui lòng đọc kỹ nhận xét trong PDF đính kèm để hoàn thiện đồ án và chuẩn bị phần trình bày.' :
         'Sau khi đọc và phân tích bài nộp ' + weekText + ' của nhóm (có nhờ AI hỗ trợ để viết phản hồi rõ ràng hơn), nhóm vui lòng đọc ' + atts.length + ' file đính kèm theo thứ tự bên dưới.')
     : 'Dưới đây là nhận xét cho file <b>' + htmlEsc(label) + '</b> nhóm đã nộp lúc <b>' + htmlEsc(formatVnTime(e.submittedAt)) + '</b>' +
       '. Nhóm tham khảo để chỉnh sửa file này và áp dụng cho các file tiếp theo, đặc biệt là báo cáo cuối kỳ.';
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
-    (finalReport ? '<p style="margin:0 0 14px">' + DEFENSE_CONFIRMED_INTRO + '</p>' : '') +
+    (finalReport && !DEFENSE_VIDEO_ONLY ? '<p style="margin:0 0 14px">' + DEFENSE_CONFIRMED_INTRO + '</p>' : '') +
     '<p style="margin:0 0 18px">' + intro + '</p>' +
     (g.title ? '<p style="margin:0 0 18px;color:#64748b;font-size:13px">Đề tài: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
     (e.feedback ? (/^\s*#/m.test(e.feedback) ? '' : sectionTitle('NHẬN XÉT')) + renderCommentHtml(e.feedback) : '') +
@@ -3658,13 +3670,15 @@ function buildChecklistFeedbackEmail(g, item, index, e) {
           ? sectionTitle('VIỆC TIẾP THEO') +
             '<div style="margin:0 0 20px;padding:14px 18px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;font-size:14px;line-height:1.7;color:#713f12"><ul style="margin:0;padding-left:20px">' +
             (CK_FINAL_DUE ? '<li>Hoàn thiện bản final, nộp và báo cáo vào tuần 6. Hạn nộp: <b>Trước ngày ' + CK_FINAL_DUE + '</b>.</li>' : '') +
-            (CK_DEFENSE_DAY ? '<li>Phản biện và ký tên xác nhận đồ án môn học: <b>Ngày ' + CK_DEFENSE_DAY + '</b> tại phòng học.</li>' : '') +
+            (DEFENSE_VIDEO_ONLY ? '<li>' + DEFENSE_VIDEO_NOTICE + '</li>' : CK_DEFENSE_DAY ? '<li>Phản biện và ký tên xác nhận đồ án môn học: <b>Ngày ' + CK_DEFENSE_DAY + '</b> tại phòng học.</li>' : '') +
             '</ul></div>'
           : '')
       : '') +
-    (finalReport ? sectionTitle('BÁO CÁO ĐỒ ÁN NGÀY ' + CK_DEFENSE_DAY) +
+    (finalReport ? sectionTitle(DEFENSE_VIDEO_ONLY ? 'BÁO CÁO ĐỒ ÁN QUA VIDEO' : 'BÁO CÁO ĐỒ ÁN NGÀY ' + CK_DEFENSE_DAY) +
       '<div style="margin:0 0 20px;padding:14px 18px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;font-size:14px;line-height:1.7;color:#713f12"><ul style="margin:0;padding-left:20px">' +
-      '<li>Mỗi nhóm có <b>15 phút</b>, gồm <b>5 phút chuẩn bị</b> và <b>10 phút báo cáo</b>.</li>' +
+      (DEFENSE_VIDEO_ONLY ? '<li>' + DEFENSE_VIDEO_NOTICE + ' Mình sẽ chấm phần trình bày dựa trên video nhóm đã nộp.</li>' :
+        '<li>Mỗi nhóm có <b>15 phút</b>, gồm <b>5 phút chuẩn bị</b> và <b>10 phút báo cáo</b>.</li>') +
+      (DEFENSE_VIDEO_ONLY ? '<li>Nộp báo cáo PDF kèm mã nguồn LaTeX trên <a href="' + IS355_MOODLE_URL + '">Moodle của môn học</a>.</li>' : '') +
       '<li>Nhóm có thể trình bày bằng <b>tiếng Việt hoặc tiếng Anh</b>.</li>' +
       '<li>Slide phải viết bằng <b>tiếng Anh</b>, tối đa <b>12 slide</b>, đã bao gồm <b>1 slide trang bìa</b>.</li>' +
       '</ul></div>' : '') +

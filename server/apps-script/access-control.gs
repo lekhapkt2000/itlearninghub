@@ -3400,13 +3400,17 @@ function buildAnnouncementEmail(g, subject, content) {
   var lead = (first === -1 ? lines : lines.slice(0, first)).join('\n').split(/\n\s*\n/)
     .map(function (p) { return p.trim(); }).filter(Boolean);
   var body = first === -1 ? '' : lines.slice(first).join('\n');
+  var progressUrl = SITE_URL + 'tien-do.html';
+  var bodyHtml = body ? renderCommentHtml(body)
+    .replace(IS355_MOODLE_URL, '<a href="' + IS355_MOODLE_URL + '">Mở Moodle của môn học</a>')
+    .replace(progressUrl, '<a href="' + progressUrl + '">Mở cổng Nộp tiến độ IS355</a>') : '';
   var inline = function (s) { return htmlEsc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); };
   var html = '<p style="margin:0 0 14px">Chào nhóm <b>' + htmlEsc(g.groupName) + '</b> (mã ' + htmlEsc(g.groupCode) + '),</p>' +
     lead.map(function (p) { return '<p style="margin:0 0 16px">' + inline(p) + '</p>'; }).join('') +
-    (body ? renderCommentHtml(body).replace(IS355_MOODLE_URL, '<a href="' + IS355_MOODLE_URL + '">Mở Moodle của môn học</a>') : '') +
+    bodyHtml +
     (g.title ? '<p style="margin:0 0 6px;color:#64748b;font-size:13px">Đề tài của nhóm: <b style="color:#0f172a">' + htmlEsc(g.title) + '</b></p>' : '') +
     '<p style="margin:0;color:#64748b;font-size:13px">Nếu có thắc mắc, nhóm trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.</p>' +
-    emailButton(SITE_URL + 'tien-do.html', 'Mở cổng Nộp tiến độ');
+    emailButton(progressUrl, 'Mở cổng Nộp tiến độ');
   return {
     subject: subject + ' - Nhóm ' + g.groupName,
     html: emailShell(subject, subject.replace(/^\[IS355\]\s*/, ''), html, 'Email từ hệ thống IS355 - IT Learning Hub. Nhóm có thể trả lời email này hoặc gửi tới ' + REG_CC_EMAIL + '.')

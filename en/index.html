@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IT Learning Hub - A hands-on learning resource hub for Information Technology students, starting with IT004 Database.">
+  <meta name="description" content="IT Learning Hub - Weekly practice materials and an online project portal for Information Technology students, opened semester by semester.">
   <title>IT Learning Hub · IT Learning Resources</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/img/favicon-512.png?v=3">
@@ -12,127 +12,114 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/base.css?v=40">
-  <link rel="stylesheet" href="../assets/css/home.css?v=37">
+  <link rel="stylesheet" href="../assets/css/home.css?v=40">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="IT Learning Hub home"><picture><source srcset="../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#courses">Courses</a><a href="#projects">Projects</a><a href="#roadmap-section">Roadmap</a><a href="#about">About</a>
       </nav>
       <div class="topbar-actions">
         <div class="lang-switch"><a href="../index.html">VI</a><a href="index.html" class="active">EN</a></div>
         <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="#courses">Explore Courses <span>›</span></a>
+        <a class="outline-button" href="#courses">This semester <span>›</span></a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner">
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="hero-status"><span class="status-dot"></span> ACTIVE NOW</span>
-          <h1 class="hero-title">Learn. <em>Practice.</em> Grow.</h1>
+          <span class="hero-pill"><span class="status-dot"></span><span data-term-label>Semester</span><span class="sep">·</span><span class="now">In progress</span></span>
+          <h1>Weekly practice materials, <em>team projects online</em></h1>
+          <p class="hero-lead">Materials that follow each class, exercises with answer keys and an online project portal for Information Technology students. Courses open in the semester they are taught.</p>
           <div class="hero-actions">
-            <a class="primary-button" href="../courses/it004/index.html">Start Learning <span>›</span></a>
-            <a class="outline-button" href="#courses">Browse All Courses</a>
+            <a class="primary-button" href="#courses">This semester's courses <span>›</span></a>
+            <a class="outline-button" href="#projects">Project portal</a>
           </div>
-          <div class="hero-proof">
-            <span class="hero-proof-item"><span class="hero-proof-icon" style="color:var(--primary)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.3"/><rect x="11" y="3" width="6" height="6" rx="1.3"/><rect x="3" y="11" width="6" height="6" rx="1.3"/><rect x="11" y="11" width="6" height="6" rx="1.3"/></svg></span><strong id="hub-proof-count">3</strong> courses open</span>
-            <span class="hero-proof-item"><span class="hero-proof-icon" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="13" rx="1.4"/><path d="M3.5 8h13"/><path d="M7 2.5v3M13 2.5v3"/></svg></span><strong>12+</strong> weeks of material</span>
-            <span class="hero-proof-item"><span class="hero-proof-icon" style="color:var(--ok-accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M6.5 10l2.5 2.5L14 7.5"/></svg></span><strong>100%</strong> free</span>
-          </div>
+          <ul class="hero-stats">
+            <li><b data-stat="courses">0</b><span>Courses this term</span></li>
+            <li><b data-stat="weeks">0</b><span>Weeks of material</span></li>
+            <li><b data-stat="projects">0</b><span>Project portals</span></li>
+            <li><b>100%</b><span>Free</span></li>
+          </ul>
         </div>
-        <div class="hero-visual" aria-label="Course system illustration">
-          <div class="visual-grid"></div>
-          <div class="hub-card-float">
-            <div class="float-label"><span class="status-dot"></span> LEARNING PATH</div>
-            <ul class="hub-course-list" id="hub-course-list"></ul>
-            <div class="hub-card-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5 8.5 14 15 6"/></svg></div>
-          </div>
-          <div class="visual-note">
-            <span class="visual-note-line"><em>SELECT</em> * <span>FROM</span> knowledge</span>
-            <span class="visual-note-line"><em>WHERE</em> effort = <b>true</b>;</span>
-          </div>
-        </div>
+        <aside class="now-card" aria-label="Courses this semester">
+          <div class="now-card-head"><span>THIS SEMESTER</span><b data-term-label>Semester</b></div>
+          <ul class="now-list" id="hero-term-list"></ul>
+          <p class="now-foot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M6.5 10l2.5 2.5L14 7.5"/></svg>Other courses open in the semester they are taught.</p>
+        </aside>
       </div>
     </section>
 
-    <section class="course-section" id="courses">
-      <div class="section-heading">
-        <p class="eyebrow">COURSE LIST</p>
-        <h2>Courses</h2>
-        <p class="section-intro">Choose a course to start your learning journey.</p>
-      </div>
-      <div class="course-grid" id="course-grid"></div>
-    </section>
-
-    <section class="instructor-section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">ABOUT</p>
-        <h2>About IT Learning Hub</h2>
-      </div>
-      <div class="instructor-card">
-        <div class="instructor-content">
-          <div class="instructor-heading">
-            <div class="instructor-avatar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 17 7 10 11 3 7Z"/><path d="M3 11 10 15 17 11"/><path d="M3 14.5 10 18.5 17 14.5"/></svg></div>
-            <h3>A Non-Profit Learning Project</h3>
-          </div>
-          <p class="instructor-role">FOR INFORMATION TECHNOLOGY STUDENTS</p>
-          <p class="instructor-bio">IT Learning Hub was built to help IT students review and practice week by week, closely following in-class course material. All content is written and updated for free, with no commercial purpose.</p>
-          <div class="instructor-stats">
-            <div><strong>100%</strong><span>Free access</span></div>
-            <div><strong id="hub-course-count-2">05</strong><span>Courses in the roadmap</span></div>
-            <div><strong>06</strong><span>Weeks of practice</span></div>
+    <section class="sec" id="courses">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">COURSES</p>
+            <h2>Courses by semester</h2>
+            <p class="sec-sub">Pick a semester to see its courses, or search by course code and name.</p>
           </div>
         </div>
-        <div class="instructor-visual">
-          <div class="mini-roadmap">
-            <div class="mini-roadmap-tabs" id="mini-roadmap-tabs" role="tablist">
-              <button type="button" class="mini-roadmap-tab is-active" data-course="IT004">IT004</button>
-              <button type="button" class="mini-roadmap-tab" data-course="IS355">IS355</button>
-            </div>
-            <span class="side-label" data-roadmap-label>IT004 ROADMAP · CLICK TO VIEW</span>
-            <div class="mini-roadmap-track" id="mini-roadmap-track">
-              <button type="button" class="mini-roadmap-node is-active" data-week="1">1</button>
-              <button type="button" class="mini-roadmap-node" data-week="2">2</button>
-              <button type="button" class="mini-roadmap-node" data-week="3">3</button>
-              <button type="button" class="mini-roadmap-node" data-week="4">4</button>
-              <button type="button" class="mini-roadmap-node" data-week="5">5</button>
-              <button type="button" class="mini-roadmap-node" data-week="6">6</button>
-            </div>
-            <div class="mini-roadmap-preview">
-              <span class="mini-roadmap-preview-label">WEEK <b data-preview-num>01</b></span>
-              <h4 data-preview-title>Database Fundamentals</h4>
-              <p data-preview-topics>SSMS · Data Types · Table · Constraints · DML</p>
-              <a class="mini-roadmap-cta" data-preview-cta href="../courses/it004/week-1.html">Start <span>›</span></a>
-            </div>
-          </div>
+        <div class="course-tools">
+          <div class="term-tabs" id="term-tabs" role="tablist" aria-label="Semester"></div>
+          <label class="course-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" id="course-search" placeholder="Search code, course name..." aria-label="Search courses"></label>
         </div>
+        <div id="course-groups"></div>
+        <p class="course-empty" id="course-empty" hidden>No course matches your search.</p>
       </div>
     </section>
 
-    <section class="info-section" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">HOW IT WORKS</p>
-        <h2>Learn More</h2>
-        <p class="section-intro">How IT Learning Hub helps you study more effectively every week.</p>
+    <section class="sec" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">PROJECT PORTAL</p>
+            <h2>Run your project online</h2>
+            <p class="sec-sub">From topic registration to the final presentation, every step has its own page. Sign in with your student ID and an OTP sent to your school email.</p>
+          </div>
+        </div>
+        <div class="pj-list" id="project-list"></div>
       </div>
+    </section>
 
-      <div class="process-row">
-        <div class="process-step"><span class="process-num">01</span><h4>Pick a week</h4><p>Follow the course roadmap, matching your in-class pace.</p></div>
-        <div class="process-step"><span class="process-num">02</span><h4>Read the concise theory</h4><p>Straight to the point, with examples and diagrams that make it click.</p></div>
-        <div class="process-step"><span class="process-num">03</span><h4>Do the practice exercises</h4><p>The official weekly exercise set for that course, with hints when you need them.</p></div>
-        <div class="process-step"><span class="process-num">04</span><h4>Check the answers</h4><p>Unlock the detailed answer page with the access code your instructor gives you.</p></div>
+    <section class="sec" id="roadmap-section">
+      <div class="wrap learn">
+        <div>
+          <p class="eyebrow">WEEK BY WEEK</p>
+          <h2 style="margin:0 0 8px;font-size:clamp(26px,3vw,34px)">One clear step each week</h2>
+          <p class="sec-sub">Content follows the in-class schedule, so you always know what to read and what to do.</p>
+          <ol class="steps">
+            <li><span class="n">01</span><div><h4>Pick a week</h4><p>Follow the course roadmap, matching your in-class pace.</p></div></li>
+            <li><span class="n">02</span><div><h4>Read the concise theory</h4><p>Straight to the point, with examples and diagrams that make it click.</p></div></li>
+            <li><span class="n">03</span><div><h4>Do the practice exercises</h4><p>The official weekly exercise set, with hints when you need them.</p></div></li>
+            <li><span class="n">04</span><div><h4>Check the answers</h4><p>Unlock the detailed answer page with the access code given in class.</p></div></li>
+          </ol>
+        </div>
+        <div class="roadmap" id="roadmap" aria-label="Weekly roadmap"></div>
       </div>
+    </section>
 
-      <div class="info-grid">
-        <div class="info-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5 7.5 4.3 3.5 4.3 3.5 15.3 7.5 15.3 10 16.5"/><path d="M10 5.5 12.5 4.3 16.5 4.3 16.5 15.3 12.5 15.3 10 16.5"/><path d="M10 5.5v11"/></svg></span><h3>Theory that tracks the syllabus</h3><p>Each week condenses exactly what's covered in that course's class into a 5-10 minute read - no unrelated tangents.</p></div>
-        <div class="info-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="1.2"/><path d="M6 7.5 9 10 6 12.5"/><path d="M10.5 13h4"/></svg></span><h3>Official exercises with their own answer key</h3><p>Every week has an official practice set, plus a separate detailed-answer page unlocked with a code from your instructor.</p></div>
-        <div class="info-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5h12"/><path d="M6 15.5v-5l3-3 2 2 3-4"/></svg></span><h3>Examples you can apply right away</h3><p>Depending on the course, that's runnable code, diagrams, or ready-made templates - reference or copy them directly instead of building from scratch.</p></div>
+    <section class="sec" id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">ABOUT</p>
+            <h2>Why IT Learning Hub</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card" style="--c:var(--hue-blue)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5 7.5 4.3 3.5 4.3 3.5 15.3 7.5 15.3 10 16.5"/><path d="M10 5.5 12.5 4.3 16.5 4.3 16.5 15.3 12.5 15.3 10 16.5"/><path d="M10 5.5v11"/></svg></span><h3>Theory that tracks the syllabus</h3><p>Each week condenses exactly what is covered in class into a 5-10 minute read, with no unrelated tangents.</p></div>
+          <div class="info-card" style="--c:var(--hue-teal)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="1.2"/><path d="M6 7.5 9 10 6 12.5"/><path d="M10.5 13h4"/></svg></span><h3>Exercises with their own answer key</h3><p>Weekly practice sets, plus a detailed answer page unlocked with an access code given in class.</p></div>
+          <div class="info-card" style="--c:var(--hue-violet)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5h12"/><path d="M6 15.5v-5l3-3 2 2 3-4"/></svg></span><h3>Projects with a system behind them</h3><p>Register topics, find teammates, submit progress and receive feedback by school email. Submitted links are checked automatically.</p></div>
+        </div>
+        <div class="about">
+          <span class="about-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 17 7 10 11 3 7Z"/><path d="M3 11 10 15 17 11"/><path d="M3 14.5 10 18.5 17 14.5"/></svg></span>
+          <div class="about-text"><h3>A non-profit learning project</h3><p>IT Learning Hub helps IT students review and practice week by week. All content is written and updated for free, with no commercial purpose.</p></div>
+        </div>
       </div>
     </section>
   </main>
@@ -143,181 +130,13 @@
         <div class="brand"><picture><source srcset="../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
         <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav class="footer-links"><a href="#courses">Courses</a><a href="#projects">Projects</a><a href="#roadmap-section">Roadmap</a><a href="#about">About</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
 
   <script src="../assets/js/main.js?v=20"></script>
-  <script>
-    var COURSE_ICONS = {
-      IT004: '<ellipse cx="10" cy="4.8" rx="6" ry="2.2"/><path d="M4 4.8v10.4c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V4.8"/><path d="M4 10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2"/>',
-      IS201: '<rect x="2.5" y="3" width="6" height="4.4" rx="1"/><rect x="11.5" y="3" width="6" height="4.4" rx="1"/><rect x="7" y="12.6" width="6" height="4.4" rx="1"/><path d="M5.5 7.4v2.6a2 2 0 0 0 2 2h1M14.5 7.4v2.6a2 2 0 0 1-2 2h-1"/>',
-      IS210: '<rect x="3" y="4" width="14" height="4.5" rx="1"/><rect x="3" y="11.5" width="14" height="4.5" rx="1"/><circle cx="6.2" cy="6.25" r=".7" fill="currentColor" stroke="none"/><circle cx="6.2" cy="13.75" r=".7" fill="currentColor" stroke="none"/>',
-      IS336: '<path d="M4 17V5.5l6-2.5 6 2.5V17"/><path d="M8 17v-4.5h4V17"/><path d="M7.5 7.5h1M11.5 7.5h1M7.5 10.5h1M11.5 10.5h1"/>',
-      IS208: '<rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M6.3 10l1.8 1.8L11.7 8"/>',
-      IS355: '<rect x="3" y="7.5" width="6" height="5" rx="1.5"/><rect x="11" y="7.5" width="6" height="5" rx="1.5"/><path d="M9 10h2"/>'
-    };
-    var CHECK_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>';
-    var CALENDAR_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="13" rx="1.4"/><path d="M3.5 8h13"/><path d="M7 2.5v3M13 2.5v3"/></svg>';
-    var STATUS_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6.5v4l2.5 1.5"/></svg>';
-
-    var COURSES = [
-      { code: 'IT004', name: 'Database', englishName: 'Cơ sở dữ liệu', category: 'Core Foundation', status: 'active', weeks: 6, path: '../courses/it004/index.html',
-        desc: 'Foundations of designing, querying and administering relational databases with SQL Server - from data modeling to triggers.',
-        checklist: ['Table design, constraints and core DML operations', 'SQL querying: JOIN, grouping, extended functions, subqueries', 'Triggers and a comprehensive data modeling exercise'] },
-      { code: 'IS201', name: 'Information Systems Analysis and Design', englishName: 'Phân tích thiết kế hệ thống thông tin', category: 'Specialization', status: 'active', weeks: 6, path: '../courses/is201/index.html',
-        desc: 'Object-oriented information systems analysis and design with UML, mapped to the BABOK standard for a Business Analyst career path.',
-        checklist: ['Current-state survey, requirements gathering and SOW', 'Use-Case, Activity, Sequence, Class, State Diagrams', "Applied directly to your team's final project"] },
-      { code: 'IS210', name: 'Database Management Systems', englishName: 'Hệ quản trị cơ sở dữ liệu', category: 'Specialization', status: 'coming-soon', weeks: 6, path: '../courses/is210/index.html',
-        desc: 'Architecture, installation and operation of the database management systems used in industry.',
-        checklist: ['DBMS architecture and storage mechanisms', 'Backup, recovery and data security', 'Query performance tuning and indexing'] },
-      { code: 'IS336', name: 'Enterprise Resource Planning', englishName: 'Hoạch định nguồn lực doanh nghiệp', category: 'Specialization', status: 'coming-soon', weeks: 6, path: '../courses/is336/index.html',
-        desc: 'An overview of ERP systems and how business modules in an enterprise connect with each other.',
-        checklist: ['Overall architecture of an ERP system', 'Modules: finance, HR, logistics, manufacturing', 'Real-world ERP implementation process'] },
-      { code: 'IS208', name: 'IT Project Management', englishName: 'Quản lý dự án công nghệ thông tin', category: 'Specialization', status: 'coming-soon', weeks: 6, path: '../courses/is208/index.html',
-        desc: 'Principles and tools for managing software projects, from planning through progress control.',
-        checklist: ['Planning, estimation and scope management', 'Risk, cost and quality management', 'Tracking tools: Agile/Scrum, Kanban'] },
-      { code: 'IS355', name: 'Blockchain Technology', englishName: 'Công nghệ Blockchain', category: 'Specialization', status: 'active', weeks: 6, path: '../courses/is355/index.html',
-        desc: 'Blockchain foundations, smart contracts and applications in green finance - from cryptography to real-world DeFi.',
-        checklist: ['Blockchain, cryptography and Vyper smart contracts', 'Tokenizing green assets: ERC-20, ERC-721, NFTs', 'DeFi, transaction analytics and DApp integration'] }
-    ];
-
-    // Courses with content live (active) first, coming-soon ones after -
-    // relative order within each group is preserved.
-    COURSES = COURSES.slice().sort(function (a, b) {
-      return (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1);
-    });
-
-    var grid = document.getElementById('course-grid');
-    if (grid) {
-      var html = '';
-      for (var i = 0; i < COURSES.length; i++) {
-        var c = COURSES[i];
-        var isActive = c.status === 'active';
-        var action = isActive
-          ? '<a class="course-cta" href="' + c.path + '">Start Course <span>›</span></a>'
-          : '<span class="course-cta is-disabled">Coming Soon <span>›</span></span>';
-        var statusValue = isActive ? 'All ' + c.weeks + '/' + c.weeks + ' weeks ready' : 'Content in progress';
-        var checklistHtml = c.checklist.map(function (item) {
-          return '<li>' + CHECK_ICON + '<span>' + item + '</span></li>';
-        }).join('');
-        html += '<article class="course-card ' + (isActive ? 'is-active' : 'is-soon') + '">'
-          + '<div class="course-card-banner">'
-          + '<span class="course-card-badge course-card-badge-code">' + c.code + '</span>'
-          + '<span class="course-card-badge course-card-badge-weeks">' + CALENDAR_ICON + c.weeks + ' weeks</span>'
-          + '<div class="course-card-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + COURSE_ICONS[c.code] + '</svg></div>'
-          + '</div>'
-          + '<div class="course-card-body">'
-          + '<p class="course-category">' + c.category + '</p>'
-          + '<h3>' + c.name + '</h3>'
-          + '<p class="course-en">' + c.englishName + '</p>'
-          + '<p class="course-card-desc">' + c.desc + '</p>'
-          + '<ul class="course-card-checklist">' + checklistHtml + '</ul>'
-          + '<div class="course-card-status' + (isActive ? '' : ' is-soon') + '"><span class="icon">' + STATUS_ICON + '</span>'
-          + '<div class="course-card-status-text"><span class="course-card-status-label">COURSE STATUS</span><span class="course-card-status-value">' + statusValue + '</span></div></div>'
-          + action
-          + '</div>'
-          + '</article>';
-      }
-      html += '<article class="course-card course-card-placeholder">'
-        + '<div class="course-card-body">'
-        + '<span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4 10h12"/></svg></span>'
-        + '<h3>Next course...</h3>'
-        + '<p class="course-en">Under construction</p>'
-        + '</div>'
-        + '</article>';
-      grid.innerHTML = html;
-    }
-
-    var courseCountText = COURSES.length < 10 ? '0' + COURSES.length : String(COURSES.length);
-    var hubCount2 = document.getElementById('hub-course-count-2');
-    if (hubCount2) { hubCount2.textContent = courseCountText; }
-
-    var activeCourseCount = COURSES.filter(function (c) { return c.status === 'active'; }).length;
-    var hubProofCount = document.getElementById('hub-proof-count');
-    if (hubProofCount) { hubProofCount.textContent = String(activeCourseCount); }
-
-    var hubList = document.getElementById('hub-course-list');
-    if (hubList) {
-      var listHtml = '';
-      for (var k = 0; k < COURSES.length; k++) {
-        var hc = COURSES[k];
-        listHtml += '<li><span class="hub-course-dot ' + (hc.status === 'active' ? 'is-active' : '') + '"></span>'
-          + '<span class="hub-course-code">' + hc.code + '</span>'
-          + '<span class="hub-course-state">' + (hc.status === 'active' ? 'In progress' : 'Coming soon') + '</span>'
-          + '</li>';
-      }
-      hubList.innerHTML = listHtml;
-    }
-
-    var ROADMAPS = {
-      IT004: [
-        { title: 'Database Fundamentals', topics: 'SSMS · Data Types · Table · Constraints · DML', path: '../courses/it004/week-1.html' },
-        { title: 'Querying Data with SQL', topics: 'Operators · Functions · SELECT · JOIN · Subquery', path: '../courses/it004/week-2.html' },
-        { title: 'Division & Grouping', topics: 'Division · GROUP BY · TOP · Outer Join', path: '../courses/it004/week-3.html' },
-        { title: 'Extended Functions, CASE & Subquery', topics: 'CAST · CASE · Alias · Subquery', path: '../courses/it004/week-4.html' },
-        { title: 'Trigger', topics: 'Syntax · AFTER · INSTEAD OF · Inserted/Deleted', path: '../courses/it004/week-5.html' },
-        { title: 'Database Review & Practice', topics: 'Data Modeling · JOIN · Subquery · Comprehensive Exercises', path: '../courses/it004/week-6.html' }
-      ],
-      IS355: [
-        { title: 'Green Finance Overview & Blockchain Basics', topics: 'ESG · Carbon Credits · Blockchain & Cryptography · Vyper Basics', path: '../courses/is355/week-1.html' },
-        { title: 'Identity Security & Financial Data Protection', topics: 'CIA Model · Symmetric/Asymmetric Encryption · ZKP · ESG Smart Contract', path: '../courses/is355/week-2.html' },
-        { title: 'Digitizing Green Assets - ERC-20 & Carbon Credit', topics: 'ERC-20 · Coin vs Token · GreenCarbonToken · Carbon Price Forecasting', path: '../courses/is355/week-3.html' },
-        { title: 'Real-World Assets (RWA) & NFT for Sustainable Supply Chains', topics: 'ERC-721 · Metadata/IPFS · Greenwashing · Supply Chain NFT', path: '../courses/is355/week-4.html' },
-        { title: 'Decentralized Finance (DeFi) & Green Banking', topics: 'Liquidity Pool · Collateral/Liquidation · GreenLending · Risk Prediction', path: '../courses/is355/week-5.html' },
-        { title: 'AI, Transaction Analytics & Green DApp Integration', topics: 'On-chain Analytics · AML · Smart Contract Security · DApp Integration', path: '../courses/is355/week-6.html' }
-      ]
-    };
-
-    var roadmapNodes = document.querySelectorAll('#mini-roadmap-track .mini-roadmap-node');
-    var roadmapTabs = document.querySelectorAll('#mini-roadmap-tabs .mini-roadmap-tab');
-    var roadmapLabel = document.querySelector('[data-roadmap-label]');
-    var previewNum = document.querySelector('[data-preview-num]');
-    var previewTitle = document.querySelector('[data-preview-title]');
-    var previewTopics = document.querySelector('[data-preview-topics]');
-    var previewCta = document.querySelector('[data-preview-cta]');
-    var currentCourse = 'IT004';
-
-    function selectWeek(n) {
-      var w = ROADMAPS[currentCourse][n - 1];
-      if (!w) return;
-      roadmapNodes.forEach(function (btn) {
-        btn.classList.toggle('is-active', Number(btn.dataset.week) === n);
-      });
-      if (previewNum) previewNum.textContent = n < 10 ? '0' + n : String(n);
-      if (previewTitle) previewTitle.textContent = w.title;
-      if (previewTopics) previewTopics.textContent = w.topics;
-      if (previewCta) {
-        if (w.path) {
-          previewCta.setAttribute('href', w.path);
-          previewCta.classList.remove('is-disabled');
-          previewCta.innerHTML = 'Start <span>›</span>';
-        } else {
-          previewCta.removeAttribute('href');
-          previewCta.classList.add('is-disabled');
-          previewCta.innerHTML = 'Coming soon <span>›</span>';
-        }
-      }
-    }
-
-    function selectCourse(code) {
-      if (!ROADMAPS[code]) return;
-      currentCourse = code;
-      roadmapTabs.forEach(function (tab) {
-        tab.classList.toggle('is-active', tab.dataset.course === code);
-      });
-      if (roadmapLabel) roadmapLabel.textContent = code + ' ROADMAP · CLICK TO VIEW';
-      selectWeek(1);
-    }
-
-    roadmapNodes.forEach(function (btn) {
-      btn.addEventListener('click', function () { selectWeek(Number(btn.dataset.week)); });
-    });
-    roadmapTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { selectCourse(tab.dataset.course); });
-    });
-    if (roadmapNodes.length) selectWeek(1);
-  </script>
+  <script src="../data/courses.js?v=3"></script>
+  <script src="../assets/js/home.js?v=1"></script>
 </body>
 </html>

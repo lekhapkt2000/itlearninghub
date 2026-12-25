@@ -1,239 +1,185 @@
 /*
- * Trang chủ IT Learning Hub (vi + en). Mọi nội dung môn học lấy từ data/courses.js
- * (window.TERMS, window.COURSES): Môn chia theo học kỳ, cổng đồ án, lộ trình tuần.
+ * Trang chủ IT Learning Hub (vi + en). Dữ liệu: data/courses.js (TERMS, COURSES).
+ * Icon: assets/js/icons.js (Lucide). Gồm: Khung "Kỳ này", lưới khóa học có tìm kiếm,
+ * lọc theo học kỳ và lĩnh vực, cổng đồ án.
  */
 (function () {
   var EN = document.documentElement.lang === 'en';
   var ROOT = EN ? '../' : '';
   var TERMS = window.TERMS || [];
   var COURSES = window.COURSES || [];
+  var I = function (name, cls) { return window.HubIcons ? HubIcons.svg(name, cls) : ''; };
 
   var T = EN ? {
     weeks: function (n) { return n + ' weeks'; },
     courses: function (n) { return n + (n === 1 ? ' course' : ' courses'); },
-    now: 'In progress', past: 'Past semester', soon: 'Coming soon', all: 'All',
-    soonTitle: 'Coming soon', soonRange: 'Opens in the semester it is taught',
-    start: 'Start learning', project: 'Project portal', locked: 'Not open yet',
-    empty: 'No course matches your search.', week: 'WEEK', learn: 'Open week',
+    now: 'In progress', soon: 'Coming soon', allTerms: 'All semesters', allFields: 'All fields',
+    open: 'Open', details: 'View details', project: 'Project portal', hasProject: 'Has project',
+    empty: 'No course matches your filters.', reset: 'Clear filters',
+    soonNote: 'Opens in the semester it is taught',
     steps: [
-      ['project', 'Requirements', 'What to build and how it is graded'],
-      ['dang-ky-de-tai.html', 'Register topic', 'One form per group, OTP verified'],
-      ['danh-sach-de-tai.html', 'Topic list', 'See what other groups chose'],
-      ['tim-nhom.html', 'Find a group', 'Post or browse open spots'],
-      ['tien-do.html', 'Submit progress', 'Links checked automatically'],
-      ['lich-bao-ve.html', 'Final presentation', 'Schedule or video submission']
+      ['project', 'file-text', 'Requirements'], ['dang-ky-de-tai.html', 'user-plus', 'Register topic'],
+      ['danh-sach-de-tai.html', 'list-checks', 'Topic list'], ['tim-nhom.html', 'users', 'Find a group'],
+      ['tien-do.html', 'upload', 'Submit progress'], ['lich-bao-ve.html', 'presentation', 'Final presentation']
     ],
-    nextTerm: 'No semester yet'
+    noTerm: 'No semester yet'
   } : {
     weeks: function (n) { return n + ' tuần'; },
-    courses: function (n) { return n + ' môn'; },
-    now: 'Đang diễn ra', past: 'Kỳ trước', soon: 'Sắp mở', all: 'Tất cả',
-    soonTitle: 'Sắp mở', soonRange: 'Mở vào học kỳ môn được giảng dạy',
-    start: 'Vào học', project: 'Cổng đồ án', locked: 'Chưa mở',
-    empty: 'Không có môn nào khớp với từ khóa.', week: 'TUẦN', learn: 'Học tuần này',
+    courses: function (n) { return n + ' khóa học'; },
+    now: 'Đang diễn ra', soon: 'Sắp mở', allTerms: 'Mọi học kỳ', allFields: 'Tất cả lĩnh vực',
+    open: 'Đang mở', details: 'Xem chi tiết', project: 'Cổng đồ án', hasProject: 'Có đồ án',
+    empty: 'Không có khóa học nào phù hợp với bộ lọc.', reset: 'Xóa bộ lọc',
+    soonNote: 'Mở vào học kỳ môn được giảng dạy',
     steps: [
-      ['project', 'Yêu cầu đồ án', 'Làm gì và chấm điểm thế nào'],
-      ['dang-ky-de-tai.html', 'Đăng ký đề tài', 'Mỗi nhóm 1 form, xác thực OTP'],
-      ['danh-sach-de-tai.html', 'Danh sách đề tài', 'Xem các nhóm khác đã chọn gì'],
-      ['tim-nhom.html', 'Tìm nhóm', 'Đăng tin hoặc tìm nhóm còn chỗ'],
-      ['tien-do.html', 'Nộp tiến độ', 'Kiểm tra link tự động'],
-      ['lich-bao-ve.html', 'Báo cáo cuối kỳ', 'Đặt lịch hoặc nộp video']
+      ['project', 'file-text', 'Yêu cầu đồ án'], ['dang-ky-de-tai.html', 'user-plus', 'Đăng ký đề tài'],
+      ['danh-sach-de-tai.html', 'list-checks', 'Danh sách đề tài'], ['tim-nhom.html', 'users', 'Tìm nhóm'],
+      ['tien-do.html', 'upload', 'Nộp tiến độ'], ['lich-bao-ve.html', 'presentation', 'Báo cáo cuối kỳ']
     ],
-    nextTerm: 'Chưa có học kỳ'
+    noTerm: 'Chưa có học kỳ'
   };
 
-  var ARROW = '<span aria-hidden="true">›</span>';
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function svg(paths, sw) {
-    return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
-  }
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
   function name(c) { return EN ? c.englishName : c.name; }
   function altName(c) { return EN ? c.name : c.englishName; }
   function pick(c, key) { return (EN && c[key + 'En']) || c[key]; }
   function dir(path) { return path.replace(/[^\/]*$/, ''); }
   function isOpen(c) { return c.status === 'active'; }
-  function hueStyle(c) { return ' style="--c:var(--hue-' + esc(c.hue || 'blue') + ')"'; }
+  function hue(c) { return ' style="--c:var(--hue-' + esc(c.hue || 'blue') + ')"'; }
+  function termOf(id) { return TERMS.filter(function (t) { return t.id === id; })[0] || null; }
+  function termName(t) { return t ? (EN ? t.en : t.vi) : T.soon; }
 
   var current = TERMS.filter(function (t) { return t.current; })[0] || TERMS[0] || null;
-  var termOrder = TERMS.slice().sort(function (a, b) { return a.current ? -1 : b.current ? 1 : String(b.id).localeCompare(String(a.id)); });
-  var termCourses = function (id) { return COURSES.filter(function (c) { return c.term === id && (isOpen(c) || c.term); }); };
-  var soon = COURSES.filter(function (c) { return !c.term || !TERMS.some(function (t) { return t.id === c.term; }); });
-  var nowCourses = current ? termCourses(current.id).filter(isOpen) : [];
+  var nowCourses = COURSES.filter(function (c) { return current && c.term === current.id && isOpen(c); });
 
   /* ---------- Hero ---------- */
-  var termLabel = current ? (EN ? current.en : current.vi) : T.nextTerm;
-  document.querySelectorAll('[data-term-label]').forEach(function (el) { el.textContent = termLabel; });
+  document.querySelectorAll('[data-term-label]').forEach(function (el) { el.textContent = current ? termName(current) : T.noTerm; });
   var stat = function (k, v) { var el = document.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
   stat('courses', nowCourses.length);
   stat('weeks', COURSES.filter(isOpen).reduce(function (s, c) { return s + (c.weeks || 0); }, 0));
   stat('projects', COURSES.filter(function (c) { return isOpen(c) && c.project; }).length);
+  stat('total', COURSES.length);
 
   var heroList = document.getElementById('hero-term-list');
   if (heroList) {
     heroList.innerHTML = nowCourses.map(function (c) {
-      return '<li' + hueStyle(c) + '><a class="now-item" href="' + ROOT + esc(c.path) + '">' +
-        '<span class="now-icon">' + svg(c.icon) + '</span>' +
+      return '<li><a class="now-item" href="' + ROOT + esc(c.path) + '"' + hue(c) + '>' +
+        '<span class="now-icon">' + I(c.lucide) + '</span>' +
         '<span class="now-text"><b>' + esc(c.code) + '</b><span>' + esc(name(c)) + '</span></span>' +
-        (c.project ? '<span class="now-tag">' + T.project + '</span>' : '<span class="now-tag is-plain">' + T.weeks(c.weeks) + '</span>') +
-        '</a></li>';
-    }).join('') || '<li class="now-empty">' + esc(T.soonRange) + '</li>';
+        I('chevron-right', 'now-arrow') + '</a></li>';
+    }).join('') || '<li class="now-empty">' + esc(T.soonNote) + '</li>';
   }
 
-  /* ---------- Courses by semester ---------- */
+  /* ---------- Course grid ---------- */
+  var gridEl = document.getElementById('course-grid');
+  var searchEl = document.getElementById('course-search');
+  var termEl = document.getElementById('course-term');
+  var fieldsEl = document.getElementById('course-fields');
+  var countEl = document.getElementById('course-count');
+  var emptyEl = document.getElementById('course-empty');
+  var state = { q: '', term: current ? current.id : 'all', field: '' };
+
   function card(c) {
     var open = isOpen(c);
-    var topics = (pick(c, 'topics') || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    var search = [c.code, c.name, c.englishName, c.category, (c.topics || []).join(' '), (c.topicsEn || []).join(' ')].join(' ').toLowerCase();
-    return '<article class="cc' + (open ? '' : ' is-soon') + '"' + hueStyle(c) + ' data-search="' + esc(search) + '">' +
-      '<div class="cc-head">' +
-      '<span class="cc-icon">' + svg(c.icon) + '</span>' +
-      '<div class="cc-id"><span class="cc-code">' + esc(c.code) + '</span><span class="cc-cat">' + esc(pick(c, 'category')) + '</span></div>' +
-      '<span class="cc-pill">' + (open ? T.weeks(c.weeks) : T.soon) + '</span>' +
-      '</div>' +
-      '<h3>' + esc(name(c)) + '</h3>' +
-      '<p class="cc-alt">' + esc(altName(c)) + '</p>' +
-      '<p class="cc-desc">' + esc(pick(c, 'desc')) + '</p>' +
-      (topics ? '<ul class="cc-topics">' + topics + '</ul>' : '') +
-      '<div class="cc-actions">' +
-      (open
-        ? '<a class="cc-btn is-primary" href="' + ROOT + esc(c.path) + '">' + T.start + ' ' + ARROW + '</a>' +
-          (c.project ? '<a class="cc-btn" href="' + (EN ? '#projects' : '#do-an') + '">' + T.project + '</a>' : '')
-        : '<span class="cc-btn is-disabled">' + T.locked + '</span>') +
+    var t = termOf(c.term);
+    var hay = norm([c.code, c.name, c.englishName, c.field, c.fieldEn, c.desc, c.descEn].join(' '));
+    return '<article class="course-card' + (open ? '' : ' is-soon') + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '" data-field="' + esc(c.field) + '" data-search="' + esc(hay) + '">' +
+      '<a class="course-cover" href="' + ROOT + esc(c.path) + '" tabindex="-1" aria-hidden="true"><img src="' + ROOT + esc(c.cover) + '" alt="" loading="lazy" width="640" height="360"></a>' +
+      '<div class="course-body">' +
+      '<div class="course-tags"><span class="tag">' + esc(pick(c, 'field')) + '</span>' +
+      (open ? '<span class="tag is-ok">' + T.open + '</span>' : '<span class="tag is-muted">' + T.soon + '</span>') + '</div>' +
+      '<h3><a href="' + ROOT + esc(c.path) + '">' + esc(name(c)) + '</a></h3>' +
+      '<p class="course-alt">' + esc(c.code) + ' · ' + esc(altName(c)) + '</p>' +
+      '<p class="course-desc">' + esc(pick(c, 'desc')) + '</p>' +
+      '<ul class="course-meta">' +
+      '<li>' + I('calendar') + esc(t ? termName(t) : T.soon) + '</li>' +
+      '<li>' + I('book-open') + T.weeks(c.weeks) + '</li>' +
+      (c.project ? '<li>' + I('clipboard-list') + T.hasProject + '</li>' : '') +
+      '</ul>' +
+      '<a class="outline-button course-cta" href="' + ROOT + esc(c.path) + '">' + T.details + I('arrow-right') + '</a>' +
       '</div></article>';
   }
 
-  function group(key, title, badge, badgeClass, range, list) {
-    return '<section class="term-group" data-group="' + esc(key) + '">' +
-      '<header class="term-head">' +
-      '<h3>' + esc(title) + '</h3>' +
-      (badge ? '<span class="term-badge ' + badgeClass + '">' + esc(badge) + '</span>' : '') +
-      '<span class="term-meta">' + (range ? esc(range) + ' · ' : '') + T.courses(list.length) + '</span>' +
-      '</header>' +
-      '<div class="cc-grid' + (key === 'soon' ? ' is-compact' : '') + '">' + list.map(card).join('') + '</div>' +
-      '</section>';
-  }
+  if (gridEl) {
+    gridEl.innerHTML = COURSES.slice().sort(function (a, b) { return (isOpen(a) ? 0 : 1) - (isOpen(b) ? 0 : 1); }).map(card).join('');
 
-  var groupsEl = document.getElementById('course-groups');
-  var tabsEl = document.getElementById('term-tabs');
-  var searchEl = document.getElementById('course-search');
-  var emptyEl = document.getElementById('course-empty');
-  var tabs = [];
-  if (groupsEl) {
-    var html = '';
-    termOrder.forEach(function (t) {
-      var list = termCourses(t.id);
-      if (!list.length) return;
-      html += group(t.id, EN ? t.en : t.vi, t.current ? T.now : T.past, t.current ? 'is-now' : 'is-past', t.range, list);
-      tabs.push({ key: t.id, label: EN ? t.en : t.vi, count: list.length, now: !!t.current });
-    });
-    if (soon.length) {
-      html += group('soon', T.soonTitle, '', '', T.soonRange, soon);
-      tabs.push({ key: 'soon', label: T.soon, count: soon.length });
+    if (termEl) {
+      var opts = TERMS.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(termName(t)) + (t.current ? ' · ' + T.now : '') + '</option>'; });
+      if (COURSES.some(function (c) { return !termOf(c.term); })) opts.push('<option value="soon">' + T.soon + '</option>');
+      termEl.innerHTML = '<option value="all">' + T.allTerms + '</option>' + opts.join('');
+      termEl.value = state.term;
+      termEl.addEventListener('change', function () { state.term = termEl.value; apply(); });
     }
-    groupsEl.innerHTML = html;
-    if (tabs.length > 1) tabs.push({ key: 'all', label: T.all, count: COURSES.length });
+    if (fieldsEl) {
+      var fields = [];
+      COURSES.forEach(function (c) { if (fields.indexOf(c.field) === -1) fields.push(c.field); });
+      fieldsEl.innerHTML = '<button type="button" class="chip" data-field="" aria-pressed="true">' + T.allFields + '</button>' +
+        fields.map(function (f) {
+          var c = COURSES.filter(function (x) { return x.field === f; })[0];
+          return '<button type="button" class="chip" data-field="' + esc(f) + '" aria-pressed="false">' + esc(EN ? c.fieldEn : f) + '</button>';
+        }).join('');
+      fieldsEl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-field]');
+        if (!b) return;
+        state.field = b.getAttribute('data-field');
+        fieldsEl.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        apply();
+      });
+    }
+    if (searchEl) searchEl.addEventListener('input', function () { state.q = norm(searchEl.value.trim()); apply(); });
+    var resetEl = document.getElementById('course-reset');
+    if (resetEl) resetEl.addEventListener('click', function () {
+      state = { q: '', term: 'all', field: '' };
+      if (searchEl) searchEl.value = '';
+      if (termEl) termEl.value = 'all';
+      if (fieldsEl) fieldsEl.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(!x.getAttribute('data-field'))); });
+      apply();
+    });
+
+    // The hero search fills the course search and jumps to the grid.
+    var heroForm = document.getElementById('hero-search');
+    if (heroForm) heroForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = heroForm.querySelector('input').value;
+      if (searchEl) searchEl.value = v;
+      state.q = norm(v.trim());
+      if (state.q) { state.term = 'all'; if (termEl) termEl.value = 'all'; }
+      apply();
+      document.getElementById(EN ? 'courses' : 'khoa-hoc').scrollIntoView({ behavior: 'smooth' });
+    });
+    apply();
   }
 
-  var activeTab = tabs.length ? tabs[0].key : 'all';
-  function applyFilter() {
-    var q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+  function apply() {
     var shown = 0;
-    groupsEl.querySelectorAll('.term-group').forEach(function (g) {
-      var inTab = q || activeTab === 'all' || g.getAttribute('data-group') === activeTab;
-      var visible = 0;
-      g.querySelectorAll('.cc').forEach(function (el) {
-        var ok = inTab && (!q || el.getAttribute('data-search').indexOf(q) !== -1);
-        el.hidden = !ok;
-        if (ok) visible++;
-      });
-      g.hidden = !visible;
-      shown += visible;
+    gridEl.querySelectorAll('.course-card').forEach(function (el) {
+      var ok = (state.term === 'all' || el.getAttribute('data-term') === state.term) &&
+        (!state.field || el.getAttribute('data-field') === state.field) &&
+        (!state.q || el.getAttribute('data-search').indexOf(state.q) !== -1);
+      el.hidden = !ok;
+      if (ok) shown++;
     });
+    if (countEl) countEl.textContent = T.courses(shown);
     if (emptyEl) emptyEl.hidden = shown > 0;
-    if (tabsEl) tabsEl.classList.toggle('is-muted', !!q);
   }
-  if (tabsEl && tabs.length) {
-    tabsEl.innerHTML = tabs.map(function (t) {
-      return '<button type="button" role="tab" class="term-tab" data-tab="' + esc(t.key) + '" aria-selected="' + (t.key === activeTab) + '">' +
-        (t.now ? '<span class="status-dot"></span>' : '') + esc(t.label) + '<span class="term-tab-count">' + t.count + '</span></button>';
-    }).join('');
-    tabsEl.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-tab]');
-      if (!b) return;
-      activeTab = b.getAttribute('data-tab');
-      tabsEl.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      if (searchEl) searchEl.value = '';
-      applyFilter();
-    });
-  }
-  if (searchEl) searchEl.addEventListener('input', applyFilter);
-  if (groupsEl) applyFilter();
 
   /* ---------- Project portals ---------- */
   var projectEl = document.getElementById('project-list');
   var projects = COURSES.filter(function (c) { return isOpen(c) && c.project; });
   if (projectEl) {
-    if (!projects.length) {
-      var sec = document.getElementById(EN ? 'projects' : 'do-an');
-      if (sec) sec.hidden = true;
-    }
+    if (!projects.length) { var sec = projectEl.closest('section'); if (sec) sec.hidden = true; }
     projectEl.innerHTML = projects.map(function (c) {
       var base = ROOT + dir(c.project);
-      var steps = T.steps.map(function (s, i) {
-        var href = s[0] === 'project' ? ROOT + c.project : base + s[0];
-        return '<li><a class="pj-step" href="' + esc(href) + '"><span class="pj-num">' + (i + 1) + '</span>' +
-          '<span class="pj-text"><b>' + esc(s[1]) + '</b><small>' + esc(s[2]) + '</small></span></a></li>';
-      }).join('');
-      return '<article class="pj-card"' + hueStyle(c) + '>' +
-        '<header class="pj-head"><span class="cc-icon">' + svg(c.icon) + '</span>' +
-        '<div><span class="cc-code">' + esc(c.code) + '</span><h3>' + esc(name(c)) + '</h3></div>' +
-        '<a class="cc-btn" href="' + esc(ROOT + c.path) + '">' + T.start + ' ' + ARROW + '</a></header>' +
-        '<ol class="pj-steps">' + steps + '</ol></article>';
+      return '<article class="project-card"' + hue(c) + '>' +
+        '<header><span class="now-icon">' + I(c.lucide) + '</span><div><b>' + esc(c.code) + '</b><h3>' + esc(name(c)) + '</h3></div></header>' +
+        '<ol class="project-steps">' + T.steps.map(function (s, i) {
+          var href = s[0] === 'project' ? ROOT + c.project : base + s[0];
+          return '<li><a href="' + esc(href) + '"><span class="step-n">' + (i + 1) + '</span>' + I(s[1]) + '<span>' + esc(s[2]) + '</span>' + I('chevron-right', 'step-arrow') + '</a></li>';
+        }).join('') + '</ol></article>';
     }).join('');
-  }
-
-  /* ---------- Weekly roadmap ---------- */
-  var rm = document.getElementById('roadmap');
-  var withRoadmap = COURSES.filter(function (c) { return isOpen(c) && c.roadmap && c.roadmap.length; });
-  if (rm && withRoadmap.length) {
-    var tabsHtml = withRoadmap.map(function (c, i) {
-      return '<button type="button" class="rm-tab" data-code="' + esc(c.code) + '"' + hueStyle(c) + ' aria-selected="' + (i === 0) + '">' + esc(c.code) + '</button>';
-    }).join('');
-    rm.innerHTML = '<div class="rm-tabs" role="tablist">' + tabsHtml + '</div>' +
-      '<p class="rm-name"></p><div class="rm-track" role="tablist"></div>' +
-      '<div class="rm-preview"><span class="rm-label">' + T.week + ' <b></b></span><h4></h4><p></p>' +
-      '<a class="rm-cta" href="#">' + T.learn + ' ' + ARROW + '</a></div>';
-    var cur = withRoadmap[0];
-    var showWeek = function (n) {
-      var w = cur.roadmap[n - 1];
-      rm.querySelectorAll('.rm-node').forEach(function (b) { b.setAttribute('aria-selected', String(Number(b.getAttribute('data-week')) === n)); });
-      rm.querySelector('.rm-label b').textContent = n < 10 ? '0' + n : String(n);
-      rm.querySelector('.rm-preview h4').textContent = EN ? w.en : w.vi;
-      rm.querySelector('.rm-preview p').textContent = (EN && w.topicsEn) || w.topics;
-      rm.querySelector('.rm-cta').setAttribute('href', ROOT + dir(cur.path) + 'week-' + n + '.html');
-    };
-    var showCourse = function (code) {
-      cur = withRoadmap.filter(function (c) { return c.code === code; })[0] || withRoadmap[0];
-      rm.setAttribute('style', '--c:var(--hue-' + (cur.hue || 'blue') + ')');
-      rm.querySelectorAll('.rm-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-code') === cur.code)); });
-      rm.querySelector('.rm-name').textContent = name(cur);
-      rm.querySelector('.rm-track').innerHTML = cur.roadmap.map(function (w, i) {
-        return '<button type="button" class="rm-node" data-week="' + (i + 1) + '" aria-label="' + T.week + ' ' + (i + 1) + '">' + (i + 1) + '</button>';
-      }).join('');
-      showWeek(1);
-    };
-    rm.addEventListener('click', function (e) {
-      var tab = e.target.closest('.rm-tab');
-      if (tab) return showCourse(tab.getAttribute('data-code'));
-      var node = e.target.closest('.rm-node');
-      if (node) showWeek(Number(node.getAttribute('data-week')));
-    });
-    showCourse(cur.code);
-  } else if (rm) {
-    rm.hidden = true;
   }
 })();

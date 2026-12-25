@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="IS201 · Phân tích thiết kế HTTT">
+  <defs><pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#4f46e5" opacity=".16"/></pattern></defs>
+  <rect width="640" height="360" fill="#eef0ff"/>
+  <rect width="640" height="360" fill="url(#d)"/>
+  <circle cx="560" cy="40" r="120" fill="none" stroke="#4f46e5" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="560" cy="40" r="72" fill="none" stroke="#4f46e5" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="40" y="252" width="180" height="10" rx="5" fill="#4f46e5" opacity=".18"/>
+  <rect x="40" y="274" width="120" height="10" rx="5" fill="#4f46e5" opacity=".12"/>
+  <rect x="250" y="110" width="140" height="140" rx="28" fill="#fff" stroke="#4f46e5" stroke-opacity=".22" stroke-width="2"/>
+  <g transform="translate(284 144) scale(3)" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></g>
+  <text x="40" y="70" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" font-weight="700" fill="#4f46e5">IS201</text>
+</svg>

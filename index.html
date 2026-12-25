@@ -10,21 +10,20 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/base.css?v=40">
-  <link rel="stylesheet" href="assets/css/home.css?v=40">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/base.css?v=41">
+  <link rel="stylesheet" href="assets/css/home.css?v=41">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="IT Learning Hub trang chủ"><picture><source srcset="assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
-        <a href="#mon-hoc">Môn học</a><a href="#do-an">Đồ án</a><a href="#lo-trinh">Lộ trình</a><a href="#thong-tin">Thông tin</a>
+        <a href="#khoa-hoc">Khóa học</a><a href="#do-an">Cổng đồ án</a><a href="#gioi-thieu">Giới thiệu</a>
       </nav>
       <div class="topbar-actions">
         <div class="lang-switch"><a href="index.html" class="active">VI</a><a href="en/index.html">EN</a></div>
         <button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="#mon-hoc">Môn học kỳ này <span>›</span></a>
       </div>
     </div>
   </header>
@@ -32,94 +31,77 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <span class="hero-pill"><span class="status-dot"></span><span data-term-label>Học kỳ</span><span class="sep">·</span><span class="now">Đang diễn ra</span></span>
-          <h1>Học liệu thực hành theo tuần, <em>đồ án theo nhóm</em></h1>
-          <p class="hero-lead">Tài liệu bám sát nội dung trên lớp, bài tập có đáp án và cổng đồ án trực tuyến cho sinh viên Công nghệ Thông tin. Môn học được mở theo từng học kỳ giảng dạy.</p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#mon-hoc">Xem môn kỳ này <span>›</span></a>
-            <a class="outline-button" href="#do-an">Cổng đồ án</a>
-          </div>
-          <ul class="hero-stats">
-            <li><b data-stat="courses">0</b><span>Môn kỳ này</span></li>
+        <div>
+          <span class="badge"><span class="dot"></span><span data-term-label>Học kỳ</span></span>
+          <h1>Học liệu thực hành cho sinh viên <span>Công nghệ Thông tin</span></h1>
+          <p class="hero-lead">Mỗi khóa học được tổ chức theo tuần, bám sát nội dung trên lớp, có bài tập, đáp án và cổng đồ án trực tuyến. Khóa học được mở theo từng học kỳ giảng dạy.</p>
+          <form class="hero-search" id="hero-search" role="search">
+            <label><i data-icon="search"></i><input type="search" placeholder="Tìm khóa học theo mã hoặc tên môn" aria-label="Tìm khóa học"></label>
+            <button class="primary-button" type="submit">Tìm kiếm</button>
+          </form>
+          <ul class="stats">
+            <li><b data-stat="courses">0</b><span>Khóa học kỳ này</span></li>
             <li><b data-stat="weeks">0</b><span>Tuần học liệu</span></li>
             <li><b data-stat="projects">0</b><span>Cổng đồ án</span></li>
             <li><b>100%</b><span>Miễn phí</span></li>
           </ul>
         </div>
-        <aside class="now-card" aria-label="Môn học kỳ này">
-          <div class="now-card-head"><span>KỲ NÀY</span><b data-term-label>Học kỳ</b></div>
+        <aside class="now-card" aria-labelledby="now-title">
+          <div class="now-card-head"><h2 id="now-title">Khóa học kỳ này</h2><span data-term-label>Học kỳ</span></div>
           <ul class="now-list" id="hero-term-list"></ul>
-          <p class="now-foot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M6.5 10l2.5 2.5L14 7.5"/></svg>Môn khác sẽ mở vào học kỳ được giảng dạy.</p>
+          <p class="now-foot"><i data-icon="info"></i>Các môn khác mở vào học kỳ được giảng dạy.</p>
         </aside>
       </div>
     </section>
 
-    <section class="sec" id="mon-hoc">
+    <section class="section" id="khoa-hoc">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="section-head">
           <div>
-            <p class="eyebrow">MÔN HỌC</p>
-            <h2>Môn học theo học kỳ</h2>
-            <p class="sec-sub">Chọn học kỳ để xem các môn đang mở, hoặc tìm nhanh theo mã môn và tên môn.</p>
+            <h2>Khóa học</h2>
+            <p>Tìm theo mã hoặc tên môn, lọc theo học kỳ và lĩnh vực.</p>
           </div>
+          <span class="result-count" id="course-count"></span>
         </div>
-        <div class="course-tools">
-          <div class="term-tabs" id="term-tabs" role="tablist" aria-label="Học kỳ"></div>
-          <label class="course-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><input type="search" id="course-search" placeholder="Tìm mã môn, tên môn..." aria-label="Tìm môn học"></label>
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <label class="field field-search"><i data-icon="search"></i><input type="search" id="course-search" placeholder="Tìm mã môn, tên môn, chủ đề..." aria-label="Tìm khóa học"></label>
+            <label class="field field-term"><i data-icon="calendar"></i><select id="course-term" aria-label="Học kỳ"></select></label>
+          </div>
+          <div class="chips" id="course-fields" role="group" aria-label="Lĩnh vực"></div>
         </div>
-        <div id="course-groups"></div>
-        <p class="course-empty" id="course-empty" hidden>Không có môn nào khớp với từ khóa.</p>
+        <div class="course-grid" id="course-grid"></div>
+        <div class="course-empty" id="course-empty" hidden><p>Không có khóa học nào phù hợp với bộ lọc.</p><button type="button" class="outline-button" id="course-reset">Xóa bộ lọc</button></div>
       </div>
     </section>
 
-    <section class="sec" id="do-an">
+    <section class="section section-alt" id="do-an">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="section-head">
           <div>
-            <p class="eyebrow">CỔNG ĐỒ ÁN</p>
-            <h2>Làm đồ án trực tuyến</h2>
-            <p class="sec-sub">Từ đăng ký đề tài đến báo cáo cuối kỳ, mỗi bước có một trang riêng. Đăng nhập bằng MSSV và mã OTP gửi về email trường.</p>
+            <h2>Cổng đồ án</h2>
+            <p>Từ đăng ký đề tài đến báo cáo cuối kỳ, mỗi bước có một trang riêng. Đăng nhập bằng MSSV và mã OTP gửi về email trường.</p>
           </div>
         </div>
-        <div class="pj-list" id="project-list"></div>
+        <div class="project-list" id="project-list"></div>
       </div>
     </section>
 
-    <section class="sec" id="lo-trinh">
-      <div class="wrap learn">
-        <div>
-          <p class="eyebrow">HỌC THEO TUẦN</p>
-          <h2 style="margin:0 0 8px;font-size:clamp(26px,3vw,34px)">Mỗi tuần một bước rõ ràng</h2>
-          <p class="sec-sub">Nội dung chia theo đúng tiến độ trên lớp, mở là biết cần đọc gì và làm gì.</p>
-          <ol class="steps">
-            <li><span class="n">01</span><div><h4>Chọn tuần học</h4><p>Theo đúng lộ trình của môn, bám sát tiến độ trên lớp.</p></div></li>
-            <li><span class="n">02</span><div><h4>Đọc lý thuyết tóm gọn</h4><p>Đúng trọng tâm, kèm ví dụ và sơ đồ minh họa dễ hình dung.</p></div></li>
-            <li><span class="n">03</span><div><h4>Làm bài tập thực hành</h4><p>Bài tập chính thức theo từng tuần, có gợi ý khi cần.</p></div></li>
-            <li><span class="n">04</span><div><h4>Đối chiếu đáp án</h4><p>Mở khu vực đáp án chi tiết bằng mã truy cập được cấp trên lớp.</p></div></li>
-          </ol>
-        </div>
-        <div class="roadmap" id="roadmap" aria-label="Lộ trình theo tuần"></div>
-      </div>
-    </section>
-
-    <section class="sec" id="thong-tin">
+    <section class="section" id="gioi-thieu">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="section-head">
           <div>
-            <p class="eyebrow">THÔNG TIN</p>
-            <h2>Vì sao học ở IT Learning Hub</h2>
+            <h2>Cách học trên IT Learning Hub</h2>
+            <p>Mỗi tuần một bước rõ ràng, theo đúng tiến độ trên lớp.</p>
           </div>
         </div>
-        <div class="info-grid">
-          <div class="info-card" style="--c:var(--hue-blue)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5 7.5 4.3 3.5 4.3 3.5 15.3 7.5 15.3 10 16.5"/><path d="M10 5.5 12.5 4.3 16.5 4.3 16.5 15.3 12.5 15.3 10 16.5"/><path d="M10 5.5v11"/></svg></span><h3>Lý thuyết bám sát đề cương</h3><p>Mỗi tuần tóm tắt đúng trọng tâm buổi học trên lớp, đọc hiểu trong 5-10 phút, không lan man ngoài chương trình.</p></div>
-          <div class="info-card" style="--c:var(--hue-teal)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="1.2"/><path d="M6 7.5 9 10 6 12.5"/><path d="M10.5 13h4"/></svg></span><h3>Bài tập có đáp án riêng</h3><p>Bài tập thực hành theo tuần, cùng khu vực đáp án chi tiết mở bằng mã truy cập được cấp trên lớp.</p></div>
-          <div class="info-card" style="--c:var(--hue-violet)"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5h12"/><path d="M6 15.5v-5l3-3 2 2 3-4"/></svg></span><h3>Đồ án có hệ thống đi kèm</h3><p>Đăng ký đề tài, tìm nhóm, nộp tiến độ và nhận nhận xét qua email trường. Link nộp được kiểm tra tự động.</p></div>
+        <div class="features">
+          <div class="feature"><span class="feature-icon"><i data-icon="calendar-days"></i></span><h3>Học theo tuần</h3><p>Nội dung chia theo lộ trình của môn, mở là biết tuần này cần đọc gì và làm gì.</p></div>
+          <div class="feature"><span class="feature-icon"><i data-icon="book-open"></i></span><h3>Lý thuyết tóm gọn</h3><p>Đúng trọng tâm buổi học, đọc hiểu trong 5-10 phút, kèm ví dụ và sơ đồ minh họa.</p></div>
+          <div class="feature"><span class="feature-icon"><i data-icon="notebook-pen"></i></span><h3>Bài tập có đáp án</h3><p>Bài tập thực hành theo tuần, đáp án chi tiết mở bằng mã truy cập được cấp trên lớp.</p></div>
+          <div class="feature"><span class="feature-icon"><i data-icon="clipboard-list"></i></span><h3>Đồ án trực tuyến</h3><p>Đăng ký đề tài, tìm nhóm, nộp tiến độ và nhận nhận xét qua email trường.</p></div>
         </div>
-        <div class="about">
-          <span class="about-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 17 7 10 11 3 7Z"/><path d="M3 11 10 15 17 11"/><path d="M3 14.5 10 18.5 17 14.5"/></svg></span>
-          <div class="about-text"><h3>Dự án học liệu phi lợi nhuận</h3><p>IT Learning Hub hỗ trợ sinh viên CNTT ôn tập và thực hành theo từng tuần học. Toàn bộ nội dung được biên soạn và cập nhật miễn phí, không nhằm mục đích thương mại.</p></div>
-        </div>
+        <p class="note-bar"><i data-icon="school"></i>IT Learning Hub là dự án học liệu phi lợi nhuận. Toàn bộ nội dung được biên soạn và cập nhật miễn phí, không nhằm mục đích thương mại.</p>
       </div>
     </section>
   </main>
@@ -130,13 +112,14 @@
         <div class="brand"><picture><source srcset="assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
         <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
       </div>
-      <nav class="footer-links"><a href="#mon-hoc">Môn học</a><a href="#do-an">Đồ án</a><a href="#lo-trinh">Lộ trình</a><a href="#thong-tin">Thông tin</a></nav>
+      <nav class="footer-links"><a href="#khoa-hoc">Khóa học</a><a href="#do-an">Cổng đồ án</a><a href="#gioi-thieu">Giới thiệu</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
 
   <script src="assets/js/main.js?v=20"></script>
-  <script src="data/courses.js?v=3"></script>
-  <script src="assets/js/home.js?v=1"></script>
+  <script src="assets/js/icons.js?v=1"></script>
+  <script src="data/courses.js?v=4"></script>
+  <script src="assets/js/home.js?v=2"></script>
 </body>
 </html>

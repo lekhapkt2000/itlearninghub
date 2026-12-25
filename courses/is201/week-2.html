@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=56">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=66">
 </head>
 <body>
   <header class="topbar">
@@ -456,15 +456,15 @@
               <ellipse cx="360" cy="180" rx="90" ry="26" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.5"/>
               <text x="360" y="184" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">Xác thực tài khoản</text>
 
-              <ellipse cx="550" cy="230" rx="88" ry="30" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.5"/>
-              <text x="550" y="228" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">Nhắc lịch</text>
-              <text x="550" y="243" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">qua SMS</text>
+              <ellipse cx="514" cy="230" rx="86" ry="30" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.5"/>
+              <text x="514" y="228" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">Nhắc lịch</text>
+              <text x="514" y="243" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">qua SMS</text>
 
               <line x1="360" y1="116" x2="360" y2="154" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4" marker-end="url(#w2ArrowFull1)"/>
               <text x="410" y="140" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;font-weight:700;fill:var(--muted)">«include»</text>
 
-              <line x1="480" y1="212" x2="436" y2="193" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4" marker-end="url(#w2ArrowFull1)"/>
-              <text x="490" y="192" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;font-weight:700;fill:var(--muted)">«extend»</text>
+              <line x1="500" y1="200" x2="430" y2="110" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4" marker-end="url(#w2ArrowFull1)"/>
+              <text x="506" y="150" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;font-weight:700;fill:var(--muted)">«extend»</text>
 
               <g style="stroke:var(--muted);stroke-width:1.4">
                 <circle cx="60" cy="80" r="8" fill="none"/>
@@ -488,7 +488,7 @@
               <text x="98" y="153" style="font-family:var(--font-mono);font-size:10px;font-weight:700;fill:var(--muted)">«generalization»</text>
             </svg>
           </div>
-          <p class="er-relation"><strong>Association:</strong> Bệnh nhân - Đặt lịch khám. <strong>Include:</strong> Đặt lịch khám luôn cần Xác thực tài khoản. <strong>Extend:</strong> Xác thực tài khoản có thể kích hoạt thêm Nhắc lịch qua SMS (chỉ khi bệnh nhân bật tính năng này). <strong>Generalization:</strong> Bệnh nhân VIP kế thừa mọi tương tác của Bệnh nhân, không cần vẽ lại đường Association riêng.</p>
+          <p class="er-relation"><strong>Association:</strong> Bệnh nhân - Đặt lịch khám. <strong>Include:</strong> Đặt lịch khám luôn cần Xác thực tài khoản. <strong>Extend:</strong> Nhắc lịch qua SMS mở rộng Đặt lịch khám (chỉ khi bệnh nhân bật tính năng này). Không có tin nhắn nhắc, việc đặt lịch vẫn hoàn thành. <strong>Generalization:</strong> Bệnh nhân VIP kế thừa mọi tương tác của Bệnh nhân, không cần vẽ lại đường Association riêng.</p>
         </section>
 
         <!-- 06 - Bài tập thực hành -->
@@ -499,6 +499,8 @@
           <div class="practice-lab">
             <p class="eyebrow"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></span> ĐỀ TÀI 4</p>
             <h3>Hệ thống quản lý phòng tập Gym</h3>
+            <p><strong>Quản lý thông tin hội viên:</strong> Khách hàng có thể đăng ký làm hội viên của trung tâm. Khi đăng ký, khách hàng cung cấp cho nhân viên các thông tin: Họ tên, giới tính, ngày sinh, điện thoại, địa chỉ, email. Nhân viên được phép cập nhật hoặc xóa thông tin hội viên. Khi cập nhật/xóa thông tin hội viên, nhân viên có thể sử dụng chức năng tra cứu.</p>
+            <p><strong>Đăng ký khóa tập, dịch vụ:</strong> Khách hàng có thể mua vé tập theo ngày hoặc đăng ký các dịch vụ tập tại trung tâm. Để đăng ký dịch vụ, khách hàng cung cấp cho nhân viên các thông tin: Môn tập, gói dịch vụ tương ứng, ngày bắt đầu. Hệ thống tính và hiển thị tổng số tiền phải thanh toán. Sau khi khách hàng xác nhận và thanh toán, hệ thống lưu thông tin đăng ký và xuất hóa đơn. Khi đăng ký thành công, khách hàng được cấp thẻ từ lưu trữ thông tin dịch vụ. Mỗi lần đến trung tâm, khách hàng quẹt thẻ vào máy đọc thẻ từ để hệ thống ghi nhận và theo dõi thời gian tập.</p>
             <ol>
               <li><strong>Bài 1 - Xác định các Actor:</strong> Áp dụng 6 câu hỏi xác định Actor ở mục 02 cho hệ thống Gym</li>
               <li><strong>Bài 2 - Xác định các Use-Case:</strong> Áp dụng 6 câu hỏi xác định Use-Case ở mục 02, tập trung vào hai nghiệp vụ cốt lõi "Quản lý thông tin hội viên" và "Đăng ký khóa tập, dịch vụ"</li>
@@ -507,7 +509,11 @@
               <li><strong>Bài 5 - Nộp kèm bảng giải thích:</strong> Ngoài file sơ đồ, nộp thêm một bảng liệt kê từng thành phần (Actor/Use-Case/Include/Extend/Generalization) và giải thích ngắn gọn lý do phân loại như vậy - sơ đồ đẹp chưa chứng minh được hiểu đúng bản chất, bảng giải thích mới thể hiện rõ tư duy phân tích</li>
             </ol>
           </div>
-          <div class="inline-ok"><strong>Gợi ý tiếp cận:</strong> Bắt đầu từ nghiệp vụ đã xác định ở Tuần 1 (Khảo sát hiện trạng &amp; SOW của chính đề tài Gym), liệt kê Actor trước - phòng gym thường có ít nhất một tác nhân "Hội viên" (Primary) và một "Nhân viên/Lễ tân" (Supporting) - rồi mới suy ra Use-Case từ yêu cầu chức năng đã ghi nhận trước đó.</div>
+          <div class="inline-ok"><strong>Gợi ý tiếp cận:</strong> Dùng lại cách làm của Tuần 1 cho mô tả nghiệp vụ Gym ở trên: Gạch chân ai làm việc gì, liệt kê yêu cầu chức năng, tìm Actor, rồi mới suy ra Use-Case. Xác định Primary/Supporting theo <strong>từng Use-Case</strong>: Với mỗi chức năng, ai là người trực tiếp thao tác trên hệ thống, ai chỉ cung cấp thông tin tại quầy?</div>
+
+          <h3>Kiểm tra sơ đồ trước khi nộp</h3>
+          <p>Chọn file StarUML của bạn để phát hiện Actor chưa nối, quan hệ dùng sai loại, thiếu System Boundary... Sau đó trả lời các câu hỏi tự phản biện, có thể dùng chúng để viết bảng giải thích ở Bài 5.</p>
+          <div class="uml-check" data-week="2"></div>
         </section>
 
         <!-- 07 - Checklist -->
@@ -525,6 +531,7 @@
             <li>Nhớ quy trình 10 bước, 3 giai đoạn xây dựng sơ đồ Use-Case</li>
             <li>Biết 5 lưu ý khi vẽ, đặc biệt tránh lạm dụng "Manage" và CRUD - nhưng không gộp CRUD một cách máy móc</li>
             <li>Hoàn thành sơ đồ Use-Case cho đề tài Gym bằng StarUML, kèm bảng giải thích thành phần</li>
+            <li>Kiểm tra file .mdj bằng công cụ ở mục 06 và trả lời được các câu hỏi tự phản biện</li>
           </ul>
 
           <h3>Kiến thức cốt lõi cần nhớ</h3>
@@ -595,5 +602,6 @@
   <script src="../../assets/js/main.js?v=20"></script>
   <script src="../../assets/js/progress.js?v=5"></script>
   <script src="../../assets/js/course.js?v=16"></script>
+  <script src="../../assets/js/uml-check.js?v=1"></script>
 </body>
 </html>

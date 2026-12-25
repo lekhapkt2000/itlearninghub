@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=56">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=66">
 </head>
 <body>
   <header class="topbar">
@@ -114,9 +114,10 @@
           <div class="table-wrap"><table class="ref-table">
             <tr><th>Trường</th><th>Câu hỏi</th><th>Ví dụ (Use-Case "Đăng ký")</th></tr>
             <tr><td>Trigger <span class="table-tag">Kích hoạt</span></td><td>Điều gì khiến Use-Case <strong>bắt đầu</strong>?</td><td>Khách hàng nhấn nút "Đăng ký"</td></tr>
-            <tr><td>Precondition <span class="table-tag">Tiền điều kiện</span></td><td>Điều gì phải <strong>đúng trước khi</strong> Use-Case được phép bắt đầu?</td><td>Email khách hàng nhập chưa tồn tại trong hệ thống</td></tr>
+            <tr><td>Precondition <span class="table-tag">Tiền điều kiện</span></td><td>Điều gì phải <strong>đúng trước khi</strong> Use-Case được phép bắt đầu?</td><td>Hệ thống đang mở chức năng đăng ký và khách hàng chưa đăng nhập</td></tr>
             <tr><td>Postcondition <span class="table-tag">Hậu điều kiện</span></td><td>Điều gì phải <strong>đúng sau khi</strong> Use-Case kết thúc?</td><td>Tài khoản đã được tạo, khách hàng có thể đăng nhập</td></tr>
           </table></div>
+          <div class="inline-warning"><strong>Lỗi thường gặp:</strong> Đưa điều mà hệ thống sẽ kiểm tra trong luồng xử lý vào Tiền điều kiện. "Email chưa tồn tại" chỉ biết được sau khi khách hàng nhập email, nên đó là một bước kiểm tra trong Basic flow kèm một nhánh Alternative, không phải Tiền điều kiện.</div>
 
           <h4>Luồng sự kiện (Flow)</h4>
           <p>Cách phân loại Alternative/Exception có thể khác nhau tùy template hay phương pháp phân tích. <strong>Trong phạm vi môn học, chúng ta quy ước</strong> theo tiêu chí "kết quả cuối cùng của Use-Case":</p>
@@ -259,7 +260,7 @@
               <line x1="40" y1="40" x2="140" y2="40" style="stroke:var(--ink);stroke-width:1.6" marker-end="url(#w3ArrowFlow)"/>
               <text x="90" y="90" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">Control flow</text>
 
-              <line x1="230" y1="40" x2="330" y2="40" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#w3ArrowFlow)"/>
+              <line x1="230" y1="40" x2="330" y2="40" style="stroke:var(--ink);stroke-width:1.6" marker-end="url(#w3ArrowFlow)"/>
               <text x="280" y="90" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--ink)">Object flow</text>
 
               <rect x="410" y="20" width="120" height="40" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
@@ -270,7 +271,7 @@
           <div class="table-wrap"><table class="ref-table">
             <tr><th>Thành phần</th><th>Mô tả</th></tr>
             <tr><td>Control flow</td><td>Luồng điều khiển giữa các Action - mũi tên <strong>nét liền</strong>, thể hiện trình tự thực hiện</td></tr>
-            <tr><td>Object flow</td><td>Luồng dữ liệu giữa các Action - mũi tên <strong>nét đứt</strong>, thể hiện hướng di chuyển của đối tượng</td></tr>
+            <tr><td>Object flow</td><td>Luồng dữ liệu, thể hiện hướng di chuyển của đối tượng. Cũng là mũi tên <strong>nét liền</strong>, nhận ra nhờ một đầu nối với <strong>Object node</strong>. Tài liệu theo UML 1.x vẽ nét đứt; UML 2 và StarUML vẽ nét liền</td></tr>
             <tr><td>Object node</td><td>Hình chữ nhật <strong>góc vuông</strong> (không bo góc như Action) - đại diện một đối tượng dữ liệu đầu vào/ra</td></tr>
           </table></div>
 
@@ -327,97 +328,104 @@
             <tr><td>Kích hoạt</td><td>Khách hàng nhấn nút "Đăng ký" hoặc "Tạo tài khoản"</td></tr>
             <tr><td>Actors</td><td>Người dùng (khách hàng)</td></tr>
             <tr><td>Use-Case liên quan</td><td>Không có</td></tr>
-            <tr><td>Tiền điều kiện</td><td>Khách hàng chưa có tài khoản trong hệ thống</td></tr>
-            <tr><td>Hậu điều kiện</td><td>Tài khoản được tạo, khách hàng nhận thông báo thành công và có thể đăng nhập những lần sau</td></tr>
+            <tr><td>Tiền điều kiện</td><td>Hệ thống đang mở chức năng đăng ký và khách hàng chưa đăng nhập</td></tr>
+            <tr><td>Hậu điều kiện</td><td>Tài khoản được tạo với email đã xác minh, khách hàng nhận thông báo thành công và có thể đăng nhập những lần sau</td></tr>
             <tr><td>Basic flow</td><td>
               1. Khách hàng nhấn "Đăng ký" - màn hình trang đăng ký hiển thị.<br>
               2. Khách hàng nhập thông tin cá nhân (tên đăng nhập/email, mật khẩu, họ tên...) và nhấn xác nhận.<br>
               3. Hệ thống xác nhận thông tin đúng định dạng.<br>
               4. Hệ thống xác nhận tài khoản chưa tồn tại trong cơ sở dữ liệu.<br>
-              5. Hệ thống lưu thông tin khách hàng vào cơ sở dữ liệu.<br>
-              6. Hệ thống gửi mã xác minh OTP qua email.<br>
-              7. Hệ thống thông báo tạo tài khoản thành công.
+              5. Hệ thống gửi mã xác minh OTP qua email.<br>
+              6. Khách hàng nhập mã OTP.<br>
+              7. Hệ thống xác nhận mã OTP đúng và còn hiệu lực.<br>
+              8. Hệ thống lưu thông tin khách hàng vào cơ sở dữ liệu.<br>
+              9. Hệ thống thông báo tạo tài khoản thành công.
             </td></tr>
             <tr><td>Alternative flow</td><td>
               <strong>3a.</strong> Thông tin sai định dạng - hệ thống thông báo lỗi, yêu cầu khách hàng thực hiện lại bước 2.<br>
-              <strong>4a.</strong> Tên đăng nhập/email đã tồn tại - hệ thống thông báo, yêu cầu khách hàng thực hiện lại bước 2.
+              <strong>4a.</strong> Tên đăng nhập/email đã tồn tại - hệ thống thông báo, yêu cầu khách hàng thực hiện lại bước 2.<br>
+              <strong>7a.</strong> Mã OTP sai hoặc hết hạn - hệ thống thông báo và gửi mã mới, quay lại bước 5.
             </td></tr>
-            <tr><td>Exception flow</td><td>Khách hàng nhấn "Đăng nhập" hoặc thoát khỏi màn hình đăng ký giữa chừng - Use-Case dừng lại.</td></tr>
+            <tr><td>Exception flow</td><td>Khách hàng nhấn "Đăng nhập" hoặc thoát khỏi màn hình đăng ký giữa chừng - Use-Case dừng lại, không có tài khoản nào được tạo.</td></tr>
+            <tr><td>Business Rule</td><td>Một email chỉ được liên kết với một tài khoản. Mã OTP chỉ dùng một lần và có thời hạn.</td></tr>
           </table></div>
           <p class="er-relation">Cách đọc mã bước: <code>3a</code> là nhánh thay thế tách ra ngay tại bước 3 của luồng chính; nếu nhánh đó có bước con tiếp theo sẽ đánh số <code>3a1</code>, <code>3a2</code>... Đây chính là quy tắc đánh số đã giới thiệu ở mục 01.</p>
 
           <h3>Activity Diagram hoàn chỉnh: Đăng ký</h3>
-          <p>Cùng một Use-Case "Đăng ký" vừa đặc tả ở trên, giờ chuyển hóa thành Activity Diagram - đúng tinh thần <strong>một Use-Case sinh ra nhiều loại tài liệu/sơ đồ</strong> xuyên suốt các tuần. Sơ đồ dùng <strong>3 Swimlane</strong> ("Khách hàng", "Hệ thống" và "CSDL") và kết hợp hầu hết các thành phần đã học: Initial, Action, Decision, Flow final, Activity final, Control flow, Object flow, Object node. Lane thứ ba (CSDL) tách riêng để thể hiện rõ bước hệ thống ghi dữ liệu xuống cơ sở dữ liệu bằng <strong>Object flow</strong> (nét đứt) đến một <strong>Object node</strong> - khác với Control flow (nét liền) chỉ thể hiện trình tự thực hiện giữa các Action.</p>
+          <p>Cùng một Use-Case "Đăng ký" vừa đặc tả ở trên, giờ chuyển hóa thành Activity Diagram - đúng tinh thần <strong>một Use-Case sinh ra nhiều loại tài liệu/sơ đồ</strong> xuyên suốt các tuần. Sơ đồ dùng <strong>3 Swimlane</strong> ("Khách hàng", "Hệ thống" và "CSDL") và kết hợp hầu hết các thành phần đã học: Initial, Action, Decision, Merge, Flow final, Activity final, Control flow, Object flow, Object node. Lane thứ ba (CSDL) tách riêng để thể hiện rõ bước hệ thống ghi dữ liệu xuống cơ sở dữ liệu bằng <strong>Object flow</strong> đến một <strong>Object node</strong> - khác với Control flow chỉ thể hiện trình tự thực hiện giữa các Action.</p>
           <div class="er-diagram">
-            <svg viewBox="0 0 630 500" role="img" aria-label="Activity diagram đăng ký với 3 swimlane Khách hàng, Hệ thống và CSDL">
+            <svg viewBox="0 0 630 705" role="img" aria-label="Activity diagram đăng ký với 3 swimlane Khách hàng, Hệ thống và CSDL, có bước xác minh OTP">
               <defs><marker id="w3ArrowPwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill:var(--muted)"/></marker></defs>
-
-              <rect x="1" y="1" width="628" height="488" style="fill:none;stroke:var(--line);stroke-width:1.5"/>
-              <line x1="210" y1="1" x2="210" y2="489" style="stroke:var(--line);stroke-width:1.5"/>
-              <line x1="420" y1="1" x2="420" y2="489" style="stroke:var(--line);stroke-width:1.5"/>
+              <rect x="1" y="1" width="628" height="702" style="fill:none;stroke:var(--line);stroke-width:1.5"/>
+              <line x1="210" y1="1" x2="210" y2="703" style="stroke:var(--line);stroke-width:1.5"/>
+              <line x1="420" y1="1" x2="420" y2="703" style="stroke:var(--line);stroke-width:1.5"/>
               <rect x="1" y="1" width="209" height="28" style="fill:var(--tint)"/>
-              <rect x="211" y="1" width="209" height="28" style="fill:var(--tint)"/>
-              <rect x="421" y="1" width="208" height="28" style="fill:var(--tint)"/>
               <text x="105" y="20" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:var(--muted)">KHÁCH HÀNG</text>
+              <rect x="211" y="1" width="209" height="28" style="fill:var(--tint)"/>
               <text x="315" y="20" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:var(--muted)">HỆ THỐNG</text>
+              <rect x="421" y="1" width="208" height="28" style="fill:var(--tint)"/>
               <text x="525" y="20" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:var(--muted)">CSDL</text>
 
-              <circle cx="105" cy="55" r="8" style="fill:var(--ink)"/>
-              <line x1="105" y1="63" x2="105" y2="74" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <rect x="40" y="75" width="130" height="44" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="105" y="101" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Nhấn "Đăng ký"</text>
-
-              <rect x="235" y="75" width="160" height="44" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="315" y="94" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Hiển thị trang</text>
-              <text x="315" y="108" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">đăng ký</text>
-              <line x1="170" y1="97" x2="233" y2="97" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <rect x="40" y="155" width="130" height="44" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="105" y="181" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Nhập thông tin</text>
-              <line x1="237" y1="119" x2="108" y2="153" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <polygon points="105,225 137,255 105,285 73,255" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
-              <text x="105" y="303" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--muted)">tiếp tục?</text>
-              <line x1="105" y1="199" x2="105" y2="223" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <circle cx="45" cy="255" r="10" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>
-              <line x1="40" y1="250" x2="50" y2="260" style="stroke:var(--ink);stroke-width:1.2"/>
-              <line x1="40" y1="260" x2="50" y2="250" style="stroke:var(--ink);stroke-width:1.2"/>
-              <line x1="73" y1="255" x2="57" y2="255" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-              <text x="65" y="243" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">thoát</text>
-
-              <polygon points="315,225 347,255 315,285 283,255" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
-              <text x="315" y="303" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--muted)">hợp lệ?</text>
-              <line x1="137" y1="255" x2="283" y2="255" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-              <text x="210" y="245" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">xác nhận</text>
-
-              <rect x="235" y="155" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="315" y="179" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Thông báo lỗi</text>
-              <line x1="315" y1="223" x2="315" y2="197" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-              <text x="345" y="215" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">false</text>
-              <line x1="315" y1="155" x2="315" y2="121" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <rect x="235" y="320" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="315" y="344" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Lưu &amp; gửi OTP</text>
-              <line x1="315" y1="287" x2="315" y2="318" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-              <text x="345" y="305" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">true</text>
-
-              <rect x="460" y="320" width="130" height="40" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
-              <text x="525" y="344" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Tài khoản</text>
-              <line x1="395" y1="340" x2="458" y2="340" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4" marker-end="url(#w3ArrowPwd)"/>
-
-              <rect x="235" y="390" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
-              <text x="315" y="408" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--ink)">Thông báo</text>
-              <text x="315" y="421" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--ink)">thành công</text>
-              <line x1="315" y1="360" x2="315" y2="388" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
-
-              <circle cx="315" cy="465" r="13" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>
-              <circle cx="315" cy="465" r="6" style="fill:var(--ink)"/>
-              <line x1="315" y1="430" x2="315" y2="450" style="stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <circle cx="105" cy="52" r="8" style="fill:var(--ink)"/>
+              <polyline points="105,60 105,73" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="40" y="75" width="130" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="105" y="99" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Nhấn "Đăng ký"</text>
+              <polyline points="170,95 233,95" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="235" y="75" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="315" y="99" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Hiển thị trang đăng ký</text>
+              <polyline points="315,115 315,130 105,130 105,142" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <polygon points="105,144 121,160 105,176 89,160" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <polyline points="105,176 105,193" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="40" y="195" width="130" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="105" y="219" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Nhập thông tin</text>
+              <polyline points="105,235 105,253" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <polygon points="105,255 135,285 105,315 75,285" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <text x="105" y="333" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--muted)">tiếp tục?</text>
+              <circle cx="35" cy="285" r="10" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>
+              <line x1="28" y1="278" x2="42" y2="292" style="stroke:var(--ink);stroke-width:1.2"/>
+              <line x1="28" y1="292" x2="42" y2="278" style="stroke:var(--ink);stroke-width:1.2"/>
+              <polyline points="75,285 47,285" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="60" y="272" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">thoát</text>
+              <polyline points="135,285 283,285" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="180" y="277" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">xác nhận</text>
+              <polygon points="315,255 345,285 315,315 285,285" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <text x="372" y="289" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--muted)">hợp lệ?</text>
+              <polyline points="315,255 315,237" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="335" y="250" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">false</text>
+              <rect x="235" y="195" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="315" y="219" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Thông báo lỗi</text>
+              <polyline points="235,215 195,215 195,160 123,160" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <polyline points="315,315 315,332" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="335" y="328" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">true</text>
+              <polygon points="315,334 331,350 315,366 299,350" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <polyline points="315,366 315,383" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="235" y="385" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="315" y="409" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Gửi mã OTP</text>
+              <polyline points="235,405 172,405" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="40" y="385" width="130" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="105" y="409" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Nhập mã OTP</text>
+              <polyline points="105,425 105,480 283,480" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <polygon points="315,450 345,480 315,510 285,480" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <text x="255" y="468" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--muted)">OTP đúng?</text>
+              <polyline points="345,480 408,480 408,350 333,350" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="375" y="472" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">false</text>
+              <polyline points="315,510 315,533" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <text x="335" y="525" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--muted)">true</text>
+              <rect x="235" y="535" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="315" y="559" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Lưu tài khoản</text>
+              <rect x="460" y="535" width="130" height="40" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+              <text x="525" y="559" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Tài khoản</text>
+              <polyline points="395,555 458,555" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <polyline points="315,575 315,598" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <rect x="235" y="600" width="160" height="40" rx="10" style="fill:var(--surface);stroke:var(--primary);stroke-width:1.4"/>
+              <text x="315" y="624" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:var(--ink)">Thông báo thành công</text>
+              <polyline points="315,640 315,656" style="fill:none;stroke:var(--muted);stroke-width:1.3" marker-end="url(#w3ArrowPwd)"/>
+              <circle cx="315" cy="672" r="13" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>
+              <circle cx="315" cy="672" r="6" style="fill:var(--ink)"/>
             </svg>
           </div>
-          <p class="er-relation">Nhánh "thoát" (khớp với <strong>Exception flow</strong> trong đặc tả: "khách hàng thoát khỏi màn hình đăng ký giữa chừng") kết thúc sớm bằng <strong>Flow final node</strong> - chỉ dừng nhánh này. Nhánh "xác nhận" đi tiếp sang Hệ thống để kiểm tra định dạng và tính duy nhất của email (gộp bước 3-4 của Basic Flow thành một Decision): nếu <code>false</code> thì quay lại hiển thị trang đăng ký kèm thông báo lỗi (khớp Alternative flow 3a/4a, vòng lặp), nếu <code>true</code> thì hệ thống lưu thông tin xuống <strong>CSDL</strong> (Object flow nét đứt đến Object node "Tài khoản"), gửi OTP và kết thúc toàn bộ hoạt động bằng <strong>Activity final node</strong>.</p>
+          <p class="er-relation">Nhánh "thoát" (khớp với <strong>Exception flow</strong>) kết thúc sớm bằng <strong>Flow final node</strong>, chỉ dừng nhánh này. Nhánh "xác nhận" đi sang Hệ thống để kiểm tra định dạng và tính duy nhất của email (gộp bước 3-4 của Basic flow thành một Decision): Nếu <code>false</code> thì thông báo lỗi và quay lại nhập thông tin (Alternative flow 3a/4a), nếu <code>true</code> thì gửi OTP (bước 5). Mã OTP sai thì quay lại gửi mã mới (Alternative flow 7a), đúng thì lưu tài khoản xuống <strong>CSDL</strong> (Object flow đến Object node "Tài khoản") và kết thúc bằng <strong>Activity final node</strong>.</p>
+          <p class="er-relation">Hai hình thoi nhỏ không có điều kiện là <strong>Merge</strong>: Mỗi vòng lặp quay lại đều đi qua Merge. Nếu nối thẳng hai luồng vào cùng một Action thì theo UML, Action đó phải chờ đủ cả hai luồng mới chạy.</p>
 
           <div class="quick-check">
             <p class="eyebrow">KIỂM TRA NHANH</p>
@@ -457,6 +465,10 @@
           </div>
 
           <div class="inline-ok"><strong>Gợi ý:</strong> Với Bài 2, hãy tách rõ Basic flow (mua/đăng ký thành công, thanh toán trót lọt) khỏi Alternative flow (khách hàng hủy giữa chừng, đổi gói dịch vụ) và Exception flow (thanh toán thất bại) - đúng theo cấu trúc đặc tả đã học ở mục 01, trước khi chuyển thành Activity Diagram.</div>
+
+          <h3>Kiểm tra sơ đồ trước khi nộp</h3>
+          <p>Chọn file StarUML để phát hiện Decision thiếu nhánh hoặc thiếu điều kiện, Action không đi tới được, luồng không kết thúc... Chọn thêm file Tuần 2 để đối chiếu tên Activity với Use-Case.</p>
+          <div class="uml-check" data-week="3"></div>
         </section>
 
         <!-- 07 - Checklist -->
@@ -489,6 +501,7 @@
             <li>Hoàn thành đặc tả &amp; Activity Diagram cho 2 Use-Case của đề tài Gym</li>
             <li>Đảm bảo Activity Diagram nhất quán với Use-Case Diagram đã vẽ ở Tuần 2</li>
             <li>Đảm bảo mọi Action trên Activity Diagram đều có cơ sở từ một bước cụ thể trong Use-Case Specification - không có Action "từ trên trời rơi xuống"</li>
+            <li>Kiểm tra file .mdj bằng công cụ ở mục 06, xử lý hết các mục báo lỗi</li>
           </ul>
 
           <h3>Kiến thức cốt lõi cần nhớ</h3>
@@ -538,7 +551,7 @@
         </div>
         <div class="panel-box note-box">
           <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2 17.5 16.3H2.7Z" stroke-linejoin="round"/><path d="M10 8v3.6"/><circle cx="10" cy="14" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <span>Vẽ đúng ký hiệu Decision/Merge và Fork/Join - StarUML chấm điểm dựa trên ký hiệu chuẩn UML.</span>
+          <span>Vẽ đúng ký hiệu Decision/Merge và Fork/Join - Bài được chấm theo ký hiệu chuẩn UML.</span>
         </div>
       </aside>
     </div>
@@ -557,5 +570,6 @@
   <script src="../../assets/js/main.js?v=20"></script>
   <script src="../../assets/js/progress.js?v=5"></script>
   <script src="../../assets/js/course.js?v=16"></script>
+  <script src="../../assets/js/uml-check.js?v=1"></script>
 </body>
 </html>

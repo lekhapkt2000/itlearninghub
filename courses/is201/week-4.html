@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=56">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=66">
 </head>
 <body>
   <header class="topbar">
@@ -80,7 +80,7 @@
           <h2>Sequence Diagram là gì?</h2>
           <div class="definition"><strong>Sequence Diagram (Sơ đồ tuần tự)</strong> là một loại sơ đồ trong UML mô tả cách các đối tượng trong hệ thống <strong>tương tác với nhau qua thời gian</strong> - tập trung vào thứ tự thời gian của các thông điệp được gửi và nhận giữa các đối tượng.</div>
           <p>Nếu Activity Diagram (Tuần 3) trả lời "các bước xử lý diễn ra như thế nào", thì Sequence Diagram trả lời tiếp "đối tượng nào gọi đối tượng nào, theo thứ tự nào, để thực hiện các bước đó".</p>
-          <p>Mỗi <strong>Action</strong> trên Activity Diagram thường ánh xạ thành một hoặc vài <strong>Message</strong> ở đây. Ví dụ với Activity Diagram "Đăng ký" ở Tuần 3: Action "Nhập thông tin" → message <code>dangKy(hoTen, email, ...)</code> gửi từ Boundary sang Controller; Action "Lưu &amp; gửi OTP" → hai message riêng: <code>luuTaiKhoan()</code> (Controller → Entity, có Object flow ghi xuống CSDL) và <code>guiOTP()</code> (Controller gọi dịch vụ gửi email). Nắm được phép ánh xạ này giúp sinh viên không "vẽ Sequence Diagram từ đầu" mà chuyển hóa trực tiếp từ Activity Diagram đã có.</p>
+          <p>Mỗi <strong>Action</strong> trên Activity Diagram thường ánh xạ thành một hoặc vài <strong>Message</strong> ở đây. Ví dụ với Activity Diagram "Đăng ký" ở Tuần 3: Action "Nhập thông tin" → message <code>dangKy(hoTen, email, ...)</code> gửi từ Boundary sang Controller; Action "Lưu tài khoản" → message <code>luuTaiKhoan()</code> (Controller → Entity, ứng với Object flow ghi xuống CSDL); Action "Gửi mã OTP" → message <code>guiOTP()</code> (Controller gọi dịch vụ gửi email). Nắm được phép ánh xạ này giúp sinh viên không "vẽ Sequence Diagram từ đầu" mà chuyển hóa trực tiếp từ Activity Diagram đã có.</p>
 
           <h3>Chức năng</h3>
           <ul>
@@ -262,9 +262,10 @@
             <tr><td>break</td><td>Dừng các hành động còn lại nếu điều kiện thỏa mãn</td><td>Ngừng xử lý nếu không tìm thấy sản phẩm trong kho</td></tr>
             <tr><td>par</td><td>Các hành động thực hiện song song, không phụ thuộc lẫn nhau</td><td>Gửi yêu cầu đến 2 hệ thống khác nhau cùng lúc</td></tr>
             <tr><td>strict</td><td>Thứ tự thực thi nghiêm ngặt, không được thay đổi</td><td>Phải kiểm tra hợp lệ sản phẩm trước khi thanh toán</td></tr>
-            <tr><td>ignore</td><td>Bỏ qua một số thông điệp không cần thiết trong tình huống cụ thể</td><td>Bỏ qua bước xác minh nếu dữ liệu đã được xác thực trước đó</td></tr>
-            <tr><td>neg</td><td>Biểu thị một tương tác không hợp lệ / đã thất bại</td><td>Trả về lỗi khi người dùng nhập sai mật khẩu</td></tr>
+            <tr><td>ignore</td><td>Cho biết có loại thông điệp vẫn có thể xảy ra nhưng không thể hiện trong sơ đồ vì không ảnh hưởng đến luồng đang mô tả</td><td>Không vẽ các thông điệp ghi log khi mô tả luồng đặt hàng</td></tr>
+            <tr><td>neg</td><td>Mô tả một tương tác không được phép xảy ra trong hệ thống</td><td>Rút tiền khi chưa xác thực mã PIN</td></tr>
           </table></div>
+          <div class="inline-warning"><strong>Lỗi thường gặp:</strong> Dùng <code>neg</code> cho trường hợp nhập sai mật khẩu và <code>ignore</code> cho bước có thể bỏ qua. Nhập sai mật khẩu là tình huống bình thường mà hệ thống phải xử lý nên dùng <code>alt</code> hoặc <code>break</code>; bước có điều kiện thì dùng <code>opt</code>.</div>
         </section>
 
         <!-- 05 - Ví dụ minh họa -->
@@ -357,6 +358,10 @@
           </div>
 
           <div class="inline-ok"><strong>Gợi ý:</strong> Áp dụng mô hình BCE - Boundary là màn hình đăng ký/tra cứu, Controller xử lý logic tính tiền/kiểm tra hợp lệ, Entity là các thực thể Hội viên/Đăng ký/Thẻ từ. Dùng Fragment <code>opt</code> cho bước "tra cứu nếu cần" và <code>alt</code> cho các nhánh thanh toán thành công/thất bại.</div>
+
+          <h3>Kiểm tra sơ đồ trước khi nộp</h3>
+          <p>Chọn file StarUML để phát hiện message chưa đặt tên, Actor gọi thẳng Entity, Fragment <code>alt</code> thiếu nhánh... Chọn thêm file các tuần trước để đối chiếu với Use-Case và Activity.</p>
+          <div class="uml-check" data-week="4"></div>
         </section>
 
         <!-- 07 - Checklist -->
@@ -384,6 +389,7 @@
           <ul class="lesson-checklist">
             <li>Hoàn thành Sequence Diagram cho 2 Use-Case của đề tài Gym</li>
             <li>Đảm bảo Sequence Diagram nhất quán với Activity Diagram đã vẽ ở Tuần 3 - mỗi Action đều có message tương ứng</li>
+            <li>Kiểm tra file .mdj bằng công cụ ở mục 06, xử lý hết các mục báo lỗi</li>
           </ul>
 
           <h3>Kiến thức cốt lõi cần nhớ</h3>
@@ -454,5 +460,6 @@
   <script src="../../assets/js/main.js?v=20"></script>
   <script src="../../assets/js/progress.js?v=5"></script>
   <script src="../../assets/js/course.js?v=16"></script>
+  <script src="../../assets/js/uml-check.js?v=1"></script>
 </body>
 </html>

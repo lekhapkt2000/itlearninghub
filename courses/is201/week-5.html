@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=56">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=66">
 </head>
 <body>
   <header class="topbar">
@@ -205,8 +205,8 @@
             <tr><td>Association</td><td>Hai lớp biết đến nhau, không lớp nào sở hữu lớp nào, vòng đời độc lập. Bội số (Multiplicity): <code>1</code>, <code>0..1</code>, <code>1..*</code>, <code>0..*</code></td><td><code>KhachHang</code> đặt nhiều <code>DonHang</code> (1-nhiều)</td></tr>
             <tr><td>Aggregation</td><td>Quan hệ "có chứa" lỏng lẻo (shared ownership) - thành phần vẫn tồn tại độc lập nếu toàn thể bị hủy</td><td><code>LopHoc</code> ◇── <code>SinhVien</code>: sinh viên vẫn có thể chuyển lớp</td></tr>
             <tr><td>Composition</td><td>Quan hệ sở hữu chặt - "sống chết cùng nhau", thành phần bị hủy theo khi toàn thể bị xóa</td><td><code>House</code> ◆── <code>Room</code>: phòng không tồn tại độc lập với nhà</td></tr>
-            <tr><td>Generalization</td><td>Quan hệ kế thừa (is-a) - lớp con kế thừa thuộc tính/phương thức lớp cha, giúp tái sử dụng mã</td><td><code>Student</code> ▷ <code>Person</code></td></tr>
-            <tr><td>Realization</td><td>Lớp hiện thực (implement) một interface hoặc kế thừa lớp trừu tượng</td><td><code>LoginController</code> hiện thực <code>&lt;&lt;interface&gt;&gt; IAuthenticatable</code></td></tr>
+            <tr><td>Generalization</td><td>Quan hệ kế thừa (is-a) - lớp con kế thừa thuộc tính/phương thức lớp cha, giúp tái sử dụng mã. Lớp cha có thể là lớp thường hoặc lớp trừu tượng</td><td><code>Student</code> ▷ <code>Person</code></td></tr>
+            <tr><td>Realization</td><td>Lớp hiện thực (implement) một interface. Kế thừa lớp trừu tượng không phải Realization mà là Generalization</td><td><code>LoginController</code> hiện thực <code>&lt;&lt;interface&gt;&gt; IAuthenticatable</code></td></tr>
             <tr><td>Dependency</td><td>Phụ thuộc tạm thời, thường chỉ xuất hiện trong tham số hoặc kiểu trả về của một phương thức</td><td><code>HoaDon</code> phụ thuộc <code>MaHoaGia</code> chỉ trong một phương thức tính thuế</td></tr>
           </table></div>
 
@@ -324,6 +324,10 @@
           </div>
 
           <div class="inline-ok"><strong>Gợi ý:</strong> HoiVien - DangKy - DichVu là quan hệ nhiều-nhiều, cân nhắc dùng Association Class để lưu ngày bắt đầu và số tiền của từng lần đăng ký. TheTu gắn chặt vòng đời với HoiVien (mất hội viên thì thẻ cũng vô nghĩa) - đây là gợi ý để chọn giữa Aggregation và Composition.</div>
+
+          <h3>Kiểm tra sơ đồ trước khi nộp</h3>
+          <p>Chọn file StarUML để phát hiện quan hệ thiếu bội số, thuộc tính thiếu kiểu dữ liệu, Composition đặt sai phía... Chọn thêm file Tuần 4 để đối chiếu message với phương thức của lớp.</p>
+          <div class="uml-check" data-week="5"></div>
         </section>
 
         <!-- 06 - Checklist -->
@@ -338,6 +342,8 @@
             <li>Phân biệt Aggregation (thoi rỗng) và Composition (thoi đặc)</li>
             <li>Biết khi nào cần dùng Association Class</li>
             <li>Hoàn thành Class Diagram cho 2 Use-Case của đề tài Gym</li>
+            <li>Đảm bảo Class Diagram nhất quán với Sequence Diagram ở Tuần 4: Mỗi Entity có một lớp cùng tên, mỗi message gửi tới Entity có một phương thức tương ứng</li>
+            <li>Kiểm tra file .mdj bằng công cụ ở mục 05 và trả lời được các câu hỏi về Aggregation/Composition</li>
           </ul>
 
           <h3>Kiến thức cốt lõi cần nhớ</h3>
@@ -405,5 +411,6 @@
   <script src="../../assets/js/main.js?v=20"></script>
   <script src="../../assets/js/progress.js?v=5"></script>
   <script src="../../assets/js/course.js?v=16"></script>
+  <script src="../../assets/js/uml-check.js?v=1"></script>
 </body>
 </html>

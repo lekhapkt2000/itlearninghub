@@ -135,11 +135,33 @@
     { id: 'refsRecent', preset: 7, vi: 'Có tài liệu gần đây (5 năm trở lại)', en: 'Has a recent reference (last 5 years)' }
   ];
 
+  // Courses without smart contracts: checks that fit any software / IS project.
+  // Indexes match GENERIC_PRESETS in admin/index.html.
+  var KG = {
+    problem: ['bai toan', 'nguoi dung', 'nghiep vu', 'van de', 'nhu cau', 'problem', 'user', 'khach hang', 'doanh nghiep', 'to chuc', 'quy trinh'],
+    tech: ['react', 'angular', 'vue', 'node', 'java', 'python', 'django', 'flask', 'spring', 'laravel', 'php', '.net', 'c#', 'sql', 'mysql', 'postgres', 'oracle',
+      'mongodb', 'firebase', 'flutter', 'android', 'ios', 'api', 'backend', 'frontend', 'kien truc', 'architecture', 'cong nghe', 'web', 'mobile', 'cloud', 'docker', 'erp', 'odoo', 'sap'],
+    metrics: ['danh gia', 'kiem thu', 'test', 'metric', 'chi so', 'do chinh xac', 'accuracy', 'hieu nang', 'performance', 'thoi gian phan hoi', 'khao sat', 'kpi', 'nghiem thu']
+  };
+  var GENERIC_CHECKS = [
+    { id: 'problem', preset: 0, vi: 'Nêu rõ bài toán, người dùng hoặc nghiệp vụ cần giải quyết', en: 'States the problem, users or business process' },
+    { id: 'tech', preset: 3, vi: 'Nêu công nghệ hoặc kiến trúc dự kiến', en: 'Names the planned technology or architecture' },
+    { id: 'metrics', preset: 5, vi: 'Có tiêu chí đánh giá hoặc kế hoạch kiểm thử', en: 'Has evaluation criteria or a test plan' },
+    { id: 'descVi', preset: -1, vi: 'Mô tả tiếng Việt đủ ý (3-5 câu)', en: 'Vietnamese description is complete (3-5 sentences)' },
+    { id: 'descEn', preset: -1, vi: 'Mô tả tiếng Anh đủ ý (3-5 câu)', en: 'English description is complete (3-5 sentences)' },
+    { id: 'title', preset: 7, vi: 'Tên đề tài ngắn gọn (không quá 22 từ)', en: 'Title is concise (22 words max)' },
+    { id: 'refsVerified', preset: -1, vi: 'Tài liệu tham khảo xác minh được (DOI/arXiv/link), không có tài liệu nghi bịa', en: 'References are verifiable (DOI/arXiv/link), none look fabricated' },
+    { id: 'refsRecent', preset: -1, vi: 'Có tài liệu gần đây (5 năm trở lại)', en: 'Has a recent reference (last 5 years)' }
+  ];
+
   /**
    * data: { title, description, descriptionEn, track, level, refs: [{type, citation, meta}] }
+   * opts: { profile: 'blockchain' (IS355, default) | 'generic', bilingual: true }
    * -> { checks: [{id, ok, applies, label, preset}], passed, total, failedPresets }
    */
-  function quality(data, lang) {
+  function quality(data, lang, opts) {
+    opts = opts || {};
+    if (opts.profile === 'generic') return genericQuality(data, lang, opts);
     var en = lang === 'en';
     var text = norm([data.title, data.description, data.descriptionEn].join(' '));
     var refs = (data.refs || []).filter(function (r) { return r.citation; });
@@ -181,6 +203,33 @@
     return { checks: checks, passed: checks.length - failed.length, total: checks.length, failedPresets: presets };
   }
 
+  function genericQuality(data, lang, opts) {
+    var en = lang === 'en';
+    var text = norm([data.title, data.description, data.descriptionEn].join(' '));
+    var refs = (data.refs || []).filter(function (r) { return r.citation; });
+    var anyMeta = refs.some(function (r) { return r.meta; });
+    var thisYear = new Date().getFullYear();
+    var result = {
+      problem: has(text, KG.problem),
+      tech: has(text, KG.tech),
+      metrics: has(text, KG.metrics),
+      descVi: String(data.description || '').trim().length >= 150 && sentences(data.description) >= 2,
+      descEn: String(data.descriptionEn || '').trim().length >= 150 && sentences(data.descriptionEn) >= 2,
+      title: norm(data.title).split(' ').filter(Boolean).length <= 22,
+      refsVerified: refs.filter(function (r) { return r.meta && (r.meta.status === 'doi' || r.meta.status === 'arxiv' || r.meta.status === 'web'); }).length >= 1 &&
+        !refs.some(function (r) { return r.meta && (r.meta.status === 'unverified' || r.meta.mismatch); }),
+      refsRecent: refs.some(function (r) { return r.meta && Number(r.meta.year) >= thisYear - 5; })
+    };
+    var applies = { descEn: opts.bilingual !== false, refsVerified: anyMeta, refsRecent: anyMeta };
+    var checks = GENERIC_CHECKS.map(function (c) {
+      return { id: c.id, ok: !!result[c.id], applies: applies[c.id] !== false, label: en ? c.en : c.vi, preset: c.preset };
+    }).filter(function (c) { return c.applies; });
+    var failed = checks.filter(function (c) { return !c.ok; });
+    var presets = [];
+    failed.forEach(function (c) { if (c.preset >= 0 && presets.indexOf(c.preset) === -1) presets.push(c.preset); });
+    return { checks: checks, passed: checks.length - failed.length, total: checks.length, failedPresets: presets };
+  }
+
   /* ---------- Reference badges ---------- */
 
   var REF_STATUS = {
@@ -201,5 +250,5 @@
     return { cls: s.cls, label: label };
   }
 
-  root.IS355Tools = { similar: similar, simLevel: simLevel, quality: quality, refBadge: refBadge, norm: norm };
+  root.IS355Tools = root.TopicTools = { similar: similar, simLevel: simLevel, quality: quality, refBadge: refBadge, norm: norm };
 })(window);

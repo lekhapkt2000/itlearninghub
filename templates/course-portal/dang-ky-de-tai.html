@@ -1,0 +1,83 @@
+@title Đăng ký đề tài
+@desc Form đăng ký nhóm và đề tài đồ án cuối kỳ {{CODE}} {{NAME}}.
+@tag ĐỒ ÁN · ĐĂNG KÝ ĐỀ TÀI
+@h1 Đăng ký đề tài đồ án
+@meta <span>{{CODE}}</span><span>1 form / nhóm</span><span>Tối đa <span data-course-max>5</span> thành viên</span>
+@scripts <script src="../../assets/js/topic-tools.js?v=2"></script>
+@scripts <script src="../../assets/js/project-registration.js?v=7"></script>
+---
+    <div class="reg-wrap">
+      <p class="reg-intro">Mỗi nhóm chỉ cần <strong>1 bạn</strong> (nên là trưởng nhóm) điền và gửi form này. Trước khi đăng ký, nhóm nên đọc yêu cầu đồ án trên <a href="index.html">trang môn học</a> và xem <a href="danh-sach-de-tai.html">Danh sách đề tài</a> đã đăng ký để tránh trùng.</p>
+
+      <div class="inline-ok">Cần sửa sau khi đã gửi? Gửi lại form với <strong>cùng MSSV trưởng nhóm</strong> và xác thực OTP bằng email của một thành viên đã có trong bản đăng ký trước. Bản mới sẽ thay thế bản cũ. Nội dung đang nhập được lưu tạm trên trình duyệt này, tải lại trang không bị mất.</div>
+
+      <form id="reg-form" novalidate>
+        <section class="reg-card">
+          <div class="reg-card-head"><b>01</b><h2>Nhóm</h2></div>
+          <p class="reg-card-hint">Nhóm có thể gồm sinh viên của các lớp <span data-course-classes></span>. Mã nhóm do hệ thống tự cấp ngẫu nhiên sau khi đăng ký.</p>
+          <div class="reg-grid">
+            <label class="reg-field reg-span"><span>Tên nhóm <i>*</i></span><input type="text" name="groupName" maxlength="80" placeholder="Ví dụ: SmartLibrary" required></label>
+          </div>
+        </section>
+
+        <section class="reg-card">
+          <div class="reg-card-head"><b>02</b><h2>Thành viên</h2></div>
+          <p class="reg-card-hint">Dòng 1 là trưởng nhóm, tối đa <span data-course-max>5</span> thành viên. Chỉ cần nhập MSSV: Họ tên, lớp và email (<code>MSSV@gm.uit.edu.vn</code>) sẽ tự điền. Dòng để trống sẽ được bỏ qua.</p>
+          <div id="reg-members"></div>
+          <button type="button" class="outline-button reg-add" id="reg-add-member">+ Thêm thành viên</button>
+        </section>
+
+        <section class="reg-card">
+          <div class="reg-card-head"><b>03</b><h2>Đề tài</h2></div>
+          <p class="reg-card-hint">Mô tả ngắn 3-5 câu: Bài toán và người dùng, phạm vi chức năng, dữ liệu, công nghệ dự kiến và cách đánh giá sản phẩm.</p>
+          <div class="reg-grid">
+            <label class="reg-field"><span>Nhóm chủ đề <i>*</i></span>
+              <select name="track" required><option value="">- Chọn -</option></select>
+            </label>
+            <label class="reg-field"><span>Mức độ đồ án <i>*</i></span>
+              <select name="level" required><option value="">- Chọn -</option></select>
+            </label>
+            <label class="reg-field reg-span"><span>Tên đề tài <i>*</i></span><input type="text" name="title" maxlength="300" placeholder="Ví dụ: Hệ thống quản lý mượn trả sách cho thư viện trường" required></label>
+            <label class="reg-field reg-span"><span>Mô tả ngắn (tiếng Việt) <i>*</i></span><textarea name="description" maxlength="1500" placeholder="Ví dụ: Xây dựng hệ thống quản lý mượn trả sách cho thư viện trường, gồm quản lý đầu sách, độc giả, phiếu mượn và thống kê. Dữ liệu mẫu lấy từ danh mục sách của thư viện. Sử dụng React, Node.js và PostgreSQL. Đánh giá bằng kịch bản kiểm thử cho các nghiệp vụ chính." required></textarea><small class="reg-count" id="reg-desc-count"></small></label>
+            <label class="reg-field reg-span"><span>Mô tả ngắn (tiếng Anh) <i>*</i></span><textarea name="descriptionEn" maxlength="1500" placeholder="E.g. A library loan management system for the university library: books, readers, loans and reports." required></textarea><small class="reg-count" id="reg-desc-en-count"></small></label>
+          </div>
+          <div class="reg-similar" id="reg-similar" hidden></div>
+        </section>
+
+        <section class="reg-card">
+          <div class="reg-card-head"><b>04</b><h2>Tài liệu tham khảo</h2></div>
+          <p class="reg-card-hint">Tối đa 5 tài liệu. Ghi trích dẫn đầy đủ hoặc link (DOI, arXiv, GitHub, trang tài liệu). Hệ thống tự kiểm tra và chuẩn hóa theo IEEE.</p>
+          <div id="reg-refs"></div>
+        </section>
+        <section class="reg-card">
+          <div class="reg-card-head"><b>05</b><h2>Tự kiểm tra trước khi gửi</h2></div>
+          <p class="reg-card-hint">Tự cập nhật khi bạn nhập. Mục chưa đạt không chặn việc gửi, nhưng thường là điểm sẽ được hỏi lại khi xét duyệt.</p>
+          <div class="reg-quality" id="reg-quality"></div>
+        </section>
+
+        <section class="reg-card">
+          <div class="reg-card-head"><b>06</b><h2>Xác thực email</h2></div>
+          <p class="reg-card-hint">Người gửi form (trưởng nhóm hoặc một thành viên) chọn email trường của mình, bấm <strong>Gửi mã OTP</strong> rồi nhập mã 6 số nhận được. Sau khi đăng ký, cả nhóm sẽ nhận email xác nhận.</p>
+          <div class="reg-otp">
+            <label class="reg-field"><span>Email nhận OTP <i>*</i></span><select name="otpEmail"></select></label>
+            <button type="button" class="outline-button reg-otp-send" id="reg-otp-send">Gửi mã OTP</button>
+            <label class="reg-field"><span>Mã OTP <i>*</i></span><input type="text" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" class="reg-otp-input"></label>
+          </div>
+          <p class="reg-otp-msg" id="reg-otp-msg" aria-live="polite"></p>
+        </section>
+
+        <div class="inline-warning" id="reg-error" role="alert" hidden></div>
+
+        <div class="reg-actions">
+          <button type="submit" class="primary-button" id="reg-submit">Gửi đăng ký <span>›</span></button>
+          <p>Thông tin chỉ dùng cho việc quản lý đồ án của học phần.</p>
+        </div>
+      </form>
+
+      <section class="reg-success" id="reg-success" hidden aria-live="polite">
+        <h2>Đăng ký thành công</h2>
+        <p class="reg-success-msg"></p>
+        <div class="reg-success-summary"></div>
+        <button type="button" class="outline-button" id="reg-edit-again">Chỉnh sửa và gửi lại</button>
+      </section>
+    </div>

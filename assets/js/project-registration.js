@@ -7,9 +7,18 @@
   if (!form) return;
 
   var EN = document.documentElement.lang === 'en';
+  // The course comes from <body data-course> or the folder: /courses/is201/... -> IS201.
+  var COURSE = (function () {
+    var d = document.body.getAttribute('data-course');
+    var m = /\/courses\/([a-z]{2,4}\d{3}[a-z]?)\//i.exec(location.pathname);
+    return String(d || (m ? m[1] : 'IS355')).toUpperCase();
+  })();
+  // Filled from the server (formInfo.course); these defaults hold until it answers.
+  var CFG = { code: COURSE, classes: [], maxMembers: 6, tracks: null, levels: null, requireRefs: true, bilingual: true };
   var MAX_MEMBERS = 6;
   var MAX_REFS = 5;
-  var DRAFT_KEY = 'is355:reg-draft-v2';
+  var DRAFT_KEY = COURSE === 'IS355' ? 'is355:reg-draft-v2' : COURSE.toLowerCase() + ':reg-draft-v2';
+  function classList() { return CFG.classes.length ? CFG.classes.join(', ') : COURSE; }
   // Every student's email is their school address; the server derives it
   // the same way and ignores whatever email the browser sends.
   var EMAIL_DOMAIN = 'gm.uit.edu.vn';
@@ -29,7 +38,7 @@
     email: 'Email',
     remove: 'Remove member',
     looking: 'Looking up...',
-    notFound: 'Not on the IS355 class list',
+    notFound: 'Not on the ' + COURSE + ' class list',
     lookupFail: 'Could not look up, will check on submit',
     refType: 'Type',
     refCite: 'Citation / Link',
@@ -45,7 +54,7 @@
     submit: 'Submit registration',
     errGroupName: 'Please enter your group name.',
     errSid: function (n) { return 'Member ' + n + ': student ID must be 8 digits.'; },
-    errNotFound: function (id) { return 'Student ID ' + id + ' is not on the IS355.R11.CTTT.1/.2 class list.'; },
+    errNotFound: function (id) { return 'Student ID ' + id + ' is not on the ' + classList() + ' class list.'; },
     errEmail: function (n) { return 'Member ' + n + ': email is not valid.'; },
     errDupSid: function (id) { return 'Student ID ' + id + ' is entered twice.'; },
     errTrack: 'Please choose a topic group.',
@@ -85,7 +94,7 @@
     email: 'Email',
     remove: 'Xóa thành viên',
     looking: 'Đang tra cứu...',
-    notFound: 'Không có trong danh sách lớp IS355',
+    notFound: 'Không có trong danh sách lớp ' + COURSE,
     lookupFail: 'Chưa tra cứu được, sẽ kiểm tra khi gửi',
     refType: 'Loại',
     refCite: 'Trích dẫn / Link',
@@ -101,7 +110,7 @@
     submit: 'Gửi đăng ký',
     errGroupName: 'Vui lòng nhập tên nhóm.',
     errSid: function (n) { return 'Thành viên ' + n + ': MSSV phải gồm 8 chữ số.'; },
-    errNotFound: function (id) { return 'MSSV ' + id + ' không có trong danh sách lớp IS355.R11.CTTT.1/.2.'; },
+    errNotFound: function (id) { return 'MSSV ' + id + ' không có trong danh sách lớp ' + classList() + '.'; },
     errEmail: function (n) { return 'Thành viên ' + n + ': Email không hợp lệ.'; },
     errDupSid: function (id) { return 'MSSV ' + id + ' bị nhập trùng.'; },
     errTrack: 'Vui lòng chọn nhóm chủ đề.',
@@ -128,7 +137,7 @@
     sameDataset: 'cùng dataset',
     simHint: 'Nhóm vẫn có thể đăng ký, nhưng nên làm khác biệt rõ (bài toán, dữ liệu hoặc phương pháp) để tránh bị yêu cầu chỉnh sửa.',
     simConfirm: function (g, p) { return 'Đề tài giống ' + p + '% với nhóm ' + g + '. Vẫn gửi đăng ký?'; },
-    qPassed: 'mục đạt. Các mục còn thiếu thường là điểm giảng viên yêu cầu làm rõ.',
+    qPassed: 'mục đạt. Các mục còn thiếu thường là điểm sẽ được yêu cầu làm rõ khi xét duyệt.',
     deadline: function (t) { return 'Hạn đăng ký đề tài: <b>' + t + '</b>. Sau thời điểm này form sẽ tự khóa.'; },
     closed: 'Đăng ký đề tài đã đóng.'
   };
@@ -157,6 +166,7 @@
   function post(data) {
     // text/plain keeps this a "simple" request (no CORS preflight, which
     // Apps Script can't answer). The JSON is still parsed server-side.
+    data.course = COURSE;
     return fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -172,9 +182,49 @@
     return isNaN(d) ? '' : d.toLocaleString(EN ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
+  /* ---------- Course settings (classes, tracks, levels, rules) ---------- */
+
+  function fillChoice(name, list, prefix) {
+    var sel = form.elements[name];
+    if (!sel) return;
+    var wrap = sel.closest('label') || sel.parentNode;
+    var keep = sel.value;
+    if (!list.length) { sel.required = false; sel.value = ''; wrap.hidden = true; return; }
+    wrap.hidden = false;
+    sel.required = true;
+    sel.innerHTML = '<option value="">' + T.choose + '</option>' + list.map(function (x) {
+      return '<option value="' + esc(x.id) + '">' + esc(prefix(x)) + '</option>';
+    }).join('');
+    if (list.some(function (x) { return x.id === keep; })) sel.value = keep;
+  }
+
+  function applyCourse(c) {
+    if (!c) return;
+    CFG = c;
+    MAX_MEMBERS = Math.max(1, Number(c.maxMembers) || MAX_MEMBERS);
+    var list = readMembers();
+    if (list.length > MAX_MEMBERS) renderMembers(list.slice(0, MAX_MEMBERS));
+    addMemberBtn.hidden = readMembers().length >= MAX_MEMBERS;
+    fillChoice('track', c.tracks || [], function (t) { return t.id + ' - ' + t.label; });
+    fillChoice('level', c.levels || [], function (l) { return (EN ? 'Level ' : 'Mức ') + l.id + ' - ' + l.label; });
+    var en = descEnEl.closest('label') || descEnEl.parentNode;
+    en.hidden = !c.bilingual;
+    descEnEl.required = !!c.bilingual;
+    var refsCard = refsEl.closest('.reg-card');
+    var refsHead = refsCard && refsCard.querySelector('h2');
+    if (refsHead && !c.requireRefs && !refsHead.querySelector('.reg-optional')) {
+      refsHead.insertAdjacentHTML('beforeend', ' <small class="reg-optional" style="font-weight:500;opacity:.7">(' + (EN ? 'optional' : 'không bắt buộc') + ')</small>');
+    }
+    document.querySelectorAll('[data-course-classes]').forEach(function (el) { el.textContent = (c.classes || []).join(', '); });
+    document.querySelectorAll('[data-course-max]').forEach(function (el) { el.textContent = MAX_MEMBERS; });
+    document.querySelectorAll('[data-course-code]').forEach(function (el) { el.textContent = c.code; });
+    document.querySelectorAll('[data-course-name]').forEach(function (el) { el.textContent = EN && c.nameEn ? c.nameEn : c.name; });
+  }
+
   function loadFormInfo() {
     post({ action: 'formInfo' }).then(function (info) {
       if (!info || !info.ok) return;
+      applyCourse(info.course);
       var box = document.createElement('div');
       if (!info.open) {
         box.className = 'inline-warning';
@@ -407,7 +457,7 @@
         }).join('') + '</ul><span>' + T.simHint + '</span>'
       : '';
     // Self-check
-    var q = IS355Tools.quality(t, EN ? 'en' : 'vi');
+    var q = IS355Tools.quality(t, EN ? 'en' : 'vi', { profile: COURSE === 'IS355' || CFG.contracts ? 'blockchain' : 'generic', bilingual: CFG.bilingual !== false });
     qualityEl.innerHTML = '<div class="q-score"><b>' + q.passed + '/' + q.total + '</b> ' + T.qPassed + '</div><ul class="q-list">' +
       q.checks.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'miss') + '">' + esc(c.label) + '</li>'; }).join('') + '</ul>';
   }
@@ -585,11 +635,11 @@
       seen[m.studentId] = true;
     }
 
-    if (!data.track) return T.errTrack;
-    if (!data.level) return T.errLevel;
+    if (form.elements.track.required && !data.track) return T.errTrack;
+    if (form.elements.level.required && !data.level) return T.errLevel;
     if (!data.title) return T.errTitle;
     if (data.description.length < 50) return T.errDesc;
-    if (data.descriptionEn.length < 50) return T.errDescEn;
+    if (CFG.bilingual && data.descriptionEn.length < 50) return T.errDescEn;
 
     var types = {};
     for (var r = 0; r < data.refs.length; r++) {
@@ -598,7 +648,7 @@
       if (!ref.type) return T.errRefType(r + 1);
       types[ref.type] = true;
     }
-    if (!types['Dataset'] || !types['Method'] || !types['Related Survey']) return T.errRefs;
+    if (CFG.requireRefs && (!types['Dataset'] || !types['Method'] || !types['Related Survey'])) return T.errRefs;
     data.refs = data.refs.filter(function (ref) { return ref.citation; });
 
     if (!data.otpEmail) return T.errOtpEmail;

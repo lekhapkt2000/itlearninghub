@@ -45,6 +45,39 @@
     .ad-nav .count{margin-left:auto;min-width:28px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font:600 11px var(--font-mono);text-align:center}
     .ad-nav .ext{margin-left:auto;color:var(--muted);font-size:12px}
     .ad-main{padding:30px 34px 80px;min-width:0}
+    /* Course switcher (header) */
+    .course-switch{display:flex;align-items:center;gap:10px;margin-left:22px;padding:5px 6px 5px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+    .course-switch label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
+    .course-switch select{min-width:0;max-width:320px;padding:6px 8px;border:0;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+    .course-switch select:focus{outline:none;box-shadow:0 0 0 3px rgb(var(--primary-rgb) / .14)}
+    .course-switch .term{color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap}
+    .ad-side-label [data-cc]{color:var(--primary-ink)}
+    /* Courses view */
+    .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:22px}
+    .course-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+    .course-card:hover{border-color:rgb(var(--primary-rgb) / .5)}
+    .course-card.current{border-color:var(--primary);box-shadow:0 0 0 3px rgb(var(--primary-rgb) / .12)}
+    .course-card .cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .course-card .cc-code{font:800 15px var(--font-mono);color:var(--primary-ink)}
+    .course-card .cc-name{font-size:14px;font-weight:700;line-height:1.4}
+    .course-card .cc-meta{color:var(--muted);font-size:12px;line-height:1.5}
+    .course-card .cc-mods{display:flex;flex-wrap:wrap;gap:4px}
+    .course-card .cc-mods span{padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700}
+    .course-card .row-actions{margin-top:auto;padding-top:8px}
+    .course-add{align-items:center;justify-content:center;min-height:150px;border-style:dashed;color:var(--primary);font-weight:700;font-size:14px;cursor:pointer}
+    .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+    .field .mod-opt{display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:0;cursor:pointer}
+    .mod-opt:has(input:checked){border-color:var(--primary);background:var(--tint)}
+    .field .mod-opt input{width:auto;margin-top:2px;accent-color:var(--primary)}
+    .mod-opt small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.45}
+    .idl-row{display:grid;grid-template-columns:70px minmax(0,1fr) 38px;gap:8px;margin-bottom:8px}
+    .field .idl-row input{padding:8px 10px}
+    .idl-row button{border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted)}
+    .cfg-section{margin:22px 0 10px;padding-top:18px;border-top:1px dashed var(--line);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.12em}
+    .cfg-section:first-of-type{margin-top:4px;padding-top:0;border-top:0}
+    .course-empty{padding:40px 24px;text-align:center}
+    .course-empty h2{margin:0 0 8px;font-size:20px}
+    .course-empty p{max-width:520px;margin:0 auto 18px;color:var(--muted);font-size:14px;line-height:1.6}
     /* Collapsible sidebar (desktop): icons only, names as tooltips */
     .ad-shell{transition:grid-template-columns .2s ease}
     .ad-shell.side-collapsed{grid-template-columns:76px minmax(0,1fr)}
@@ -389,6 +422,8 @@
       .side-collapsed .ad-nav{font-size:13px;gap:12px;padding:9px 12px}
       .side-collapsed .ad-side-label{display:none}
       .ad-brand-text span{display:none}
+      .course-switch{margin-left:8px;padding-left:10px}
+      .course-switch label,.course-switch .term{display:none}
       .loading-line{top:72px}
     }
     @media(max-width:520px){.grid-4{grid-template-columns:1fr 1fr}.stat strong{font-size:30px}.ad-top{padding:0 16px}.ad-brand img{height:30px}}
@@ -400,6 +435,11 @@
     <div class="ad-brand">
       <img src="../assets/img/logo-mark.png?v=1" alt="">
       <div class="ad-brand-text"><strong>IT LEARNING HUB</strong><span>ADMIN DASHBOARD</span></div>
+    </div>
+    <div class="course-switch" id="course-switch" hidden>
+      <label for="course-select">MÔN HỌC</label>
+      <select id="course-select" aria-label="Chọn môn học đang quản lý"></select>
+      <span class="term" id="course-term"></span>
     </div>
     <div class="ad-top-actions">
       <button type="button" class="icon-btn" id="theme-btn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối"></button>
@@ -431,23 +471,27 @@
     <nav class="ad-side" aria-label="Điều hướng quản trị">
       <button type="button" class="ad-nav" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Tổng quan</button>
 
+      <button type="button" class="ad-nav" data-view="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L12 3l8 3.5-8 3.5z"/><path d="M4 12l8 3.5 8-3.5"/><path d="M4 17.5L12 21l8-3.5"/></svg>Môn học<span class="count" id="nav-courses">0</span></button>
+
       <p class="ad-side-label">MÃ TRUY CẬP</p>
       <button type="button" class="ad-nav" data-view="codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l2 2"/><path d="M14 9l2 2"/></svg>Tạo &amp; quản lý mã<span class="count" id="nav-codes">0</span></button>
 
-      <p class="ad-side-label">IS355 · ĐỒ ÁN</p>
+      <p class="ad-side-label" data-mod-label><span data-cc>IS355</span> · ĐỒ ÁN</p>
       <button type="button" class="ad-nav" data-view="roster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .8 3 2.8 3 5.5"/></svg>Danh sách lớp<span class="count" id="nav-roster">0</span></button>
-      <button type="button" class="ad-nav" data-view="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8.5 13.5l2 2 4-4"/></svg>Đăng ký đề tài<span class="count" id="nav-groups">0</span></button>
-      <button type="button" class="ad-nav" data-view="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Tiến độ đồ án<span class="count" id="nav-progress">0</span></button>
-      <button type="button" class="ad-nav" data-view="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5l1.5 1.5 3-3"/><path d="M8 15l1.5 1.5 3-3"/><path d="M15 9h1.5M15 15.5h1.5"/></svg>Checklist bài nộp<span class="count" id="nav-checklist">0</span></button>
-      <button type="button" class="ad-nav" data-view="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg>Paper hội nghị</button>
-      <button type="button" class="ad-nav" data-view="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>Góp ý tiến độ<span class="count" id="nav-feedback">0</span></button>
-      <button type="button" class="ad-nav" data-view="defense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Báo cáo cuối kỳ<span class="count" id="nav-defense" hidden>0</span></button>
+      <button type="button" class="ad-nav" data-view="groups" data-mod="registration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8.5 13.5l2 2 4-4"/></svg>Đăng ký đề tài<span class="count" id="nav-groups">0</span></button>
+      <button type="button" class="ad-nav" data-view="progress" data-mod="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Tiến độ đồ án<span class="count" id="nav-progress">0</span></button>
+      <button type="button" class="ad-nav" data-view="checklist" data-mod="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5l1.5 1.5 3-3"/><path d="M8 15l1.5 1.5 3-3"/><path d="M15 9h1.5M15 15.5h1.5"/></svg>Checklist bài nộp<span class="count" id="nav-checklist">0</span></button>
+      <button type="button" class="ad-nav" data-view="papers" data-mod="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg>Paper hội nghị</button>
+      <button type="button" class="ad-nav" data-view="feedback" data-mod="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>Góp ý tiến độ<span class="count" id="nav-feedback">0</span></button>
+      <button type="button" class="ad-nav" data-view="defense" data-mod="defense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Báo cáo cuối kỳ<span class="count" id="nav-defense" hidden>0</span></button>
 
-      <p class="ad-side-label">LIÊN KẾT</p>
-      <a class="ad-nav" href="../courses/is355/dang-ky-de-tai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Form đăng ký đề tài<span class="ext">↗</span></a>
-      <a class="ad-nav" href="../courses/is355/danh-sach-de-tai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Danh sách đề tài (công khai)<span class="ext">↗</span></a>
-      <a class="ad-nav" href="../courses/is355/tim-nhom.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg>Tìm nhóm (công khai)<span class="count" id="nav-findgroup">0</span></a>
-      <a class="ad-nav" href="../courses/is355/tien-do.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Cổng nộp tiến độ (SV)<span class="ext">↗</span></a>
+      <p class="ad-side-label">TRANG SINH VIÊN · <span data-cc>IS355</span></p>
+      <a class="ad-nav" data-link="" href="../courses/is355/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Trang môn học<span class="ext">↗</span></a>
+      <a class="ad-nav" data-mod="registration" data-link="dang-ky-de-tai.html" href="../courses/is355/dang-ky-de-tai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Form đăng ký đề tài<span class="ext">↗</span></a>
+      <a class="ad-nav" data-mod="registration" data-link="danh-sach-de-tai.html" href="../courses/is355/danh-sach-de-tai.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Danh sách đề tài (công khai)<span class="ext">↗</span></a>
+      <a class="ad-nav" data-mod="findGroup" data-link="tim-nhom.html" href="../courses/is355/tim-nhom.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg>Tìm nhóm (công khai)<span class="count" id="nav-findgroup">0</span></a>
+      <a class="ad-nav" data-mod="progress" data-link="tien-do.html" href="../courses/is355/tien-do.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Cổng nộp tiến độ (SV)<span class="ext">↗</span></a>
+      <p class="ad-side-label">KHÁC</p>
       <a class="ad-nav" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Trang chủ</a>
     </nav>
 
@@ -480,14 +524,86 @@
 
         <div class="section-label">
           <h2>SỐ LIỆU NHANH</h2>
-          <button type="button" class="outline-button" id="export-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Xuất Excel (mẫu IS355)</button>
+          <button type="button" class="outline-button" id="export-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Xuất Excel đăng ký</button>
         </div>
         <div class="grid-4" id="ov-stats"></div>
 
         <div class="grid-3" style="margin-top:22px">
-          <div class="card"><h3>Nhóm theo chủ đề</h3><div id="ov-dist-track"></div></div>
-          <div class="card"><h3>Nhóm theo mức độ</h3><div id="ov-dist-level"></div></div>
+          <div class="card" id="ov-track-card"><h3>Nhóm theo chủ đề</h3><div id="ov-dist-track"></div></div>
+          <div class="card" id="ov-level-card"><h3>Nhóm theo mức độ</h3><div id="ov-dist-level"></div></div>
           <div class="card"><h3>Mã đang hoạt động theo môn</h3><div id="ov-dist-course"></div></div>
+        </div>
+      </section>
+
+      <!-- Courses -->
+      <section class="view" id="view-courses">
+        <div class="view-head">
+          <div><p class="eyebrow">HỆ THỐNG</p><h1>Môn học</h1></div>
+          <button type="button" class="primary-button btn-sm" id="cfg-new">+ Thêm môn học</button>
+        </div>
+        <p class="field-hint" style="margin:-12px 0 18px">Mỗi môn có danh sách lớp, nhóm, đề tài, tiến độ và email riêng. Chọn môn đang quản lý ở thanh trên cùng. Module nào được bật thì mục đó mới hiện trong menu của môn.</p>
+        <div class="course-grid" id="course-grid"></div>
+
+        <div class="card" id="cfg-card" hidden>
+          <h3 id="cfg-title">Cấu hình môn học</h3>
+          <form id="cfg-form" autocomplete="off">
+            <p class="cfg-section">THÔNG TIN CHUNG</p>
+            <div class="field-row">
+              <div class="field"><label for="cfg-code">MÃ MÔN</label><input type="text" id="cfg-code" maxlength="8" placeholder="Ví dụ: IS201" required><p class="field-hint">Không đổi được sau khi tạo. Dữ liệu của môn nằm ở các tab <code>MÃ_MÔN_*</code> trong Google Sheet.</p></div>
+              <div class="field"><label for="cfg-term">HỌC KỲ</label><input type="text" id="cfg-term" maxlength="40" placeholder="Ví dụ: HK2 2026-2027"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="cfg-name">TÊN MÔN (TIẾNG VIỆT)</label><input type="text" id="cfg-name" maxlength="120" required></div>
+              <div class="field"><label for="cfg-name-en">TÊN MÔN (TIẾNG ANH)</label><input type="text" id="cfg-name-en" maxlength="120"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="cfg-classes">CÁC LỚP</label><textarea id="cfg-classes" class="plain" rows="3" placeholder="IS201.R21.1&#10;IS201.R21.2"></textarea><p class="field-hint">Mỗi dòng một mã lớp, đúng như trên danh sách lớp của trường.</p></div>
+              <div class="field"><label for="cfg-status">TRẠNG THÁI</label><select id="cfg-status"><option value="active">Đang dạy</option><option value="archived">Đã kết thúc (lưu trữ)</option></select><p class="field-hint">Môn lưu trữ vẫn xem được dữ liệu, chỉ không được tạo tab mới khi chạy setup().</p></div>
+            </div>
+
+            <p class="cfg-section">MODULE</p>
+            <div class="field"><div class="mod-grid" id="cfg-modules"></div><p class="field-hint">Danh sách lớp luôn có. Các module khác cần bật "Đăng ký đề tài" vì đều làm việc trên nhóm đồ án.</p></div>
+
+            <p class="cfg-section">EMAIL &amp; LIÊN KẾT</p>
+            <div class="field-row">
+              <div class="field"><label for="cfg-email">EMAIL LIÊN HỆ (CC MỌI EMAIL GỬI NHÓM)</label><input type="email" id="cfg-email" maxlength="120"></div>
+              <div class="field"><label for="cfg-sender">TÊN NGƯỜI GỬI</label><input type="text" id="cfg-sender" maxlength="80" placeholder="Mặc định: Mã môn + tên môn"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="cfg-moodle">LINK MOODLE CỦA MÔN</label><input type="url" id="cfg-moodle" maxlength="300" placeholder="https://courses.uit.edu.vn/course/view.php?id=..."></div>
+              <div class="field"><label for="cfg-path">THƯ MỤC TRANG MÔN TRÊN WEBSITE</label><input type="text" id="cfg-path" maxlength="80" placeholder="courses/is201/"><p class="field-hint">Nơi đặt các trang sinh viên (đăng ký đề tài, nộp tiến độ...). Link trong email dùng thư mục này.</p></div>
+            </div>
+
+            <div id="cfg-project">
+              <p class="cfg-section">ĐỒ ÁN</p>
+              <div class="field-row">
+                <div class="field"><label for="cfg-max">SỐ THÀNH VIÊN TỐI ĐA / NHÓM</label><input type="number" id="cfg-max" min="1" max="10" value="5"></div>
+                <div class="field"><label for="cfg-defense">HÌNH THỨC BÁO CÁO CUỐI KỲ</label><select id="cfg-defense"><option value="slots">Báo cáo trực tiếp theo lịch (khung giờ)</option><option value="video">Nộp video báo cáo</option></select></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="cfg-final-due">HẠN NỘP BẢN FINAL</label><input type="date" id="cfg-final-due"><p class="field-hint">Ghi trong email nhận xét các file đồ án. Để trống nếu chưa chốt.</p></div>
+                <div class="field"><label for="cfg-defense-day">NGÀY BÁO CÁO</label><input type="date" id="cfg-defense-day"></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label>NHÓM CHỦ ĐỀ (TRACK)</label><div id="cfg-tracks"></div><button type="button" class="link-btn" data-idl-add="cfg-tracks" style="margin:0">+ Thêm chủ đề</button><p class="field-hint">Để trống nếu đề tài tự do, form đăng ký sẽ ẩn mục này.</p></div>
+                <div class="field"><label>MỨC ĐỘ ĐỒ ÁN</label><div id="cfg-levels"></div><button type="button" class="link-btn" data-idl-add="cfg-levels" style="margin:0">+ Thêm mức độ</button><p class="field-hint">Để trống nếu không phân mức.</p></div>
+              </div>
+              <div class="field"><label for="cfg-skills">KỸ NĂNG (BẢNG TÌM NHÓM)</label><input type="text" id="cfg-skills" maxlength="500" placeholder="Lập trình, Cơ sở dữ liệu, Kiểm thử"><p class="field-hint">Cách nhau bằng dấu phẩy.</p></div>
+              <div class="field" style="display:grid;gap:8px">
+                <label class="check-row"><input type="checkbox" id="cfg-refs"> Bắt buộc tài liệu tham khảo (ít nhất 1 Dataset, 1 Method, 1 Related Survey)</label>
+                <label class="check-row"><input type="checkbox" id="cfg-bilingual"> Bắt buộc mô tả đề tài bằng cả tiếng Anh</label>
+                <label class="check-row"><input type="checkbox" id="cfg-contracts"> Bài nộp có smart contract (kiểm tra địa chỉ trên Sepolia)</label>
+              </div>
+              <div class="field"><label for="cfg-brief">YÊU CẦU ĐỒ ÁN (CHO AI GỢI Ý NHẬN XÉT)</label><textarea id="cfg-brief" class="plain" rows="4" maxlength="3000" placeholder="Ví dụ: Xây dựng hệ thống thông tin cho một nghiệp vụ thực tế, có đặc tả yêu cầu, mô hình UML và bản demo."></textarea></div>
+              <div class="field"><label for="cfg-presets">MỤC GÓP Ý CÓ SẴN KHI XÉT DUYỆT ĐỀ TÀI</label><textarea id="cfg-presets" class="plain" rows="5" placeholder="Mỗi dòng một mục"></textarea><p class="field-hint">Hiện thành các ô chọn nhanh trong hộp thoại xét duyệt. Để trống để dùng bộ mặc định.</p></div>
+            </div>
+
+            <div class="row-actions" style="justify-content:flex-end;margin-top:18px">
+              <button type="button" class="outline-button" id="cfg-cancel">Hủy</button>
+              <button type="submit" class="primary-button" id="cfg-save">Lưu cấu hình <span>›</span></button>
+            </div>
+            <p class="msg" id="cfg-msg"></p>
+          </form>
         </div>
       </section>
 
@@ -502,14 +618,7 @@
             <form id="generate-form">
               <div class="field">
                 <label for="course">MÔN HỌC</label>
-                <select id="course" required>
-                  <option value="IT004">IT004</option>
-                  <option value="IS201">IS201</option>
-                  <option value="IS208">IS208</option>
-                  <option value="IS210">IS210</option>
-                  <option value="IS336">IS336</option>
-                  <option value="IS355">IS355</option>
-                </select>
+                <select id="course" required></select>
               </div>
               <div class="field">
                 <label for="week">TUẦN</label>
@@ -560,7 +669,7 @@
       <!-- Roster -->
       <section class="view" id="view-roster">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Danh sách lớp</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Danh sách lớp</h1></div>
         </div>
         <div class="split">
           <div class="stack">
@@ -569,11 +678,11 @@
             <p class="field-hint" style="margin:-6px 0 14px">Gửi email riêng cho từng sinh viên chưa có tên trong nhóm nào (theo bộ lọc lớp ở bảng bên phải). Hạn đăng ký và link form được tự động thêm vào email.</p>
             <div class="field">
               <label for="rem-subject">TIÊU ĐỀ EMAIL</label>
-              <input type="text" id="rem-subject" maxlength="150" value="[IS355] Nhắc nhở: Bạn chưa đăng ký nhóm đồ án cuối kỳ">
+              <input type="text" id="rem-subject" maxlength="150" value="">
             </div>
             <div class="field">
               <label for="rem-message">LỜI NHẮN</label>
-              <textarea id="rem-message" class="plain" rows="5">Hệ thống ghi nhận bạn chưa có tên trong nhóm đồ án nào của học phần IS355 Công nghệ Blockchain. Bạn vui lòng lập nhóm và đăng ký đề tài trước hạn để giảng viên kịp xét duyệt.</textarea>
+              <textarea id="rem-message" class="plain" rows="5"></textarea>
             </div>
             <label class="check-row"><input type="checkbox" id="rem-skip-recent" checked> Bỏ qua bạn đã được nhắc trong 24 giờ qua</label>
             <div class="row-actions" style="margin-top:14px">
@@ -586,10 +695,8 @@
             <h3>Import danh sách lớp</h3>
             <div class="field">
               <label for="imp-class">LỚP</label>
-              <select id="imp-class">
-                <option value="IS355.R11.CTTT.1">IS355.R11.CTTT.1</option>
-                <option value="IS355.R11.CTTT.2">IS355.R11.CTTT.2</option>
-              </select>
+              <select id="imp-class"></select>
+              <p class="field-hint" id="imp-class-hint" hidden>Môn này chưa khai báo lớp. Thêm lớp ở mục <button type="button" class="link-btn" data-go="courses" style="margin:0;font-size:inherit">Môn học</button> trước khi import.</p>
             </div>
             <div class="field">
               <label for="imp-file">FILE EXCEL / CSV</label>
@@ -607,10 +714,10 @@
           </div>
 
           <div class="card">
-            <h3>Sinh viên IS355 <span class="chip chip-muted" id="roster-chip">0 SV</span></h3>
+            <h3>Sinh viên <span data-cc>IS355</span> <span class="chip chip-muted" id="roster-chip">0 SV</span></h3>
             <div class="toolbar">
               <input type="search" id="roster-search" placeholder="Tìm MSSV, họ tên, nhóm...">
-              <select id="roster-class-filter"><option value="">Cả 2 lớp</option><option value="IS355.R11.CTTT.1">IS355.R11.CTTT.1</option><option value="IS355.R11.CTTT.2">IS355.R11.CTTT.2</option></select>
+              <select id="roster-class-filter"><option value="">Mọi lớp</option></select>
               <select id="roster-status-filter"><option value="">Mọi trạng thái</option><option value="grouped">Đã có nhóm</option><option value="ungrouped">Chưa có nhóm</option></select>
             </div>
             <div class="table-wrap">
@@ -628,10 +735,10 @@
       <!-- Groups -->
       <section class="view" id="view-groups">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Đăng ký đề tài</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Đăng ký đề tài</h1></div>
           <div class="row-actions">
             <button type="button" class="outline-button" id="export-csv">Tải CSV</button>
-            <button type="button" class="primary-button btn-sm" id="export-btn-2">Xuất Excel (mẫu IS355) <span>›</span></button>
+            <button type="button" class="primary-button btn-sm" id="export-btn-2">Xuất Excel đăng ký <span>›</span></button>
           </div>
         </div>
 
@@ -654,7 +761,7 @@
 
         <div class="toolbar">
           <input type="search" id="group-search" placeholder="Tìm tên nhóm, mã nhóm, đề tài, MSSV...">
-          <select id="group-track-filter"><option value="">Mọi chủ đề</option><option value="A">A - Green Finance</option><option value="B">B - DeFi &amp; Banking</option><option value="C">C - Analytics &amp; AML</option><option value="D">D - RWA &amp; Tokenization</option><option value="E">E - AI + Blockchain</option></select>
+          <select id="group-track-filter"><option value="">Mọi chủ đề</option></select>
         </div>
         <div class="group-list" id="group-list"></div>
         <p class="empty" id="groups-empty" hidden>Chưa có nhóm nào đăng ký.</p>
@@ -663,8 +770,8 @@
       <!-- Progress -->
       <section class="view" id="view-progress">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Tiến độ đồ án</h1></div>
-          <a class="outline-button" href="../courses/is355/tien-do.html" target="_blank" rel="noopener">Mở cổng nộp tiến độ ↗</a>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Tiến độ đồ án</h1></div>
+          <a class="outline-button" data-link="tien-do.html" href="../courses/is355/tien-do.html" target="_blank" rel="noopener">Mở cổng nộp tiến độ ↗</a>
         </div>
         <p class="field-hint" id="pg-integrations" style="margin:-10px 0 18px"></p>
 
@@ -695,12 +802,12 @@
       <!-- Submission checklist -->
       <section class="view" id="view-checklist">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Checklist 5 file đồ án</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Checklist file đồ án</h1></div>
           <div class="row-actions">
             <button type="button" class="outline-button btn-sm" id="ck-import-btn">Nhập file Moodle (CSV)</button>
             <button type="button" class="outline-button btn-sm" id="ck-jimp-btn">Nhập nhận xét (JSON)</button>
             <button type="button" class="outline-button btn-sm" id="ck-pdf-btn">Tải PDF theo bài</button>
-            <button type="button" class="outline-button btn-sm" id="ck-final-pdf">Tải PDF cuối kỳ · Tuần 6</button>
+            <button type="button" class="outline-button btn-sm" id="ck-final-pdf">Tải PDF cuối kỳ</button>
             <button type="button" class="outline-button btn-sm" id="ck-export">Tải Excel</button>
             <button type="button" class="outline-button btn-sm" id="ck-ann-btn">Gửi thông báo chung</button>
             <button type="button" class="primary-button btn-sm" id="ck-status-btn">Gửi email tình hình nộp <span>›</span></button>
@@ -709,8 +816,8 @@
         <div class="card settings-bar" id="ck-summary"></div>
         <div class="toolbar">
           <input type="search" id="ck-search" placeholder="Tìm nhóm, mã nhóm, MSSV, họ tên...">
-          <select id="ck-class"><option value="">Cả 2 lớp</option><option value="IS355.R11.CTTT.1">IS355.R11.CTTT.1</option><option value="IS355.R11.CTTT.2">IS355.R11.CTTT.2</option></select>
-          <select id="ck-show"><option value="">Mọi nhóm</option><option value="notall">Chưa nộp đủ 5 file</option><option value="all">Đã nộp đủ</option><option value="none">Chưa nộp file nào</option><option value="nofb">Có file đã nộp chưa gửi nhận xét</option><option value="reviewed">Đã gửi nhận xét ít nhất 1 file</option><option value="fbdraft">Có nhận xét soạn sẵn chưa gửi</option></select>
+          <select id="ck-class"><option value="">Mọi lớp</option></select>
+          <select id="ck-show"><option value="">Mọi nhóm</option><option value="notall">Chưa nộp đủ file</option><option value="all">Đã nộp đủ</option><option value="none">Chưa nộp file nào</option><option value="nofb">Có file đã nộp chưa gửi nhận xét</option><option value="reviewed">Đã gửi nhận xét ít nhất 1 file</option><option value="fbdraft">Có nhận xét soạn sẵn chưa gửi</option></select>
           <select id="ck-sort"><option value="">Thứ tự đăng ký</option><option value="fewest">Ít file nhất trước</option></select>
         </div>
         <div class="card">
@@ -725,7 +832,7 @@
         </div>
 
         <div class="card" style="margin-top:20px">
-          <h3>Các file cần nộp <span class="row-actions"><button type="button" class="outline-button btn-sm" id="ck-items-reset">Khôi phục 5 file mặc định</button><button type="button" class="outline-button btn-sm" id="ck-items-save">Lưu danh sách</button></span></h3>
+          <h3>Các file cần nộp <span class="row-actions"><button type="button" class="outline-button btn-sm" id="ck-items-reset">Khôi phục mặc định</button><button type="button" class="outline-button btn-sm" id="ck-items-save">Lưu danh sách</button></span></h3>
           <p class="field-hint" style="margin:-4px 0 12px">Tên và tuần của từng file. "Tuần" dùng để tự xếp file khi dán từ Moodle (tên file có "Week3" vào file tuần 3). "Lấy từ cổng" tự điền thời gian nộp từ một mốc của cổng Nộp tiến độ (ví dụ M3).</p>
           <div class="table-wrap">
             <table class="ck-items">
@@ -747,7 +854,7 @@
       <!-- Progress feedback -->
       <section class="view" id="view-papers">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN TUẦN 6</p><h1>Paper hội nghị</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Paper hội nghị</h1></div>
           <button type="button" class="outline-button" id="paper-refresh">Tải lại danh sách</button>
         </div>
         <p class="field-hint">Mời các nhóm đã nộp bài tuần 6 xem bản paper cuối và xác nhận nộp hội nghị. Mỗi bản PDF có một link riêng, chỉ thành viên nhóm mở được sau khi đăng nhập OTP. Trưởng nhóm đồng ý hoặc từ chối (kèm lý do), cả nhóm nhận email xác nhận và email môn học được CC.</p>
@@ -802,7 +909,7 @@
 
       <section class="view" id="view-feedback">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Góp ý tiến độ</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1>Góp ý tiến độ</h1></div>
           <div class="row-actions">
             <label class="outline-button" for="fb-import-file" style="cursor:pointer">Nhập bản nháp (JSON)</label>
             <input type="file" id="fb-import-file" accept=".json,application/json" hidden>
@@ -853,21 +960,23 @@
       <!-- Defense -->
       <section class="view" id="view-defense">
         <div class="view-head">
-          <div><p class="eyebrow">IS355 · ĐỒ ÁN</p><h1>Báo cáo cuối kỳ qua video</h1></div>
+          <div><p class="eyebrow"><span data-cc>IS355</span> · ĐỒ ÁN</p><h1 id="df-title">Báo cáo cuối kỳ</h1></div>
           <div class="row-actions">
             <button type="button" class="outline-button" id="df-final-pdf">PDF nhận xét cuối kỳ</button>
-            <a class="outline-button" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Hướng dẫn cho sinh viên ↗</a>
-            <button type="button" class="primary-button" id="df-announcement">Soạn email đổi hình thức báo cáo</button>
+            <a class="outline-button" data-link="lich-bao-ve.html" href="../courses/is355/lich-bao-ve.html" target="_blank" rel="noopener">Trang cho sinh viên ↗</a>
+            <button type="button" class="primary-button" id="df-announcement" data-defense="video">Soạn email đổi hình thức báo cáo</button>
           </div>
         </div>
-        <div class="card" style="margin-bottom:20px">
+        <div class="card" style="margin-bottom:20px" data-defense="video">
           <h3>Video các nhóm đã nộp</h3>
           <p class="field-hint">Mở bảng Tiến độ đồ án, tìm nhóm rồi chọn <b>Mở video đã nộp</b> trong cột <b>Bài cuối</b>.</p>
           <button type="button" class="outline-button" id="df-videos">Xem bài nộp của các nhóm</button>
         </div>
-        <button type="button" id="df-remind" hidden>Gửi nhắc lịch (36 giờ tới)</button>
-        <button type="button" id="df-send-confirmations" hidden>Gửi email xác nhận lịch</button>
-        <div class="card settings-bar" hidden>
+        <div class="row-actions" style="margin:-8px 0 16px" data-defense="slots">
+          <button type="button" class="outline-button btn-sm" id="df-remind">Gửi nhắc lịch (36 giờ tới)</button>
+          <button type="button" class="primary-button btn-sm" id="df-send-confirmations">Gửi email xác nhận lịch <span>›</span></button>
+        </div>
+        <div class="card settings-bar" data-defense="slots">
           <div class="settings-item">
             <span class="settings-label">ĐĂNG KÝ LỊCH</span>
             <span class="chip" id="df-state">-</span>
@@ -875,12 +984,12 @@
           </div>
           <p class="settings-note">Giảng viên có thể phân công lịch cho nhóm có đề tài đã duyệt ở từng khung giờ. Khi mở đăng ký, các nhóm chưa được giảng viên phân công có thể tự chọn lịch.</p>
         </div>
-        <div class="split" hidden>
+        <div class="split" data-defense="slots">
           <div class="card">
             <h3>Tạo khung giờ</h3>
             <p class="field-hint">Mỗi nhóm có 15 phút, gồm 5 phút chuẩn bị và 10 phút trình bày.</p>
             <div class="field-row">
-              <div class="field"><label for="df-date">NGÀY BÁO CÁO</label><input type="date" id="df-date" value="2026-12-18"></div>
+              <div class="field"><label for="df-date">NGÀY BÁO CÁO</label><input type="date" id="df-date"></div>
               <div class="field"><label for="df-start">GIỜ BẮT ĐẦU (UTC+7)</label><input type="time" id="df-start"></div>
             </div>
             <div class="field-row">
@@ -1151,13 +1260,18 @@
   </div>
   <div class="toast" id="toast"></div>
 
-  <script src="../assets/js/topic-tools.js?v=1"></script>
+  <script src="../data/courses.js?v=2"></script>
+  <script src="../assets/js/topic-tools.js?v=2"></script>
   <script>
   (function () {
     var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzl_MDfTRkxNExa--NscWG4HPI7ioAN0QImDGLDyk66UFuXaUo1Zrwi_qvwoIjrS5Vu/exec';
-    var CLASSES = ['IS355.R11.CTTT.1', 'IS355.R11.CTTT.2'];
-    var TRACKS = { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' };
-    var LEVELS = { '1': 'Mức 1 - Basic', '2': 'Mức 2 - Intermediate', '3': 'Mức 3 - Advanced', '4': 'Mức 4 - Research' };
+    // Per course: applyCourse() fills these from the course settings (dashboard > Môn học).
+    var DEFAULT_COURSE = 'IS355';
+    var SITE_ORIGIN = 'https://itlearninghub.io.vn/';
+    var COURSE = null;   // settings of the course being managed
+    var CLASSES = [];
+    var TRACKS = {};
+    var LEVELS = {};
     var IDLE_TIMEOUT_MS = 20 * 60 * 1000;
 
     // Review states (computed by the backend; "resubmitted" = updated after the last review).
@@ -1170,8 +1284,10 @@
     };
     var REVIEW_ORDER = ['pending', 'resubmitted', 'revise', 'approved', 'rejected'];
 
-    // One-click items for "Cần làm rõ / bổ sung" in the review email.
-    var PRESET_ITEMS = [
+    // One-click items for "Cần làm rõ / bổ sung" in the review email. A course
+    // can set its own (Môn học > Mục góp ý có sẵn); otherwise IS355 uses this
+    // list and other courses GENERIC_PRESETS.
+    var IS355_PRESETS = [
       'Làm rõ vai trò của Blockchain: Vì sao dữ liệu/nghiệp vụ cần đưa lên chuỗi thay vì dùng cơ sở dữ liệu thông thường?',
       'Làm rõ nguồn dữ liệu (dataset): Tên, link, số lượng mẫu, các thuộc tính chính và cách tiền xử lý.',
       'Làm rõ cơ chế đưa kết quả AI/off-chain lên on-chain (Oracle, chữ ký số EIP-712, hash bằng chứng...).',
@@ -1184,14 +1300,33 @@
       'Mức độ đồ án đã chọn chưa khớp với khối lượng công việc mô tả.',
       'Mô tả tiếng Anh cần viết lại cho rõ ý và đúng thuật ngữ.'
     ];
-    var COMMENT_TEMPLATES = {
+    var GENERIC_PRESETS = [
+      'Làm rõ bài toán: Ai là người dùng, nghiệp vụ nào cần giải quyết và vì sao giải pháp hiện tại chưa đáp ứng?',
+      'Làm rõ phạm vi: Liệt kê các chức năng chính sẽ hoàn thành trong học kỳ và các chức năng để mở rộng sau.',
+      'Thu hẹp phạm vi đề tài cho phù hợp thời lượng một học kỳ, tập trung vào một bài toán cốt lõi.',
+      'Mô tả rõ công nghệ và kiến trúc dự kiến (frontend, backend, cơ sở dữ liệu, triển khai).',
+      'Làm rõ nguồn dữ liệu: Dữ liệu lấy từ đâu, quy mô và cách thu thập hoặc sinh dữ liệu.',
+      'Bổ sung tiêu chí đánh giá sản phẩm và kế hoạch kiểm thử cụ thể.',
+      'Bổ sung kế hoạch phân công công việc giữa các thành viên.',
+      'Tên đề tài cần ngắn gọn hơn và phản ánh đúng nội dung chính.',
+      'Mức độ đồ án đã chọn chưa khớp với khối lượng công việc mô tả.'
+    ];
+    var PRESET_ITEMS = IS355_PRESETS;
+    var IS355_TEMPLATES = {
       approved: 'Đề tài phù hợp với định hướng học phần, có bài toán rõ ràng và phần Blockchain có vai trò thực chất. Nhóm triển khai theo kế hoạch, chú ý bám sát 5 thành phần bắt buộc trong Project Lab.',
       revise: 'Đề tài có hướng đi tốt nhưng một số nội dung chưa đủ rõ để duyệt. Nhóm vui lòng làm rõ các điểm bên dưới và cập nhật lại bản đăng ký.',
       rejected: 'Đề tài chưa đáp ứng yêu cầu của học phần (phần Blockchain chưa có vai trò thực chất hoặc trùng hướng với nhóm khác). Nhóm vui lòng chọn hướng khác và đăng ký lại.'
     };
+    var GENERIC_TEMPLATES = {
+      approved: 'Đề tài phù hợp với định hướng học phần, có bài toán rõ ràng và phạm vi vừa sức. Nhóm triển khai theo kế hoạch và bám sát yêu cầu đồ án của môn học.',
+      revise: IS355_TEMPLATES.revise,
+      rejected: 'Đề tài chưa đáp ứng yêu cầu của học phần (lạc hướng, phạm vi chưa phù hợp hoặc trùng hướng với nhóm khác). Nhóm vui lòng chọn hướng khác và đăng ký lại.'
+    };
+    var COMMENT_TEMPLATES = IS355_TEMPLATES;
 
     var state = {
       key: '', codes: [], students: [], groups: [], regOpen: true, is355Loaded: false,
+      course: '', courses: [], modules: [], loadSeq: 0,
       manualClosed: false, deadline: '', mailQuota: -1, statusFilter: '',
       milestones: [], progress: {}, finalLate: { all: false, groups: [] }, slots: [], defenseOpen: false, aiEnabled: false, etherscanEnabled: false, findGroupPosts: 0
     };
@@ -1212,6 +1347,7 @@
     var TIMEOUT_MS = 30000;
 
     function apiOnce(body, timeoutMs) {
+      if (body && !('course' in body) && state.course) body.course = state.course;
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs || TIMEOUT_MS);
       return fetch(APPS_SCRIPT_URL, {
@@ -1236,6 +1372,8 @@
       }).finally(function () { clearTimeout(timer); });
     }
 
+    // Every course action carries the course being managed (access-code
+    // actions ignore it; generate sends its own course).
     function api(body, timeoutMs) {
       if (!('key' in body)) body.key = state.key;
       return apiOnce(body, timeoutMs).catch(function (err) {
@@ -1349,9 +1487,13 @@
 
     /* ---------- Navigation ---------- */
 
-    var VIEWS = ['overview', 'codes', 'roster', 'groups', 'progress', 'checklist', 'papers', 'feedback', 'defense'];
+    var VIEWS = ['overview', 'courses', 'codes', 'roster', 'groups', 'progress', 'checklist', 'papers', 'feedback', 'defense'];
+    var VIEW_MODULE = { groups: 'registration', progress: 'progress', checklist: 'checklist', papers: 'papers', feedback: 'feedback', defense: 'defense' };
+    // A view whose module is off for the current course falls back to Tổng quan.
+    function viewAllowed(name) { return VIEWS.indexOf(name) !== -1 && (!VIEW_MODULE[name] || hasMod(VIEW_MODULE[name])); }
     function showView(name) {
-      if (VIEWS.indexOf(name) === -1) name = 'overview';
+      if (!viewAllowed(name)) name = 'overview';
+      if (name === 'courses' && !$('cfg-card').hidden && cfgEditing == null) $('cfg-card').hidden = true;
       if (name === 'feedback' && fb && !fb.loaded && !fb.loading && state.key) loadFeedback();
       if (name === 'checklist' && ck && !ck.loaded && !ck.loading && state.key) loadChecklist();
       if (name === 'papers' && state.key) loadPapers();
@@ -1409,11 +1551,14 @@
           $('logout-btn').hidden = false;
           $('side-toggle').hidden = false;
           state.codes = data.codes || [];
-          renderCodes();
-          renderOverview();
-          showView(location.hash.slice(1));
           resetIdle();
-          loadIs355();
+          return loadCourses().catch(function (err) { toast(netError(err), 'error'); }).then(function () {
+            applyCourse(pickInitialCourse());
+            renderCodes();
+            renderOverview();
+            showView(location.hash.slice(1));
+            return loadIs355();
+          });
         })
         .catch(function (err) { if (window.console) console.error(err); logout(netError(err), true); })
         .finally(function () {
@@ -1542,11 +1687,314 @@
         .catch(function () { toast('Không sao chép được, hãy bôi đen để copy.', 'error'); });
     });
 
-    /* ---------- IS355: data ---------- */
+    /* ---------- Courses ---------- */
 
+    var MODULE_INFO = {
+      registration: ['Đăng ký đề tài', 'Form đăng ký nhóm và đề tài (OTP), xét duyệt, nhắc SV chưa có nhóm.'],
+      findGroup: ['Tìm nhóm', 'Bảng công khai để SV tìm nhóm hoặc tìm thêm thành viên.'],
+      progress: ['Tiến độ đồ án', 'Các mốc nộp, cổng nộp link, kiểm tra GitHub và link tự động.'],
+      checklist: ['Checklist bài nộp', 'Theo dõi file nộp trên Moodle, nhận xét kèm PDF, email tình hình nộp.'],
+      feedback: ['Góp ý tiến độ', 'Email góp ý theo đợt cho từng nhóm, kèm tiêu chí chấm điểm.'],
+      defense: ['Báo cáo cuối kỳ', 'Lịch báo cáo theo khung giờ hoặc nộp video báo cáo.'],
+      papers: ['Paper hội nghị', 'Mời nhóm có kết quả tốt nộp paper, nhóm xác nhận qua cổng SV.']
+    };
+    var COURSE_KEY = 'admin:course';
+
+    function courseOf(code) { return state.courses.filter(function (c) { return c.code === code; })[0] || null; }
+    function hasMod(m) { return !!(COURSE && COURSE.modules && COURSE.modules.registration && COURSE.modules[m]); }
+    function siteUrl(page) { return '../' + (COURSE ? COURSE.sitePath : 'courses/is355/') + (page || 'index.html'); }
+    function codePrefix() { return COURSE ? COURSE.code : DEFAULT_COURSE; }
+    // Topic self-checks: the Blockchain set for IS355 / contract courses, the general set otherwise.
+    function qualityOpts() { return { profile: !COURSE || COURSE.code === 'IS355' || COURSE.contracts ? 'blockchain' : 'generic', bilingual: !COURSE || COURSE.bilingual !== false }; }
+
+    // "IS355.R11.CTTT.1" -> "CTTT.1", "IT004.R17.1" -> "R17.1": short enough for bars and buttons.
+    function shortClass(c) {
+      c = String(c || '');
+      var code = codePrefix();
+      if (c.indexOf(code + '.') !== 0) return c;
+      var rest = c.slice(code.length + 1);
+      var m = /^[A-Z]\d+\.(.*)$/.exec(rest);
+      return m && /[A-Za-z]/.test(m[1]) ? m[1] : rest;
+    }
+    function allClassesLabel() { return CLASSES.length > 1 ? 'Mọi lớp (' + CLASSES.length + ')' : 'Mọi lớp'; }
+
+    function loadCourses() {
+      return api({ action: 'courses' }).then(function (data) {
+        if (!data.ok) {
+          // Apps Script not updated yet: keep working on IS355 as before.
+          state.courses = [];
+          toast(data.message === 'Unknown action' ? 'Apps Script chưa có bản hỗ trợ nhiều môn. Hãy deploy bản mới.' : (data.message || 'Không tải được danh sách môn.'), 'error');
+          return;
+        }
+        state.courses = data.courses || [];
+        state.modules = data.modules || Object.keys(MODULE_INFO);
+        if (data.siteOrigin) SITE_ORIGIN = data.siteOrigin;
+      });
+    }
+
+    function pickInitialCourse() {
+      var wanted = '';
+      try { wanted = localStorage.getItem(COURSE_KEY) || ''; } catch (e) {}
+      var c = courseOf(wanted);
+      if (!c || c.status === 'archived') c = state.courses.filter(function (x) { return x.status !== 'archived'; })[0] || state.courses[0];
+      return c ? c.code : DEFAULT_COURSE;
+    }
+
+    function fillSelect(id, first, values, label) {
+      var el = $(id), keep = el.value;
+      el.innerHTML = (first ? '<option value="">' + esc(first) + '</option>' : '') + values.map(function (v) {
+        return '<option value="' + esc(v) + '">' + esc(label ? label(v) : v) + '</option>';
+      }).join('');
+      if (values.indexOf(keep) !== -1 || (first && keep === '')) el.value = keep;
+    }
+
+    function reminderDefaults(c) {
+      return {
+        subject: '[' + c.code + '] Nhắc nhở: Bạn chưa đăng ký nhóm đồ án cuối kỳ',
+        message: 'Hệ thống ghi nhận bạn chưa có tên trong nhóm đồ án nào của học phần ' + c.code + ' ' + c.name + '. Bạn vui lòng lập nhóm và đăng ký đề tài trước hạn để kịp xét duyệt.'
+      };
+    }
+
+    /** Switches the whole dashboard to course `code` (settings, menus, labels), then reloads its data. */
+    function applyCourse(code, reload) {
+      var c = courseOf(code) || courseOf(DEFAULT_COURSE) || { code: DEFAULT_COURSE, name: 'Công nghệ Blockchain', classes: [], tracks: [], levels: [], modules: {}, sitePath: 'courses/is355/' };
+      var changed = state.course !== c.code;
+      var prevDefaults = COURSE ? reminderDefaults(COURSE) : null;
+      COURSE = c;
+      state.course = c.code;
+      try { localStorage.setItem(COURSE_KEY, c.code); } catch (e) {}
+
+      CLASSES = (c.classes || []).slice();
+      TRACKS = {};
+      (c.tracks || []).forEach(function (t) { TRACKS[t.id] = t.id + ' - ' + t.label; });
+      LEVELS = {};
+      (c.levels || []).forEach(function (l) { LEVELS[l.id] = 'Mức ' + l.id + ' - ' + l.label; });
+      var legacy = c.code === 'IS355';
+      PRESET_ITEMS = c.reviewPresets && c.reviewPresets.length ? c.reviewPresets : legacy ? IS355_PRESETS : GENERIC_PRESETS;
+      COMMENT_TEMPLATES = legacy ? IS355_TEMPLATES : GENERIC_TEMPLATES;
+
+      // Header switcher
+      $('course-select').innerHTML = state.courses.map(function (x) {
+        return '<option value="' + esc(x.code) + '">' + esc(x.code + ' · ' + x.name) + (x.status === 'archived' ? ' (lưu trữ)' : '') + '</option>';
+      }).join('') || '<option value="' + esc(c.code) + '">' + esc(c.code) + '</option>';
+      $('course-select').value = c.code;
+      $('course-term').textContent = [c.term, CLASSES.length ? CLASSES.length + ' lớp' : 'chưa có lớp'].filter(Boolean).join(' · ');
+      $('course-switch').hidden = false;
+      $('nav-courses').textContent = state.courses.length || 1;
+
+      // Labels, links and the module menu
+      document.querySelectorAll('[data-cc]').forEach(function (el) { el.textContent = c.code; });
+      document.querySelectorAll('[data-link]').forEach(function (a) { a.href = siteUrl(a.dataset.link); });
+      document.querySelectorAll('.ad-side [data-mod]').forEach(function (el) { el.hidden = !hasMod(el.dataset.mod); });
+      document.title = 'Admin · ' + c.code + ' · IT Learning Hub';
+
+      // Class / track pickers
+      fillSelect('imp-class', '', CLASSES);
+      $('imp-class-hint').hidden = CLASSES.length > 0;
+      $('imp-preview-btn').disabled = !CLASSES.length;
+      fillSelect('roster-class-filter', allClassesLabel(), CLASSES);
+      fillSelect('ck-class', allClassesLabel(), CLASSES);
+      fillSelect('group-track-filter', 'Mọi chủ đề', Object.keys(TRACKS), function (k) { return TRACKS[k]; });
+      $('group-track-filter').hidden = !Object.keys(TRACKS).length;
+      $('ov-track-card').hidden = !hasMod('registration') || !Object.keys(TRACKS).length;
+      $('ov-level-card').hidden = !hasMod('registration') || !Object.keys(LEVELS).length;
+      $('ov-reg-chip').closest('.card').hidden = !hasMod('registration');
+      $('ov-grp-chip').closest('.card').hidden = !hasMod('registration');
+      $('export-btn').hidden = !hasMod('registration');
+
+      // Access codes: every course of the site (data/courses.js) plus the managed ones.
+      var codeCourses = (window.COURSES || []).map(function (x) { return x.code; });
+      state.courses.forEach(function (x) { if (codeCourses.indexOf(x.code) === -1) codeCourses.push(x.code); });
+      if (codeCourses.indexOf(c.code) === -1) codeCourses.push(c.code);
+      var genKeep = $('course').value;
+      fillSelect('course', '', codeCourses.sort());
+      $('course').value = genKeep && codeCourses.indexOf(genKeep) !== -1 && !changed ? genKeep : c.code;
+
+      // Reminder email: follow the course unless the teacher typed their own text.
+      var d = reminderDefaults(c);
+      if (!$('rem-subject').value || (prevDefaults && $('rem-subject').value === prevDefaults.subject)) $('rem-subject').value = d.subject;
+      if (!$('rem-message').value || (prevDefaults && $('rem-message').value === prevDefaults.message)) $('rem-message').value = d.message;
+
+      // Defense: slots or video
+      var video = c.defenseMode === 'video';
+      document.querySelectorAll('[data-defense]').forEach(function (el) { el.hidden = el.dataset.defense !== (video ? 'video' : 'slots'); });
+      $('df-title').textContent = video ? 'Báo cáo cuối kỳ qua video' : 'Lịch báo cáo cuối kỳ';
+      if (changed || !$('df-date').value) $('df-date').value = ddmmToIso(c.defenseDay);
+      $('df-final-pdf').hidden = !hasMod('checklist');
+
+      if (changed) resetCourseData();
+      renderCourses();
+      var view = (location.hash || '').slice(1);
+      if (view && !viewAllowed(view)) showView('overview');
+      if (reload) return loadIs355();
+    }
+
+    /** Forget everything loaded for the previous course. */
+    function resetCourseData() {
+      state.students = []; state.groups = []; state.is355Loaded = false; state.milestones = []; state.progress = {};
+      state.slots = []; state.finalLate = { all: false, groups: [] }; state.findGroupPosts = 0; state.statusFilter = '';
+      fb.loaded = false; fb.loading = false; fb.rows = []; fb.settings = null; fb.editing = null;
+      ck.loaded = false; ck.loading = null; ck.items = []; ck.entries = {}; ck.itemsDraft = null; ck.editing = null;
+      paperGroups = [];
+      renderPaperGroups('');
+      paperMessage('');
+      ['roster-search', 'group-search', 'ck-search'].forEach(function (id) { $(id).value = ''; });
+      renderRoster(); renderGroups(); renderOverview(); renderProgress(); renderDefense();
+    }
+
+    function ddmmToIso(v) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+    function isoToDdmm(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+
+    $('course-select').addEventListener('change', function () {
+      var code = this.value;
+      busy(applyCourse(code, true) || Promise.resolve());
+      toast('Đang quản lý môn ' + code + '.');
+    });
+
+    /* Môn học view: cards + settings form */
+
+    var cfgEditing = null; // code being edited, '' for a new course
+
+    function renderCourses() {
+      var list = state.courses.length ? state.courses : (COURSE ? [COURSE] : []);
+      $('course-grid').innerHTML = list.map(function (c) {
+        var mods = Object.keys(MODULE_INFO).filter(function (m) { return c.modules && c.modules.registration && c.modules[m]; });
+        return '<div class="course-card' + (c.code === state.course ? ' current' : '') + '">' +
+          '<div class="cc-top"><span class="cc-code">' + esc(c.code) + '</span>' +
+          (c.status === 'archived' ? '<span class="chip chip-muted">Lưu trữ</span>' : c.code === state.course ? '<span class="chip chip-ok">Đang quản lý</span>' : '<span class="chip chip-muted">Đang dạy</span>') + '</div>' +
+          '<div class="cc-name">' + esc(c.name) + '</div>' +
+          '<div class="cc-meta">' + esc([c.term, (c.classes || []).length + ' lớp', 'Nhóm tối đa ' + c.maxMembers].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="cc-mods">' + (mods.length ? mods.map(function (m) { return '<span>' + esc(MODULE_INFO[m][0]) + '</span>'; }).join('') : '<span>Chỉ danh sách lớp</span>') + '</div>' +
+          '<div class="row-actions">' +
+          (c.code !== state.course ? '<button type="button" class="primary-button btn-sm" data-course-use="' + esc(c.code) + '">Quản lý môn này</button>' : '') +
+          '<button type="button" class="outline-button btn-sm" data-course-edit="' + esc(c.code) + '">Cấu hình</button></div></div>';
+      }).join('') + '<button type="button" class="course-card course-add" data-course-new>+ Thêm môn học mới</button>';
+    }
+
+    $('course-grid').addEventListener('click', function (e) {
+      var use = e.target.closest('[data-course-use]');
+      if (use) { busy(applyCourse(use.dataset.courseUse, true) || Promise.resolve()); toast('Đang quản lý môn ' + use.dataset.courseUse + '.'); return; }
+      var edit = e.target.closest('[data-course-edit]');
+      if (edit) { openCourseForm(courseOf(edit.dataset.courseEdit) || COURSE); return; }
+      if (e.target.closest('[data-course-new]')) openCourseForm(null);
+    });
+    $('cfg-new').addEventListener('click', function () { openCourseForm(null); });
+    $('cfg-cancel').addEventListener('click', function () { $('cfg-card').hidden = true; cfgEditing = null; });
+
+    function idlRow(prefix, item) {
+      return '<div class="idl-row"><input type="text" maxlength="4" placeholder="' + (prefix === 'cfg-tracks' ? 'A' : '1') + '" value="' + esc(item ? item.id : '') + '" aria-label="Mã">' +
+        '<input type="text" maxlength="80" placeholder="Tên" value="' + esc(item ? item.label : '') + '" aria-label="Tên">' +
+        '<button type="button" data-idl-del aria-label="Xóa">×</button></div>';
+    }
+    function fillIdl(id, list) { $(id).innerHTML = (list || []).map(function (x) { return idlRow(id, x); }).join(''); }
+    function readIdl(id) {
+      return Array.prototype.map.call($(id).querySelectorAll('.idl-row'), function (r) {
+        var inp = r.querySelectorAll('input');
+        return { id: inp[0].value.trim().toUpperCase(), label: inp[1].value.trim() };
+      }).filter(function (x) { return x.id && x.label; });
+    }
+    document.querySelectorAll('[data-idl-add]').forEach(function (b) {
+      b.addEventListener('click', function () { $(b.dataset.idlAdd).insertAdjacentHTML('beforeend', idlRow(b.dataset.idlAdd)); });
+    });
+    $('cfg-form').addEventListener('click', function (e) { var d = e.target.closest('[data-idl-del]'); if (d) d.parentNode.remove(); });
+
+    function syncCfgModules() {
+      var reg = $('cfg-mod-registration').checked;
+      Object.keys(MODULE_INFO).forEach(function (m) { if (m !== 'registration') $('cfg-mod-' + m).disabled = !reg; });
+      $('cfg-project').hidden = !reg;
+    }
+
+    function openCourseForm(c) {
+      var isNew = !c;
+      cfgEditing = isNew ? '' : c.code;
+      c = c || { code: '', name: '', nameEn: '', term: '', status: 'active', classes: [], contactEmail: COURSE ? COURSE.contactEmail : '', senderName: '', moodleUrl: '', sitePath: '',
+        modules: { registration: true, findGroup: true, progress: true, checklist: true, feedback: true, defense: true, papers: false },
+        maxMembers: 5, tracks: [], levels: [], skills: [], requireRefs: false, bilingual: false, contracts: false, defenseMode: 'slots', finalDue: '', defenseDay: '', projectBrief: '', reviewPresets: [] };
+      $('cfg-title').textContent = isNew ? 'Thêm môn học mới' : 'Cấu hình môn ' + c.code;
+      $('cfg-code').value = c.code;
+      $('cfg-code').readOnly = !isNew;
+      $('cfg-name').value = c.name || '';
+      $('cfg-name-en').value = c.nameEn || '';
+      $('cfg-term').value = c.term || '';
+      $('cfg-status').value = c.status === 'archived' ? 'archived' : 'active';
+      $('cfg-classes').value = (c.classes || []).join('\n');
+      $('cfg-modules').innerHTML = Object.keys(MODULE_INFO).map(function (m) {
+        return '<label class="mod-opt"><input type="checkbox" id="cfg-mod-' + m + '"' + (c.modules && c.modules[m] ? ' checked' : '') + '>' +
+          '<span>' + esc(MODULE_INFO[m][0]) + '<small>' + esc(MODULE_INFO[m][1]) + '</small></span></label>';
+      }).join('');
+      $('cfg-mod-registration').addEventListener('change', syncCfgModules);
+      syncCfgModules();
+      $('cfg-email').value = c.contactEmail || '';
+      $('cfg-sender').value = c.senderName && c.senderName !== c.code + ' ' + c.name ? c.senderName : '';
+      $('cfg-moodle').value = c.moodleUrl || '';
+      $('cfg-path').value = c.sitePath || '';
+      $('cfg-path').placeholder = c.code ? 'courses/' + c.code.toLowerCase() + '/' : 'courses/is201/';
+      $('cfg-max').value = c.maxMembers || 5;
+      $('cfg-defense').value = c.defenseMode === 'video' ? 'video' : 'slots';
+      $('cfg-final-due').value = ddmmToIso(c.finalDue);
+      $('cfg-defense-day').value = ddmmToIso(c.defenseDay);
+      fillIdl('cfg-tracks', c.tracks);
+      fillIdl('cfg-levels', c.levels);
+      $('cfg-skills').value = (c.skills || []).join(', ');
+      $('cfg-refs').checked = !!c.requireRefs;
+      $('cfg-bilingual').checked = !!c.bilingual;
+      $('cfg-contracts').checked = !!c.contracts;
+      $('cfg-brief').value = c.projectBrief || '';
+      $('cfg-presets').value = (c.reviewPresets || []).join('\n');
+      $('cfg-msg').textContent = '';
+      $('cfg-card').hidden = false;
+      $('cfg-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (isNew ? $('cfg-code') : $('cfg-name')).focus({ preventScroll: true });
+    }
+
+    $('cfg-code').addEventListener('input', function () {
+      this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      $('cfg-path').placeholder = this.value ? 'courses/' + this.value.toLowerCase() + '/' : 'courses/is201/';
+    });
+
+    $('cfg-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var code = $('cfg-code').value.trim().toUpperCase();
+      if (!/^[A-Z]{2,4}\d{3}[A-Z]?$/.test(code)) { $('cfg-msg').textContent = 'Mã môn không hợp lệ (ví dụ: IS201, IT004).'; $('cfg-msg').className = 'msg error'; return; }
+      if (cfgEditing === '' && courseOf(code)) { $('cfg-msg').textContent = 'Môn ' + code + ' đã có. Bấm Cấu hình ở thẻ môn để sửa.'; $('cfg-msg').className = 'msg error'; return; }
+      var modules = {};
+      Object.keys(MODULE_INFO).forEach(function (m) { modules[m] = $('cfg-mod-' + m).checked; });
+      var config = {
+        code: code, name: $('cfg-name').value.trim(), nameEn: $('cfg-name-en').value.trim(), term: $('cfg-term').value.trim(),
+        status: $('cfg-status').value,
+        classes: $('cfg-classes').value.split(/\r?\n|,/).map(function (x) { return x.trim(); }).filter(Boolean),
+        contactEmail: $('cfg-email').value.trim(), senderName: $('cfg-sender').value.trim(),
+        moodleUrl: $('cfg-moodle').value.trim(), sitePath: $('cfg-path').value.trim(),
+        modules: modules, maxMembers: Number($('cfg-max').value) || 5, defenseMode: $('cfg-defense').value,
+        finalDue: isoToDdmm($('cfg-final-due').value), defenseDay: isoToDdmm($('cfg-defense-day').value),
+        tracks: readIdl('cfg-tracks'), levels: readIdl('cfg-levels'),
+        skills: $('cfg-skills').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+        requireRefs: $('cfg-refs').checked, bilingual: $('cfg-bilingual').checked, contracts: $('cfg-contracts').checked,
+        projectBrief: $('cfg-brief').value.trim(),
+        reviewPresets: $('cfg-presets').value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean)
+      };
+      $('cfg-save').disabled = true;
+      busy(api({ action: 'saveCourse', config: config }, 60000).then(function (data) {
+        if (!data.ok) { $('cfg-msg').textContent = data.message || 'Không lưu được.'; $('cfg-msg').className = 'msg error'; return; }
+        var i = state.courses.findIndex(function (c) { return c.code === data.course.code; });
+        if (i === -1) state.courses.push(data.course); else state.courses[i] = data.course;
+        $('cfg-card').hidden = true;
+        cfgEditing = null;
+        toast((i === -1 ? 'Đã thêm môn ' : 'Đã lưu cấu hình môn ') + data.course.code + '.');
+        return applyCourse(data.course.code, true);
+      }).catch(function (err) { $('cfg-msg').textContent = netError(err); $('cfg-msg').className = 'msg error'; })
+        .finally(function () { $('cfg-save').disabled = false; }));
+    });
+
+    /* ---------- Course data ---------- */
+
+    // Everything of the current course. A response for a course the teacher
+    // already switched away from is dropped.
     function loadIs355() {
+      var course = state.course;
       return api({ action: 'rosterAdmin' }).then(function (data) {
-        if (!data.ok) { toast(data.message || 'Không tải được dữ liệu IS355.', 'error'); return; }
+        if (course !== state.course) return;
+        if (!data.ok) { toast(data.message || 'Không tải được dữ liệu môn ' + course + '.', 'error'); return; }
         state.students = data.students || [];
         state.groups = data.groups || [];
         state.regOpen = data.registrationOpen !== false;
@@ -1569,11 +2017,12 @@
         renderOverview();
         renderProgress();
         renderDefense();
-        if (fb.loaded) renderFeedback(); else if (!fb.loading) loadFeedback(true);
-        if (ck.loaded) renderChecklist(); else if (!ck.loading) loadChecklist(true);
+        if (hasMod('feedback')) { if (fb.loaded) renderFeedback(); else if (!fb.loading) loadFeedback(true); }
+        // The checklist also feeds the "bài cuối" PDF of the defense view.
+        if (hasMod('checklist')) { if (ck.loaded) renderChecklist(); else if (!ck.loading) loadChecklist(true); }
       }).catch(function (err) {
         if (window.console) console.error(err);
-        toast('Không tải được dữ liệu IS355. Hãy kiểm tra Apps Script đã deploy bản mới chưa.', 'error');
+        if (course === state.course) toast('Không tải được dữ liệu môn ' + course + '. Hãy kiểm tra Apps Script đã deploy bản mới chưa.', 'error');
       });
     }
 
@@ -1591,7 +2040,7 @@
       $('ov-reg-bars').innerHTML = bar('SV đã có nhóm', grouped, s.length, true) +
         CLASSES.map(function (c) {
           var inClass = s.filter(function (x) { return x['class'] === c; });
-          return bar('Lớp ' + c.replace('IS355.R11.', ''), inClass.filter(function (x) { return x.group; }).length, inClass.length, true);
+          return bar('Lớp ' + shortClass(c), inClass.filter(function (x) { return x.group; }).length, inClass.length, true);
         }).join('');
       $('ov-reg-foot').innerHTML = !state.is355Loaded ? 'Đang tải dữ liệu...' :
         !s.length ? 'Chưa có danh sách lớp. <button type="button" data-go="roster">Import ngay</button>' :
@@ -1610,9 +2059,10 @@
 
       // Codes card
       $('ov-code-chip').textContent = codes.length + ' mã';
-      var is355Active = codes.filter(function (c) { return isActive(c) && c.course === 'IS355'; }).length;
-      var is355All = codes.filter(function (c) { return c.course === 'IS355'; }).length;
-      $('ov-code-bars').innerHTML = bar('Đang hoạt động', activeCodes, codes.length) + bar('Mã IS355 đang hoạt động', is355Active, is355All);
+      var cur = state.course || DEFAULT_COURSE;
+      var curActive = codes.filter(function (c) { return isActive(c) && c.course === cur; }).length;
+      var curAll = codes.filter(function (c) { return c.course === cur; }).length;
+      $('ov-code-bars').innerHTML = bar('Đang hoạt động', activeCodes, codes.length) + bar('Mã ' + cur + ' đang hoạt động', curActive, curAll);
       $('ov-code-foot').innerHTML = codes.length
         ? 'Mã mới nhất: <code>' + esc(codes[0].code) + '</code>. <button type="button" data-go="codes">Tạo mã mới</button>'
         : 'Chưa có mã nào. <button type="button" data-go="codes">Tạo mã mới</button>';
@@ -1690,7 +2140,7 @@
       $('rem-chip').textContent = n + ' SV';
       $('rem-send-btn').disabled = !n;
       $('rem-preview-btn').disabled = !n;
-      $('rem-quota').textContent = (cls ? 'Lớp ' + cls + '. ' : 'Cả 2 lớp. ') +
+      $('rem-quota').textContent = (cls ? 'Lớp ' + cls + '. ' : allClassesLabel() + '. ') +
         (state.mailQuota >= 0 ? 'Hạn mức email còn lại hôm nay: ' + state.mailQuota + '.' : '') +
         (state.deadline ? ' Hạn đăng ký: ' + fmtTime(state.deadline) + '.' : ' Chưa đặt hạn đăng ký (đặt ở mục Đăng ký đề tài).');
     }
@@ -1847,7 +2297,7 @@
       var existing = state.students.filter(function (x) { return x['class'] === cls; }).length;
       box.innerHTML =
         '<div class="preview-head"><span>Đọc được <b>' + parsed.length + '</b> sinh viên' + (result.skipped ? ', bỏ qua ' + result.skipped + ' dòng' : '') + '.</span>' +
-        '<button type="button" class="primary-button btn-sm" id="imp-confirm">Nhập vào ' + esc(cls.replace('IS355.R11.', '')) + ' <span>›</span></button></div>' +
+        '<button type="button" class="primary-button btn-sm" id="imp-confirm">Nhập vào ' + esc(shortClass(cls)) + ' <span>›</span></button></div>' +
         '<div class="table-wrap" style="margin:0;padding:0;max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>MSSV</th><th>Họ và tên</th></tr></thead><tbody>' +
         parsed.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td><code>' + esc(x.studentId) + '</code></td><td>' + esc(x.fullName) + '</td></tr>'; }).join('') +
         '</tbody></table></div>' +
@@ -1900,7 +2350,7 @@
     function computeInsights() {
       if (!window.IS355Tools) return;
       state.groups.forEach(function (g) {
-        g._q = IS355Tools.quality(g, 'vi');
+        g._q = IS355Tools.quality(g, 'vi', qualityOpts());
         g._sim = IS355Tools.similar(g, state.groups, 0.25).slice(0, 2);
         g._badRefs = g.refs.filter(function (r) { return !r.meta || r.meta.status === 'unverified' || r.meta.status === 'suggested' || r.meta.mismatch; }).length;
       });
@@ -2008,7 +2458,7 @@
           '<div class="group-actions">' + statusBadge(x.reviewStatus) +
           '<button type="button" class="primary-button btn-sm" data-review="' + esc(groupCodeOf(x)) + '">' + (last ? 'Xét duyệt lại' : 'Xét duyệt') + ' <span>›</span></button></div></div>' +
           '<p class="group-title">' + esc(x.title) + '</p>' +
-          '<div class="group-tags"><span class="chip chip-ok">' + esc(TRACKS[x.track] || x.track) + '</span><span class="chip chip-muted">' + esc(LEVELS[x.level] || x.level) + '</span></div>' +
+          (x.track || x.level ? '<div class="group-tags">' + (x.track ? '<span class="chip chip-ok">' + esc(TRACKS[x.track] || x.track) + '</span>' : '') + (x.level ? '<span class="chip chip-muted">' + esc(LEVELS[x.level] || x.level) + '</span>' : '') + '</div>' : '') +
           insightsHtml(x) +
           '<div class="table-wrap"><table><thead><tr><th>#</th><th>MSSV</th><th>Họ và tên</th><th>Lớp</th><th>Email</th></tr></thead><tbody>' +
           x.members.map(function (m, i) {
@@ -2148,7 +2598,7 @@
       var last = lastReviewOf(x);
       $('rv-code').textContent = groupCodeOf(x);
       $('rv-title').textContent = x.groupName + ' · ' + x.title;
-      $('rv-sub').textContent = x.members.length + ' thành viên · ' + (TRACKS[x.track] || x.track) + ' · ' + (LEVELS[x.level] || x.level) + ' · Trạng thái: ' + (REVIEW[x.reviewStatus] || REVIEW.pending).label;
+      $('rv-sub').textContent = [x.members.length + ' thành viên', TRACKS[x.track] || x.track, LEVELS[x.level] || x.level].filter(Boolean).join(' · ') + ' · Trạng thái: ' + (REVIEW[x.reviewStatus] || REVIEW.pending).label;
 
       // Start from the last review so a re-review only needs small edits.
       var st = last ? last.status : 'revise';
@@ -2164,7 +2614,8 @@
       // First review: start from what the self-check found missing.
       if (!last && x._q) {
         var boxes = $("rv-presets").querySelectorAll("input");
-        x._q.failedPresets.forEach(function (i) { if (boxes[i]) boxes[i].checked = true; });
+        // Indexes only line up with the built-in preset lists, not a course's own list.
+        if (!(COURSE && COURSE.reviewPresets && COURSE.reviewPresets.length)) x._q.failedPresets.forEach(function (i) { if (boxes[i]) boxes[i].checked = true; });
       }
       $("rv-ai-btn").disabled = !state.aiEnabled;
       $("rv-ai-note").textContent = state.aiEnabled
@@ -2277,7 +2728,9 @@
 
     function loadFeedback(silent) {
       fb.loading = true;
+      var course = state.course;
       var p = api({ action: 'feedbackAdmin' }).then(function (d) {
+        if (course !== state.course) return;
         if (!d.ok) { if (!silent) toast(d.message || 'Không tải được góp ý tiến độ.', 'error'); return; }
         fb.loaded = true;
         fb.settings = d.settings;
@@ -2286,7 +2739,7 @@
         renderFeedback();
         if (ck.loaded) renderChecklist(); // "đã gửi góp ý tiến độ" marks in the checklist
       }).catch(function (err) { if (!silent) toast(netError(err), 'error'); })
-        .finally(function () { fb.loading = false; });
+        .finally(function () { if (course === state.course) fb.loading = false; });
       return silent ? p : busy(p);
     }
 
@@ -2367,7 +2820,7 @@
       $('fb-m-code').textContent = code;
       $('fb-m-round').textContent = round.toUpperCase();
       $('fb-m-title').textContent = x.groupName + ' · ' + x.title;
-      $('fb-m-sub').textContent = x.members.length + ' thành viên · ' + (TRACKS[x.track] || x.track) + ' · ' + (LEVELS[x.level] || x.level) +
+      $('fb-m-sub').textContent = [x.members.length + ' thành viên', TRACKS[x.track] || x.track, LEVELS[x.level] || x.level].filter(Boolean).join(' · ') +
         (r && r.sentAt ? ' · Đã gửi lúc ' + fmtTime(r.sentAt) : (r ? ' · Bản nháp' : ''));
       fbFill(r);
       if (!r && prev) {
@@ -2606,7 +3059,7 @@
       var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'IS355-dang-ky-de-tai-' + new Date().toISOString().slice(0, 10) + '.csv';
+      a.download = state.course + '-dang-ky-de-tai-' + new Date().toISOString().slice(0, 10) + '.csv';
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2641,7 +3094,7 @@
         var border = { top: thin, left: thin, bottom: thin, right: thin };
 
         ws.mergeCells('A1:L1');
-        ws.getCell('A1').value = 'IS355 - BLOCKCHAIN TECHNOLOGY';
+        ws.getCell('A1').value = (state.course + ' - ' + (COURSE.nameEn || COURSE.name)).toUpperCase();
         ws.getCell('A1').font = { bold: true, size: 13, color: { argb: 'FF0F172A' } };
         ws.mergeCells('A2:L2');
         ws.getCell('A2').value = 'COURSE PROJECT REGISTRATION';
@@ -2714,7 +3167,7 @@
         ];
         state.groups.forEach(function (g) {
           var cls = {};
-          g.members.forEach(function (m) { cls[m['class'].replace('IS355.R11.', '')] = 1; });
+          g.members.forEach(function (m) { cls[shortClass(m['class'])] = 1; });
           var top = g._sim && g._sim[0];
           sum.addRow([groupCodeOf(g), g.groupName, g.title, TRACKS[g.track] || g.track, LEVELS[g.level] || g.level, g.members.length,
             Object.keys(cls).join(', '), (REVIEW[g.reviewStatus] || REVIEW.pending).label,
@@ -2732,7 +3185,7 @@
         var blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'IS355-Course-Project-Registration-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+        a.download = state.course + '-Course-Project-Registration-' + new Date().toISOString().slice(0, 10) + '.xlsx';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -2837,8 +3290,8 @@
       var groups = state.groups.filter(function (g) { return g.reviewStatus !== 'rejected'; });
       var ms = state.milestones;
       $('nav-progress').textContent = groups.filter(function (g) { return Object.keys(state.progress[groupCodeOf(g)] || {}).length; }).length;
-      $('pg-integrations').innerHTML = 'Kiểm tra tự động: GitHub qua API công khai' + ' · Sepolia: kiểm tra contract đã deploy' +
-        (state.etherscanEnabled ? ' · Etherscan: <b>đã bật</b> (verify source, số giao dịch)' : ' · Etherscan: <b>chưa bật</b>, thêm Script Property <code>ETHERSCAN_API_KEY</code> (miễn phí) để xem verify và số giao dịch');
+      $('pg-integrations').innerHTML = 'Kiểm tra tự động: GitHub qua API công khai, link mở được không cần đăng nhập' + (!COURSE || !COURSE.contracts ? '' : ' · Sepolia: kiểm tra contract đã deploy' +
+        (state.etherscanEnabled ? ' · Etherscan: <b>đã bật</b> (verify source, số giao dịch)' : ' · Etherscan: <b>chưa bật</b>, thêm Script Property <code>ETHERSCAN_API_KEY</code> (miễn phí) để xem verify và số giao dịch'));
       if (!msDraft) renderMilestoneEditor();
       $('pg-empty').hidden = groups.length > 0;
       var late = state.finalLate;
@@ -2966,7 +3419,9 @@
 
     function loadChecklist(silent) {
       if (ck.loading) return ck.loading;
-      ck.loading = api({ action: 'checklistAdmin' }).then(function (d) {
+      var course = state.course;
+      var p = ck.loading = api({ action: 'checklistAdmin' }).then(function (d) {
+        if (course !== state.course) return;
         if (!d.ok) { if (!silent) toast(d.message || 'Không tải được checklist.', 'error'); return; }
         ck.loaded = true;
         ck.items = d.items || [];
@@ -2975,8 +3430,8 @@
         setCkEntries(d.entries || []);
         renderChecklist();
       }).catch(function (err) { if (!silent) toast(netError(err), 'error'); })
-        .finally(function () { ck.loading = null; });
-      return silent ? ck.loading : busy(ck.loading);
+        .finally(function () { if (ck.loading === p) ck.loading = null; });
+      return silent ? p : busy(p);
     }
 
     function setCkEntries(list) {
@@ -2994,7 +3449,7 @@
       var l = ms.filter(function (m) { return m.role === 'Leader'; })[0] || ms[0];
       return l ? l['class'] : '';
     }
-    function ckShortClass(c) { return String(c || '').replace('IS355.R11.', ''); }
+    function ckShortClass(c) { return shortClass(c); }
     function ckItem(id) { return ck.items.filter(function (x) { return x.id === id; })[0]; }
     function ckSorted() {
       return ck.items.map(function (it, i) { return { it: it, i: i }; })
@@ -3439,8 +3894,10 @@
     function loadPapers() {
       return runPaperTask(async function (key) {
         var code = $('paper-group').value;
+        var course = state.course;
         var result = await api({ action: 'paperAdmin', key: key }).catch(function (err) { throw new Error(netError(err)); });
         return function () {
+          if (course !== state.course) return;
           if (!result.ok) { paperMessage(result.message, true); return; }
           paperGroups = result.groups;
           renderPaperGroups(code);
@@ -3608,7 +4065,7 @@
 
     /* Bulk upload: many PDFs, group recognised from the file name prefix. */
 
-    var CK_PDF_STOP = /^(tom|tat|de|tai|gop|y|capnhat|cap|nhat|chinh|sua|khao|sat|du|lieu|nhan|xet|nhanxet|feedback|review|summary|data|v\d+|ban|final|is355|tuan\d*|week\d*)$/;
+    var CK_PDF_STOP = /^(tom|tat|de|tai|gop|y|capnhat|cap|nhat|chinh|sua|khao|sat|du|lieu|nhan|xet|nhanxet|feedback|review|summary|data|v\d+|ban|final|[a-z]{2,4}\d{3}|tuan\d*|week\d*)$/;
     function ckPdfGroup(name) {
       var base = name.replace(/(\.[a-z0-9]{2,5})+$/i, '').split(/[_\s.\-]+/)
         .filter(function (w) { return w && !CK_PDF_STOP.test(plain(w)); }).join('_');
@@ -4205,9 +4662,36 @@
       Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
       return p;
     }
+    // IS355 keeps the drafts it used; other courses start from a neutral outline.
+    function annLines(list) { return list.filter(function (x, i, a) { return x || (i && a[i - 1]); }).join('\n').trim(); }
+    function ckAnnTemplates(video) {
+      if (state.course === 'IS355') return video ? { s: CK_ANN_VIDEO_SUBJECT, c: CK_ANN_VIDEO_CONTENT } : { s: CK_ANN_SUBJECT, c: CK_ANN_CONTENT };
+      var tag = '[' + state.course + '] ';
+      var portal = SITE_ORIGIN + COURSE.sitePath + 'tien-do.html';
+      var moodle = COURSE.moodleUrl || '';
+      if (video) return { s: tag + 'Hình thức báo cáo cuối kỳ qua video', c: annLines([
+        'Các nhóm báo cáo đồ án cuối kỳ bằng video. Chi tiết như sau.', '',
+        '# Nộp bài',
+        '- Mỗi nhóm quay video trình bày đồ án và tải lên Google Drive, cấp quyền xem cho người chấm.',
+        '- Chèn đường dẫn video vào báo cáo cuối kỳ (PDF) rồi nộp' + (moodle ? ' trên Moodle của môn học.' : '.'),
+        moodle ? '- ' + moodle : '', '',
+        hasMod('progress') ? '# Gửi link trên cổng ' + state.course : '',
+        hasMod('progress') ? '- Đăng nhập cổng Nộp tiến độ bằng MSSV và mã OTP, điền các đường dẫn đồ án ở mốc **Bài cuối**.' : '',
+        hasMod('progress') ? '- ' + portal : '', '',
+        'Chúc các nhóm chuẩn bị tốt!'
+      ]) };
+      return { s: tag + 'Thông báo về đồ án môn học', c: annLines([
+        'Thông báo tới các nhóm về kế hoạch hoàn thành đồ án môn học.', '',
+        '# 1. Việc cần làm', '- ', '',
+        '# 2. Thời hạn',
+        COURSE.finalDue ? '- Hạn nộp bản final: **' + COURSE.finalDue + '**.' : '- ',
+        COURSE.defenseDay ? '- Ngày báo cáo: **' + COURSE.defenseDay + '**.' : '', '',
+        moodle ? '# Nơi nộp bài' : '', moodle ? '- ' + moodle : ''
+      ]) };
+    }
     function openCkAnn(video) {
-      ckAnnStorageKey = video ? 'admin:ck-ann-video' : 'admin:ck-ann';
-      ckAnnTemplate = video ? { s: CK_ANN_VIDEO_SUBJECT, c: CK_ANN_VIDEO_CONTENT } : { s: CK_ANN_SUBJECT, c: CK_ANN_CONTENT };
+      ckAnnStorageKey = (video ? 'admin:ck-ann-video' : 'admin:ck-ann') + (state.course === 'IS355' ? '' : ':' + state.course);
+      ckAnnTemplate = ckAnnTemplates(video);
       var draft = null;
       try { draft = JSON.parse(localStorage.getItem(ckAnnStorageKey) || 'null'); } catch (e) { draft = null; }
       $('ck-ann-subject').value = draft && draft.s ? draft.s : ckAnnTemplate.s;
@@ -4285,7 +4769,7 @@
         // Sheet 1: one row per group.
         var ws = wb.addWorksheet('Theo nhóm', { views: [{ state: 'frozen', xSplit: 1, ySplit: 3 }] });
         var base = ['Nhóm', 'Mã nhóm', 'Lớp', 'Số file đã nộp', 'Chưa nộp', 'Góp ý tiến độ đã gửi'];
-        ws.getCell(1, 1).value = 'IS355 · Checklist file đồ án · xuất lúc ' + fmtTime(new Date().toISOString());
+        ws.getCell(1, 1).value = state.course + ' · Checklist file đồ án · xuất lúc ' + fmtTime(new Date().toISOString());
         ws.getCell(1, 1).font = { bold: true, size: 13 };
         base.forEach(function (h, i) { ws.mergeCells(2, i + 1, 3, i + 1); ws.getCell(2, i + 1).value = h; });
         items.forEach(function (it, i) {
@@ -4373,7 +4857,7 @@
         if (!buf) return;
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-        a.download = 'IS355-checklist-file-do-an.xlsx';
+        a.download = state.course + '-checklist-file-do-an.xlsx';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -4458,7 +4942,7 @@
     function compact(s) { return plain(s).replace(/[^a-z0-9]/g, ''); }
 
     // Words in Moodle file names that describe the assignment, not the group.
-    var CK_FILE_STOP = /^(is355|is|355|project|proposal|week\d*|w\d+|tuan\d*|report|final|draft|en|vi|eng|ver\d*|v\d+|related|work|method|details?|test|plan|results?|evaluation|paper|updated?|ban|nop|revised|revision|rev\d*|sua|bansua|homework|hw|baitap)$/;
+    var CK_FILE_STOP = /^([a-z]{2,4}\d{3}|is|it|\d{3}|project|proposal|week\d*|w\d+|tuan\d*|report|final|draft|en|vi|eng|ver\d*|v\d+|related|work|method|details?|test|plan|results?|evaluation|paper|updated?|ban|nop|revised|revision|rev\d*|sua|bansua|homework|hw|baitap)$/;
     // A re-upload of a file the group already handed in ("..._REVISED.docx", "..._updated", "ban_sua").
     var CK_REVISION = /(^|[^a-z])(revised|revision|rev\d*|updated|ban[_\s-]?sua|sua[_\s-]?lai)([^a-z]|$)/;
 
@@ -4728,7 +5212,7 @@
         var canPreview = g && new Date(s.start).getTime() > Date.now();
         var preview = '<button type="button" class="outline-button btn-sm" data-slot-op="preview" data-slot="' + esc(s.id) + '"' +
           (canPreview ? '' : ' disabled') + '>Xem trước email lịch</button>';
-        var feedback = g && g.reviewStatus !== 'rejected' ? '<button type="button" class="outline-button btn-sm" data-slot-op="feedback" data-slot="' + esc(s.id) + '">PDF nhận xét</button>' : '';
+        var feedback = g && g.reviewStatus !== 'rejected' && hasMod('checklist') ? '<button type="button" class="outline-button btn-sm" data-slot-op="feedback" data-slot="' + esc(s.id) + '">PDF nhận xét</button>' : '';
         return dayRow + '<tr><td><b>' + esc(defenseTime(s.start)) + ' - ' + esc(defenseTime(s.end)) + '</b>' +
           (s.presentationStart ? '<br><small>Trình bày từ ' + esc(defenseTime(s.presentationStart)) + '</small>' : '') + '</td><td>' + esc(s.room) + '</td>' +
           '<td>' + (s.groupCode ? '<b>' + esc(g ? g.groupName : s.groupCode) + '</b><br><small>' + (s.bookedBy === 'admin' ? 'Giảng viên phân công' : 'Nhóm tự chọn') + '</small>' +
@@ -4819,7 +5303,7 @@
       return ready.then(function () {
         if (!ck.loaded) return;
         var finalItem = ckFinalReport();
-        if (!finalItem) { toast('Không xác định được mục Final Report · Tuần 6 trong Checklist.', 'error'); return; }
+        if (!finalItem) { toast('Checklist chưa có file loại "Cuối kỳ". Thêm ở mục Các file cần nộp.', 'error'); return; }
         showView('checklist');
         if (groupCode) { openCkCell(groupCode, finalItem.id); return; }
         openCkPdf(finalItem.id);

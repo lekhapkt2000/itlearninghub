@@ -1,0 +1,28 @@
+@title Danh sách đề tài
+@desc Danh sách đề tài đồ án cuối kỳ {{CODE}} {{NAME}} các nhóm đã đăng ký.
+@tag ĐỒ ÁN · DANH SÁCH ĐỀ TÀI
+@h1 Danh sách đề tài đồ án
+@meta_attr  id="tl-meta"
+@meta <span>{{CODE}}</span>
+@scripts <script src="../../assets/js/topic-tools.js?v=2"></script>
+@scripts <script src="../../assets/js/topic-list.js?v=6"></script>
+---
+    <div class="tl-wrap" id="topic-list">
+      <div class="tl-top">
+        <p>Các đề tài nhóm đã đăng ký, xếp theo thứ tự gửi. Xem trước khi chọn đề tài để tránh trùng hướng với nhóm khác.</p>
+        <a class="primary-button" href="dang-ky-de-tai.html">Đăng ký đề tài <span>›</span></a>
+      </div>
+
+      <div class="tl-summary" id="tl-summary" aria-label="Số nhóm theo chủ đề"></div>
+
+      <div class="tl-toolbar">
+        <input type="search" id="tl-search" placeholder="Tìm tên nhóm, đề tài, thành viên..." aria-label="Tìm kiếm">
+        <select id="tl-track" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select>
+        <select id="tl-level" aria-label="Mức độ"><option value="">Mọi mức độ</option></select>
+        <select id="tl-class" aria-label="Lớp"><option value="">Mọi lớp</option></select>
+      </div>
+      <p class="tl-count" id="tl-count" aria-live="polite"></p>
+
+      <div class="tl-status" id="tl-status" role="status"></div>
+      <div class="tl-list" id="tl-list"></div>
+    </div>

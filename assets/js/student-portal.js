@@ -1,5 +1,5 @@
 /*
- * IS355 student portal: progress (tien-do), find-a-group (tim-nhom) and
+ * Course student portal: progress (tien-do), find-a-group (tim-nhom) and
  * defense schedule (lich-bao-ve). One OTP sign-in (school email) gives a
  * 6h session token kept in localStorage; public parts work without it.
  */
@@ -10,7 +10,15 @@
   var paperHash = root.dataset.portal === 'progress' && location.hash.indexOf('#paper=') === 0 ? location.hash : '';
   var PAGE = paperHash ? 'paper' : root.dataset.portal;
   var EN = document.documentElement.lang === 'en';
-  var SESSION_KEY = 'is355:portal-session';
+  // The course comes from <body data-course> or the folder: /courses/is201/... -> IS201.
+  var COURSE = (function () {
+    var d = document.body.getAttribute('data-course');
+    var m = /\/courses\/([a-z]{2,4}\d{3}[a-z]?)\//i.exec(location.pathname);
+    return String(d || (m ? m[1] : 'IS355')).toUpperCase();
+  })();
+  // Course settings arrive with the first answer that carries `course`.
+  var CFG = { code: COURSE, maxMembers: COURSE === 'IS355' ? 6 : 5, contracts: COURSE === 'IS355', moodleUrl: COURSE === 'IS355' ? 'https://courses.uit.edu.vn/course/view.php?id=678' : '' };
+  var SESSION_KEY = COURSE === 'IS355' ? 'is355:portal-session' : COURSE.toLowerCase() + ':portal-session';
   var PAPER = EN ? {
     title: 'Conference paper invitation',
     intro: 'Your group’s project has been selected to be developed into a paper for a scientific conference. Sign in with your student ID to read the final manuscript and the proposed conference. After the group has agreed, the group leader answers on behalf of the group.',
@@ -60,13 +68,24 @@
     reason: 'Lý do', emailed: 'Email xác nhận đã gửi tới cả nhóm.', notEmailed: 'Đã lưu phản hồi, nhưng chưa gửi được email xác nhận.',
     help: 'Có thắc mắc? Trả lời email mời hoặc gửi tới khalvd@uit.edu.vn.'
   };
-  var TRACKS = { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' };
+  var TRACKS = COURSE === 'IS355' ? { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' } : {};
+  function applyCourse(c) {
+    if (!c || c.code !== COURSE) return;
+    CFG = c;
+    TRACKS = {};
+    (c.tracks || []).forEach(function (t) { TRACKS[t.id] = t.id + ' - ' + t.label; });
+    if (!c.contracts) { T.fnDapp = EN ? 'Demo link' : 'Link demo'; T.links.demo = 'Demo'; T.demo = EN ? 'Demo link (video / deployed app)' : 'Link demo (video / sản phẩm đã deploy)'; }
+    if (c.code !== 'IS355') {
+      T.fnMoodleHint = EN ? 'Submit your report on Moodle ↗' : 'Nộp báo cáo trên Moodle ↗';
+      T.fnGithubHint = EN ? 'Public repo with a README at the root: setup, configuration, how to run, demo.' : 'Repo công khai, có README ở thư mục gốc: Cài đặt, cấu hình, cách chạy, demo.';
+    }
+  }
 
   var T = EN ? {
     signInTitle: 'Sign in with your student ID',
     signInHint: 'We send a 6-digit code to your school email (studentID@gm.uit.edu.vn). The session lasts 6 hours on this browser.',
     sid: 'Student ID', otp: 'OTP code', sendOtp: 'Send OTP', verify: 'Sign in', sending: 'Sending...', checking: 'Checking...',
-    otpSent: 'Code sent to ', notOnRoster: 'Not on the IS355 class list', resend: function (s) { return 'Resend in ' + s + 's'; },
+    otpSent: 'Code sent to ', notOnRoster: 'Not on the ' + COURSE + ' class list', resend: function (s) { return 'Resend in ' + s + 's'; },
     hello: 'Signed in as', signOut: 'Sign out', group: 'Group', noGroup: 'You are not in a registered group yet.',
     loading: 'Loading...', netErr: 'Could not reach the server. If your internet works, try turning off your ad-blocker or use a private window.',
     review: { pending: 'Pending review', resubmitted: 'Re-review pending', revise: 'Needs revision', approved: 'Approved', rejected: 'Not approved' },
@@ -82,11 +101,11 @@
     fgPostHint: 'Your name, class, school email and what you write here are shown publicly on this page. Your post disappears automatically once you join a group (or your group is full).',
     fgTracks: 'Topics you are interested in', fgSkills: 'Your skills', fgNeeded: 'How many more members do you need?', fgNote: 'A few lines about you / your group',
     fgSave: 'Save post', fgRemove: 'Remove my post', fgSaved: 'Post saved.', fgRemoved: 'Post removed.', fgEmpty: 'No posts yet.',
-    fgUngrouped: function (n) { return n + ' students on the class list have no group yet.'; }, fgContact: 'Contact', fgNeeds: function (n, m) { return 'Needs ' + n + ' more (' + m + '/6 members)'; },
+    fgUngrouped: function (n) { return n + ' students on the class list have no group yet.'; }, fgContact: 'Contact', fgNeeds: function (n, m) { return 'Needs ' + n + ' more (' + m + '/' + (CFG.maxMembers || 6) + ' members)'; },
     fgMatch: 'Good match', fgFilter: 'All topics', fgSearch: 'Search name, skill, note...', fgSignInToPost: 'Sign in to post or update your own listing.',
     // defense
     dfClosed: 'Check the schedule below for your group’s assigned time.', dfOpenHint: 'Groups with an approved topic can book or move their own slot while booking is open.',
-    dfAssigned: 'Your instructor assigned this slot. Contact them if you need to change it.', dfPrep: 'Preparation (5 min)', dfPresent: 'Presentation (10 min)',
+    dfAssigned: 'This slot was assigned to your group. Reply to the course email if you need to change it.', dfPrep: 'Preparation (5 min)', dfPresent: 'Presentation (10 min)',
     dfNotApproved: 'Your topic is not approved yet, so you cannot book a slot.', dfBook: 'Choose this slot', dfYours: 'Your group', dfFree: 'Available', dfTaken: 'Taken',
     dfBooked: 'Booked. A confirmation email was sent to your group.', dfEmpty: 'The defense schedule has not been published yet.', dfMine: 'Your defense slot:',
     // final submission
@@ -117,7 +136,7 @@
     signInTitle: 'Đăng nhập bằng MSSV',
     signInHint: 'Hệ thống gửi mã 6 số tới email trường (MSSV@gm.uit.edu.vn). Phiên đăng nhập giữ 6 giờ trên trình duyệt này.',
     sid: 'MSSV', otp: 'Mã OTP', sendOtp: 'Gửi mã OTP', verify: 'Đăng nhập', sending: 'Đang gửi...', checking: 'Đang kiểm tra...',
-    otpSent: 'Đã gửi mã tới ', notOnRoster: 'Không có trong danh sách lớp IS355', resend: function (s) { return 'Gửi lại sau ' + s + 's'; },
+    otpSent: 'Đã gửi mã tới ', notOnRoster: 'Không có trong danh sách lớp ' + COURSE, resend: function (s) { return 'Gửi lại sau ' + s + 's'; },
     hello: 'Đang đăng nhập:', signOut: 'Đăng xuất', group: 'Nhóm', noGroup: 'Bạn chưa thuộc nhóm nào đã đăng ký.',
     loading: 'Đang tải...', netErr: 'Không thể kết nối máy chủ. Nếu mạng vẫn bình thường, thử tắt trình chặn quảng cáo (ad-blocker) hoặc mở bằng cửa sổ ẩn danh.',
     review: { pending: 'Chờ duyệt', resubmitted: 'Chờ duyệt lại', revise: 'Cần chỉnh sửa', approved: 'Đã duyệt', rejected: 'Không duyệt' },
@@ -131,10 +150,10 @@
     fgPostHint: 'Họ tên, lớp, email trường và nội dung bạn viết sẽ hiện công khai trên trang này. Tin tự ẩn khi bạn đã vào nhóm (hoặc nhóm đã đủ người).',
     fgTracks: 'Chủ đề quan tâm', fgSkills: 'Kỹ năng của bạn', fgNeeded: 'Nhóm cần thêm mấy người?', fgNote: 'Vài dòng giới thiệu bạn / nhóm',
     fgSave: 'Lưu tin', fgRemove: 'Gỡ tin', fgSaved: 'Đã lưu tin.', fgRemoved: 'Đã gỡ tin.', fgEmpty: 'Chưa có tin nào.',
-    fgUngrouped: function (n) { return 'Còn ' + n + ' sinh viên trong danh sách lớp chưa có nhóm.'; }, fgContact: 'Liên hệ', fgNeeds: function (n, m) { return 'Cần thêm ' + n + ' người (' + m + '/6 thành viên)'; },
+    fgUngrouped: function (n) { return 'Còn ' + n + ' sinh viên trong danh sách lớp chưa có nhóm.'; }, fgContact: 'Liên hệ', fgNeeds: function (n, m) { return 'Cần thêm ' + n + ' người (' + m + '/' + (CFG.maxMembers || 6) + ' thành viên)'; },
     fgMatch: 'Phù hợp với bạn', fgFilter: 'Mọi chủ đề', fgSearch: 'Tìm tên, kỹ năng, ghi chú...', fgSignInToPost: 'Đăng nhập để đăng hoặc sửa tin của bạn.',
     dfClosed: 'Xem giờ báo cáo được phân công cho nhóm trong lịch bên dưới.', dfOpenHint: 'Nhóm có đề tài đã duyệt có thể tự chọn hoặc đổi lịch khi đăng ký đang mở.',
-    dfAssigned: 'Khung giờ này do giảng viên phân công. Liên hệ giảng viên nếu cần đổi lịch.', dfPrep: 'Chuẩn bị (5 phút)', dfPresent: 'Trình bày (10 phút)',
+    dfAssigned: 'Khung giờ này đã được phân công sẵn. Trả lời email môn học nếu nhóm cần đổi lịch.', dfPrep: 'Chuẩn bị (5 phút)', dfPresent: 'Trình bày (10 phút)',
     dfNotApproved: 'Đề tài của nhóm chưa được duyệt nên chưa chọn lịch được.', dfBook: 'Chọn khung này', dfYours: 'Nhóm bạn', dfFree: 'Còn trống', dfTaken: 'Đã có nhóm',
     dfBooked: 'Đã chọn lịch. Email xác nhận đã gửi tới cả nhóm.', dfEmpty: 'Lịch bảo vệ chưa được công bố.', dfMine: 'Lịch bảo vệ của nhóm:',
     fnTag: 'Nộp bài cuối kỳ', fnNotApproved: 'Chỉ nhóm có đề tài đã được duyệt mới nộp được bài cuối kỳ.',
@@ -175,10 +194,14 @@
     return isNaN(d) ? '' : d.toLocaleString(EN ? 'en-GB' : 'vi-VN', opts || { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   }
   function post(data) {
+    data.course = COURSE;
     return fetch(APPS_SCRIPT_URL, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(data), redirect: 'follow', cache: 'no-store'
-    }).then(function (r) { return r.json(); });
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.course) applyCourse(r.course);
+      return r;
+    });
   }
   function msg(el, text, ok) {
     el.textContent = text || '';
@@ -496,7 +519,7 @@
         '<p class="pt-status">' + (s ? T.lastSub + ': <b>' + esc(fmt(s.timestamp)) + '</b>. ' + T.resubmitHint : '<b>' + T.notYet + '</b>') + '</p>' +
         '<div class="reg-grid">' +
         '<label class="reg-field reg-span"><span>' + T.github + '</span><input type="url" data-f="github" placeholder="https://github.com/user/repo" value="' + esc(s ? s.github : '') + '"></label>' +
-        '<label class="reg-field reg-span"><span>' + T.contracts + '</span><textarea data-f="contracts" rows="2" placeholder="0x..." class="pt-mono">' + esc(s ? s.contracts.join('\n') : '') + '</textarea><small class="reg-count" style="align-self:flex-start">' + T.contractsHint + '</small></label>' +
+        (CFG.contracts ? '<label class="reg-field reg-span"><span>' + T.contracts + '</span><textarea data-f="contracts" rows="2" placeholder="0x..." class="pt-mono">' + esc(s ? s.contracts.join('\n') : '') + '</textarea><small class="reg-count" style="align-self:flex-start">' + T.contractsHint + '</small></label>' : '') +
         '<label class="reg-field"><span>' + T.demo + '</span><input type="url" data-f="demo" placeholder="https://" value="' + esc(s ? s.demo : '') + '"></label>' +
         '<label class="reg-field"><span>' + T.docs + '</span><input type="url" data-f="docs" placeholder="https://" value="' + esc(s ? s.docs : '') + '"></label>' +
         '<label class="reg-field reg-span"><span>' + T.note + '</span><input type="text" data-f="note" maxlength="1000" value="' + esc(s ? s.note : '') + '"></label>' +
@@ -560,11 +583,11 @@
         '<label class="reg-field"><input type="text" maxlength="300" data-tasks value="' + val(c.tasks) + '" placeholder="' + T.fnTasks + '" aria-label="' + esc(mb.fullName) + ' - ' + T.fnTasks + '"></label></div>';
     }).join('');
     var opt = ' <small>(' + T.fnOptional + ')</small>';
-    return head + '<p class="reg-card-hint">' + T.fnSupplemental + ' <a href="https://courses.uit.edu.vn/course/view.php?id=678" target="_blank" rel="noopener">' + T.fnMoodleHint + '</a></p>' + notice +
+    return head + (CFG.moodleUrl ? '<p class="reg-card-hint">' + T.fnSupplemental + ' <a href="' + esc(CFG.moodleUrl) + '" target="_blank" rel="noopener">' + T.fnMoodleHint + '</a></p>' : '') + notice +
       '<fieldset class="pt-fieldset"' + (f.open ? '' : ' disabled') + '>' +
       '<div class="reg-grid">' +
       '<label class="reg-field reg-span"><span>' + T.github + ' <i>*</i></span><input type="url" data-f="github" placeholder="https://github.com/user/repo" value="' + val(s && s.github) + '"><small class="reg-count" style="align-self:flex-start">' + T.fnGithubHint + '</small></label>' +
-      '<label class="reg-field reg-span"><span>' + T.contracts + ' <i>*</i></span><textarea data-f="contracts" rows="2" placeholder="0x..." class="pt-mono">' + esc(s ? s.contracts.join('\n') : '') + '</textarea><small class="reg-count" style="align-self:flex-start">' + T.contractsHint + '</small></label>' +
+      (CFG.contracts ? '<label class="reg-field reg-span"><span>' + T.contracts + ' <i>*</i></span><textarea data-f="contracts" rows="2" placeholder="0x..." class="pt-mono">' + esc(s ? s.contracts.join('\n') : '') + '</textarea><small class="reg-count" style="align-self:flex-start">' + T.contractsHint + '</small></label>' : '') +
       '<label class="reg-field"><span>' + T.fnReport + ' <i>*</i></span><input type="url" data-f="docs" placeholder="https://" value="' + val(s && s.docs) + '"></label>' +
       '<label class="reg-field"><span>' + T.fnSlides + ' <i>*</i></span><input type="url" data-f="slides" placeholder="https://" value="' + val(fin && fin.slides) + '"></label>' +
       '<label class="reg-field"><span>' + T.fnVideo + ' <i>*</i></span><input type="url" data-f="video" placeholder="https://drive.google.com/..." value="' + val(fin && fin.video) + '"><small class="reg-count" style="align-self:flex-start">' + T.fnVideoHint + '</small></label>' +
@@ -637,7 +660,7 @@
       var b = e.target.closest('[data-submit]');
       if (!b || PAGE !== 'progress') return;
       var card = b.closest('[data-ms]');
-      var v = function (f) { return card.querySelector('[data-f="' + f + '"]').value.trim(); };
+      var v = function (f) { var el = card.querySelector('[data-f="' + f + '"]'); return el ? el.value.trim() : ''; };
       var m = card.querySelector('[data-msg]');
       var isFinal = !!b.dataset.final;
       var label = b.innerHTML;
@@ -856,9 +879,9 @@
     });
   }
   if (PAGE === 'paper') {
-    document.title = PAPER.title + ' · IS355';
+    document.title = PAPER.title + ' · ' + COURSE;
     document.querySelector('.week-header h1').textContent = PAPER.title;
-    document.querySelector('.week-tag').textContent = 'PROJECT LAB · IS355';
+    document.querySelector('.week-tag').textContent = 'PROJECT LAB · ' + COURSE;
     document.querySelector('.week-meta').style.display = 'none';
     document.querySelector('.breadcrumb').lastChild.textContent = PAPER.title;
     root.querySelector('.reg-intro').textContent = PAPER.intro;

@@ -7,6 +7,12 @@
   if (!root) return;
 
   var EN = document.documentElement.lang === 'en';
+  // The course comes from <body data-course> or the folder: /courses/is201/... -> IS201.
+  var COURSE = (function () {
+    var d = document.body.getAttribute('data-course');
+    var m = /\/courses\/([a-z]{2,4}\d{3}[a-z]?)\//i.exec(location.pathname);
+    return String(d || (m ? m[1] : 'IS355')).toUpperCase();
+  })();
   var T = EN ? {
     tracks: { A: 'A - Green Finance', B: 'B - DeFi & Banking', C: 'C - Analytics & AML', D: 'D - RWA & Tokenization', E: 'E - AI + Blockchain' },
     levels: { '1': 'Level 1 - Basic', '2': 'Level 2 - Intermediate', '3': 'Level 3 - Advanced', '4': 'Level 4 - Research' },
@@ -74,7 +80,38 @@
     return d.toLocaleString(EN ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
-  function shortClass(c) { return String(c || '').replace('IS355.R11.', ''); }
+  // "IS355.R11.CTTT.1" -> "CTTT.1", "IT004.R17.1" -> "R17.1"
+  function shortClass(c) {
+    c = String(c || '');
+    if (c.indexOf(COURSE + '.') !== 0) return c;
+    var rest = c.slice(COURSE.length + 1);
+    var m = /^[A-Z]\d+\.(.*)$/.exec(rest);
+    return m && /[A-Za-z]/.test(m[1]) ? m[1] : rest;
+  }
+
+  // Tracks, levels and classes of the course (publicTopics.course) replace the built-in IS355 lists.
+  function applyCourse(c) {
+    if (!c) return;
+    T.tracks = {};
+    (c.tracks || []).forEach(function (t) { T.tracks[t.id] = t.id + ' - ' + t.label; });
+    T.levels = {};
+    (c.levels || []).forEach(function (l) { T.levels[l.id] = (EN ? 'Level ' : 'Mức ') + l.id + ' - ' + l.label; });
+    var fill = function (el, map, first) {
+      if (!el) return;
+      var keys = Object.keys(map);
+      var keep = el.value;
+      el.innerHTML = '<option value="">' + esc(first) + '</option>' + keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(map[k]) + '</option>'; }).join('');
+      el.value = keys.indexOf(keep) !== -1 ? keep : '';
+      el.hidden = !keys.length;
+    };
+    fill(trackEl, T.tracks, trackEl && trackEl.options[0] ? trackEl.options[0].textContent : '');
+    fill(levelEl, T.levels, levelEl && levelEl.options[0] ? levelEl.options[0].textContent : '');
+    var classes = {};
+    (c.classes || []).forEach(function (k) { classes[k] = (EN ? 'Has students from ' : 'Có SV lớp ') + shortClass(k); });
+    fill(classEl, classes, EN ? 'All classes' : 'Mọi lớp');
+    if (classEl) classEl.hidden = (c.classes || []).length < 2;
+    summaryEl.hidden = !Object.keys(T.tracks).length;
+  }
 
   function norm(s) {
     return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -90,13 +127,14 @@
     fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'publicTopics' }),
+      body: JSON.stringify({ action: 'publicTopics', course: COURSE }),
       redirect: 'follow',
       cache: 'no-store'
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data || !data.ok) throw new Error((data && data.message) || 'error');
+        applyCourse(data.course);
         // First come, first listed - also what the # number means.
         groups = (data.groups || []).slice().sort(function (a, b) {
           return String(a.submittedAt).localeCompare(String(b.submittedAt));
@@ -161,7 +199,7 @@
         return '<li' + (m.leader ? ' class="is-leader"' : '') + '><span>' + esc(m.fullName) + '</span>' +
           '<small>' + esc(shortClass(m['class'])) + (m.leader ? ' · ' + T.leader : '') + '</small></li>';
       }).join('');
-      var refs = g.refs.map(function (r) {
+      var refs = (g.refs || []).map(function (r) {
         // IEEE string comes pre-escaped from the server (journal in <i>).
         var m = r.meta;
         var cite = m && m.ieeeHtml && m.status !== 'suggested'
@@ -174,13 +212,13 @@
         '<div class="tl-card-head">' +
         '<span class="tl-no">#' + g.order + '</span>' +
         '<div class="tl-card-group"><b>' + esc(g.groupName) + '</b>' + (g.groupCode ? '<span>' + T.group + ' <code>' + esc(g.groupCode) + '</code></span>' : '') + '</div>' +
-        '<span class="tl-tag tl-track-' + esc(g.track) + '">' + esc(T.tracks[g.track] || g.track) + '</span>' +
-        '<span class="tl-tag tl-level">' + esc(T.levels[g.level] || g.level) + '</span>' +
+        (g.track ? '<span class="tl-tag tl-track-' + esc(g.track) + '">' + esc(T.tracks[g.track] || g.track) + '</span>' : '') +
+        (g.level ? '<span class="tl-tag tl-level">' + esc(T.levels[g.level] || g.level) + '</span>' : '') +
         '<span class="tl-review tl-review-' + esc(g.reviewStatus || 'pending') + '">' + esc(T.review[g.reviewStatus] || T.review.pending) + '</span>' +
         '</div>' +
         '<h3 class="tl-title">' + esc(g.title) + '</h3>' +
         '<ul class="tl-members" aria-label="' + T.members(g.members.length) + '">' + members + '</ul>' +
-        '<details class="tl-details"><summary>' + T.details(g.refs.length) + '</summary>' +
+        '<details class="tl-details"><summary>' + T.details((g.refs || []).length) + '</summary>' +
         '<p class="tl-desc"><b>' + T.descVi + '</b> ' + esc(g.description) + '</p>' +
         (g.descriptionEn ? '<p class="tl-desc"><b>' + T.descEn + '</b> ' + esc(g.descriptionEn) + '</p>' : '') +
         '<ol>' + refs + '</ol></details>' +

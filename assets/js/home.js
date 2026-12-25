@@ -18,10 +18,14 @@
     empty: 'No course matches your filters.', reset: 'Clear filters',
     soonNote: 'Opens in the semester it is taught',
     steps: [
-      ['project', 'file-text', 'Requirements'], ['dang-ky-de-tai.html', 'user-plus', 'Register topic'],
-      ['danh-sach-de-tai.html', 'list-checks', 'Topic list'], ['tim-nhom.html', 'users', 'Find a group'],
-      ['tien-do.html', 'upload', 'Submit progress'], ['lich-bao-ve.html', 'presentation', 'Final presentation']
+      ['project', 'file-text', 'Requirements', 'Scope, criteria and milestones'],
+      ['dang-ky-de-tai.html', 'user-plus', 'Register topic', 'Register a topic for your group'],
+      ['danh-sach-de-tai.html', 'list-checks', 'Topic list', 'See topics already registered'],
+      ['tim-nhom.html', 'users', 'Find a group', 'Team up with classmates'],
+      ['tien-do.html', 'upload', 'Submit progress', 'Submit your report link per milestone'],
+      ['lich-bao-ve.html', 'presentation', 'Final report', 'How to submit the final report']
     ],
+    openPortal: 'Open portal',
     noTerm: 'No semester yet'
   } : {
     weeks: function (n) { return n + ' tuần'; },
@@ -31,10 +35,14 @@
     empty: 'Không có khóa học nào phù hợp với bộ lọc.', reset: 'Xóa bộ lọc',
     soonNote: 'Mở vào học kỳ môn được giảng dạy',
     steps: [
-      ['project', 'file-text', 'Yêu cầu đồ án'], ['dang-ky-de-tai.html', 'user-plus', 'Đăng ký đề tài'],
-      ['danh-sach-de-tai.html', 'list-checks', 'Danh sách đề tài'], ['tim-nhom.html', 'users', 'Tìm nhóm'],
-      ['tien-do.html', 'upload', 'Nộp tiến độ'], ['lich-bao-ve.html', 'presentation', 'Báo cáo cuối kỳ']
+      ['project', 'file-text', 'Yêu cầu đồ án', 'Phạm vi, tiêu chí và các mốc thời gian'],
+      ['dang-ky-de-tai.html', 'user-plus', 'Đăng ký đề tài', 'Đăng ký đề tài cho nhóm của bạn'],
+      ['danh-sach-de-tai.html', 'list-checks', 'Danh sách đề tài', 'Xem các đề tài đã được đăng ký'],
+      ['tim-nhom.html', 'users', 'Tìm nhóm', 'Ghép nhóm với bạn cùng lớp'],
+      ['tien-do.html', 'upload', 'Nộp tiến độ', 'Nộp link báo cáo theo từng mốc'],
+      ['lich-bao-ve.html', 'presentation', 'Báo cáo cuối kỳ', 'Hướng dẫn nộp báo cáo cuối kỳ']
     ],
+    openPortal: 'Vào cổng đồ án',
     noTerm: 'Chưa có học kỳ'
   };
 
@@ -70,6 +78,7 @@
       return '<li><a class="now-item" href="' + ROOT + esc(c.path) + '"' + hue(c) + '>' +
         '<span class="now-icon">' + I(c.lucide) + '</span>' +
         '<span class="now-text"><b>' + esc(c.code) + '</b><span>' + esc(name(c)) + '</span></span>' +
+        '<span class="now-weeks">' + T.weeks(c.weeks) + '</span>' +
         I('chevron-right', 'now-arrow') + '</a></li>';
     }).join('') || '<li class="now-empty">' + esc(T.soonNote) + '</li>';
   }
@@ -88,10 +97,10 @@
     var t = termOf(c.term);
     var hay = norm([c.code, c.name, c.englishName, c.field, c.fieldEn, c.desc, c.descEn].join(' '));
     return '<article class="course-card' + (open ? '' : ' is-soon') + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '" data-field="' + esc(c.field) + '" data-search="' + esc(hay) + '">' +
-      '<a class="course-cover" href="' + ROOT + esc(c.path) + '" tabindex="-1" aria-hidden="true"><img src="' + ROOT + esc(c.cover) + '" alt="" loading="lazy" width="640" height="360"></a>' +
+      '<a class="course-cover" href="' + ROOT + esc(c.path) + '" tabindex="-1" aria-hidden="true"><img src="' + ROOT + esc(c.cover) + '" alt="" loading="lazy" width="640" height="360">' +
+      '<span class="cover-status">' + (open ? T.open : T.soon) + '</span></a>' +
       '<div class="course-body">' +
-      '<div class="course-tags"><span class="tag">' + esc(pick(c, 'field')) + '</span>' +
-      (open ? '<span class="tag is-ok">' + T.open + '</span>' : '<span class="tag is-muted">' + T.soon + '</span>') + '</div>' +
+      '<div class="course-tags"><span class="tag">' + I(c.lucide) + esc(pick(c, 'field')) + '</span></div>' +
       '<h3><a href="' + ROOT + esc(c.path) + '">' + esc(name(c)) + '</a></h3>' +
       '<p class="course-alt">' + esc(c.code) + ' · ' + esc(altName(c)) + '</p>' +
       '<p class="course-desc">' + esc(pick(c, 'desc')) + '</p>' +
@@ -117,10 +126,10 @@
     if (fieldsEl) {
       var fields = [];
       COURSES.forEach(function (c) { if (fields.indexOf(c.field) === -1) fields.push(c.field); });
-      fieldsEl.innerHTML = '<button type="button" class="chip" data-field="" aria-pressed="true">' + T.allFields + '</button>' +
+      fieldsEl.innerHTML = '<button type="button" class="chip" data-field="" aria-pressed="true">' + I('layout-grid') + T.allFields + '<span class="n">' + COURSES.length + '</span></button>' +
         fields.map(function (f) {
-          var c = COURSES.filter(function (x) { return x.field === f; })[0];
-          return '<button type="button" class="chip" data-field="' + esc(f) + '" aria-pressed="false">' + esc(EN ? c.fieldEn : f) + '</button>';
+          var list = COURSES.filter(function (x) { return x.field === f; });
+          return '<button type="button" class="chip" data-field="' + esc(f) + '" aria-pressed="false">' + esc(EN ? list[0].fieldEn : f) + '<span class="n">' + list.length + '</span></button>';
         }).join('');
       fieldsEl.addEventListener('click', function (e) {
         var b = e.target.closest('[data-field]');
@@ -160,6 +169,13 @@
       var ok = (state.term === 'all' || el.getAttribute('data-term') === state.term) &&
         (!state.field || el.getAttribute('data-field') === state.field) &&
         (!state.q || el.getAttribute('data-search').indexOf(state.q) !== -1);
+      if (ok && el.hidden) {
+        // Card coming back into view after a filter change: Replay a short entrance.
+        el.classList.remove('is-pop');
+        void el.offsetWidth;
+        el.style.animationDelay = (shown % 3) * 50 + 'ms';
+        el.classList.add('is-pop');
+      }
       el.hidden = !ok;
       if (ok) shown++;
     });
@@ -175,11 +191,44 @@
     projectEl.innerHTML = projects.map(function (c) {
       var base = ROOT + dir(c.project);
       return '<article class="project-card"' + hue(c) + '>' +
-        '<header><span class="now-icon">' + I(c.lucide) + '</span><div><b>' + esc(c.code) + '</b><h3>' + esc(name(c)) + '</h3></div></header>' +
+        '<header><span class="now-icon">' + I(c.lucide) + '</span><div><b>' + esc(c.code) + '</b><h3>' + esc(name(c)) + '</h3></div>' +
+        '<a class="primary-button" href="' + esc(ROOT + c.project) + '">' + T.openPortal + I('arrow-right') + '</a></header>' +
         '<ol class="project-steps">' + T.steps.map(function (s, i) {
           var href = s[0] === 'project' ? ROOT + c.project : base + s[0];
-          return '<li><a href="' + esc(href) + '"><span class="step-n">' + (i + 1) + '</span>' + I(s[1]) + '<span>' + esc(s[2]) + '</span>' + I('chevron-right', 'step-arrow') + '</a></li>';
+          return '<li><a href="' + esc(href) + '"><span class="step-icon">' + I(s[1]) + '<span class="step-n">' + (i + 1) + '</span></span>' +
+            '<span class="step-text"><b>' + esc(s[2]) + '</b><span>' + esc(s[3]) + '</span></span>' + I('chevron-right', 'step-arrow') + '</a></li>';
         }).join('') + '</ol></article>';
     }).join('');
+  }
+
+  /* ---------- Gợi ý tìm nhanh trong hero ---------- */
+  var hintsEl = document.getElementById('hero-hints');
+  if (hintsEl && nowCourses.length) {
+    hintsEl.insertAdjacentHTML('beforeend', nowCourses.map(function (c) {
+      return '<button type="button" data-q="' + esc(c.code) + '">' + esc(c.code) + '</button>';
+    }).join(''));
+    hintsEl.hidden = false;
+  }
+  document.querySelectorAll('[data-q]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var form = document.getElementById('hero-search');
+      if (!form) return;
+      form.querySelector('input').value = b.getAttribute('data-q');
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
+  });
+
+  /* ---------- Hiện dần khi cuộn tới ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    ['.section-head', '.toolbar', '.course-card', '.project-card', '.feature', '.cta-band'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 4) * 70 + 'ms';
+        io.observe(el);
+      });
+    });
   }
 })();

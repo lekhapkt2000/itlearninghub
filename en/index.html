@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../assets/css/home.css?v=42">
+  <link rel="stylesheet" href="../assets/css/home.css?v=43">
 </head>
 <body>
   <header class="topbar">
@@ -30,98 +30,55 @@
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <span class="badge"><span class="dot"></span><span data-term-label>Semester</span></span>
-          <h1>Practice materials for <span>Information Technology</span> students</h1>
-          <p class="hero-lead">Every course is organized week by week, follows what is taught in class and comes with exercises, answer keys and an online project portal. Courses open in the semester they are taught.</p>
-          <div>
-            <form class="hero-search" id="hero-search" role="search">
-              <label><i data-icon="search"></i><input type="search" placeholder="Search courses by code or name" aria-label="Search courses"></label>
-              <button class="primary-button" type="submit">Search</button>
-            </form>
-            <p class="hero-hints" id="hero-hints" hidden>Quick search:</p>
+      <div class="wrap">
+        <div class="hero-head">
+          <h1>What's on <em>this week?</em></h1>
+          <div class="hero-side">
+            <span class="badge"><span class="dot"></span><span data-term-label>Semester</span></span>
+            <p>Free practice materials for Information Technology students.</p>
           </div>
-          <ul class="stats">
-            <li><span class="stat-icon"><i data-icon="layers"></i></span><div><b data-stat="courses">0</b><span>Courses this term</span></div></li>
-            <li><span class="stat-icon"><i data-icon="calendar-days"></i></span><div><b data-stat="weeks">0</b><span>Weeks of material</span></div></li>
-            <li><span class="stat-icon"><i data-icon="clipboard-list"></i></span><div><b data-stat="projects">0</b><span>Project portals</span></div></li>
-            <li><span class="stat-icon"><i data-icon="badge-check"></i></span><div><b>100%</b><span>Free</span></div></li>
-          </ul>
         </div>
-        <div class="hero-visual">
-          <aside class="now-card" aria-labelledby="now-title">
-            <div class="now-card-head"><h2 id="now-title">This semester</h2><span data-term-label>Semester</span></div>
-            <ul class="now-list" id="hero-term-list"></ul>
-            <p class="now-foot"><i data-icon="info"></i>Other courses open in the semester they are taught.</p>
-          </aside>
-          <div class="float-tag float-a" style="--c:var(--hue-teal)" aria-hidden="true"><span class="now-icon"><i data-icon="key-round"></i></span><div><b>Detailed answers</b><span>Unlocked by access code</span></div></div>
-          <div class="float-tag float-b" style="--c:var(--hue-violet)" aria-hidden="true"><span class="now-icon"><i data-icon="shield-check"></i></span><div><b>OTP sign-in</b><span>Via school email</span></div></div>
-        </div>
+        <div class="stage" id="stage"></div>
       </div>
     </section>
 
     <section class="section" id="courses">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <span class="kicker"><i data-icon="library"></i>Catalog</span>
-            <h2>Courses</h2>
-            <p>Search by code or name, filter by semester and field.</p>
-          </div>
-          <span class="result-count" id="course-count"></span>
-        </div>
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <label class="field field-search"><i data-icon="search"></i><input type="search" id="course-search" placeholder="Search code, name, topic..." aria-label="Search courses"></label>
-            <label class="field field-term"><i data-icon="calendar"></i><select id="course-term" aria-label="Semester"></select></label>
-          </div>
-          <div class="chips" id="course-fields" role="group" aria-label="Field"></div>
+          <h2>Courses</h2>
+          <div class="segmented" id="course-filter" role="group" aria-label="Filter by semester"></div>
         </div>
         <div class="course-grid" id="course-grid"></div>
-        <div class="course-empty" id="course-empty" hidden><i data-icon="search"></i><p>No course matches your filters.</p><button type="button" class="outline-button" id="course-reset">Clear filters</button></div>
       </div>
     </section>
 
     <section class="section section-alt" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <span class="kicker"><i data-icon="route"></i>Group projects</span>
-            <h2>Project portal</h2>
-            <p>From topic registration to the final report, every step has its own page. Sign in with your student ID and an OTP sent to your school email.</p>
-          </div>
+          <h2>Projects, from topic to final report</h2>
+          <p><i data-icon="shield-check"></i>Sign in with your student ID and an OTP sent to your school email.</p>
         </div>
-        <div class="project-list" id="project-list"></div>
+        <div id="project-list"></div>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><i data-icon="compass"></i>Method</span>
-            <h2>How IT Learning Hub works</h2>
-            <p>One clear step each week, following the in-class schedule.</p>
+        <div class="section-head"><h2>Short enough to start now</h2></div>
+        <div class="tiles">
+          <div class="tile tile-read">
+            <div class="tile-art" aria-hidden="true"><span class="page"><i></i><i></i><i></i><i></i><i></i></span><span class="clock"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="clock-run" cx="40" cy="40" r="34" pathLength="1"/></svg><b>5-10</b><small>min</small></span></div>
+            <h3>Theory you can read in 5-10 minutes</h3>
+          </div>
+          <div class="tile tile-code">
+            <div class="tile-art" aria-hidden="true"><span class="slots"><i></i><i></i><i></i><i></i></span><span class="key"><i data-icon="key-round"></i></span></div>
+            <h3>Answers unlocked by a code given in class</h3>
+          </div>
+          <div class="tile tile-free">
+            <div class="tile-art" aria-hidden="true"><b>0đ</b></div>
+            <h3>Free and non-profit</h3>
           </div>
         </div>
-        <div class="features">
-          <div class="feature" style="--c:var(--hue-blue)"><span class="feature-n">01</span><span class="feature-icon"><i data-icon="calendar-days"></i></span><h3>Week by week</h3><p>Content follows the course roadmap, so you always know what to read and do this week.</p></div>
-          <div class="feature" style="--c:var(--hue-indigo)"><span class="feature-n">02</span><span class="feature-icon"><i data-icon="book-open"></i></span><h3>Concise theory</h3><p>Straight to the point of each class, a 5-10 minute read with examples and diagrams.</p></div>
-          <div class="feature" style="--c:var(--hue-teal)"><span class="feature-n">03</span><span class="feature-icon"><i data-icon="notebook-pen"></i></span><h3>Exercises with answers</h3><p>Weekly practice sets, with detailed answers unlocked by an access code given in class.</p></div>
-          <div class="feature" style="--c:var(--hue-violet)"><span class="feature-n">04</span><span class="feature-icon"><i data-icon="clipboard-list"></i></span><h3>Online projects</h3><p>Register topics, find teammates, submit progress and get feedback by school email.</p></div>
-        </div>
-        <div class="cta-band">
-          <div>
-            <h2>Ready for this semester?</h2>
-            <p>Pick your course and start from Week 1. All materials are free.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="primary-button" href="#courses">Browse courses<i data-icon="arrow-right"></i></a>
-            <a class="outline-button" href="#projects">Project portal</a>
-          </div>
-        </div>
-        <p class="note-bar"><i data-icon="school"></i>IT Learning Hub is a non-profit learning project. All content is written and updated for free, with no commercial purpose.</p>
       </div>
     </section>
   </main>
@@ -140,6 +97,7 @@
   <script src="../assets/js/main.js?v=20"></script>
   <script src="../assets/js/icons.js?v=1"></script>
   <script src="../data/courses.js?v=4"></script>
-  <script src="../assets/js/home.js?v=3"></script>
+  <script src="../assets/js/home-art.js?v=1"></script>
+  <script src="../assets/js/home.js?v=4"></script>
 </body>
 </html>

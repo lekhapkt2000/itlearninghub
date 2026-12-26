@@ -7,7 +7,7 @@
  *   2. Ở môn tương ứng: Đặt term = id của kỳ đó và status = 'active'.
  *   3. Môn có đồ án dùng cổng đồ án: Điền project (trang yêu cầu đồ án).
  * Môn chưa xếp kỳ: term = '' và status = 'coming-soon', hiện ở nhóm "Sắp mở".
- * Đường dẫn tính từ thư mục gốc của web (trang tiếng Anh tự thêm ../).
+ * Đường dẫn tính từ trang chủ của từng ngôn ngữ (courses/... và en/courses/... song song nhau).
  */
 window.TERMS = [
   { id: '2026-1', vi: 'Học kỳ 1 · 2026-2027', en: 'Semester 1 · 2026-2027', range: '09/2026 - 01/2027', current: true }

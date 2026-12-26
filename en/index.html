@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/base.css?v=41">
-  <link rel="stylesheet" href="../assets/css/home.css?v=44">
+  <link rel="stylesheet" href="../assets/css/home.css?v=45">
 </head>
 <body>
   <header class="topbar">
@@ -32,9 +32,22 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-head">
-          <h1>What's on <em>this week?</em></h1>
-          <div class="hero-side">
+          <div>
+            <h1>What's on <em>this week?</em></h1>
             <p>Free practice materials for Information Technology students.</p>
+          </div>
+          <div class="term" id="term" aria-hidden="true">
+            <svg viewBox="0 0 150 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="c-glow" d="M134 52 72 30v52h52z"/>
+              <path class="c-line" d="M20 60v38h34M37 98v19M27 117h20M80 84h66M136 84v33"/>
+              <path class="c-leg" d="M48 97h30v15h7"/>
+              <path class="c-arm is-back" d="M56 70 72 82l24-6"/>
+              <path class="c-body" d="M32 100c-2-26 4-42 19-42s19 16 16 42z"/>
+              <g class="c-head"><circle class="c-skin" cx="58" cy="38" r="14"/><path class="c-hair" d="M45 47c-9-17 1-30 16-28 8 1 13 6 12 13-8 1-14-1-18-4 0 8-3 14-10 19z"/><path class="c-phone" d="M52 23c-6 5-7 11-4 17"/><rect class="c-ear" x="45" y="36" width="9" height="13" rx="4.5"/></g>
+              <path class="c-laptop" d="M90 81h36l9-29"/>
+              <path class="c-arm" d="M50 72 66 87l32-10"/>
+            </svg>
+            <div class="term-box"><p><span></span><i></i></p><p class="term-out"></p></div>
           </div>
         </div>
         <div class="stage" id="stage"></div>
@@ -97,6 +110,6 @@
   <script src="../assets/js/icons.js?v=1"></script>
   <script src="../data/courses.js?v=4"></script>
   <script src="../assets/js/home-art.js?v=1"></script>
-  <script src="../assets/js/home.js?v=5"></script>
+  <script src="../assets/js/home.js?v=6"></script>
 </body>
 </html>

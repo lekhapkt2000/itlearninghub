@@ -142,6 +142,41 @@
       });
     }
     showCourse(active);
+
+    /* ---------- Người gõ code ---------- */
+    var term = document.getElementById('term'), timer, step = 0, typed = '';
+    if (!term) return;
+    var cmdEl = term.querySelector('span'), outEl = term.querySelector('.term-out');
+    // Đi hết tuần 1 của các môn rồi sang tuần 2...
+    var reel = [];
+    for (var w = 1; w <= 20; w++) nowCourses.forEach(function (c) { if ((c.roadmap || [])[w - 1]) reel.push([c, w]); });
+
+    // Tô màu cú pháp cho đoạn đã gõ
+    function put(s) {
+      typed = s;
+      cmdEl.innerHTML = esc(s).replace(/^\w+/, '<b>$&</b>').replace(/&#39;\w*(&#39;)?/, '<em>$&</em>').replace(/, (\d+)/, ', <u>$1</u>');
+    }
+    function type(c, n, then) {
+      var item = (c.roadmap || [])[n - 1], text = (EN ? 'thisWeek' : 'tuanNayHocGi') + "('" + c.code + "'" + (item ? ', ' + n : '') + ')', i = 0;
+      clearTimeout(timer);
+      outEl.textContent = '→ ' + (item ? (EN ? item.en : item.vi) : name(c));
+      if (CALM) { put(text); term.className = 'term is-done'; return; }
+      // Giữ phần đầu giống nhau, chỉ gõ lại đoạn khác
+      while (i < text.length && typed[i] === text[i]) i++;
+      term.className = 'term is-typing';
+      (function tick() {
+        var now = typed;
+        if (now.length > i && now !== text.slice(0, now.length)) { put(now.slice(0, -1)); timer = setTimeout(tick, 22); }
+        else if (now.length < text.length) { put(text.slice(0, now.length + 1)); timer = setTimeout(tick, 70); }
+        else { term.className = 'term is-done'; if (then) timer = setTimeout(then, 2600); }
+      })();
+    }
+    function play() { var r = reel[step++ % reel.length]; type(r[0], r[1], play); }
+
+    if (CALM || !reel.length) type(active, weekOf(active)); else play();
+    stage.addEventListener('click', function (e) {
+      if (e.target.closest('[role="tab"],[data-week]')) type(active, weekOf(active));
+    });
   })();
 
   /* ---------- Lưới môn học ---------- */

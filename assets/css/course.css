@@ -233,7 +233,7 @@
 .schema-def-body{margin:6px 0 0 28px;color:var(--body);font-size:13px;line-height:1.75}
 .schema-def-body em{color:var(--muted);font-style:italic;font-weight:700;margin-right:2px}
 
-.er-diagram{margin:20px 0;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.er-diagram{margin:20px 0;padding:24px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .er-diagram svg{width:100%;height:auto;max-width:420px;display:block;margin:0 auto}
 
 /* Venn-diagram cheat-sheet grid (JOIN types, set operations, ...):

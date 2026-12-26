@@ -1,0 +1,76 @@
+%% diagram: is355-centralized-distributed
+\begin{tikzpicture}[box/.style={action=#1,minimum height=36pt,font=\bfseries\sz{12.5}}]
+  \node[systitle,anchor=west,inner sep=0pt] at (0,8) {\T{TẬP TRUNG (SQL Server, MySQL...)}{CENTRALIZED (SQL Server, MySQL...)}};
+  \node[box=70pt] (c) at (35,48) {Client};
+  \node[box=90pt] (s) at (185,48) {1 Server};
+  \node[box=255pt] (d) at (525,48) {\T{1 bản dữ liệu duy nhất}{1 single copy of the data}};
+  \draw[flow] (c) -- (s); \draw[flow] (s) -- (d);
+  \node[note,below=2pt of d] {\T{Admin/DBA toàn quyền UPDATE, DELETE}{Admin/DBA has full UPDATE, DELETE rights}};
+  \draw[draw=edge] (0,108) -- (652,108);
+  \begin{scope}[shift={(0,130)}]
+    \node[systitle,anchor=west,inner sep=0pt] at (0,0) {\T{PHÂN TÁN (Blockchain)}{DISTRIBUTED (Blockchain)}};
+    \node[box=70pt] (c2) at (35,85) {Client};
+    \node[box=90pt] (n1) at (185,35) {Node 1};
+    \node[box=90pt] (n2) at (185,85) {Node 2};
+    \node[box=90pt] (n3) at (185,135) {Node 3};
+    \node[box=90pt,minimum height=46pt] (a) at (325,85) {\T{Đồng thuận}{Consensus}\\\sub{(PoW/PoS)}};
+    \node[box=255pt] (r) at (525,85) {\T{Mọi Node lưu 1 bản sao giống hệt nhau}{Every Node holds an identical copy}};
+    \draw[edge] (c2.east) -- (105,85) (105,35) -- (105,135);
+    \draw[flow] (105,35) -- (n1); \draw[flow] (105,85) -- (n2); \draw[flow] (105,135) -- (n3);
+    \draw[edge] (n1.east) -- (255,35) -- (255,135) -- (n3.east) (n2.east) -- (255,85);
+    \draw[flow] (255,85) -- (a); \draw[flow] (a) -- (r);
+    \node[note,below=2pt of r] {\T{Không cá nhân nào đơn phương sửa được}{No single party can unilaterally change it}};
+  \end{scope}
+\end{tikzpicture}
+
+%% diagram: is355-dashboard
+\begin{tikzpicture}[cell/.style={draw=primary,fill=tint,font=\bfseries\sz{12.5},minimum width=#1,minimum height=40pt},cell/.default=360pt]
+  \node[draw=primary,fill=primary,font=\bfseries\sz{13},minimum width=360pt,minimum height=40pt] at (180,20) {\head{GREEN FINANCE DApp}};
+  \node[cell=120pt] at (60,60) {Users};
+  \node[cell=120pt] at (180,60) {Loans};
+  \node[cell=120pt] at (300,60) {Volume};
+  \node[draw=primary,fill=surface,font=\bfseries\sz{13},minimum width=360pt,minimum height=110pt] at (180,135) {Analytics Chart};
+  \node[cell] at (180,210) {Transaction History};
+  \node[cell] at (180,250) {AI Risk Prediction};
+\end{tikzpicture}
+
+%% diagram: is355-dapp-flow
+\begin{tikzpicture}
+  \actor{u}{190,32}{USER}
+  \node[action=170pt] (a) at (190,125) {DApp / UI};
+  \node[action=170pt] (b) at (190,200) {Web3 / Backend};
+  \node[action=170pt,minimum height=58pt] (c) at (85,305) {Blockchain\\\sub{Smart Contract}};
+  \node[action=170pt,minimum height=58pt] (d) at (295,305) {AI Model\\\sub{Risk Score}};
+  \draw[flow] (u-l) -- (a);
+  \draw[flow] (a) -- (b);
+  \draw[edge] (b) -- (190,247);
+  \draw[flow] (190,247) -| (c); \draw[flow] (190,247) -| (d);
+\end{tikzpicture}
+
+%% diagram: is355-solution
+\begin{tikzpicture}
+  \actor{u}{220,32}{USER}
+  \node[action=190pt] (a) at (220,125) {DApp / Web UI};
+  \node[action=200pt,minimum height=90pt] (c) at (100,240) {BLOCKCHAIN\\[3pt]\sub{Smart Contract}\\\sub{Token / NFT}\\\sub{Transaction}};
+  \node[action=200pt,minimum height=90pt] (d) at (340,240) {AI / DATA\\[3pt]\sub{Analytics}\\\sub{ML Prediction}\\\sub{Risk Score}};
+  \node[action=190pt,minimum height=54pt] (e) at (220,365) {GREEN FINANCE /\\BANKING SOLUTION};
+  \draw[flow] (u-l) -- (a);
+  \draw[edge] (a) -- (220,168);
+  \draw[flow] (220,168) -| (c); \draw[flow] (220,168) -| (d);
+  \draw[edge] (c.south) |- (220,310) (d.south) |- (220,310);
+  \draw[flow] (220,310) -- (e);
+\end{tikzpicture}
+
+%% diagram: is355-layers
+\begin{tikzpicture}[action/.append style={minimum height=52pt}]
+  \node[action=210pt] (a) at (190,26) {FRONTEND\\\sub{Streamlit / Web}};
+  \node[action=210pt] (b) at (190,116) {WEB3 / API LAYER};
+  \node[action=170pt] (c) at (85,221) {Blockchain\\\sub{Smart Contract}};
+  \node[action=170pt] (d) at (295,221) {AI Engine\\\sub{ML Model}};
+  \node[action=210pt] (e) at (190,326) {Analytics Dashboard};
+  \draw[flow] (a) -- (b);
+  \draw[edge] (b) -- (190,168);
+  \draw[flow] (190,168) -| (c); \draw[flow] (190,168) -| (d);
+  \draw[edge] (c.south) |- (190,273) (d.south) |- (190,273);
+  \draw[flow] (190,273) -- (e);
+\end{tikzpicture}

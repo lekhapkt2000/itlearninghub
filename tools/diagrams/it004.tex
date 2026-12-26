@@ -1,0 +1,93 @@
+%% diagram: it004-ban-hang
+\begin{tikzpicture}
+  \node[table] (kh) at (65,20) {KHACHHANG};
+  \node[table] (hd) at (65,110) {HOADON};
+  \node[table] (nv) at (65,200) {NHANVIEN};
+  \node[table] (ct) at (305,110) {CTHD};
+  \node[table] (sp) at (305,200) {SANPHAM};
+  \draw[fk] (hd) -- node[col,right] {MAKH} (kh);
+  \draw[fk] (hd) -- node[col,right] {MANV} (nv);
+  \draw[fk] (ct) -- node[col,above] {SOHD} (hd);
+  \draw[fk] (ct) -- node[col,right] {MASP} (sp);
+\end{tikzpicture}
+
+%% diagram: it004-giao-vu
+\begin{tikzpicture}
+  \node[table] (kh) at (330,20) {KHOA};
+  \node[table] (lop) at (80,120) {LOP};
+  \node[table] (gv) at (330,120) {GIAOVIEN};
+  \node[table] (mh) at (590,120) {MONHOC};
+  \node[table] (hv) at (80,230) {HOCVIEN};
+  \node[table] (gd) at (330,230) {GIANGDAY};
+  \node[table] (dk) at (590,230) {DIEUKIEN};
+  \node[table] (kq) at (330,320) {KETQUATHI};
+  \draw[fk] (310,40) -- node[col,left] {TRGKHOA} (310,100);
+  \draw[fk] (350,100) -- node[col,right] {MAKHOA} (350,40);
+  \draw[fk] (mh.north) |- node[col,above,pos=.75] {MAKHOA} (kh.east);
+  \draw[fk] (60,140) -- node[col,left] {TRGLOP} (60,210);
+  \draw[fk] (100,210) -- node[col,right] {MALOP} (100,140);
+  \draw[fk] (145,111) -- node[col,above] {MAGVCN} (265,111);
+  \draw[fk] (gd.west) -- (205,230) -- node[col,right] {MALOP} (205,129) -- (145,129);
+  \draw[fk] (gd) -- node[col,right] {MAGV} (gv);
+  \draw[fk] (gd.east) -- (440,230) -- node[col,left] {MAMH} (440,111) -- (525,111);
+  \draw[fk] (570,210) -- node[col,left] {MAMH} (570,140);
+  \draw[fk] (610,210) -- node[col,right] {MAMH\_TRUOC} (610,140);
+  \draw[fk] (kq.west) -| node[col,above,pos=.25] {MAHV} (hv.south);
+  \draw[fk] (kq.east) -- node[col,above] {MAMH} (485,320) -- (485,129) -- (525,129);
+\end{tikzpicture}
+
+%% diagram: it004-dat-phong
+\begin{tikzpicture}
+  \node[table] (kh) at (70,20) {KHACHHANG};
+  \node[table] (dp) at (320,20) {DATPHONG};
+  \node[table] (ph) at (570,20) {PHONG};
+  \node[table] (tt) at (70,140) {THANHTOAN};
+  \node[table] (ct) at (320,140) {CTDICHVU};
+  \node[table] (dv) at (570,140) {DICHVU};
+  \draw[fk] (kh) -- node[card,above,pos=.1] {1} node[card,above,pos=.85] {N} (dp);
+  \draw[fk] (ph) -- node[card,above,pos=.1] {1} node[card,above,pos=.85] {N} (dp);
+  \draw[fk] (290,40) -- node[card,left,pos=.45] {1} (290,80) -| node[card,left,pos=.85] {N} (tt.north);
+  \draw[fk] (dp) -- node[card,right,pos=.15] {1} node[card,right,pos=.75] {N} (ct);
+  \draw[fk] (dv) -- node[card,above,pos=.1] {1} node[card,above,pos=.85] {N} (ct);
+\end{tikzpicture}
+
+%% diagram: it004-lop-sinhvien
+\begin{tikzpicture}
+  \node[key] (l) at (90,30) {\head{LOP}\nodepart{two}MaLop (PK)};
+  \node[key] (s) at (90,160) {\head{SINHVIEN}\nodepart{two}MaLop (FK)};
+  \draw[fk] (l) -- node[card,right,pos=.15] {1} node[card,right,pos=.75] {N} (s);
+\end{tikzpicture}
+
+%% diagram: it004-sinhvien-lop
+\begin{tikzpicture}
+  \node[key] (l) at (90,30) {\head{LOP}\nodepart{two}MaLop (PK)};
+  \node[key] (s) at (90,160) {\head{SINHVIEN}\nodepart{two}MaLop (FK)};
+  \draw[fk] (s) -- node[card,right,pos=.15] {FK} node[card,right,pos=.75] {PK} (l);
+\end{tikzpicture}
+
+%% diagram: it004-nhanvien-phongban
+\begin{tikzpicture}
+  \node[key=140pt] (n) at (70,30) {\head{NhanVien}\nodepart{two}MaPB (FK)};
+  \node[key=140pt] (p) at (330,30) {\head{PhongBan}\nodepart{two}MaPB (PK)};
+  \draw[fk] (n) -- node[card,above,pos=.15] {FK} node[card,above,pos=.75] {PK} (p);
+\end{tikzpicture}
+
+%% diagram: it004-ket-qua
+\begin{tikzpicture}
+  \node[key] (l) at (75,30) {\head{LOP}\nodepart{two}MaLop (PK)};
+  \node[key] (s) at (75,155) {\head{SINHVIEN}\nodepart{two}MaLop (FK)};
+  \node[key] (k) at (320,155) {\head{KETQUA}\nodepart{two}MaSV, MaMH (FK)};
+  \node[key] (m) at (320,30) {\head{MONHOC}\nodepart{two}MaMH (PK)};
+  \draw[fk] (l) -- node[card,right,pos=.15] {1} node[card,right,pos=.75] {N} (s);
+  \draw[fk] (s) -- node[card,above,pos=.12] {1} node[card,above,pos=.8] {N} (k);
+  \draw[fk] (m) -- node[card,right,pos=.15] {1} node[card,right,pos=.75] {N} (k);
+\end{tikzpicture}
+
+%% diagram: it004-van-chuyen
+\begin{tikzpicture}
+  \node[table] (n) at (65,20) {NHACUNGCAP};
+  \node[table] (v) at (300,20) {VANCHUYEN};
+  \node[table] (p) at (535,20) {PHUTUNG};
+  \draw[fk] (v) -- node[col,above] {MANCC} (n);
+  \draw[fk] (v) -- node[col,above] {MAPT} (p);
+\end{tikzpicture}

@@ -1,0 +1,98 @@
+% Style chung cho mọi sơ đồ. Đơn vị: 1pt ~ 1px trên web, trục y hướng XUỐNG.
+% Chỉ dùng các màu khai báo dưới đây: build.ps1 đổi từng màu sang biến CSS để
+% sơ đồ tự đổi theo giao diện sáng/tối.
+\documentclass[multi=tikzpicture,border=3pt]{standalone}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,shapes.multipart}
+\setmainfont{BeVietnamPro-Medium.ttf}[Path=\FontDir,BoldFont=BeVietnamPro-SemiBold.ttf,
+  ItalicFont=BeVietnamPro-SemiBold.ttf,ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont=BeVietnamPro-SemiBold.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{JetBrainsMono-Medium.ttf}[Path=\FontDir,BoldFont=JetBrainsMono-Bold.ttf,
+  ItalicFont=JetBrainsMono-MediumItalic.ttf,RawFeature=-calt]
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{primary}{HTML}{2563EB}
+\definecolor{edge}{HTML}{D1D5DB}
+\definecolor{tint}{HTML}{EFF4FF}
+\definecolor{surface}{HTML}{FDFDFD}
+\definecolor{onprimary}{HTML}{FEFEFE}
+% \T{tiếng Việt}{English}: chọn nhãn theo ngôn ngữ đang build
+\newcommand\T[2]{\ifnum\Lang=1 #2\else #1\fi}
+\newcommand\sz[1]{\fontsize{#1}{\dimexpr#1pt*5/4\relax}\selectfont}
+\newcommand\mono[1]{{\normalfont\ttfamily\sz{11.5}#1}}
+\newcommand\sub[1]{{\normalfont\sz{11.5}\color{muted}#1}}
+
+\tikzset{
+  every picture/.style={x=1pt,y=-1pt,line width=1.4pt,line cap=round,line join=round,
+    every node/.append style={text=ink,font=\sz{13},align=center,
+      execute at begin node=\strut,execute at end node=\unskip\strut}},
+  % mũi tên
+  open/.tip={Straight Barb[length=5pt,width=9pt]},
+  solid/.tip={Triangle[length=9pt,width=8pt]},
+  inherit/.tip={Triangle[open,length=12pt,width=14pt]},
+  aggr/.tip={Diamond[open,length=18pt,width=11pt]},
+  comp/.tip={Diamond[length=18pt,width=11pt]},
+  edge/.style={draw=muted},
+  flow/.style={edge,-open},
+  dep/.style={flow,dash pattern=on 5pt off 4pt},
+  gen/.style={edge,-inherit},
+  % nhãn
+  lbl/.style={font=\bfseries\sz{12.5},inner sep=2pt},
+  note/.style={font=\sz{12},text=muted,inner sep=3pt},
+  code/.style={font=\ttfamily\sz{11.5},text=muted,inner sep=3pt},
+  on line/.style={fill=surface,inner sep=3pt},
+  % use case
+  uc/.style={ellipse,draw=primary,fill=tint,line width=1.5pt,font=\bfseries\sz{13},
+    minimum width=#1,minimum height=52pt,inner sep=0pt},
+  uc/.default=170pt,
+  system/.style={draw=edge,rounded corners=10pt,line width=1.4pt},
+  systitle/.style={font=\ttfamily\bfseries\sz{12},text=muted},
+  % activity / state
+  action/.style={draw=primary,fill=tint,rounded corners=9pt,font=\bfseries\sz{13},
+    minimum width=#1,minimum height=40pt,inner sep=4pt},
+  action/.default=140pt,
+  state/.style={draw=primary,fill=tint,rounded corners=16pt,font=\bfseries\sz{13},
+    minimum width=#1,minimum height=50pt,inner sep=4pt},
+  state/.default=130pt,
+  object/.style={draw=ink,fill=surface,font=\bfseries\sz{13},minimum width=#1,minimum height=40pt},
+  object/.default=130pt,
+  choice/.style={diamond,draw=ink,fill=surface,minimum size=#1,inner sep=0pt},
+  choice/.default=52pt,
+  start/.style={circle,fill=ink,minimum size=20pt,inner sep=0pt},
+  % class
+  class/.style={draw=ink,fill=surface,font=\bfseries\sz{13},minimum width=#1,minimum height=36pt},
+  class/.default=110pt,
+  class2/.style={every two node part/.style={font=\ttfamily\sz{11.5}},draw=ink,fill=surface,rectangle split,rectangle split parts=2,
+    rectangle split part align={center,left},font=\sz{13},inner xsep=9pt,inner ysep=5pt,minimum width=#1},
+  class2/.default=150pt,
+  % bảng CSDL
+  table/.style={draw=primary,fill=tint,rounded corners=6pt,font=\ttfamily\bfseries\sz{13},
+    minimum width=#1,minimum height=40pt},
+  table/.default=130pt,
+  key/.style={draw=primary,rectangle split,rectangle split parts=2,rectangle split part fill={primary,surface},
+    font=\ttfamily\sz{12},inner xsep=9pt,inner ysep=6pt,minimum width=#1},
+  key/.default=150pt,
+  fk/.style={draw=primary,line width=1.7pt,-{Triangle[length=9pt,width=9pt]}},
+  col/.style={font=\ttfamily\sz{11},text=muted,inner sep=4pt},
+  card/.style={font=\ttfamily\bfseries\sz{12},text=ink,inner sep=4pt},
+}
+\newcommand\head[1]{\textcolor{onprimary}{\bfseries #1}}
+
+% \actor{tên node}{x,y}{nhãn}: hình người, tâm tại (x,y); node nhãn là <tên>-l
+\newcommand\actor[3]{%
+  \node[minimum width=36pt,minimum height=60pt,inner sep=0pt] (#1) at (#2) {};
+  \begin{scope}[shift={(#2)},draw=ink,line width=1.6pt]
+    \draw (0,-21) circle[radius=8pt] (0,-13) -- (0,8) (-14,-4) -- (14,-4) (-12,27) -- (0,8) -- (12,27);
+  \end{scope}
+  \node[lbl,anchor=north] (#1-l) at ($(#2)+(0,30)$) {#3};}
+% \final{tên}{x,y} và \flowfinal{tên}{x,y}
+\newcommand\final[2]{\node[circle,draw=ink,line width=1.7pt,minimum size=24pt,inner sep=0pt] (#1) at (#2) {};
+  \fill[ink] (#2) circle[radius=6.5pt];}
+\newcommand\flowfinal[2]{\node[circle,draw=ink,line width=1.6pt,minimum size=22pt,inner sep=0pt] (#1) at (#2) {};
+  \draw[ink] (#1.45) -- (#1.225) (#1.135) -- (#1.315);}
+% \fragment{x1,y1}{x2,y2}{rộng nhãn}{toán tử}: khung alt/opt/loop
+\newcommand\fragment[4]{\draw[ink] (#1) rectangle (#2);
+  \draw[ink,fill=surface] (#1) -- ++(#3,0) -- ++(0,13) -- ++(-9,9) -- ++(-#3+9,0) -- cycle;
+  \node[font=\ttfamily\bfseries\sz{12},anchor=west,inner sep=0pt] at ($(#1)+(8,11)$) {#4};}

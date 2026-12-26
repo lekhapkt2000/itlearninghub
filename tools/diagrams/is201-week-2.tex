@@ -1,0 +1,75 @@
+%% diagram: is201-w2-overview
+\begin{tikzpicture}
+  \draw[system] (150,0) rectangle (520,250);
+  \node[systitle] at (335,20) {\T{HỆ THỐNG ĐẶT LỊCH KHÁM BỆNH}{MEDICAL APPOINTMENT SYSTEM}};
+  \actor{p}{50,80}{\T{Bệnh nhân}{Patient}}
+  \actor{c}{50,190}{\T{Chuyên viên}{Coordinator}}
+  \actor{d}{610,135}{\T{Bác sĩ}{Doctor}}
+  \node[uc] (own) at (262,80) {\T{Quản lý lịch cá nhân}{Manage own schedule}};
+  \node[uc] (all) at (262,190) {\T{Quản lý lịch chung}{Manage all schedules}};
+  \node[uc=112pt] (find) at (445,135) {\T{Tra cứu}{Search}};
+  \draw[flow] (p) -- (own);
+  \draw[flow] (c) -- (all);
+  \draw[flow] (c) -- (own.205);
+  \draw[flow] (d) -- (find);
+\end{tikzpicture}
+
+%% diagram: is201-w2-association
+\begin{tikzpicture}
+  \actor{k}{40,75}{\T{Khách hàng}{Customer}}
+  \node[uc] (a) at (290,30) {\T{Xem tài khoản}{View account}};
+  \node[uc] (b) at (290,120) {\T{Chuyển tiền}{Transfer money}};
+  \draw[flow] (k) -- (a.west);
+  \draw[flow] (k) -- (b.west);
+\end{tikzpicture}
+
+%% diagram: is201-w2-include
+\begin{tikzpicture}
+  \node[uc] (a) at (90,30) {\T{Chuyển tiền}{Transfer money}};
+  \node[uc] (b) at (90,130) {\T{Xem số dư}{View balance}};
+  \node[uc] (t) at (420,80) {\T{Tìm kiếm tài khoản}{Find account}};
+  \draw[dep] (a.east) -- node[code,on line] {«include»} (t.170);
+  \draw[dep] (b.east) -- node[code,on line] {«include»} (t.190);
+\end{tikzpicture}
+
+%% diagram: is201-w2-extend
+\begin{tikzpicture}
+  \node[uc] (a) at (90,30) {\T{Xem số dư}{View balance}};
+  \node[uc] (b) at (390,30) {\T{In báo cáo\\số dư}{Print balance\\report}};
+  \draw[dep] (b) -- node[code,above] {«extend»} (a);
+\end{tikzpicture}
+
+%% diagram: is201-w2-generalization
+\begin{tikzpicture}
+  \actor{u}{120,35}{\T{Người dùng}{User}}
+  \actor{s}{50,185}{\T{Chủ cửa hàng}{Store owner}}
+  \actor{k}{190,185}{\T{Khách hàng}{Customer}}
+  \draw[edge] (s.north) |- (120,125) (k.north) |- (120,125);
+  \draw[gen] (120,125) -- (u-l.south);
+  \draw[draw=edge] (265,5) -- (265,235);
+  \node[uc] (p) at (455,45) {\T{Thanh toán hóa đơn}{Pay invoice}};
+  \node[uc=140pt] (c) at (370,185) {\T{Thanh toán\\tiền mặt}{Pay by cash}};
+  \node[uc=140pt] (t) at (540,185) {\T{Thanh toán\\chuyển khoản}{Pay by transfer}};
+  \draw[edge] (c.north) |- (455,125) (t.north) |- (455,125);
+  \draw[gen] (455,125) -- (p.south);
+\end{tikzpicture}
+
+%% diagram: is201-w2-full
+\begin{tikzpicture}
+  \draw[system] (190,0) rectangle (650,265);
+  \node[systitle] at (420,20) {\T{HỆ THỐNG ĐẶT LỊCH KHÁM BỆNH}{MEDICAL APPOINTMENT SYSTEM}};
+  \actor{p}{50,80}{\T{Bệnh nhân}{Patient}}
+  \actor{v}{50,225}{\T{Bệnh nhân VIP}{VIP patient}}
+  \node[uc=160pt] (book) at (295,80) {\T{Đặt lịch khám}{Book appointment}};
+  \node[uc=160pt] (auth) at (295,215) {\T{Xác thực tài khoản}{Verify account}};
+  \node[uc=130pt] (sms) at (565,80) {\T{Nhắc lịch\\qua SMS}{Reminder\\via SMS}};
+  \draw[flow] (p) -- (book);
+  \draw[gen] (v.north) -- node[code,right] {«generalization»} (p-l.south);
+  \draw[dep] (book) -- node[code,right] {«include»} (auth);
+  \draw[dep] (sms) -- node[code,above] {«extend»} (book);
+\end{tikzpicture}
+
+%% diagram: is201-w2-actor
+\begin{tikzpicture}
+  \actor{a}{0,0}{\T{Tên Actor}{Actor name}}
+\end{tikzpicture}

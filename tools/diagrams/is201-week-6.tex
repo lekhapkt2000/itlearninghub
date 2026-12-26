@@ -1,0 +1,71 @@
+%% diagram: is201-w6-state
+\begin{tikzpicture}
+  \node[draw=primary,fill=tint,line width=1.6pt,rounded corners=18pt,rectangle split,rectangle split parts=2,
+    rectangle split part align={center,left},minimum width=320pt,inner xsep=22pt,inner ysep=13pt,
+    font=\ttfamily\fontsize{13}{25}\selectfont]
+  {\rmfamily\bfseries\sz{16}\T{DangXuLy}{Processing}
+   \nodepart[align=left]{two}entry / \T{xacThucThanhToan()}{verifyPayment()}\\do / \T{kiemTraKho()}{checkStock()}\\exit / \T{guiEmailXacNhan()}{sendConfirmEmail()}};
+\end{tikzpicture}
+
+%% diagram: is201-w6-initial-final
+\begin{tikzpicture}
+  \node[start,minimum size=32pt] at (120,20) {};
+  \node[circle,draw=ink,line width=2pt,minimum size=38pt] at (400,20) {};
+  \fill[ink] (400,20) circle[radius=10pt];
+  \node[anchor=north] at (120,48) {\textbf{Initial State}\\[4pt]\sub{\T{Chấm đặc - KHÔNG có viền ngoài}{Solid dot - NO outer ring}}\\[2pt]\sub{\T{Duy nhất 1 cho mỗi sơ đồ}{Exactly 1 per diagram}}};
+  \node[anchor=north] at (400,48) {\textbf{Final State}\\[4pt]\sub{\T{Vòng tròn viền NGOÀI + chấm đặc bên trong}{OUTER ring + solid dot inside}}\\[2pt]\sub{\T{Có thể có nhiều, không bắt buộc phải có}{There can be several; not mandatory}}};
+\end{tikzpicture}
+
+%% diagram: is201-w6-transition
+\begin{tikzpicture}[part/.style={font=\ttfamily\bfseries\sz{14},text=primary}]
+  \node[state=120pt] (a) at (60,40) {\T{Trạng thái A}{State A}};
+  \node[state=120pt] (b) at (590,40) {\T{Trạng thái B}{State B}};
+  \draw[flow,draw=ink] (a) -- (b);
+  \node[part] at (195,22) {Event}; \node[part] at (325,22) {[Condition]}; \node[part] at (455,22) {/ Action};
+  \draw[draw=edge] (195,48) -- (195,64) (325,48) -- (325,64) (455,48) -- (455,64);
+  \node[note] at (195,76) {\T{Sự kiện}{Event}};
+  \node[note] at (325,76) {\T{Điều kiện (guard)}{Condition (guard)}};
+  \node[note] at (455,76) {\T{Hành động}{Action}};
+\end{tikzpicture}
+
+%% diagram: is201-w6-order
+\begin{tikzpicture}[ev/.style={note,align=left}]
+  \node[start] (s) at (10,30) {};
+  \node[state=110pt] (n) at (105,30) {\T{Đã tạo}{Created}};
+  \node[state=145pt] (x) at (365,30) {\T{Đang xử lý}{Processing}\\\mono{do / \T{kiemTraKho()}{checkStock()}}};
+  \node[state=110pt] (d) at (620,30) {\T{Đã giao hàng}{Delivered}};
+  \node[state=110pt] (h) at (235,165) {\T{Đã hủy}{Cancelled}};
+  \final{fd}{620,165}
+  \final{fh}{235,240}
+  \draw[flow] (s) -- (n);
+  \draw[flow] (n) -- node[ev,above] {\T{xacNhanTT()}{confirmPayment()}} (x);
+  \draw[flow] (x) -- node[ev,above] {\T{giaoThanhCong()}{deliverySuccess()}} (d);
+  \draw[flow] (n.south) |- node[ev,right,pos=.22] {\T{huy()\\{}[chưa TT]}{cancel()\\{}[unpaid]}} (h.west);
+  \draw[flow] (x.south) |- node[ev,right,pos=.22] {\T{hetHang()\\/ hoanTien()}{outOfStock()\\/ refund()}} (h.east);
+  \draw[flow] (d) -- (fd);
+  \draw[flow] (h) -- (fh);
+\end{tikzpicture}
+
+%% diagram: is201-w6-atm
+\begin{tikzpicture}[ev/.style={note,align=left}]
+  \node[start] (s) at (10,30) {};
+  \node[state=90pt] (i) at (95,30) {Idle};
+  \node[state] (v) at (315,30) {\T{Xác thực PIN}{Verifying PIN}};
+  \node[state=155pt] (c) at (560,30) {\T{Chờ chọn giao dịch}{Awaiting selection}};
+  \node[state] (l) at (315,155) {\T{Khóa thẻ}{Card locked}};
+  \node[state=155pt] (e) at (560,155) {\T{Kết thúc giao dịch}{Transaction ended}};
+  \final{f}{185,155}
+  \draw[flow] (s) -- (i);
+  \draw[flow] (i) -- node[ev,above] {\T{cheThe()}{insertCard()}} (v);
+  \draw[flow] (v) -- node[ev,above] {\T{dungPIN()}{correctPIN()}} (c);
+  \draw[flow] (v) -- node[ev,right] {\T{saiPIN()\\{}[sai 3 lần]}{wrongPIN()\\{}[3 wrong tries]}} (l);
+  \draw[flow] (c) -- node[ev,right] {\T{hoanTat()\\/ inBienLai()}{complete()\\/ printReceipt()}} (e);
+  \draw[flow] (l) -- (f);
+  \draw[flow] (e.south) -- (560,215) -- node[ev,below] {\T{rutThe() - Quay lại chờ khách tiếp theo}{ejectCard() - Back to waiting for the next customer}} (95,215) -- (i.south);
+\end{tikzpicture}
+
+%% diagram: is201-w6-state-simple
+\begin{tikzpicture}
+  \node[state=180pt] at (0,0) {\T{Tên trạng thái}{State name}};
+  \node[note] at (0,44) {\T{Ví dụ: Idle, Processing, Completed}{Examples: Idle, Processing, Completed}};
+\end{tikzpicture}

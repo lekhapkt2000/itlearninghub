@@ -1,0 +1,64 @@
+%% diagram: is201-w5-class
+\begin{tikzpicture}
+  \node[draw=ink,fill=surface,line width=1.6pt,rectangle split,rectangle split parts=3,
+    rectangle split part align={center,left,left},minimum width=290pt,inner xsep=14pt,inner ysep=9pt,
+    font=\ttfamily\fontsize{12.5}{21}\selectfont]
+  {\rmfamily\bfseries\sz{16}\T{SinhVien}{Student}
+   \nodepart[align=left]{two}\T{- maSV: String\\+ hoTen: String\\- diemTB: float = 0\\\underline{- soLuong: int}}
+     {- studentId: String\\+ fullName: String\\- gpa: float = 0\\\underline{- quantity: int}}
+   \nodepart[align=left]{three}\T{\textbf{+ SinhVien(id: String)}\\+ getHoTen(): String\\\textit{\# tinhDiem(): float}}
+     {\textbf{+ Student(id: String)}\\+ getFullName(): String\\\textit{\# calcGrade(): float}}};
+\end{tikzpicture}
+
+%% diagram: is201-w5-relationships
+\begin{tikzpicture}[rel/.style={draw=ink},
+  nm/.style={font=\bfseries\sz{13},above,inner sep=6pt}, ds/.style={font=\sz{12},text=muted,below,inner sep=6pt}]
+  \foreach \y/\l/\r in {0/ClassA/ClassB,72/Part/Whole,144/Part/Whole,
+      216/\T{Con}{Child}/\T{Cha}{Parent},288/\T{LopA}{ClassA}/«interface»,360/\T{LopA}{ClassA}/\T{LopB}{ClassB}} {
+    \node[class] at (55,\y) {\l};
+    \node[class] at (565,\y) {\r}; }
+  \draw[rel,-open] (110,0) -- node[nm] {Association}
+    node[ds] {\T{Đường thẳng, có thể một chiều/hai chiều}{Straight line, one-way or two-way}} (510,0);
+  \draw[rel,-aggr] (110,72) -- node[nm] {Aggregation}
+    node[ds] {\T{Hình thoi RỖNG tại lớp “toàn thể”}{HOLLOW diamond at the “whole” class}} (510,72);
+  \draw[rel,-comp] (110,144) -- node[nm] {Composition}
+    node[ds] {\T{Hình thoi ĐẶC (tô đen) tại lớp “toàn thể”}{FILLED (black) diamond at the “whole” class}} (510,144);
+  \draw[rel,-inherit] (110,216) -- node[nm] {Generalization}
+    node[ds] {\T{Tam giác RỖNG, nét LIỀN (kế thừa lớp)}{HOLLOW triangle, SOLID line (class inheritance)}} (510,216);
+  \draw[rel,dash pattern=on 6pt off 4pt,-inherit] (110,288) -- node[nm] {Realization}
+    node[ds] {\T{Tam giác RỖNG, nét ĐỨT (hiện thực giao diện)}{HOLLOW triangle, DASHED line (implements interface)}} (510,288);
+  \draw[rel,dash pattern=on 6pt off 4pt,-open] (110,360) -- node[nm] {Dependency}
+    node[ds] {\T{Mũi tên hở, nét ĐỨT (phụ thuộc tạm thời)}{Open arrow, DASHED line (temporary dependency)}} (510,360);
+\end{tikzpicture}
+
+%% diagram: is201-w5-association-class
+\begin{tikzpicture}
+  \node[class=130pt] (s) at (65,18) {Student};
+  \node[class=130pt] (c) at (435,18) {Course};
+  \draw[draw=ink] (s) -- node[note,above,pos=.1] {0..*} node[note,above,pos=.9] {0..*} (c);
+  \node[class2=170pt,anchor=north] (e) at (250,75) {\textbf{Enrollment}
+    \nodepart[align=left]{two}\T{- ngayDangKy: Date\\- diem: float}{- enrolledOn: Date\\- grade: float}};
+  \draw[draw=ink,dash pattern=on 5pt off 4pt] (250,18) -- (e.north);
+\end{tikzpicture}
+
+%% diagram: is201-w5-full
+\begin{tikzpicture}[rel/.style={draw=ink}]
+  \node[class=130pt] (p) at (350,18) {\textit{Person}};
+  \node[class2=155pt] (s) at (80,145) {\textbf{\T{SinhVien}{Student}}
+    \nodepart[align=left]{two}\T{- maSV: String\\+ dangKy()}{- studentId: String\\+ register()}};
+  \node[class2=160pt] (m) at (375,145) {\textbf{\T{MonHoc}{Course}}
+    \nodepart[align=left]{two}\T{- maMH: String\\- tenMH: String}{- courseId: String\\- courseName: String}};
+  \node[class2=155pt] (g) at (620,145) {\textbf{\T{GiangVien}{Lecturer}}
+    \nodepart[align=left]{two}\T{- maGV: String\\+ giangDay()}{- lecturerId: String\\+ teach()}};
+  \draw[rel] (s.north) |- (350,80) (g.north) |- (350,80);
+  \draw[rel,-inherit] (350,80) -- (p.south);
+  \draw[rel] (s.east) -- node[note,above,pos=.18] {0..*} node[note,above,pos=.82] {0..*} (s.east -| m.west);
+  \coordinate (mid) at ($(s.east)!.5!(s.east -| m.west)$);
+  \node[class2=160pt] (d) at (mid |- 0,280) {\textbf{\T{DangKy}{Enrollment}}
+    \nodepart[align=left]{two}\T{- ngayDangKy: Date\\- diem: float}{- enrolledOn: Date\\- grade: float}};
+  \draw[rel,dash pattern=on 5pt off 4pt] (mid) -- (d.north);
+  \node[class] (b) at (375,280) {\T{BuoiHoc}{Session}};
+  \draw[rel,-comp] (b) -- (m);
+  \node[class] (k) at (620,280) {\T{Khoa}{Faculty}};
+  \draw[rel,-aggr] (g) -- (k);
+\end{tikzpicture}

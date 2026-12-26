@@ -1,0 +1,103 @@
+%% diagram: is201-w3-control-nodes
+\begin{tikzpicture}
+  \node[start] at (70,45) {};
+  \final{af}{230,45}
+  \flowfinal{ff}{390,45}
+  \node[choice=36pt] (d) at (550,45) {};
+  \draw[flow] (550,0) -- (d); \draw[flow] (d) -- (505,45); \draw[flow] (d) -- (595,45);
+  \node[lbl] at (70,92) {Initial node};
+  \node[lbl] at (230,92) {Activity final node};
+  \node[lbl] at (390,92) {Flow final node};
+  \node[lbl] at (550,92) {Decision node};
+  \begin{scope}[shift={(0,130)}]
+    \node[choice=36pt] (m) at (70,40) {};
+    \draw[flow] (25,40) -- (m); \draw[flow] (115,40) -- (m); \draw[flow] (m) -- (70,85);
+    \fill[ink,rounded corners=2pt] (192,37) rectangle (268,43);
+    \draw[flow] (230,0) -- (230,36); \draw[flow] (207,43) -- (207,85); \draw[flow] (253,43) -- (253,85);
+    \fill[ink,rounded corners=2pt] (352,37) rectangle (428,43);
+    \draw[flow] (367,0) -- (367,36); \draw[flow] (413,0) -- (413,36); \draw[flow] (390,43) -- (390,85);
+    \node[lbl] at (70,103) {Merge node};
+    \node[lbl] at (230,103) {Fork node};
+    \node[lbl] at (390,103) {Join node};
+  \end{scope}
+\end{tikzpicture}
+
+%% diagram: is201-w3-action
+\begin{tikzpicture}
+  \node[action] (a) at (75,20) {Action};
+  \node[action] (b) at (275,20) {Activity};
+  \node[lbl,below=6pt of a] {Action};
+  \node[lbl,below=6pt of b] {Activity};
+\end{tikzpicture}
+
+%% diagram: is201-w3-flows
+\begin{tikzpicture}
+  \node[action=68pt] (a) at (34,20) {Action};
+  \node[action=68pt] (b) at (166,20) {Action};
+  \draw[flow] (a) -- (b);
+  \node[action=68pt] (c) at (268,20) {Action};
+  \node[object=68pt] (o) at (400,20) {Object};
+  \draw[flow] (c) -- (o);
+  \node[object=110pt] (n) at (523,20) {Object};
+  \node[lbl] at (100,62) {Control flow};
+  \node[lbl] at (334,62) {Object flow};
+  \node[lbl] at (523,62) {Object node};
+\end{tikzpicture}
+
+%% diagram: is201-w3-regions
+\begin{tikzpicture}
+  \fill[tint] (0,0) rectangle (180,24);
+  \draw[ink] (0,0) rectangle (180,120) (0,24) -- (180,24) (60,0) -- (60,120) (120,0) -- (120,120);
+  \draw[ink,dash pattern=on 6pt off 5pt,rounded corners=14pt] (240,0) rectangle (420,120);
+  \node[action=90pt] (a) at (305,60) {Action};
+  \draw[flow] (a.east) -- (376,60) -- (370,76) -- (396,44) -- (390,60) -- (460,60);
+  \node[lbl] at (90,138) {Swimlane};
+  \node[lbl] at (330,138) {Interruptible region};
+\end{tikzpicture}
+
+%% diagram: is201-w3-register
+\begin{tikzpicture}
+  \fill[tint] (0,0) rectangle (650,30);
+  \draw[draw=edge] (0,0) rectangle (650,775) (0,30) -- (650,30) (230,0) -- (230,775) (480,0) -- (480,775);
+  \node[systitle] at (115,15) {\T{KHÁCH HÀNG}{CUSTOMER}};
+  \node[systitle] at (355,15) {\T{HỆ THỐNG}{SYSTEM}};
+  \node[systitle] at (565,15) {\T{CSDL}{DATABASE}};
+  \node[start] (s) at (120,55) {};
+  \node[action] (a1) at (120,105) {\T{Nhấn “Đăng ký”}{Click “Register”}};
+  \node[action=170pt] (a2) at (355,105) {\T{Hiển thị trang đăng ký}{Show registration page}};
+  \node[choice=34pt] (m1) at (120,175) {};
+  \node[action] (a3) at (120,240) {\T{Nhập thông tin}{Enter information}};
+  \node[action=170pt] (err) at (355,240) {\T{Thông báo lỗi}{Show error}};
+  \node[choice] (d1) at (120,325) {};
+  \node[choice] (d2) at (355,325) {};
+  \flowfinal{ff}{22,325}
+  \node[choice=34pt] (m2) at (355,400) {};
+  \node[action=170pt] (otp) at (355,460) {\T{Gửi mã OTP}{Send OTP code}};
+  \node[action] (inp) at (120,460) {\T{Nhập mã OTP}{Enter OTP code}};
+  \node[choice] (d3) at (355,550) {};
+  \node[action=170pt] (save) at (355,625) {\T{Lưu tài khoản}{Save account}};
+  \node[object] (acc) at (565,625) {\T{Tài khoản}{Account}};
+  \node[action=170pt] (ok) at (355,695) {\T{Thông báo thành công}{Show success message}};
+  \final{f}{355,750}
+  \draw[flow] (s) -- (a1);
+  \draw[flow] (a1) -- (a2);
+  \draw[flow] (a2.south) -- (355,142) -| (m1.north);
+  \draw[flow] (m1) -- (a3);
+  \draw[flow] (a3) -- (d1);
+  \draw[flow] (d1) -- node[note,above] {\T{[thoát]}{[exit]}} (ff);
+  \draw[flow] (d1) -- node[note,above,pos=.24] {\T{[xác nhận]}{[confirm]}} (d2);
+  \draw[flow] (d2) -- node[note,right] {[false]} (err);
+  \draw[flow] (err.west) -- (210,240) |- (m1.east);
+  \draw[flow] (d2) -- node[note,right] {[true]} (m2);
+  \draw[flow] (m2) -- (otp);
+  \draw[flow] (otp) -- (inp);
+  \draw[flow] (inp.south) |- (d3.west);
+  \draw[flow] (d3.east) -- node[note,above] {[false]} (460,550) |- (m2.east);
+  \draw[flow] (d3) -- node[note,right] {[true]} (save);
+  \draw[flow] (save) -- (acc);
+  \draw[flow] (save) -- (ok);
+  \draw[flow] (ok) -- (f);
+  \node[note,anchor=north] at (d1.south) {\T{tiếp tục?}{continue?}};
+  \node[note,anchor=west] at (d2.east) {\T{hợp lệ?}{valid?}};
+  \node[note,anchor=south] at (d3.north) {\T{OTP đúng?}{OTP correct?}};
+\end{tikzpicture}

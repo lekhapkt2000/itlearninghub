@@ -1,0 +1,83 @@
+%% diagram: is201-w4-bce
+\begin{tikzpicture}[line width=1.6pt]
+  \actor{a}{60,35}{Actor}
+  \begin{scope}[ink]
+    \draw (220,35) circle[radius=20pt] (178,15) -- (178,55) (178,35) -- (200,35);
+    \draw (370,35) circle[radius=20pt] (377,7) -- (368,15) -- (377,23);
+    \draw (520,35) circle[radius=20pt] (498,56) -- (542,56);
+  \end{scope}
+  \node[lbl,anchor=north] at (210,65) {Boundary};
+  \node[lbl,anchor=north] at (370,65) {Controller};
+  \node[lbl,anchor=north] at (520,65) {Entity};
+\end{tikzpicture}
+
+%% diagram: is201-w4-messages
+\begin{tikzpicture}[
+  every node/.append style={align=left},
+  msg/.style={draw=ink}, txt/.style={anchor=west,font=\bfseries\sz{13},inner sep=0pt}]
+  \draw[draw=edge,dash pattern=on 4pt off 4pt] (20,-8) -- (20,470) (240,-8) -- (240,470);
+  \draw[msg,-solid] (20,15) -- (240,15);
+  \draw[msg,-open] (20,67) -- (240,67);
+  \draw[msg,-open,dash pattern=on 5pt off 4pt] (20,119) -- node[code,above] {«create»} (240,119);
+  \draw[msg,-solid] (20,171) -- node[code,above] {«destroy»} (231,171);
+  \draw[ink,line width=2pt] (233,164) -- (247,178) (233,178) -- (247,164);
+  \draw[msg,-solid] (20,213) -- (240,233);
+  \draw[msg,-open,dash pattern=on 5pt off 4pt] (240,275) -- (20,275);
+  \draw[msg,-solid] (20,313) -- (80,313) |- (20,341);
+  \draw[preaction={fill=surface},draw=primary,fill=tint] (14,370) rectangle (26,450);
+  \draw[preaction={fill=surface},draw=primary,fill=tint] (26,402) rectangle (38,434);
+  \draw[msg,-solid] (26,384) -- (80,384) |- (38,410);
+  \node[txt] at (275,15) {Synchronous\\\sub{\T{Đầu mũi tên đặc, chờ phản hồi}{Filled arrowhead, waits for a response}}};
+  \node[txt] at (275,67) {Asynchronous\\\sub{\T{Đầu mũi tên hở, không chờ}{Open arrowhead, does not wait}}};
+  \node[txt] at (275,119) {Creation\\\sub{\T{«create» - Tạo đối tượng mới}{«create» - Creates a new object}}};
+  \node[txt] at (275,171) {Destructor\\\sub{\T{«destroy» - Hủy đối tượng, kết thúc bằng X}{«destroy» - Destroys an object, ends with X}}};
+  \node[txt] at (275,223) {Non-instantaneous\\\sub{\T{Mũi tên nghiêng, có độ trễ}{Slanted arrow, with delay}}};
+  \node[txt] at (275,275) {Return/Reply\\\sub{\T{Mũi tên ngược, nét đứt}{Backward arrow, dashed}}};
+  \node[txt] at (275,327) {Self message\\\sub{\T{Vòng lặp nhỏ về chính lifeline}{Small loop back to the same lifeline}}};
+  \node[txt] at (275,410) {Recursive self\\\T{\sub{Vòng lặp lồng, execution occurrence}\\\sub{lệch sang phải mỗi lần gọi lại}}{\sub{Nested loop, the execution occurrence}\\\sub{shifts right on each new call}}};
+\end{tikzpicture}
+
+%% diagram: is201-w4-fragments
+\begin{tikzpicture}[
+  life/.style={draw=edge,dash pattern=on 4pt off 4pt}, msg/.style={draw=ink,-solid},
+  call/.style={font=\sz{12},inner sep=3pt,above}, guard/.style={note,anchor=west,inner sep=0pt}]
+  \draw[life] (130,-8) -- (130,198) (270,-8) -- (270,198);
+  \draw[life] (460,-8) -- (460,198) (600,-8) -- (600,198);
+  \fragment{0,0}{300,190}{54}{alt}
+  \node[guard] at (10,40) {\T{[điều kiện A]}{[condition A]}};
+  \draw[msg] (130,65) -- node[call] {\T{thongDiep1()}{message1()}} (270,65);
+  \draw[ink,dash pattern=on 5pt off 4pt] (0,95) -- (300,95);
+  \node[guard] at (10,115) {[else]};
+  \draw[msg] (130,150) -- node[call] {\T{thongDiep2()}{message2()}} (270,150);
+  \fragment{330,0}{630,85}{94}{loop(1,10)}
+  \draw[msg] (460,58) -- node[call] {\T{tinhGiaTri()}{calcValue()}} (600,58);
+  \fragment{330,105}{630,190}{54}{opt}
+  \node[guard] at (340,144) {\T{[cần xác nhận]}{[confirm needed]}};
+  \draw[msg] (460,168) -- node[call] {\T{guiXacNhan()}{sendConfirmation()}} (600,168);
+\end{tikzpicture}
+
+%% diagram: is201-w4-login
+\begin{tikzpicture}[
+  life/.style={draw=muted,dash pattern=on 4pt off 4pt,line width=1.1pt}, msg/.style={draw=ink,-solid},
+  ret/.style={draw=ink,-open,dash pattern=on 5pt off 4pt}, call/.style={font=\sz{12},inner sep=3pt,above},
+  bar/.style={preaction={fill=surface},draw=primary,fill=tint}, part/.style={draw=ink,fill=surface,font=\sz{13},minimum width=#1,minimum height=30pt}]
+  \actor{u}{45,32}{\T{Người dùng}{User}}
+  \node[part=100pt] (f) at (250,63) {\underline{:LoginForm}};
+  \node[part=125pt] (c) at (440,63) {\underline{:LoginController}};
+  \node[part=90pt] (e) at (620,63) {\underline{\T{:TaiKhoan}{:Account}}};
+  \draw[life] (45,82) -- (45,400) (250,78) -- (250,400) (440,78) -- (440,400) (620,78) -- (620,400);
+  \draw[bar] (40,100) rectangle (50,385);
+  \draw[bar] (245,115) rectangle (255,372);
+  \draw[bar] (435,150) rectangle (445,350);
+  \draw[bar] (615,185) rectangle (625,222);
+  \draw[msg] (50,115) -- node[call] {\T{1: nhập tài khoản, mật khẩu}{1: enter username, password}} (245,115);
+  \draw[msg] (255,150) -- node[call] {\T{2: dangNhap(user, pass)}{2: login(user, pass)}} (435,150);
+  \draw[msg] (445,185) -- node[call] {\T{3: timTaiKhoan(user)}{3: findAccount(user)}} (615,185);
+  \draw[ret] (615,220) -- node[call] {\T{4: return taiKhoan}{4: return account}} (445,220);
+  \fragment{175,240}{480,360}{50}{alt}
+  \node[note,anchor=west,inner sep=0pt] at (264,254) {\T{[mật khẩu đúng]}{[password correct]}};
+  \draw[ret] (435,287) -- node[call] {\T{5: return thành công}{5: return success}} (255,287);
+  \draw[ink,dash pattern=on 5pt off 4pt] (175,302) -- (480,302);
+  \node[note,anchor=west,inner sep=0pt] at (264,314) {[else]};
+  \draw[ret] (435,343) -- node[call] {\T{6: return báo lỗi}{6: return error}} (255,343);
+\end{tikzpicture}

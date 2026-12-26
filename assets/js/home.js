@@ -41,8 +41,6 @@
   var current = TERMS.filter(function (t) { return t.current; })[0] || TERMS[0] || null;
   var nowCourses = COURSES.filter(function (c) { return current && c.term === current.id && isOpen(c); });
 
-  document.querySelectorAll('[data-term-label]').forEach(function (el) { if (current) el.textContent = termName(current); else el.parentNode.hidden = true; });
-
   /* ---------- Sân khấu ---------- */
   var stage = document.getElementById('stage');
   if (stage && !nowCourses.length) stage.hidden = true;

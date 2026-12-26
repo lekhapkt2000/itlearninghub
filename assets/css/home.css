@@ -21,10 +21,7 @@
 .hero-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:32px}
 .hero h1{margin:0;font-size:clamp(40px,6.6vw,84px);font-weight:800;line-height:1.08;letter-spacing:-.05em}
 .hero-side{flex:0 1 300px;padding-bottom:10px}
-.hero-side p{margin:12px 0 0;color:var(--body);font-size:16px;line-height:1.6}
-.badge{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--ok-accent);animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok-accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.hero-side p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
 
 /* ---------- Sân khấu ---------- */
 .stage{--stage:var(--stage-blue);--mx:75%;--my:30%;--px:0;--py:0;position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:520px;padding:28px 44px 40px;border-radius:32px;background:var(--stage);color:#fff;overflow:hidden}
@@ -177,7 +174,6 @@
   .hero{padding:32px 0 8px}
   .hero-head{flex-direction:column;align-items:flex-start;margin-bottom:24px}
   .hero-side{flex:none;padding:0}
-  .hero-side p{margin-top:8px}
   .stage{min-height:0;padding:16px 20px 28px;border-radius:26px}
   .stage-tabs{align-self:stretch;margin:0}
   .stage-tabs button{flex:1;justify-content:center;padding:0 8px;font-size:13px}
@@ -205,6 +201,6 @@
   .slots{gap:7px}.slots i{width:44px;height:56px}.key{width:54px;height:54px;margin-left:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .stage *,.badge .dot,.course-card *,.route *,.tile *{animation:none!important;transition:none!important}
+  .stage *,.course-card *,.route *,.tile *{animation:none!important;transition:none!important}
 }
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}

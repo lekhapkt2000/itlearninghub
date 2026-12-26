@@ -47,12 +47,17 @@
 %% diagram: is201-w3-regions
 \begin{tikzpicture}
   \fill[tint] (0,0) rectangle (180,24);
-  \draw[ink] (0,0) rectangle (180,120) (0,24) -- (180,24) (60,0) -- (60,120) (120,0) -- (120,120);
-  \draw[ink,dash pattern=on 6pt off 5pt,rounded corners=14pt] (240,0) rectangle (420,120);
-  \node[action=90pt] (a) at (305,60) {Action};
-  \draw[flow] (a.east) -- (376,60) -- (370,76) -- (396,44) -- (390,60) -- (460,60);
-  \node[lbl] at (90,138) {Swimlane};
-  \node[lbl] at (330,138) {Interruptible region};
+  \draw[ink] (0,0) rectangle (180,150) (0,24) -- (180,24) (60,0) -- (60,150) (120,0) -- (120,150);
+  \node[lbl] at (90,168) {Swimlane};
+  \draw[ink,dash pattern=on 6pt off 5pt,rounded corners=14pt] (230,0) rectangle (400,150);
+  \node[action=100pt] at (310,42) {Action};
+  % accept event action: hình cờ lõm bên trái
+  \draw[draw=primary,fill=tint] (260,88) -- (360,88) -- (360,128) -- (260,128) -- (274,108) -- cycle;
+  \node[font=\bfseries\sz{13}] at (317,108) {Event};
+  % interrupting edge: tia sét từ accept event ra nút ngoài vùng
+  \node[action=100pt] (out) at (530,108) {Action};
+  \draw[flow] (360,108) -- (430,99) -- (418,117) -- (out.west);
+  \node[lbl] at (315,168) {Interruptible region};
 \end{tikzpicture}
 
 %% diagram: is201-w3-register

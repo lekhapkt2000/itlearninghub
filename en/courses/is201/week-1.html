@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS201 Week 1 - Current-state survey and requirements: organizational/business/IT current state, stakeholders, business problems, functional and non-functional requirements by BABOK, elicitation techniques and the Statement of Work (SOW).">
+  <title>Week 1 · Current-State Survey & Requirements - IS201</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=56">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><picture><source srcset="../../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is201/week-1.html">VI</a><a href="week-1.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">IS201 Overview <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="index.html">IS201</a><span>/</span>Week 1</p>
+
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">PRACTICE 01 · BTHT1</span>
+        <h1>Current-State Survey &amp; Requirements</h1>
+        <div class="week-meta"><span>5 periods</span><span>Current-state survey</span><span>SOW</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Survey the organizational, business and IT current state of an organization; distinguish functional from non-functional requirements; learn the common requirements elicitation techniques; and write a Statement of Work (SOW) for an information system.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="course-nav" aria-label="IS201 navigation">
+      <a href="index.html">Overview</a>
+      <a href="week-1.html" class="active">Week 1</a>
+      <a href="week-2.html">Week 2</a>
+      <a href="week-3.html">Week 3</a>
+      <a href="week-4.html">Week 4</a>
+      <a href="week-5.html">Week 5</a>
+      <a href="week-6.html">Week 6</a>
+      <span class="nav-item" aria-disabled="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="10" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Project Report <small>Coming Soon</small></span>
+    </nav>
+
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Week 1 contents">
+        <span class="side-label">THIS WEEK</span>
+        <a href="#khao-sat" data-toc><b>01</b> Current-state survey</a>
+        <a href="#stakeholder" data-toc><b>02</b> Stakeholders &amp; business problems</a>
+        <a href="#xac-dinh-yeu-cau" data-toc><b>03</b> Determining requirements</a>
+        <a href="#ky-thuat-thu-thap" data-toc><b>04</b> Requirements elicitation techniques</a>
+        <a href="#sow" data-toc><b>05</b> Statement of Work (SOW)</a>
+        <a href="#bai-tap" data-toc><b>06</b> Practical exercises</a>
+        <a href="#checklist" data-toc><b>07</b> Checklist</a>
+      </nav>
+
+      <div class="lesson-content">
+
+        <section class="lesson-section" id="khao-sat">
+          <p class="eyebrow">01 · CURRENT-STATE SURVEY</p>
+          <h2>Current-state survey</h2>
+          <p>Before designing any information system, the first question is not "which technology should we use" but <strong>"how does the organization operate today, and what problems is it facing?"</strong>. For example, to digitize a university's teaching management, you first need to find out: which departments are involved, how teaching assignments are currently made, where the data is kept (paper, Excel, separate software...), and what specific difficulties lecturers and academic advisors are facing. The current-state survey is the step that collects this information, laying the foundation for the entire analysis and design process that follows.</p>
+          <p>A current-state survey covers three areas:</p>
+
+          <h3>Organizational current state</h3>
+          <p>The internal organizational structure, the organization chart, and the environment in which the organization operates (size, industry, related partners).</p>
+
+          <h3>Business current state</h3>
+          <div class="definition">This is the <strong>most important goal</strong> of the current-state survey - understanding the business correctly is a prerequisite for accurate requirements analysis in later steps.</div>
+          <p>When surveying the business, your team should be able to answer these questions:</p>
+          <ol class="question-list">
+            <li>How many business activities and how many processes are there? (seen from an IT project manager's perspective)</li>
+            <li>How is each activity carried out? (the stages and departments involved)</li>
+            <li>Frequency and timing: is it performed regularly, how often per week/month/quarter/year, and what is the workload?</li>
+            <li>Assessment of the current business: comments from subject-matter experts are needed</li>
+            <li>Are there any difficulties? What causes them?</li>
+          </ol>
+
+          <h3>IT current state</h3>
+          <p>Survey the organization's current level of computerization, covering three aspects:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Aspect</th><th>What to survey</th></tr>
+            <tr><td>Hardware</td><td>Current devices, quantity, configuration, network connectivity, type of connection</td></tr>
+            <tr><td>Software</td><td>Operating systems, DBMS, and other utility software used at work</td></tr>
+            <tr><td>People</td><td>The level of IT expertise within the organization</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Why survey "people" too?</strong> A system with a complex interface is hard to roll out if end users are not used to working with computers. The existing level of computerization determines both the non-functional requirements (GUI, operation) and the training plan at rollout.</div>
+
+          <h3>Current-state survey template</h3>
+          <p>The three areas above (organization - business - IT) must be written down as a document, not kept only in the surveyor's head. The table below is a compact survey template your team can fill in directly while interviewing or observing on site:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Section</th><th>What to record</th></tr>
+            <tr><td>A. Organization information</td><td>Name, field of operation, size, organizational structure, related departments</td></tr>
+            <tr><td>B. Business current state</td><td>For each business activity: who performs it, inputs, processing steps, outputs, frequency, current problems</td></tr>
+            <tr><td>C. IT current state</td><td>Hardware, software, databases, network infrastructure, user skill level</td></tr>
+            <tr><td>D. Current problems</td><td>For each problem: description, cause, consequence, need for improvement</td></tr>
+          </table></div>
+          <p class="er-relation">Section D is the easiest to skip yet the most important: if the survey stops at describing "how things are done today" without going on to "problem - cause - need", the result is just a lengthy description of the organization, not enough to derive requirements. The chain of thought to follow is <strong>Current state → Problem → Cause → Need → Requirement</strong> - see the full example in the Problem Statement section below.</p>
+        </section>
+
+        <section class="lesson-section" id="stakeholder">
+          <p class="eyebrow">02 · STAKEHOLDERS &amp; BUSINESS PROBLEMS</p>
+          <h2>Who are the stakeholders, and where does the real business problem lie?</h2>
+          <div class="definition">A <strong>stakeholder</strong> is any individual, group or organization that affects, or is affected by, the system to be built. Identifying stakeholders correctly from the very start of the survey tells your team who to ask, and later, who the system needs to serve.</div>
+          <p>When surveying an organization, answer 5 questions to identify all stakeholders:</p>
+          <ul>
+            <li>Who <strong>uses</strong> the system every day?</li>
+            <li>Who <strong>provides</strong> input information to the system?</li>
+            <li>Who is <strong>responsible</strong> for the results the system produces?</li>
+            <li>Who <strong>makes decisions</strong> and approves requirements?</li>
+            <li>Who is <strong>affected</strong> by the system even without using it directly?</li>
+          </ul>
+          <p><strong>Example:</strong> For the topic "Teaching Management - Academic Advising" (used in the Week 1 practical exercise), the stakeholders by level are:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">University management</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Academic affairs office</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Academic advisor</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Lecturer</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Student</span>
+          </div>
+          <div class="inline-ok"><strong>Bridge to Week 2:</strong> Among the stakeholders above, those who <strong>interact directly with the system</strong> (academic advisors, lecturers, students) become <strong>Actors</strong> when you draw the Use-Case Diagram; those who only make decisions or are indirectly affected (university management) usually do not appear as Actors but still need to be mentioned in the SOW. This is the <strong>Stakeholder → Actor → Use-Case</strong> chain that runs from Week 1 into Week 2.</div>
+
+          <h3>Business problem (Problem Statement)</h3>
+          <p>Before listing "what functions the system needs", answer clearly: <strong>what is the current problem, and where does it come from</strong>. If you skip this step, functional requirements easily turn into a disconnected feature list that does not really solve the organization's problem. Here is an example using the same academic advising topic:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Content</th></tr>
+            <tr><td>1. Current state</td><td>Academic advisors track student results in a manually updated Excel file</td></tr>
+            <tr><td>2. Problem</td><td>Hard to spot students at risk of failing courses early; data lags behind the academic affairs office</td></tr>
+            <tr><td>3. Cause</td><td>Grade data is scattered across many different Excel files and is not synchronized automatically with the academic affairs office</td></tr>
+            <tr><td>4. Goal</td><td>Help academic advisors spot at-risk students early so they can advise them in time</td></tr>
+            <tr><td>5. Requirement</td><td>The system automatically flags students whose cumulative GPA falls below the set threshold</td></tr>
+            <tr><td>6. Use-Case (Week 2)</td><td><code>Academic warning</code> - Actor: Academic advisor</td></tr>
+          </table></div>
+          <p class="er-relation">This is the <strong>Current state → Problem → Cause → Goal → Requirement → Use-Case</strong> way of thinking that a BA always goes through before drawing any UML diagram. When surveying your project topic, try building a similar table for at least one major problem of the organization.</p>
+        </section>
+
+        <section class="lesson-section" id="xac-dinh-yeu-cau">
+          <p class="eyebrow">03 · DETERMINING REQUIREMENTS</p>
+          <h2>Determining requirements</h2>
+          <div class="definition"><strong>Purpose:</strong> determine what the users (customers...) want from the system to be built, then turn the verbal requests of business people and managers into detailed requirements - which can serve as input for modeling and designing the system.</div>
+          <p><strong>What is a requirement?</strong> Think of it as a statement of what the system must do, or a characteristic the system must have. Requirements are later developed into a technical description of how the system will be implemented. The result of this step is the <strong>requirements analysis document</strong>.</p>
+          <p>Requirements fall into two groups: <strong>functional requirements</strong> (related to processes and data) and <strong>non-functional requirements</strong> (related to performance and usability).</p>
+
+          <h3>Classifying requirements by the BABOK standard</h3>
+          <p>In professional Business Analyst (BA) work, beyond the "functional / non-functional" split above, <strong>BABOK</strong> (Business Analysis Body of Knowledge - the international standard body of knowledge for BAs, published by IIBA) also classifies requirements into 4 levels, from high-level business goals down to implementation details. The easiest way to remember them is to attach a question to each level:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>BABOK level</th><th>Corresponding question</th></tr>
+            <tr><td>Business</td><td>Why is the system needed? (WHY)</td></tr>
+            <tr><td>Stakeholder</td><td>Who needs what? (WHO)</td></tr>
+            <tr><td>Solution</td><td>What must the system deliver? (WHAT)</td></tr>
+            <tr><td>Transition</td><td>What does it take to move to the new system? (HOW TO TRANSITION)</td></tr>
+          </table></div>
+          <p>Each level in more detail:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Requirement level</th><th>Description</th><th>Example</th></tr>
+            <tr><td>Business Requirements <span class="table-tag">Business goals</span></td><td>The organization's high-level strategic goals - the reason the project exists</td><td>"Reduce member registration processing time to under 5 minutes"</td></tr>
+            <tr><td>Stakeholder Requirements <span class="table-tag">Stakeholder needs</span></td><td>The needs of a specific user group, bridging business goals and the solution</td><td>"Receptionists need to look up a member in a single action"</td></tr>
+            <tr><td>Solution Requirements <span class="table-tag">Solution features</span></td><td>Characteristics the system must have to meet those needs - <strong>these are exactly the functional and non-functional requirements</strong> covered above</td><td>"The system allows searching for members by phone number"</td></tr>
+            <tr><td>Transition Requirements <span class="table-tag">Moving to the new system</span></td><td>Conditions needed to move from the old system to the new one - they exist only during rollout</td><td>"All member data must be imported from the current Excel file"</td></tr>
+          </table></div>
+          <p class="er-relation">Functional/non-functional requirements are just <strong>one level</strong> (Solution Requirements) of the 4 above. In a real survey, a BA always has to trace back up to Stakeholder and Business Requirements to understand "why" a functional requirement exists - to avoid building exactly what the customer asked for while missing the real business goal.</p>
+
+          <h3>Functional requirements</h3>
+          <p>Define the basic behaviors the system must have - the features and functions of the product that the development team must implement, focused on user needs. They usually include:</p>
+          <div class="example-grid">
+            <div class="example-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="4.8" rx="6" ry="2.2"/><path d="M4 4.8v10.4c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V4.8"/><path d="M4 10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2"/></svg></span><strong>Storage</strong><span>Managing and storing data</span></div>
+            <div class="example-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M17 17l-4.5-4.5"/></svg></span><strong>Search</strong><span>Data query functions</span></div>
+            <div class="example-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="1"/><path d="M3 8.5h14M7.3 8.5v7.5"/></svg></span><strong>Calculation</strong><span>Automated functions, data processing</span></div>
+            <div class="example-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.5h6l3 3v11.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-13.5a1 1 0 0 1 1-1z"/><path d="M11.5 2.5v3h3"/><path d="M7 10h6M7 12.6h6M7 15.2h4"/></svg></span><strong>Reporting</strong><span>Statistics, analysis, reports</span></div>
+          </div>
+          <p class="ascii-label">FUNCTIONAL REQUIREMENT EXAMPLES</p>
+          <ul>
+            <li>The system stores information about movies: title, poster, images, trailer, duration, director, year of production, release date, age rating, rating, country, synopsis, genre...</li>
+            <li>The system sends a user verification and approval request when users register and enter their personal information.</li>
+            <li>The search feature lets users search across invoices and quickly print an invoice whose status is issued.</li>
+          </ul>
+
+          <h3>Non-functional requirements</h3>
+          <p>Not directly related to the system's functions, but define <strong>how the system operates</strong>.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Requirement type</th><th>Example</th></tr>
+            <tr><td>Interface <span class="table-tag">GUI</span></td><td>User-friendly, multilingual, highly interactive user interface</td></tr>
+            <tr><td>Operation <span class="table-tag">Operational</span></td><td>The system must run on desktops, laptops, all mobile devices and all web browsers</td></tr>
+            <tr><td>Performance <span class="table-tag">Speed &amp; availability</span></td><td>No interaction between user and system may take longer than 2 seconds; the system must be available 24/7</td></tr>
+            <tr><td>Security <span class="table-tag">Access control</span></td><td>Only managers may view employee records and personal information; customers may only view their own order history</td></tr>
+            <tr><td>Culture - politics <span class="table-tag">Cultural &amp; Political</span></td><td>The system distinguishes between USD and Euro; it complies with user privacy laws</td></tr>
+          </table></div>
+
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">"The system must respond within 2 seconds" is which type of requirement?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Functional requirement - Storage</button>
+              <button class="qc-option" type="button" data-correct="false">Functional requirement - Calculation</button>
+              <button class="qc-option" type="button" data-correct="true">Non-functional requirement - Performance</button>
+              <button class="qc-option" type="button" data-correct="false">Non-functional requirement - Security</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! This is a non-functional requirement in the <strong>Performance</strong> group - it does not describe "what" the system does but "how well" it does it.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="ky-thuat-thu-thap">
+          <p class="eyebrow">04 · REQUIREMENTS ELICITATION TECHNIQUES</p>
+          <h2>Requirements elicitation techniques</h2>
+          <p>Four common techniques for gathering survey information and requirements, usually combined rather than used alone:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Technique</th><th>Things to keep in mind</th></tr>
+            <tr><td>Interview <span class="table-tag">individual/group, open/structured</span></td><td>Work with leadership to understand the project goals and identify the right, complete set of interviewees; ask leadership to notify the departments so they cooperate; schedule meetings and find out the position/responsibilities of each interviewee in advance</td></tr>
+            <tr><td>Questionnaire</td><td>Clear presentation, with instructions and a deadline; short questions; preferably built with MS Form or Google Form for easy automated processing; leave extra space for additional comments</td></tr>
+            <tr><td>Document analysis</td><td>General documents, company regulations, related reports, documents from similar projects, business process regulations</td></tr>
+            <tr><td>On-site observation</td><td>Usually done last (if needed), to double-check: have you understood the current business correctly, are there any exceptions, and what difficulties/gaps exist in the business process</td></tr>
+            <tr><td>Workshop <span class="table-tag">Group session</span></td><td>Bring several stakeholders together in one session to agree on requirements on the spot - faster than interviewing each person separately, and avoids everyone giving a different answer</td></tr>
+            <tr><td>Prototype <span class="table-tag">Mock-up</span></td><td>Quickly build a demo interface/flow (no real code needed) so users can visualize it and give early feedback - reduces the risk of misunderstanding requirements before real coding begins</td></tr>
+          </table></div>
+          <p class="er-relation">The first 4 techniques are official course content; <strong>Workshop</strong> and <strong>Prototype</strong> are two elicitation techniques that are very common in real BA work, added so your team has more options when surveying your project topic.</p>
+
+          <h3>Which technique for which situation?</h3>
+          <p>In practice you rarely use just one technique - choose a combination based on the specific situation:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Situation</th><th>Suitable technique</th></tr>
+            <tr><td>Need to understand the strategic goals of leaders/managers</td><td>Interview</td></tr>
+            <tr><td>Need to survey a large number of users (e.g. hundreds of students)</td><td>Questionnaire</td></tr>
+            <tr><td>Need to understand officially issued regulations and processes</td><td>Document analysis</td></tr>
+            <tr><td>Want to verify whether the real process matches what people say</td><td>On-site observation</td></tr>
+            <tr><td>Several stakeholders disagree and need to reach agreement right away</td><td>Workshop</td></tr>
+            <tr><td>Users find it hard to picture the system from a verbal description alone</td><td>Prototype</td></tr>
+          </table></div>
+        </section>
+
+        <!-- 05 - SOW -->
+        <section class="lesson-section" id="sow">
+          <p class="eyebrow">05 · STATEMENT OF WORK (SOW)</p>
+          <h2>Statement of Work</h2>
+          <div class="definition">After surveying the current state and determining requirements, the results are compiled into a <strong>SOW</strong> - a document agreed upon by the project's stakeholders that serves as the foundation for communication between them, including the statements and directions that apply throughout the project.</div>
+          <p>In real project management, the <strong>Business Case</strong>, <strong>Project Charter</strong> and SOW are different documents, although their content overlaps. In this course, the SOW is used as the document that sets the scope and direction of the project work, helping your team agree on goals, scope, deliverables and responsibilities before moving on to UML modeling.</p>
+          <p>A SOW helps answer the core questions before the project begins:</p>
+          <div class="ascii-block">What is the goal of the project? Who are the main participants? Which products/services will be delivered? When does it start and end? Where will it take place? Why is the project being proposed? What is its scope? What are the difficulties, challenges and limits?</div>
+
+          <h3>The 11 basic components of a SOW</h3>
+          <p>The example below uses one shared context - the project <strong>"Building an academic management system for a university"</strong> - to show how the 11 parts connect within the same document. The parts marked <span class="table-tag">Key</span> are where the course assessment focuses - write them carefully and accurately; the remaining parts complete the document and only need enough content, not much detail:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Component</th><th>Sample content</th></tr>
+            <tr><td>1</td><td>Introduction <span class="table-tag">Key</span></td><td>Project name, goals, participants (project team, PM, customer, students...), stakeholders, project manager, customer contact information, target users</td></tr>
+            <tr><td>2</td><td>Scope <span class="table-tag">Key</span></td><td>The main product (academic management software); what the project will do (database design, login, timetable viewing, course registration/removal/editing, emailing lecturers) and what it will not do</td></tr>
+            <tr><td>3</td><td>Assumptions <span class="table-tag">Key</span></td><td>Conditions taken as true but not certain: users follow the business process correctly, equipment is sufficient at handover, the old database is compatible with the new design, staff have the needed skills</td></tr>
+            <tr><td>4</td><td>Constraints <span class="table-tag">Key</span></td><td>Specific limits the project must respect - for example: at most 2.5 months, at most 6,000 USD, at least 4 staff roles (back-end, front-end, deployment, management), 4 laptops</td></tr>
+            <tr><td>5</td><td>Performance standards</td><td>Accepted time/cost milestones - for example: design delivered after 10 days, trial version after 20 days, installation and deployment within 45 days of the start date</td></tr>
+            <tr><td>6</td><td>Products &amp; service description <span class="table-tag">Key</span></td><td>A detailed list of the main product's features - student management, course registration, lecturer management, course registration/cancellation, login...</td></tr>
+            <tr><td>7</td><td>Benefits &amp; duties of each party</td><td>Each party (customer, users, project team) has benefits to receive and duties to perform - for example, the customer must pay on time and describe the business accurately</td></tr>
+            <tr><td>8</td><td>Main responsibilities <span class="table-tag">Key</span></td><td>Specific assignment of responsibilities: the customer provides information/resources and pays; the project manager ensures schedule - cost - scope; the project team surveys, builds, tests, hands over and trains</td></tr>
+            <tr><td>9</td><td>References</td><td>Organization chart, course registration/cancellation process, timetabling process, software development model, documents from similar projects</td></tr>
+            <tr><td>10</td><td>Amendments</td><td>A log of requirement changes over time, with stakeholders' signatures for each amendment</td></tr>
+            <tr><td>11</td><td>Signatures</td><td>Official confirmation with the full names and signatures of the customer, the investor and the project team's representative</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>For your project:</strong> There is no need to repeat the university example above - fill in these 11 parts using the context of your own project topic. The project SOW does not need real signatures, but it does need content for all 11 parts to make the scope of work clear before you start drawing Use-Cases in Week 2.</div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">06 · PRACTICAL EXERCISES</p>
+          <h2>Combined practice</h2>
+          <p>Apply everything from Week 1 to a specific context - this topic is only for in-class practice, not your team's project topic:</p>
+          <div class="practice-lab">
+            <p class="eyebrow"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></span> TOPIC 1</p>
+            <h3>Teaching Management - Academic Advising at a University</h3>
+            <p><strong>1. Survey the current state and state the problem:</strong></p>
+            <ul>
+              <li>Organizational structure</li>
+              <li>Functions of each department</li>
+              <li>Business processes</li>
+            </ul>
+            <p><strong>2. Analyze the requirements:</strong></p>
+            <ul>
+              <li>Functional requirements</li>
+              <li>Non-functional requirements</li>
+            </ul>
+          </div>
+          <div class="inline-ok"><strong>Output to submit after the session:</strong> Each team completes the following 8 items for the practice topic, as the basis for turning them directly into a Use-Case Diagram in Week 2:
+            <ol class="question-list">
+              <li>Description of the organization's current state</li>
+              <li>List of business activities</li>
+              <li>1-2 business processes described in detail</li>
+              <li>List of stakeholders</li>
+              <li>Business Requirements</li>
+              <li>Functional Requirements</li>
+              <li>Non-functional Requirements</li>
+              <li>SOW version 1 (all 11 parts)</li>
+            </ol>
+          </div>
+          <div class="inline-warning"><strong>In parallel with the practice topic:</strong> Use this session to survey the current state and determine preliminary requirements for <strong>your team's own project topic</strong>, as the basis for writing the SOW and building the Use-Case Diagram in Week 2 - so the whole survey does not pile up right before the project report.</div>
+        </section>
+
+        <!-- 07 - Checklist -->
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">07 · WEEK 1 CHECKLIST</p>
+          <h2>Check your knowledge</h2>
+          <p>When you are done, check yourself at 3 levels - from understanding the concepts, to being able to do it, to applying it to your real project:</p>
+
+          <h3>Know - I understand</h3>
+          <ul class="lesson-checklist">
+            <li>Distinguish functional from non-functional requirements</li>
+            <li>Remember the 4 groups of functional requirements: storage, search, calculation, reporting</li>
+            <li>Remember the 5 groups of non-functional requirements: GUI, operational, performance, security, cultural - political</li>
+            <li>Understand the 4 BABOK requirement levels: Business, Stakeholder, Solution, Transition</li>
+            <li>Know the 6 elicitation techniques: interview, questionnaire, document analysis, on-site observation, workshop, prototype</li>
+            <li>Understand the role of the Statement of Work (SOW) and remember its 11 basic components</li>
+          </ul>
+
+          <h3>Do - I can do it</h3>
+          <ul class="lesson-checklist">
+            <li>Identify an organization's stakeholders with the 5 questions (use/provide/responsible/decide/affected)</li>
+            <li>Survey the organizational, business and IT current state using the A-B-C-D template</li>
+            <li>Build a business problem table following the chain Current state → Problem → Cause → Goal → Requirement</li>
+            <li>Write clear, verifiable functional and non-functional requirements</li>
+            <li>Write a SOW with all 11 parts for a specific system</li>
+          </ul>
+
+          <h3>Apply - I can apply it</h3>
+          <ul class="lesson-checklist">
+            <li>Complete the current-state survey &amp; requirements analysis for the in-class practice topic</li>
+            <li>Determine the preliminary scope and stakeholders for your team's own project topic</li>
+            <li>Prepare SOW version 1 and the list of functional requirements as input for the Use-Case Diagram in Week 2</li>
+          </ul>
+
+          <h3>Key takeaways</h3>
+          <div class="flow-diagram">
+            <span class="flow-box">Current-state survey</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Stakeholders &amp; business problems</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Determining requirements</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Requirements analysis document</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Statement of Work (SOW)</span>
+          </div>
+          <p>This is the foundation of all of IS201 - every UML diagram in the following weeks (Use-Case, Activity, Sequence, Class, State) is built on the requirements determined in Week 1. In <strong>Week 2</strong>, you start turning the functional requirements you have just determined into a Use-Case Diagram.</p>
+        </section>
+
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="index.html"><span class="nav-dir">‹ PREVIOUS</span><span class="nav-title">Course overview</span></a>
+          <a href="week-2.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 2: Use-Case Diagram</span></a>
+        </nav>
+      </div>
+
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span>
+          <strong>1<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:17%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE LEARNING</span>
+          <ul class="checklist">
+            <li data-section="khao-sat"><b>○</b> Current-state survey</li>
+            <li data-section="stakeholder"><b>○</b> Stakeholders &amp; business problems</li>
+            <li data-section="xac-dinh-yeu-cau"><b>○</b> Determining requirements</li>
+            <li data-section="ky-thuat-thu-thap"><b>○</b> Requirements elicitation techniques</li>
+            <li data-section="sow"><b>○</b> Statement of Work</li>
+            <li data-section="bai-tap"><b>○</b> Practical exercises</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">RESOURCES</span>
+          <ul class="resource-list">
+            <li><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.5h6l3 3v11.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-13.5a1 1 0 0 1 1-1z"/><path d="M11.5 2.5v3h3"/><path d="M7 10h6M7 12.6h6M7 15.2h4"/></svg></span> Practice materials</li>
+            <li><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="4.8" rx="6" ry="2.2"/><path d="M4 4.8v10.4c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V4.8"/><path d="M4 10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2"/></svg></span> Statement of Work (SOW)</li>
+            <li><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span> <a href="#bai-tap">Exercises</a></li>
+          </ul>
+        </div>
+        <div class="panel-box note-box">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2 17.5 16.3H2.7Z" stroke-linejoin="round"/><path d="M10 8v3.6"/><circle cx="10" cy="14" r="0.9" fill="currentColor" stroke="none"/></svg></span> <span>Survey and draft a preliminary SOW for your team's own project topic this week.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=20"></script>
+  <script src="../../../assets/js/course.js?v=16"></script>
+</body>
+</html>

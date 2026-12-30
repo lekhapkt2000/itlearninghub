@@ -32,6 +32,7 @@
     });
   }
   function name(c) { return EN ? c.englishName : c.name; }
+  function code(c) { return EN && c.codeEn || c.code; }
   function dir(path) { return path.replace(/[^\/]*$/, ''); }
   function isOpen(c) { return c.status === 'active'; }
   function hue(c) { return ' style="--c:var(--hue-' + esc(c.hue || 'blue') + ')"'; }
@@ -53,7 +54,7 @@
     stage.innerHTML =
       '<div class="stage-glow" aria-hidden="true"></div>' +
       '<div class="stage-tabs" role="tablist">' + nowCourses.map(function (c) {
-        return '<button type="button" role="tab" id="tab-' + esc(c.code) + '" aria-controls="stage-panel" data-code="' + esc(c.code) + '">' + I(c.lucide) + esc(c.code) + '</button>';
+        return '<button type="button" role="tab" id="tab-' + esc(c.code) + '" aria-controls="stage-panel" data-code="' + esc(c.code) + '">' + I(c.lucide) + esc(code(c)) + '</button>';
       }).join('') + '</div>' +
       '<div class="stage-panel" id="stage-panel" role="tabpanel">' +
       '<div class="stage-copy"><h2></h2><p class="stage-week" aria-live="polite"><b></b><span></span></p>' +
@@ -157,7 +158,7 @@
       cmdEl.innerHTML = esc(s).replace(/^\w+/, '<b>$&</b>').replace(/&#39;\w*(&#39;)?/, '<em>$&</em>').replace(/, (\d+)/, ', <u>$1</u>');
     }
     function type(c, n, then) {
-      var item = (c.roadmap || [])[n - 1], text = (EN ? 'thisWeek' : 'tuanNayHocGi') + "('" + c.code + "'" + (item ? ', ' + n : '') + ')', i = 0;
+      var item = (c.roadmap || [])[n - 1], text = (EN ? 'thisWeek' : 'tuanNayHocGi') + "('" + code(c) + "'" + (item ? ', ' + n : '') + ')', i = 0;
       clearTimeout(timer);
       outEl.textContent = '→ ' + (item ? (EN ? item.en : item.vi) : name(c));
       if (CALM) { put(text); term.className = 'term is-done'; return; }
@@ -186,7 +187,7 @@
     gridEl.innerHTML = COURSES.slice().sort(function (a, b) { return (isOpen(a) ? 0 : 1) - (isOpen(b) ? 0 : 1); }).map(function (c) {
       return '<a class="course-card' + (isOpen(c) ? '' : ' is-soon') + '" href="' + esc(c.path) + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '">' +
         '<span class="course-art">' + art(c) + '</span>' +
-        '<span class="course-text"><b>' + esc(c.code) + (isOpen(c) ? '' : '<i>' + T.soon + '</i>') + '</b><strong>' + esc(name(c)) + '</strong></span>' + I('arrow-right', 'course-arrow') + '</a>';
+        '<span class="course-text"><b>' + esc(code(c)) + (isOpen(c) ? '' : '<i>' + T.soon + '</i>') + '</b><strong>' + esc(name(c)) + '</strong></span>' + I('arrow-right', 'course-arrow') + '</a>';
     }).join('');
 
     var filters = [['all', T.all]].concat(TERMS.filter(function (t) { return COURSES.some(function (c) { return c.term === t.id; }); }).map(function (t) { return [t.id, termName(t)]; }));
@@ -210,7 +211,7 @@
     var projects = COURSES.filter(function (c) { return isOpen(c) && c.project; });
     if (!projects.length) projectEl.closest('section').hidden = true;
     projectEl.innerHTML = projects.map(function (c) {
-      return '<article class="project"' + hue(c) + '><header><h3><b>' + esc(c.code) + '</b>' + esc(name(c)) + '</h3>' +
+      return '<article class="project"' + hue(c) + '><header><h3><b>' + esc(code(c)) + '</b>' + esc(name(c)) + '</h3>' +
         '<a class="primary-button" href="' + esc(c.project) + '">' + T.portal + I('arrow-right') + '</a></header>' +
         '<ol class="route">' + T.steps.map(function (s, i) {
           return '<li style="--i:' + i + '"><a href="' + esc(s[0] === 'project' ? c.project : dir(c.project) + s[0]) + '"><span class="route-icon">' + I(s[1]) + '</span>' + esc(s[2]) + '</a></li>';

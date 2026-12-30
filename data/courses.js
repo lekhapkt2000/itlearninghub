@@ -6,6 +6,7 @@
  *   1. Thêm (hoặc sửa) học kỳ trong TERMS, đặt current: true cho kỳ đang diễn ra.
  *   2. Ở môn tương ứng: Đặt term = id của kỳ đó và status = 'active'.
  *   3. Môn có đồ án dùng cổng đồ án: Điền project (trang yêu cầu đồ án).
+ * Học kỳ chỉ dùng để chọn môn cho trang chủ và sắp xếp trong admin, không hiện trên trang sinh viên.
  * Môn chưa xếp kỳ: term = '' và status = 'coming-soon', hiện ở nhóm "Sắp mở".
  * Đường dẫn tính từ trang chủ của từng ngôn ngữ (courses/... và en/courses/... song song nhau).
  */

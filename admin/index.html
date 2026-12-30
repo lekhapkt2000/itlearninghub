@@ -57,6 +57,9 @@
     .course-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--ink);transition:border-color .15s,box-shadow .15s}
     .course-card:hover{border-color:rgb(var(--primary-rgb) / .5)}
     .course-card.current{border-color:var(--primary);box-shadow:0 0 0 3px rgb(var(--primary-rgb) / .12)}
+    .course-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+    .course-tools label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;font-weight:600}
+    .course-tools select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
     .course-card .cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .course-card .cc-code{font:800 15px var(--font-mono);color:var(--primary-ink)}
     .course-card .cc-name{font-size:14px;font-weight:700;line-height:1.4}
@@ -542,6 +545,10 @@
           <button type="button" class="primary-button btn-sm" id="cfg-new">+ Thêm môn học</button>
         </div>
         <p class="field-hint" style="margin:-12px 0 18px">Mỗi môn có danh sách lớp, nhóm, đề tài, tiến độ và email riêng. Chọn môn đang quản lý ở thanh trên cùng. Module nào được bật thì mục đó mới hiện trong menu của môn.</p>
+        <div class="course-tools">
+          <label>Học kỳ <select id="courses-term"></select></label>
+          <label>Sắp xếp <select id="courses-sort"><option value="term">Học kỳ mới nhất trước</option><option value="term-old">Học kỳ cũ nhất trước</option><option value="code">Mã môn</option><option value="name">Tên môn</option></select></label>
+        </div>
         <div class="course-grid" id="course-grid"></div>
 
         <div class="card" id="cfg-card" hidden>
@@ -550,7 +557,7 @@
             <p class="cfg-section">THÔNG TIN CHUNG</p>
             <div class="field-row">
               <div class="field"><label for="cfg-code">MÃ MÔN</label><input type="text" id="cfg-code" maxlength="8" placeholder="Ví dụ: IS201" required><p class="field-hint">Không đổi được sau khi tạo. Dữ liệu của môn nằm ở các tab <code>MÃ_MÔN_*</code> trong Google Sheet.</p></div>
-              <div class="field"><label for="cfg-term">HỌC KỲ</label><input type="text" id="cfg-term" maxlength="40" placeholder="Ví dụ: HK2 2026-2027"></div>
+              <div class="field"><label for="cfg-term">HỌC KỲ</label><input type="text" id="cfg-term" maxlength="40" list="cfg-term-list" placeholder="Ví dụ: HK2 2026-2027"><datalist id="cfg-term-list"></datalist><p class="field-hint">Chỉ dùng để chọn và sắp xếp trong admin, không hiện cho sinh viên.</p></div>
             </div>
             <div class="field-row">
               <div class="field"><label for="cfg-name">TÊN MÔN (TIẾNG VIỆT)</label><input type="text" id="cfg-name" maxlength="120" required></div>
@@ -1260,7 +1267,7 @@
   </div>
   <div class="toast" id="toast"></div>
 
-  <script src="../data/courses.js?v=9"></script>
+  <script src="../data/courses.js?v=10"></script>
   <script src="../assets/js/topic-tools.js?v=2"></script>
   <script>
   (function () {
@@ -1774,8 +1781,10 @@
       COMMENT_TEMPLATES = legacy ? IS355_TEMPLATES : GENERIC_TEMPLATES;
 
       // Header switcher
-      $('course-select').innerHTML = state.courses.map(function (x) {
-        return '<option value="' + esc(x.code) + '">' + esc(x.code + ' · ' + x.name) + (x.status === 'archived' ? ' (lưu trữ)' : '') + '</option>';
+      $('course-select').innerHTML = termGroups(state.courses).map(function (g) {
+        return '<optgroup label="' + esc(g.label) + '">' + g.courses.map(function (x) {
+          return '<option value="' + esc(x.code) + '">' + esc(x.code + ' · ' + x.name) + (x.status === 'archived' ? ' (lưu trữ)' : '') + '</option>';
+        }).join('') + '</optgroup>';
       }).join('') || '<option value="' + esc(c.code) + '">' + esc(c.code) + '</option>';
       $('course-select').value = c.code;
       $('course-term').textContent = [c.term, CLASSES.length ? CLASSES.length + ' lớp' : 'chưa có lớp'].filter(Boolean).join(' · ');
@@ -1855,15 +1864,49 @@
 
     var cfgEditing = null; // code being edited, '' for a new course
 
+    /** "HK1 2026-2027" or "Học kỳ 1 · 2026-2027" -> { key, rank, label }; free text keeps its own group. */
+    function termInfo(text) {
+      var raw = String(text || '').trim();
+      if (!raw) return { key: '', rank: -1, label: 'Chưa xếp học kỳ' };
+      var year = /(20\d{2})/.exec(raw);
+      var no = /(?:hk|học\s*k[ỳì]|kỳ)\s*(\d)/i.exec(raw.normalize('NFC')) || (/hè/i.test(raw.normalize('NFC')) ? [0, 3] : null);
+      if (!year || !no) return { key: raw.toLowerCase(), rank: year ? year[1] * 10 : 0, label: raw };
+      var end = /20\d{2}\s*[-–\/]\s*(20\d{2})/.exec(raw);
+      return { key: year[1] + '-' + no[1], rank: year[1] * 10 + +no[1], label: 'HK' + no[1] + ' ' + year[1] + (end ? '-' + end[1] : '') };
+    }
+    function byCode(a, b) { return a.code < b.code ? -1 : a.code > b.code ? 1 : 0; }
+    /** Courses grouped by semester, newest first, courses without a semester last. */
+    function termGroups(list) {
+      var map = {};
+      list.forEach(function (c) {
+        var t = termInfo(c.term), g = map['t:' + t.key] || (map['t:' + t.key] = { key: t.key, rank: t.rank, label: t.label, courses: [] });
+        g.courses.push(c);
+      });
+      return Object.keys(map).map(function (k) { map[k].courses.sort(byCode); return map[k]; })
+        .sort(function (a, b) { return b.rank - a.rank || a.label.localeCompare(b.label, 'vi'); });
+    }
+
     function renderCourses() {
-      var list = state.courses.length ? state.courses : (COURSE ? [COURSE] : []);
+      var all = state.courses.length ? state.courses : (COURSE ? [COURSE] : []);
+      var groups = termGroups(all), keep = $('courses-term').value, sort = $('courses-sort').value;
+      $('courses-term').innerHTML = '<option value="">Tất cả</option>' + groups.map(function (g) { return '<option value="t:' + esc(g.key) + '">' + esc(g.label) + ' (' + g.courses.length + ')</option>'; }).join('');
+      if (groups.some(function (g) { return 't:' + g.key === keep; })) $('courses-term').value = keep;
+      var pick = $('courses-term').value;
+      if (sort === 'term-old') groups.sort(function (a, b) { return (a.rank < 0) - (b.rank < 0) || a.rank - b.rank; });
+      var list = [];
+      groups.forEach(function (g) { if (!pick || pick === 't:' + g.key) list = list.concat(g.courses); });
+      if (sort === 'code') list.sort(byCode);
+      if (sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
+      var terms = {};
+      (window.TERMS || []).map(function (t) { return t.vi; }).concat(all.map(function (c) { return c.term; })).forEach(function (t) { if (t) terms[termInfo(t).label] = 1; });
+      $('cfg-term-list').innerHTML = Object.keys(terms).map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('');
       $('course-grid').innerHTML = list.map(function (c) {
         var mods = Object.keys(MODULE_INFO).filter(function (m) { return c.modules && c.modules.registration && c.modules[m]; });
         return '<div class="course-card' + (c.code === state.course ? ' current' : '') + '">' +
           '<div class="cc-top"><span class="cc-code">' + esc(c.code) + '</span>' +
           (c.status === 'archived' ? '<span class="chip chip-muted">Lưu trữ</span>' : c.code === state.course ? '<span class="chip chip-ok">Đang quản lý</span>' : '<span class="chip chip-muted">Đang dạy</span>') + '</div>' +
           '<div class="cc-name">' + esc(c.name) + '</div>' +
-          '<div class="cc-meta">' + esc([c.term, (c.classes || []).length + ' lớp', 'Nhóm tối đa ' + c.maxMembers].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="cc-meta">' + esc([termInfo(c.term).label, (c.classes || []).length + ' lớp', 'Nhóm tối đa ' + c.maxMembers].filter(Boolean).join(' · ')) + '</div>' +
           '<div class="cc-mods">' + (mods.length ? mods.map(function (m) { return '<span>' + esc(MODULE_INFO[m][0]) + '</span>'; }).join('') : '<span>Chỉ danh sách lớp</span>') + '</div>' +
           '<div class="row-actions">' +
           (c.code !== state.course ? '<button type="button" class="primary-button btn-sm" data-course-use="' + esc(c.code) + '">Quản lý môn này</button>' : '') +
@@ -1871,6 +1914,7 @@
       }).join('') + '<button type="button" class="course-card course-add" data-course-new>+ Thêm môn học mới</button>';
     }
 
+    ['courses-term', 'courses-sort'].forEach(function (id) { $(id).addEventListener('change', renderCourses); });
     $('course-grid').addEventListener('click', function (e) {
       var use = e.target.closest('[data-course-use]');
       if (use) { busy(applyCourse(use.dataset.courseUse, true) || Promise.resolve()); toast('Đang quản lý môn ' + use.dataset.courseUse + '.'); return; }

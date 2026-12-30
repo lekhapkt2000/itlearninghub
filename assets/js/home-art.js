@@ -74,7 +74,48 @@
     }
   };
 
+  /* Hình mờ phủ nền sân khấu (1240x560), vẽ đồ vật của từng môn, chừa vùng chữ bên trái */
+  function cylinder(x, y, w, h) {
+    var s = '', r = w / 2;
+    for (var i = 1; i < 3; i++) s += 'M' + x + ' ' + (y + h * i / 3) + 'a' + r + ' 16 0 0 0 ' + w + ' 0';
+    return '<ellipse cx="' + (x + r) + '" cy="' + y + '" rx="' + r + '" ry="16" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2"/>' +
+      line('M' + x + ' ' + y + 'v' + h + 'a' + r + ' 16 0 0 0 ' + w + ' 0v-' + h + s);
+  }
+  function actor(x, y) { return line('M' + x + ' ' + y + 'a16 16 0 1 0 .01 0M' + x + ' ' + (y + 32) + 'v42M' + (x - 26) + ' ' + (y + 46) + 'h52M' + x + ' ' + (y + 74) + 'l-22 32M' + x + ' ' + (y + 74) + 'l22 32', 3); }
+  function klass(x, y) { return box(x, y, 150, 112, 6) + line('M' + x + ' ' + (y + 32) + 'h150M' + x + ' ' + (y + 74) + 'h150') + rect(x + 40, y + 13, 70, 8, 4, 0.8) + rect(x + 14, y + 44, 90, 7, 3, 0.5) + rect(x + 14, y + 58, 66, 7, 3, 0.5) + rect(x + 14, y + 88, 80, 7, 3, 0.5); }
+  function server(x, y) { return box(x, y, 210, 50, 10) + dot(x + 24, y + 25, 6) + dot(x + 44, y + 25, 6, 0.5) + rect(x + 72, y + 20, 90, 10, 5, 0.5); }
+  function tower(x, y, w, h) {
+    var s = box(x, y, w, h, 6);
+    for (var r = y + 20; r < y + h - 24; r += 34) for (var c = x + 16; c < x + w - 20; c += 30) s += rect(c, r, 14, 16, 3, 0.5);
+    return s;
+  }
+  function kanban(x, y) { return box(x, y, 130, 220, 12) + rect(x + 16, y + 18, 50, 8, 4, 0.8) + rect(x + 14, y + 42, 102, 46, 8, 0.35) + rect(x + 14, y + 98, 102, 46, 8, 0.35); }
+  var SCENE = {
+    IT004: function () {
+      return line('M590 74H690M530 180V416M600 490H700M860 490H960') + table(430, 10, 160, 5, 2, 0) + cylinder(690, 40, 110, 110) + table(440, 416, 160, 4, 1, 0) + table(700, 440, 160, 3, 0, 0) + cylinder(970, 440, 120, 110) + table(1110, 20, 160, 6, 3, 0) + cylinder(20, 470, 110, 90) + table(-60, 130, 100, 6, 2, 0);
+    },
+    IS201: function () {
+      return line('M590 86H680M515 142V400M590 456H700M850 456H940') + klass(440, 30) + klass(680, 20) + klass(440, 400) + klass(700, 410) + klass(1140, 60) + actor(980, 420) + actor(1190, 380) + actor(60, 450) + klass(-90, 170);
+    },
+    IS355: function () {
+      var s = '', p = [[520, -10], [680, -10], [840, -10], [1000, -10], [1160, -10], [440, 440], [600, 440], [760, 440], [920, 440], [1080, 440], [1220, 300], [60, 440], [220, 470]];
+      p.forEach(function (c) { s += cube(c[0], c[1]); });
+      return line('M566 42H634M726 42H794M886 42H954M1046 42H1114M486 492H554M646 492H714M806 492H874M966 492H1034M106 492H174M266 505H394') + s;
+    },
+    IS210: function () {
+      return line('M680 50H740M680 485H730M850 485H900') + server(470, 0) + server(470, 60) + server(470, 120) + cylinder(740, 26, 120, 110) + server(470, 400) + server(470, 460) + server(470, 520) + cylinder(730, 420, 120, 120) + server(900, 430) + server(900, 490) + server(1100, 20) + server(1100, 80) + cylinder(1150, 230, 120, 120) + cylinder(30, 460, 120, 110);
+    },
+    IS336: function () {
+      return tower(-20, 330, 90, 240) + tower(84, 420, 76, 150) + tower(430, 250, 100, 320) + tower(544, 350, 82, 220) + tower(640, 170, 106, 400) + tower(760, 400, 90, 170) + tower(864, 300, 100, 270) + tower(980, 420, 80, 150) + tower(1074, 220, 104, 350) + tower(1192, 340, 90, 230) + line('M0 558H1240', 3);
+    },
+    IS208: function () { var s = ''; [440, 590, 740, 890, 1040, 1190].forEach(function (x, i) { s += kanban(x, i % 2 ? 320 : -40); }); return s + kanban(-60, 380); }
+  };
+
   window.HubArt = {
+    scene: function (course) {
+      if (SCENE[course.code]) return '<svg viewBox="0 0 1240 560" preserveAspectRatio="xMidYMid slice" focusable="false">' + SCENE[course.code]() + '</svg>';
+      return window.HubIcons ? HubIcons.svg(course.lucide, 'is-icon') : '';
+    },
     svg: function (course) {
       if (ART[course.code]) return '<svg class="art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">' + ART[course.code]() + '</svg>';
       return '<span class="art art-icon" aria-hidden="true">' + (window.HubIcons ? HubIcons.svg(course.lucide) : '') + '</span>';

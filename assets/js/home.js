@@ -38,7 +38,6 @@
   function dir(path) { return path.replace(/[^\/]*$/, ''); }
   function isOpen(c) { return c.status === 'active'; }
   function hue(c) { return ' style="--c:var(--hue-' + esc(c.hue || 'blue') + ')"'; }
-  function termName(t) { return EN ? t.en : t.vi; }
 
   // Đường dẫn môn học giống nhau ở hai ngôn ngữ (en/courses/... song song với courses/...)
   var current = TERMS.filter(function (t) { return t.current; })[0] || TERMS[0] || null;
@@ -54,7 +53,7 @@
     var active = nowCourses.filter(function (c) { return c.code === saved.course; })[0] || nowCourses[0];
 
     stage.innerHTML =
-      '<div class="stage-glow" aria-hidden="true"></div>' +
+      '<div class="stage-bg" aria-hidden="true"></div>' +
       '<div class="stage-tabs" role="tablist">' + nowCourses.map(function (c) {
         return '<button type="button" role="tab" id="tab-' + esc(c.code) + '" aria-controls="stage-panel" data-code="' + esc(c.code) + '">' + I(c.lucide) + esc(code(c)) + '</button>';
       }).join('') + '</div>' +
@@ -65,7 +64,7 @@
       '<div class="track" role="group" aria-label="' + T.pickWeek + '"></div>';
 
     var q = function (s) { return stage.querySelector(s); };
-    var copy = q('.stage-copy'), artEl = q('.stage-art'), track = q('.track');
+    var copy = q('.stage-copy'), artEl = q('.stage-art'), bgEl = q('.stage-bg'), track = q('.track');
 
     function replay(el, cls) { if (CALM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -87,20 +86,10 @@
       try { localStorage.setItem(STORE, JSON.stringify({ course: active.code, weeks: weeks })); } catch (e) { /* bỏ qua */ }
     }
 
-    function showCourse(c, from) {
+    function showCourse(c) {
       active = c;
-      var color = 'var(--stage-' + (c.hue || 'blue') + ')';
-      stage.style.setProperty('--dot', color);
-      if (from && !CALM) {
-        // Màu môn mới loang ra từ nút vừa bấm
-        var a = stage.getBoundingClientRect(), b = from.getBoundingClientRect();
-        var wipe = document.createElement('i');
-        wipe.className = 'stage-wipe';
-        wipe.style.cssText = '--x:' + (b.left + b.width / 2 - a.left) + 'px;--y:' + (b.top + b.height / 2 - a.top) + 'px;background:' + color;
-        stage.insertBefore(wipe, q('.stage-glow'));
-        // Hẹn giờ thay cho animationend: Tab chạy nền vẫn kết thúc đúng màu
-        setTimeout(function () { stage.style.setProperty('--stage', color); wipe.remove(); }, 760);
-      } else stage.style.setProperty('--stage', color);
+      stage.style.setProperty('--stage', 'var(--hue-' + (c.hue || 'blue') + ')');
+      bgEl.innerHTML = window.HubArt ? HubArt.scene(c) : '';
 
       stage.querySelectorAll('[role="tab"]').forEach(function (t) {
         var on = t.getAttribute('data-code') === c.code;
@@ -118,13 +107,14 @@
       showWeek(weekOf(c));
       replay(copy, 'is-swap');
       replay(artEl, 'is-swap');
+      replay(bgEl, 'is-swap');
       replay(track, 'is-swap');
     }
 
     stage.addEventListener('click', function (e) {
       var tab = e.target.closest('[role="tab"]'), wk = e.target.closest('[data-week]');
       if (tab && tab.getAttribute('data-code') !== active.code) {
-        showCourse(nowCourses.filter(function (c) { return c.code === tab.getAttribute('data-code'); })[0], tab);
+        showCourse(nowCourses.filter(function (c) { return c.code === tab.getAttribute('data-code'); })[0]);
       } else if (wk) { showWeek(+wk.getAttribute('data-week')); replay(q('.stage-week'), 'is-swap'); }
     });
     q('.stage-tabs').addEventListener('keydown', function (e) {
@@ -138,8 +128,6 @@
     if (!CALM && matchMedia('(hover: hover)').matches) {
       stage.addEventListener('pointermove', function (e) {
         var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        stage.style.setProperty('--mx', x * 100 + '%');
-        stage.style.setProperty('--my', y * 100 + '%');
         stage.style.setProperty('--px', (x - 0.5).toFixed(3));
         stage.style.setProperty('--py', (y - 0.5).toFixed(3));
       });
@@ -187,28 +175,28 @@
   var filterEl = document.getElementById('course-filter');
   if (gridEl) {
     gridEl.innerHTML = COURSES.slice().sort(function (a, b) { return (isOpen(a) ? 0 : 1) - (isOpen(b) ? 0 : 1); }).map(function (c) {
-      var t = TERMS.filter(function (x) { return x.id === c.term; })[0], path = esc(c.path);
-      return '<article class="course-card' + (isOpen(c) ? '' : ' is-soon') + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '">' +
+      var path = esc(c.path);
+      return '<article class="course-card' + (isOpen(c) ? '' : ' is-soon') + '"' + hue(c) + ' data-status="' + (isOpen(c) ? 'open' : 'soon') + '">' +
         '<a class="course-cover" href="' + path + '" tabindex="-1" aria-hidden="true"><img src="' + (EN ? '../' : '') + esc(EN && c.coverEn || c.cover) + '" alt="" loading="lazy" width="640" height="360">' +
         '<span class="cover-status">' + (isOpen(c) ? T.open : T.soon) + '</span></a>' +
-        '<div class="course-body"><div class="course-tags"><span class="tag">' + I(c.lucide) + esc(EN ? c.fieldEn : c.field) + '</span></div>' +
+        '<div class="course-body"><div class="course-tags"><span class="tag">' + I(c.lucide) + esc(EN ? code(c) : c.englishName) + '</span></div>' +
         '<h3><a href="' + path + '">' + esc(name(c)) + '</a></h3>' +
-        '<p class="course-alt">' + esc(code(c)) + ' · ' + esc(EN ? c.name : c.englishName) + '</p>' +
         '<p class="course-desc">' + esc(EN ? c.descEn : c.desc) + '</p>' +
-        '<ul class="course-meta"><li>' + I('calendar') + esc(t ? termName(t) : T.soon) + '</li><li>' + I('book-open') + esc(c.weeks) + ' ' + T.weeks + '</li>' +
+        '<ul class="course-meta"><li>' + I('book-open') + esc(c.weeks) + ' ' + T.weeks + '</li>' +
         (c.project ? '<li>' + I('clipboard-list') + T.hasProject + '</li>' : '') + '</ul>' +
         '<a class="outline-button course-cta" href="' + path + '">' + T.details + I('arrow-right') + '</a></div></article>';
     }).join('');
 
-    var filters = [['all', T.all]].concat(TERMS.filter(function (t) { return COURSES.some(function (c) { return c.term === t.id; }); }).map(function (t) { return [t.id, termName(t)]; }));
-    if (COURSES.some(function (c) { return !c.term; })) filters.push(['soon', T.soon]);
-    filterEl.innerHTML = filters.map(function (f, i) { return '<button type="button" data-term="' + esc(f[0]) + '" aria-pressed="' + !i + '">' + esc(f[1]) + '</button>'; }).join('');
+    // Lọc theo trạng thái. Học kỳ chỉ dùng nội bộ và trong admin, không hiện cho sinh viên.
+    var filters = [['all', T.all], ['open', T.open], ['soon', T.soon]];
+    filterEl.hidden = COURSES.every(isOpen) || !COURSES.some(isOpen);
+    filterEl.innerHTML = filters.map(function (f, i) { return '<button type="button" data-status="' + esc(f[0]) + '" aria-pressed="' + !i + '">' + esc(f[1]) + '</button>'; }).join('');
     filterEl.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
       filterEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var update = function () {
-        gridEl.querySelectorAll('.course-card').forEach(function (el) { el.hidden = b.getAttribute('data-term') !== 'all' && el.getAttribute('data-term') !== b.getAttribute('data-term'); });
+        gridEl.querySelectorAll('.course-card').forEach(function (el) { el.hidden = b.getAttribute('data-status') !== 'all' && el.getAttribute('data-status') !== b.getAttribute('data-status'); });
       };
       if (document.startViewTransition && !CALM) document.startViewTransition(update).ready.catch(function () { /* bấm liên tiếp thì bỏ hiệu ứng cũ */ }); else update();
     });

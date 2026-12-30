@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ACCT5123 Enterprise Resource Planning - Currently available in Vietnamese.">
-  <title>Week 5 · ACCT5123 · Enterprise Resource Planning - IT Learning Hub</title>
+  <meta name="description" content="ACCT5123 Week 5 · Accounting, debts and cash: Record-to-Report: Understand the journal entries the system creates, reconcile debts and cash, and put AI results into Odoo with human approval.">
+  <title>Week 5 · Accounting, debts and cash: Record-to-Report - ACCT5123</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,307 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is336/week-5.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/week-5.html">VI</a><a href="week-5.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">ACCT5123 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>ACCT5123</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">ACCT5123</span>
-        <h1>Week 5 - Enterprise Resource Planning</h1>
-        <p class="course-en">Hoạch định nguồn lực doanh nghiệp</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span>Week 5</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">SESSION 05</span>
+        <h1>Accounting, debts and cash: Record-to-Report</h1>
+        <div class="week-meta"><span>5 periods</span><span>Accounting</span><span>AI integration</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Understand the journal entries the system creates, reconcile debts and cash, and put AI results into Odoo with human approval.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="ACCT5123 navigation">
+      <a href="index.html">Overview</a> <a href="danh-gia.html">Assessment</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html" class="active">Week 5</a> <a href="week-6.html">Week 6</a> <a href="do-an.html">Project</a> <a href="cong-cu.html">Tools</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#but-toan" data-toc><b>01</b> Journal entries</a> <a href="#hoa-don" data-toc><b>02</b> Adjustments</a> <a href="#doi-soat" data-toc><b>03</b> Reconciliation</a> <a href="#tuoi-no" data-toc><b>04</b> Ageing</a> <a href="#kiem-soat" data-toc><b>05</b> Controls</a> <a href="#to-be" data-toc><b>06</b> TO-BE</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="but-toan">
+          <p class="eyebrow">01 · JOURNAL ENTRIES</p>
+          <h2>Which document creates which journal entry?</h2>
+          <p>Each confirmed invoice or payment creates a journal entry (<code>account.move</code>) with debit and credit lines (<code>account.move.line</code>). For example, an order of 10 million VND with a cost of 6 million, assuming 10% VAT:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Transaction</th><th>Debit</th><th>Yes</th></tr>
+            <tr><td>Confirm a customer invoice</td><td>131 Receivables: 11 million</td><td>511 Revenue: 10 million<br>333 Tax payable: 1 million</td></tr>
+            <tr><td>Record cost of goods sold</td><td>632 Cost of goods sold: 6 million</td><td>156 Merchandise: 6 million</td></tr>
+            <tr><td>The customer pays by bank transfer</td><td>112 Bank deposits: 11 million</td><td>131 Receivables: 11 million</td></tr>
+            <tr><td>Confirm a vendor bill of 5 million</td><td>156 Merchandise: 5 million<br>133 Deductible tax: 0.5 million</td><td>331 Payables: 5.5 million</td></tr>
+            <tr><td>Pay the vendor</td><td>331 Payables: 5.5 million</td><td>112 Bank deposits: 5.5 million</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>The accounting regime has just changed:</strong> From 01/01/2026, Circular 99/2025/TT-BTC replaces Circular 200 in Vietnam. Odoo's Vietnam package may still use the old numbers, so open real journal entries in your group's database and state in the report which chart of accounts you follow.</div>
+          <div class="inline-warning"><strong>When cost of goods sold is recorded:</strong> It depends on the Odoo version and the valuation method of the product category. From Odoo 19, the perpetual method records the cost when the <strong>invoice is confirmed</strong>, while the periodic method records it when the books are closed. Many older guides, and AI, still say it is recorded on delivery.</div>
+        </section>
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">ACCT5123 covers core business processes, master data, sales, purchasing, inventory and accounting on Odoo 20, with human-checked AI. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is336/week-5.html">Open the Vietnamese version <span>›</span></a>
+        <section class="lesson-section" id="hoa-don">
+          <p class="eyebrow">02 · ADJUSTMENTS</p>
+          <h2>Credit notes, debit notes and opening balances</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Document</th><th>Use when</th><th>Effect</th></tr>
+            <tr><td><strong>Credit note</strong></td><td>Customer returns, discounts after sale, wrong invoices that must be reversed</td><td>Reduces the debt</td></tr>
+            <tr><td><strong>Debit note</strong></td><td>Extra charges, price increases</td><td>Increases the debt</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Do not delete a posted invoice:</strong> Deleting it loses the trail and no longer matches the document the customer holds. The right way is to create a credit note and issue a replacement invoice.</div>
+
+          <h3>Opening balances</h3>
+          <p>A business moving to ERP midway must bring in its old balances. This is done with one entry in the Miscellaneous Operations journal on the first day of the period: Debit cash, bank and the receivable of each customer; credit the payable of each vendor; the balancing amount goes to a suspense account or equity.</p>
+          <div class="inline-warning"><strong>Every debt line must have a Partner:</strong> Without a Partner the total receivable is still correct, but each customer's debt lacks its opening balance. The balance sheet does not reveal this error.</div>
+        </section>
+
+        <section class="lesson-section" id="doi-soat">
+          <p class="eyebrow">03 · RECONCILIATION</p>
+          <h2>Payments and bank reconciliation</h2>
+          <div class="flow-diagram">
+            <span class="flow-box">Invoice posted</span> <span class="flow-arrow">↓</span> <span class="flow-box">Record the payment</span> <span class="flow-arrow">↓</span> <span class="flow-box">Match the payment with the invoice</span> <span class="flow-arrow">↓</span> <span class="flow-box">Reconcile the payment with the bank statement</span>
+          </div>
+          <p>Step three tells you the customer <strong>says they have paid</strong>, step four tells you the money <strong>has really arrived</strong>. The Community version has no bank reconciliation screen, so use a script:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># doi_soat.py
+import pandas as pd
+from odoo_client import search_read
+
+tt = pd.DataFrame(search_read("account.payment", [["journal_id.type", "=", "bank"],
+                  ["state", "not in", ["draft", "canceled", "rejected"]]], ["name", "date", "amount", "payment_type"]))
+tt["so_tien"] = tt.amount.where(tt.payment_type == "inbound", -tt.amount).round()
+tt["date"] = pd.to_datetime(tt.date)
+sk = pd.read_csv("sao_ke_ngan_hang.csv", parse_dates=["ngay"]).sort_values("ngay")
+
+# Each payment may be matched with only ONE statement line
+con_lai, ket_qua = tt.copy(), []
+for r in sk.itertuples():
+    ung_vien = con_lai[(con_lai.so_tien == round(r.so_tien))
+                       &amp; ((con_lai.date - r.ngay).abs() &lt;= pd.Timedelta(days=3))]
+    if ung_vien.empty:
+        ket_qua.append(None)
+        continue
+    i = (ung_vien.date - r.ngay).abs().idxmin()
+    ket_qua.append(con_lai.name[i])
+    con_lai = con_lai.drop(i)
+sk["thanh_toan"] = ket_qua
+print(f"Matched {sk.thanh_toan.notna().sum()}/{len(sk)} statement lines, "
+      f"{len(con_lai)} payments not yet on the statement")</code></pre></div>
+          <div class="inline-ok"><strong>One payment matches only one statement line:</strong> If a customer transfers the same amount twice by mistake, the statement has two lines. If repeated matching is allowed, the script reports a 100% match and the extra money is missed.</div>
+        </section>
+
+        <section class="lesson-section" id="tuoi-no">
+          <p class="eyebrow">04 · AGEING</p>
+          <h2>Which customers are overdue?</h2>
+          <p>An ageing report splits the amounts still receivable by days overdue. The Enterprise version has it built in; for the Community version, calculate it yourself:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># tuoi_no.py
+import pandas as pd
+from odoo_client import search_read
+
+hd = pd.DataFrame(search_read("account.move", [["move_type", "=", "out_invoice"],
+                  ["state", "=", "posted"], ["amount_residual", "&gt;", 0]],
+                  ["partner_id", "invoice_date_due", "amount_residual"]))
+hd["khach"] = hd.partner_id.str[1]
+qua_han = (pd.Timestamp.today().normalize() - pd.to_datetime(hd.invoice_date_due)).dt.days
+hd["nhom"] = pd.cut(qua_han, [-10**6, 0, 30, 60, 90, 10**6],
+                    labels=["Not yet due", "1-30", "31-60", "61-90", "Over 90"])
+print(hd.pivot_table(index="khach", columns="nhom", values="amount_residual",
+                     aggfunc="sum", fill_value=0, observed=False, margins=True, margins_name="Total"))</code></pre></div>
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">A customer owes 10 million VND, 95 days overdue, and pays 9 million today. Which group does the remainder belong to?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Not yet due, because the customer has just paid</button>
+              <button class="qc-option" type="button" data-correct="false">1-30, because it is counted from the latest payment</button>
+              <button class="qc-option" type="button" data-correct="true">Over 90, because ageing is counted from the invoice due date</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! A partial payment reduces the amount but does not renew the due date.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="kiem-soat">
+          <p class="eyebrow">05 · CONTROLS</p>
+          <h2>Internal controls in ERP</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Control</th><th>Purpose</th><th>How to do it</th></tr>
+            <tr><td><strong>Separation of duties</strong></td><td>The person who creates is not the one who approves or pays</td><td>Different access groups for each user</td></tr>
+            <tr><td><strong>Approval</strong></td><td>A second person looks at large amounts</td><td>Purchase Order Approval</td></tr>
+            <tr><td><strong>Duplicate bill prevention</strong></td><td>No paying twice</td><td>Odoo's warning and the script below</td></tr>
+            <tr><td><strong>Closing the books</strong></td><td>No changes to a closed period</td><td>Lock dates in the accounting settings</td></tr>
+            <tr><td><strong>Traceability</strong></td><td>Know who changed what, and when</td><td>History on the document</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># hoa_don_trung.py
+import pandas as pd
+from odoo_client import search_read
+
+b = pd.DataFrame(search_read("account.move", [["move_type", "=", "in_invoice"], ["state", "!=", "cancel"]],
+                             ["name", "partner_id", "ref", "invoice_date", "amount_total"]))
+b["ncc"] = b.partner_id.str[1]                        # many2one returns [id, name]
+b["ref"] = b.ref.where(b.ref.astype(bool), "")        # Odoo returns False for empty cells
+b["invoice_date"] = pd.to_datetime(b.invoice_date, errors="coerce")
+
+# 1. Certain duplicates: Same vendor, same bill number
+trung = b[(b.ref != "") &amp; b.duplicated(["ncc", "ref"], keep=False)]
+# 2. Suspected duplicates: Same vendor, same amount, no more than 7 days apart
+b = b.sort_values(["ncc", "amount_total", "invoice_date"])
+b["cach_ngay"] = b.groupby(["ncc", "amount_total"]).invoice_date.diff().dt.days
+nghi = b[b.cach_ngay &lt;= 7]
+print(len(trung), "bills with duplicate numbers,", len(nghi), "suspected duplicate bills")</code></pre></div>
+          <div class="inline-danger"><strong>An empty cell in Odoo is False, not NaN:</strong> <code>fillna("")</code> will not replace it, so every bill without a number from the same vendor would be reported as a duplicate.</div>
+        </section>
+
+        <section class="lesson-section" id="to-be">
+          <p class="eyebrow">06 · TO-BE</p>
+          <h2>Track B: Putting AI into the process</h2>
+          <p>Example topic: Predicting late-paying customers. The shaded box is the step done by AI:</p>
+          <div class="er-diagram" data-diagram="is336-w5-to-be" role="img" aria-label="An invoice is posted and AI scores the risk of late payment; a high score adds a label and a reminder task, and the accountant reads the reasons and agrees to call early or rejects it; a low score follows the normal reminder schedule"><svg viewBox="-72 -72 764.53 306.25" style="max-width:765px;min-width:480px" aria-hidden="true"><defs><path id="is336-w5-to-be-g3-1" d="M.42 0L3.47-8.85H5.58L8.64 0H6.95L6.31-1.87H2.75L2.12 0H.42ZM3.22-3.28H5.85L4.53-7.19L3.22-3.28Z"/><path id="is336-w5-to-be-g3-24" d="M.86 0V-8.85H4.72Q5.57-8.85 6.17-8.55T7.08-7.75Q7.4-7.24 7.4-6.65Q7.4-6.04 7.17-5.64Q6.96-5.25 6.65-5.02Q6.35-4.81 6.1-4.72V-4.64Q6.41-4.55 6.79-4.32Q7.19-4.08 7.47-3.63Q7.76-3.2 7.76-2.51Q7.76-1.89 7.46-1.3Q7.16-.73 6.52-.36Q5.87 0 4.81 0H.86ZM4.51-7.47H2.49V-5.16H4.51Q5.2-5.16 5.51-5.51T5.82-6.32Q5.82-6.78 5.51-7.13T4.51-7.47ZM4.63-3.92H2.49V-1.37H4.63Q5.42-1.37 5.77-1.76T6.13-2.65Q6.13-3.16 5.77-3.54T4.63-3.92Z"/><path id="is336-w5-to-be-g3-25" d="M4.85 .12Q3.78 .12 2.96-.26Q2.16-.66 1.61-1.3Q1.08-1.96 .8-2.76Q.54-3.57 .54-4.42T.8-6.09Q1.08-6.9 1.61-7.54Q2.16-8.2 2.96-8.58Q3.78-8.97 4.85-8.97Q5.75-8.97 6.4-8.74T7.47-8.15T8.15-7.39Q8.42-6.98 8.55-6.62T8.72-6.04Q8.76-5.81 8.76-5.81H7.15Q7.15-5.81 7.1-5.98Q7.07-6.14 6.93-6.4Q6.81-6.66 6.56-6.91T5.89-7.33Q5.49-7.5 4.88-7.5Q4.21-7.5 3.71-7.23Q3.2-6.98 2.87-6.54T2.37-5.55Q2.21-5 2.21-4.42T2.37-3.3Q2.53-2.76 2.87-2.32T3.71-1.61T4.88-1.35Q5.49-1.35 5.89-1.52Q6.31-1.7 6.56-1.95T6.93-2.45Q7.07-2.7 7.1-2.87Q7.15-3.05 7.15-3.05H8.76Q8.76-3.05 8.72-2.82Q8.68-2.59 8.55-2.22Q8.42-1.87 8.15-1.46Q7.9-1.06 7.47-.69Q7.04-.33 6.4-.11T4.85 .12Z"/><path id="is336-w5-to-be-g3-34" d="M.86 0V-8.85H6.79V-7.44H2.49V-5.19H6.25V-3.81H2.49V-1.41H6.85V0H.86Z"/><path id="is336-w5-to-be-g3-59" d="M.86 0V-8.85H2.49V0H.86Z"/><path id="is336-w5-to-be-g3-72" d="M.86 0V-8.85H2.49V-1.41H6.89V0H.86Z"/><path id="is336-w5-to-be-g3-76" d="M.86 0V-8.85H3.02L5.24-4.05L7.5-8.85H9.62V0H8.02V-6.4L5.99-2.14H4.48L2.46-6.42V0H.86Z"/><path id="is336-w5-to-be-g3-104" d="M.86 0V-8.85H4.35Q5.42-8.85 6.12-8.42Q6.83-8 7.17-7.32Q7.53-6.65 7.53-5.92T7.17-4.51Q6.83-3.84 6.12-3.41T4.35-2.98H2.49V0H.86ZM4.34-7.44H2.49V-4.39H4.34Q4.87-4.39 5.21-4.6Q5.56-4.83 5.73-5.18Q5.91-5.54 5.91-5.91Q5.91-6.29 5.73-6.64Q5.56-6.98 5.21-7.21T4.34-7.44Z"/><path id="is336-w5-to-be-g3-107" d="M.86 0V-8.85H4.3Q5.26-8.85 5.93-8.49Q6.61-8.14 6.96-7.53Q7.32-6.93 7.32-6.18Q7.32-5.33 6.86-4.66Q6.41-4 5.55-3.71L7.58 0H5.77L3.89-3.51H2.49V0H.86ZM4.28-7.44H2.49V-4.84H4.28Q4.96-4.84 5.32-5.22Q5.68-5.62 5.68-6.14T5.32-7.05T4.28-7.44Z"/><path id="is336-w5-to-be-g3-110" d="M4.05 .12Q3.23 .12 2.64-.08T1.66-.61Q1.28-.93 1.05-1.29Q.82-1.66 .71-1.98Q.6-2.31 .56-2.51T.53-2.71H2.18Q2.18-2.71 2.2-2.57Q2.24-2.43 2.34-2.2Q2.45-1.98 2.65-1.77Q2.87-1.55 3.22-1.4Q3.57-1.26 4.1-1.26Q4.91-1.26 5.33-1.61Q5.76-1.98 5.76-2.52Q5.76-2.98 5.44-3.24Q5.12-3.51 4.48-3.65L3.31-3.9Q2.63-4.04 2.03-4.33Q1.45-4.61 1.09-5.1T.73-6.36Q.73-7.16 1.12-7.75Q1.53-8.33 2.24-8.64Q2.94-8.97 3.89-8.97Q4.78-8.97 5.37-8.7T6.3-8.06Q6.66-7.68 6.83-7.29T7.04-6.65Q7.1-6.38 7.1-6.38H5.51Q5.51-6.38 5.46-6.56Q5.42-6.75 5.25-6.99T4.75-7.41Q4.41-7.6 3.85-7.6Q3.05-7.6 2.68-7.24Q2.32-6.89 2.32-6.47Q2.32-6.04 2.65-5.8T3.55-5.43L4.81-5.16Q5.51-5.01 6.1-4.7T7.03-3.87Q7.38-3.37 7.38-2.62Q7.38-1.85 6.99-1.23T5.87-.24Q5.13 .12 4.05 .12Z"/><path id="is336-w5-to-be-g3-115" d="M3.22 0V-7.44H.49V-8.85H7.57V-7.44H4.84V0H3.22Z"/><path id="is336-w5-to-be-g3-137" d="M3.31 0L.26-8.85H1.96L4.38-1.65L6.79-8.85H8.49L5.43 0H3.31Z"/><path id="is336-w5-to-be-g3-143" d="M.61 0L3.38-4.42L.61-8.85H2.55L4.5-5.62L6.46-8.85H8.38L5.58-4.42L8.39 0H6.46L4.5-3.23L2.55 0H.61Z"/><path id="is336-w5-to-be-g3-144" d="M3.38 0V-3.07L.27-8.85H2.04L4.18-4.72L6.32-8.85H8.11L5-3.07V0H3.38Z"/><path id="is336-w5-to-be-g3-156" d="M3.46-6.46Q4.06-6.46 4.46-6.25Q4.85-6.06 5.08-5.82Q5.31-5.6 5.39-5.45H5.46V-6.34H7.05V0H5.46V-.88H5.39Q5.31-.74 5.08-.5T4.46-.07T3.46 .12Q2.75 .12 2.22-.16Q1.7-.44 1.34-.91Q.99-1.39 .81-1.97Q.65-2.56 .65-3.17T.81-4.36Q.99-4.95 1.34-5.42Q1.7-5.89 2.22-6.17Q2.75-6.46 3.46-6.46ZM3.87-5.15Q3.34-5.15 2.96-4.85Q2.61-4.57 2.43-4.11T2.25-3.17T2.43-2.22T2.96-1.47Q3.34-1.18 3.87-1.18T4.77-1.47Q5.13-1.77 5.31-2.22T5.49-3.17T5.31-4.11T4.77-4.85Q4.41-5.15 3.87-5.15Z"/><path id="is336-w5-to-be-g3-180" d="M3.89 .12Q3.07 .12 2.46-.16Q1.85-.44 1.45-.91Q1.04-1.39 .84-1.97Q.65-2.56 .65-3.17T.84-4.36Q1.04-4.95 1.43-5.42Q1.84-5.89 2.45-6.17Q3.06-6.46 3.89-6.46Q4.7-6.46 5.24-6.22T6.09-5.62Q6.41-5.26 6.56-4.9Q6.72-4.55 6.77-4.32T6.81-4.08H5.32Q5.32-4.08 5.27-4.23Q5.22-4.4 5.08-4.61T4.65-5Q4.38-5.16 3.91-5.16Q3.36-5.16 2.98-4.88Q2.61-4.6 2.41-4.15T2.22-3.17T2.41-2.19T2.98-1.45Q3.36-1.17 3.91-1.17Q4.38-1.17 4.65-1.34Q4.94-1.51 5.08-1.72T5.27-2.09Q5.32-2.26 5.32-2.26H6.81Q6.81-2.26 6.77-2.02T6.56-1.42Q6.41-1.08 6.09-.72Q5.77-.36 5.24-.12T3.89 .12Z"/><path id="is336-w5-to-be-g3-185" d="M3.46 .12Q2.75 .12 2.22-.16Q1.7-.44 1.34-.91Q.99-1.39 .81-1.97Q.65-2.56 .65-3.17T.81-4.36Q.99-4.95 1.34-5.42Q1.7-5.89 2.22-6.17Q2.75-6.46 3.46-6.46Q4.06-6.46 4.46-6.25Q4.85-6.06 5.08-5.82Q5.31-5.6 5.39-5.45H5.46V-9.09H7.05V0H5.46V-.88H5.39Q5.31-.74 5.08-.5T4.46-.07T3.46 .12ZM3.87-1.18Q4.41-1.18 4.77-1.47Q5.13-1.77 5.31-2.22T5.49-3.17T5.31-4.11T4.77-4.85Q4.41-5.15 3.87-5.15T2.96-4.85Q2.61-4.57 2.43-4.11T2.25-3.17T2.43-2.22T2.96-1.47Q3.34-1.18 3.87-1.18Z"/><path id="is336-w5-to-be-g3-189" d="M3.8 .12Q2.99 .12 2.39-.16Q1.81-.44 1.41-.91Q1.03-1.39 .84-1.97T.65-3.17T.82-4.35Q1.02-4.94 1.39-5.42Q1.77-5.89 2.36-6.17Q2.94-6.46 3.74-6.46Q4.6-6.46 5.26-6.07T6.29-4.95Q6.66-4.22 6.66-3.13V-2.73H2.25Q2.28-2.08 2.69-1.6Q3.1-1.14 3.8-1.14Q4.21-1.14 4.47-1.27T4.88-1.57Q5.02-1.75 5.08-1.87Q5.14-2 5.14-2H6.61Q6.61-2 6.55-1.78Q6.49-1.58 6.32-1.26Q6.17-.94 5.86-.62Q5.55-.31 5.05-.1T3.8 .12ZM2.25-3.77H5.13Q5.09-4.51 4.69-4.87T3.73-5.22Q3.12-5.22 2.71-4.83Q2.31-4.45 2.25-3.77Z"/><path id="is336-w5-to-be-g3-207" d="M3.92 2.53Q3.07 2.53 2.51 2.31Q1.96 2.09 1.64 1.77Q1.32 1.46 1.16 1.14T.96 .6T.91 .38H2.46Q2.46 .38 2.51 .51T2.7 .81Q2.86 .99 3.14 1.12T3.91 1.26Q4.75 1.26 5.12 .78T5.49-.38V-1.09H5.42Q5.28-.88 5.03-.65Q4.79-.41 4.4-.24Q4.02-.07 3.47-.07Q2.76-.07 2.24-.35T1.35-1.08T.81-2.09Q.65-2.67 .65-3.26T.81-4.42Q.99-5 1.35-5.45Q1.71-5.92 2.24-6.18Q2.76-6.46 3.47-6.46Q4.02-6.46 4.4-6.29Q4.79-6.12 5.03-5.88Q5.28-5.65 5.42-5.45H5.49V-6.34H7.08V-.39Q7.08 .43 6.73 1.09Q6.38 1.76 5.68 2.14Q4.99 2.53 3.92 2.53ZM3.89-1.35Q4.42-1.35 4.78-1.63Q5.14-1.91 5.32-2.34Q5.5-2.79 5.5-3.26Q5.5-3.75 5.32-4.18Q5.14-4.63 4.78-4.9T3.89-5.18Q3.34-5.18 2.96-4.9Q2.61-4.63 2.43-4.18Q2.25-3.75 2.25-3.26Q2.25-2.79 2.43-2.34Q2.61-1.91 2.96-1.63Q3.34-1.35 3.89-1.35Z"/><path id="is336-w5-to-be-g3-214" d="M1.7-7.32Q1.28-7.32 1-7.59Q.74-7.87 .74-8.25T1-8.91Q1.28-9.18 1.7-9.18T2.39-8.91T2.67-8.25T2.39-7.59T1.7-7.32ZM.91 0V-6.34H2.5V0H.91Z"/><path id="is336-w5-to-be-g3-227" d="M.86 0V-9.09H2.45V-3.83L4.69-6.34H6.56L3.93-3.44L6.65 0H4.75L2.45-2.92V0H.86Z"/><path id="is336-w5-to-be-g3-228" d="M.86 0L.87-9.09H2.45V0H.86Z"/><path id="is336-w5-to-be-g3-232" d="M.74 0V-6.34H2.33V-5.45H2.39Q2.51-5.67 2.73-5.89Q2.94-6.13 3.28-6.29Q3.62-6.46 4.12-6.46Q4.83-6.46 5.28-6.12T5.95-5.26H5.98Q6.22-5.71 6.68-6.09Q7.16-6.46 7.95-6.46Q8.62-6.46 9.06-6.14Q9.52-5.85 9.73-5.33Q9.96-4.82 9.96-4.22V0H8.37V-3.89Q8.37-4.44 8.09-4.78Q7.83-5.14 7.3-5.14Q6.89-5.14 6.62-4.91Q6.37-4.7 6.25-4.36Q6.14-4.03 6.14-3.68V0H4.55V-3.89Q4.55-4.44 4.29-4.78Q4.03-5.14 3.49-5.14Q3.07-5.14 2.81-4.91Q2.56-4.7 2.44-4.35Q2.33-4.02 2.33-3.68V0H.74Z"/><path id="is336-w5-to-be-g3-233" d="M.74 0V-6.34H2.33V-5.43H2.4Q2.5-5.6 2.7-5.83Q2.91-6.09 3.26-6.26Q3.62-6.46 4.17-6.46Q4.9-6.46 5.37-6.12Q5.85-5.8 6.07-5.26Q6.31-4.72 6.31-4.1V0H4.72V-3.89Q4.72-4.4 4.44-4.77T3.57-5.14Q3.13-5.14 2.86-4.91Q2.58-4.7 2.45-4.35Q2.33-4 2.33-3.62V0H.74Z"/><path id="is336-w5-to-be-g3-237" d="M3.9 .12Q2.86 .12 2.13-.35T1.02-1.55Q.65-2.31 .65-3.17T1.02-4.77Q1.4-5.52 2.13-5.99T3.9-6.46Q4.95-6.46 5.67-5.99Q6.4-5.52 6.77-4.77Q7.15-4.03 7.15-3.17T6.77-1.55Q6.4-.81 5.67-.35Q4.95 .12 3.9 .12ZM3.9-1.21Q4.44-1.21 4.79-1.48Q5.16-1.76 5.36-2.2Q5.55-2.65 5.55-3.17Q5.55-3.69 5.36-4.14T4.79-4.85Q4.44-5.13 3.9-5.13Q3.37-5.13 3-4.85T2.44-4.14T2.25-3.17Q2.25-2.65 2.44-2.2Q2.63-1.76 3-1.48T3.9-1.21Z"/><path id="is336-w5-to-be-g3-263" d="M.74 0V-6.34H2.32V-5.46H2.38Q2.55-5.83 2.93-6.14T4.08-6.46Q4.32-6.46 4.47-6.42Q4.63-6.4 4.63-6.4V-4.85Q4.63-4.85 4.45-4.88Q4.28-4.9 4.03-4.9Q3.19-4.9 2.76-4.44T2.33-2.93V0H.74Z"/><path id="is336-w5-to-be-g3-266" d="M3.3 .12Q2.52 .12 2.02-.08Q1.52-.3 1.22-.61Q.93-.93 .79-1.24T.6-1.76Q.56-1.97 .56-1.97H2.07Q2.07-1.97 2.1-1.84Q2.15-1.71 2.27-1.53Q2.4-1.36 2.67-1.23T3.36-1.1Q3.87-1.1 4.1-1.32Q4.33-1.54 4.33-1.82Q4.33-2.08 4.12-2.24Q3.93-2.4 3.55-2.49L2.68-2.67Q2.15-2.77 1.7-2.98Q1.24-3.19 .96-3.55Q.67-3.92 .67-4.5Q.67-5.34 1.32-5.89Q1.96-6.46 3.07-6.46Q3.78-6.46 4.23-6.26Q4.7-6.07 4.97-5.79Q5.26-5.5 5.39-5.21Q5.54-4.93 5.57-4.72Q5.62-4.53 5.62-4.53H4.16Q4.16-4.53 4.12-4.64Q4.09-4.76 3.97-4.9Q3.86-5.05 3.63-5.15Q3.42-5.27 3.05-5.27Q2.55-5.27 2.33-5.06Q2.13-4.84 2.13-4.6Q2.13-4.34 2.36-4.2T2.94-3.98L3.77-3.8Q4.65-3.62 5.21-3.18Q5.79-2.74 5.79-1.9Q5.79-1.34 5.49-.87Q5.2-.42 4.64-.14Q4.09 .12 3.3 .12Z"/><path id="is336-w5-to-be-g3-271" d="M3.6 .12Q2.95 .12 2.53-.07T1.88-.57Q1.65-.88 1.55-1.26T1.46-1.98V-5.06H.37V-6.34H1.46V-7.91H3.05V-6.34H4.47V-5.06H3.05V-2.02Q3.05-1.17 4-1.17Q4.23-1.17 4.42-1.2Q4.63-1.23 4.63-1.23V.01Q4.63 .01 4.32 .06Q4.02 .12 3.6 .12Z"/><path id="is336-w5-to-be-g3-275" d="M2.75 .12Q1.76 .12 1.24-.49Q.74-1.1 .74-2.06V-6.34H2.32V-2.32Q2.32-1.81 2.59-1.49Q2.87-1.2 3.37-1.2Q3.81-1.2 4.09-1.42T4.48-2.01Q4.61-2.37 4.61-2.75V-6.34H6.2V0H4.61V-.91H4.54Q4.42-.69 4.2-.45Q3.98-.22 3.62-.05Q3.28 .12 2.75 .12Z"/><path id="is336-w5-to-be-g3-293" d="M2.68 0L.32-6.34H1.94L3.53-1.82L5.09-6.34H6.71L4.34 0H2.68Z"/><path id="is336-w5-to-be-g3-294" d="M2.31 0L.32-6.34H1.91L3.18-1.98L4.53-6.34H5.98L7.33-1.98L8.6-6.34H10.19L8.19 0H6.5L5.26-4.03L4 0H2.31Z"/><path id="is336-w5-to-be-g3-300" d="M1.17 2.33Q.86 2.33 .66 2.31Q.47 2.28 .47 2.28V.98Q.47 .98 .65 .99Q.82 1.02 1.06 1.02Q1.67 1.02 2.07 .81Q2.47 .62 2.75 .08L.37-6.34H1.98L3.57-1.82L5.14-6.34H6.75L4.44-.16Q3.96 1.11 3.2 1.72T1.17 2.33Z"/><path id="is336-w5-to-be-g3-407" d="M.98 1.64L1.92 .1Q1.55 .07 1.32-.19T1.08-.84Q1.08-1.24 1.35-1.49Q1.63-1.76 2.02-1.76Q2.44-1.76 2.71-1.49Q3-1.24 3-.79Q3-.41 2.71 .1T1.77 1.52L1.67 1.64H.98Z"/><path id="is336-w5-to-be-g11-156" d="M3.38-6.19Q3.95-6.19 4.33-6Q4.72-5.82 4.95-5.58T5.28-5.17H5.35V-6.07H6.66V0H5.35V-.91H5.28Q5.18-.73 4.95-.49T4.33-.07Q3.95 .11 3.38 .11Q2.69 .11 2.18-.15Q1.67-.42 1.33-.87Q.99-1.33 .81-1.89Q.65-2.45 .65-3.04T.81-4.18Q.99-4.74 1.33-5.19Q1.67-5.65 2.18-5.91Q2.69-6.19 3.38-6.19ZM3.67-5.1Q3.1-5.1 2.73-4.79Q2.35-4.49 2.15-4.02Q1.97-3.55 1.97-3.04T2.15-2.05Q2.35-1.58 2.73-1.27Q3.1-.97 3.67-.97T4.59-1.27Q4.97-1.58 5.16-2.05Q5.35-2.52 5.35-3.04T5.16-4.02Q4.97-4.49 4.59-4.79Q4.23-5.1 3.67-5.1Z"/><path id="is336-w5-to-be-g11-180" d="M3.7 .11Q2.93 .11 2.36-.15Q1.79-.42 1.41-.87Q1.03-1.33 .84-1.89Q.65-2.45 .65-3.04T.84-4.18Q1.03-4.74 1.41-5.19Q1.79-5.65 2.36-5.91Q2.93-6.19 3.7-6.19Q4.46-6.19 4.95-5.96Q5.45-5.74 5.75-5.41T6.2-4.74T6.38-4.18Q6.43-3.95 6.43-3.95H5.19Q5.19-3.95 5.13-4.12Q5.09-4.3 4.94-4.53T4.49-4.93Q4.2-5.1 3.71-5.1Q3.13-5.1 2.74-4.8Q2.35-4.51 2.14-4.04Q1.95-3.57 1.95-3.04T2.14-2.03Q2.35-1.56 2.74-1.26Q3.13-.97 3.71-.97Q4.2-.97 4.49-1.15Q4.79-1.32 4.94-1.55T5.13-1.95Q5.19-2.12 5.19-2.12H6.43Q6.43-2.12 6.38-1.89Q6.35-1.66 6.2-1.33T5.75-.66T4.95-.1Q4.46 .11 3.7 .11Z"/><path id="is336-w5-to-be-g11-189" d="M3.61 .11Q2.84 .11 2.28-.15Q1.73-.42 1.36-.87Q1.01-1.33 .82-1.89Q.65-2.45 .65-3.04Q.65-3.61 .82-4.17T1.35-5.19T2.26-5.91Q2.81-6.19 3.55-6.19Q4.35-6.19 4.96-5.82Q5.58-5.47 5.92-4.75Q6.28-4.06 6.28-3.01V-2.66H1.97Q2.02-1.96 2.44-1.46T3.61-.95Q4.03-.95 4.31-1.09Q4.58-1.24 4.73-1.42T4.94-1.74Q5.01-1.88 5.01-1.88H6.22Q6.22-1.88 6.16-1.67Q6.11-1.48 5.95-1.18Q5.8-.88 5.51-.58T4.75-.08Q4.28 .11 3.61 .11ZM1.98-3.57H5.02Q4.97-4.38 4.54-4.75Q4.11-5.13 3.54-5.13Q2.9-5.13 2.47-4.71Q2.05-4.3 1.98-3.57Z"/><path id="is336-w5-to-be-g11-207" d="M3.75 2.42Q2.96 2.42 2.44 2.21T1.62 1.7Q1.31 1.4 1.16 1.09Q1.01 .79 .96 .58T.92 .38H2.21Q2.21 .38 2.26 .52Q2.3 .66 2.45 .85Q2.61 1.04 2.92 1.18Q3.23 1.33 3.73 1.33Q4.33 1.33 4.69 1.09Q5.05 .86 5.2 .47Q5.36 .09 5.36-.36V-1.04H5.3Q5.18-.85 4.94-.61Q4.71-.38 4.32-.21T3.38-.03Q2.69-.03 2.18-.3Q1.67-.56 1.33-1Q1-1.44 .82-1.99T.65-3.12T.82-4.23Q1-4.78 1.33-5.21Q1.67-5.66 2.18-5.92Q2.69-6.19 3.38-6.19Q3.93-6.19 4.32-6.01Q4.71-5.85 4.95-5.61Q5.19-5.38 5.3-5.18H5.36V-6.07H6.67V-.37Q6.67 .45 6.34 1.08T5.35 2.06T3.75 2.42ZM3.68-1.11Q4.24-1.11 4.62-1.4Q5-1.7 5.18-2.15T5.36-3.12T5.18-4.08T4.62-4.82T3.68-5.11Q3.1-5.11 2.73-4.82T2.17-4.08T1.98-3.12T2.17-2.15T2.73-1.4Q3.1-1.11 3.68-1.11Z"/><path id="is336-w5-to-be-g11-212" d="M.87 0V-8.71H2.18V-5.19H2.25Q2.33-5.35 2.52-5.58Q2.72-5.82 3.06-6Q3.41-6.19 3.95-6.19Q4.63-6.19 5.09-5.88T5.77-5.05Q6.01-4.54 6.01-3.92V0H4.71V-3.78Q4.71-4.33 4.4-4.71Q4.1-5.09 3.51-5.09Q3.04-5.09 2.74-4.85Q2.45-4.62 2.31-4.24Q2.18-3.87 2.18-3.45V0H.87Z"/><path id="is336-w5-to-be-g11-214" d="M1.57-7.11Q1.21-7.11 .99-7.36T.76-7.92Q.76-8.25 .99-8.48Q1.21-8.72 1.57-8.72T2.15-8.48Q2.39-8.25 2.39-7.92T2.15-7.34Q1.92-7.11 1.57-7.11ZM.93 0V-6.07H2.23V0H.93Z"/><path id="is336-w5-to-be-g11-226" d="M1.67-7.11Q1.32-7.11 1.08-7.36Q.85-7.6 .85-7.92Q.85-8.25 1.08-8.48Q1.32-8.72 1.67-8.72Q2.02-8.72 2.25-8.48Q2.49-8.25 2.49-7.92T2.25-7.34Q2.02-7.11 1.67-7.11ZM.27 2.23Q-.07 2.23-.29 2.2T-.5 2.17V1.08Q-.5 1.08-.36 1.1Q-.22 1.12-.02 1.12Q.57 1.12 .79 .86Q1.02 .6 1.02 .05V-6.07H2.33V.06Q2.33 .41 2.23 .79Q2.15 1.18 1.92 1.5Q1.71 1.83 1.31 2.03Q.91 2.23 .27 2.23Z"/><path id="is336-w5-to-be-g11-228" d="M.87 0L.88-8.71H2.18V0H.87Z"/><path id="is336-w5-to-be-g11-237" d="M3.71 .11Q2.72 .11 2.03-.33Q1.35-.78 1-1.5Q.65-2.22 .65-3.04T1-4.57Q1.35-5.29 2.03-5.74Q2.72-6.19 3.71-6.19Q4.7-6.19 5.37-5.74Q6.06-5.29 6.4-4.57Q6.76-3.85 6.76-3.04T6.4-1.5Q6.06-.78 5.37-.33Q4.7 .11 3.71 .11ZM3.71-1Q4.27-1 4.65-1.28Q5.04-1.57 5.24-2.04Q5.44-2.51 5.44-3.04Q5.44-3.57 5.24-4.03Q5.04-4.5 4.65-4.79Q4.27-5.08 3.71-5.08T2.76-4.79T2.18-4.03Q1.98-3.57 1.98-3.04Q1.98-2.51 2.18-2.04T2.76-1.28T3.71-1Z"/><path id="is336-w5-to-be-g11-263" d="M.76 0V-6.07H2.06V-5.27H2.11Q2.28-5.63 2.65-5.9Q3.02-6.19 3.73-6.19Q3.95-6.19 4.1-6.16Q4.26-6.14 4.26-6.14V-4.88Q4.26-4.88 4.09-4.9T3.7-4.93Q2.9-4.93 2.47-4.47Q2.06-4.02 2.06-3.01V0H.76Z"/><path id="is336-w5-to-be-g11-271" d="M3.41 .11Q2.69 .11 2.26-.15T1.63-.85Q1.44-1.29 1.44-1.81V-5.02H.38V-6.07H1.44V-7.58H2.75V-6.07H4.17V-5.02H2.75V-1.83Q2.75-.97 3.7-.97Q3.94-.97 4.15-1.01T4.35-1.04V.02Q4.35 .02 4.07 .07Q3.79 .11 3.41 .11Z"/><path id="is336-w5-to-be-g11-294" d="M2.29 0L.36-6.07H1.67L3-1.68L4.4-6.07H5.61L7.01-1.68L8.34-6.07H9.67L7.72 0H6.34L5.01-4.17L3.69 0H2.29Z"/><use id="is336-w5-to-be-g12-156" xlink:href="#is336-w5-to-be-g11-156" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-180" xlink:href="#is336-w5-to-be-g11-180" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-189" xlink:href="#is336-w5-to-be-g11-189" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-207" xlink:href="#is336-w5-to-be-g11-207" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-212" xlink:href="#is336-w5-to-be-g11-212" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-214" xlink:href="#is336-w5-to-be-g11-214" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-226" xlink:href="#is336-w5-to-be-g11-226" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-228" xlink:href="#is336-w5-to-be-g11-228" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-237" xlink:href="#is336-w5-to-be-g11-237" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-263" xlink:href="#is336-w5-to-be-g11-263" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-271" xlink:href="#is336-w5-to-be-g11-271" transform="scale(1.04)"/><use id="is336-w5-to-be-g12-294" xlink:href="#is336-w5-to-be-g11-294" transform="scale(1.04)"/><use id="is336-w5-to-be-g14-1" xlink:href="#is336-w5-to-be-g3-1" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-25" xlink:href="#is336-w5-to-be-g3-25" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-59" xlink:href="#is336-w5-to-be-g3-59" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-104" xlink:href="#is336-w5-to-be-g3-104" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-107" xlink:href="#is336-w5-to-be-g3-107" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-115" xlink:href="#is336-w5-to-be-g3-115" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-143" xlink:href="#is336-w5-to-be-g3-143" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-156" xlink:href="#is336-w5-to-be-g3-156" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-180" xlink:href="#is336-w5-to-be-g3-180" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-185" xlink:href="#is336-w5-to-be-g3-185" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-189" xlink:href="#is336-w5-to-be-g3-189" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-207" xlink:href="#is336-w5-to-be-g3-207" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-214" xlink:href="#is336-w5-to-be-g3-214" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-227" xlink:href="#is336-w5-to-be-g3-227" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-228" xlink:href="#is336-w5-to-be-g3-228" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-232" xlink:href="#is336-w5-to-be-g3-232" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-233" xlink:href="#is336-w5-to-be-g3-233" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-237" xlink:href="#is336-w5-to-be-g3-237" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-263" xlink:href="#is336-w5-to-be-g3-263" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-266" xlink:href="#is336-w5-to-be-g3-266" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-271" xlink:href="#is336-w5-to-be-g3-271" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-275" xlink:href="#is336-w5-to-be-g3-275" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-293" xlink:href="#is336-w5-to-be-g3-293" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-294" xlink:href="#is336-w5-to-be-g3-294" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-300" xlink:href="#is336-w5-to-be-g3-300" transform="scale(1.08)"/><use id="is336-w5-to-be-g14-407" xlink:href="#is336-w5-to-be-g3-407" transform="scale(1.08)"/></defs><g id="is336-w5-to-be-page31"><g stroke-miterlimit="10" transform="translate(-68.31,-68.31)scale(0.996264,-0.996264)"><g fill="var(--ink)" stroke="var(--ink)"><g stroke-width="0.4"><g stroke-width="1.4"><g stroke-linecap="round"><g stroke-linejoin="round"><g stroke="var(--line-strong)"><path d="M0 0V-110H760V0ZM30 0V-110" fill="none"/></g><g transform="matrix(0.0,1.0,-1.0,0.0,17.99995,-79.732)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g3-110"/><use x="-60.81" y="-68.31" xlink:href="#is336-w5-to-be-g3-144"/><use x="-52.76" y="-68.31" xlink:href="#is336-w5-to-be-g3-110"/><use x="-45.16" y="-68.31" xlink:href="#is336-w5-to-be-g3-115"/><use x="-37.1" y="-68.31" xlink:href="#is336-w5-to-be-g3-34"/><use x="-29.52" y="-68.31" xlink:href="#is336-w5-to-be-g3-76"/></g></g></g></g></g><g stroke="var(--line-strong)"><path d="M0-110V-300H760V-110ZM30-110V-300" fill="none"/></g><g transform="matrix(0.0,1.0,-1.0,0.0,17.99995,-247.252)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g3-107"/><use x="-59.98" y="-68.31" xlink:href="#is336-w5-to-be-g3-34"/><use x="-52.5" y="-68.31" xlink:href="#is336-w5-to-be-g3-25"/><use x="-43.2" y="-68.31" xlink:href="#is336-w5-to-be-g3-34"/><use x="-35.62" y="-68.31" xlink:href="#is336-w5-to-be-g3-59"/><use x="-32.27" y="-68.31" xlink:href="#is336-w5-to-be-g3-137"/><use x="-24.5" y="-68.31" xlink:href="#is336-w5-to-be-g3-1"/><use x="-15.44" y="-68.31" xlink:href="#is336-w5-to-be-g3-24"/><use x="-7.09" y="-68.31" xlink:href="#is336-w5-to-be-g3-72"/><use x=".52" y="-68.31" xlink:href="#is336-w5-to-be-g3-34"/><use x="8.03" y="-68.31" xlink:href="#is336-w5-to-be-g3-110"/></g></g></g></g></g><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="1.6"><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="1.6"><path d="M72-55C72-48.37 66.63-43 60-43S48-48.37 48-55S53.37-67 60-67S72-61.63 72-55ZM60-55"/></g></g></g><g transform="translate(60.0,-58.24995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"/></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g stroke="var(--primary)"><g fill="var(--tint)"><path d="M201-35H109C104.03-35 100-39.03 100-44V-66C100-70.97 104.03-75 109-75H201C205.97-75 210-70.97 210-66V-44C210-39.03 205.97-35 201-35ZM100-75"/></g></g><g transform="translate(115.5905,-58.24995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g14-104"/><use x="-59.99" y="-68.31" xlink:href="#is336-w5-to-be-g14-237"/><use x="-51.54" y="-68.31" xlink:href="#is336-w5-to-be-g14-266"/><use x="-44.85" y="-68.31" xlink:href="#is336-w5-to-be-g14-271"/><use x="-36.25" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-32.55" y="-68.31" xlink:href="#is336-w5-to-be-g14-233"/><use x="-25.17" y="-68.31" xlink:href="#is336-w5-to-be-g14-293"/><use x="-17.87" y="-68.31" xlink:href="#is336-w5-to-be-g14-237"/><use x="-9.42" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-5.73" y="-68.31" xlink:href="#is336-w5-to-be-g14-180"/><use x="2.3" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/></g></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g fill="var(--primary)"><g stroke="var(--primary)"><g fill="var(--tint)"><g fill="var(--primary)"><path d="M361-35H259C254.03-35 250-39.03 250-44V-66C250-70.97 254.03-75 259-75H361C365.97-75 370-70.97 370-66V-44C370-39.03 365.97-35 361-35ZM250-75"/></g></g></g><g transform="translate(280.1845,-65.49748)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="#fff"><g stroke="none"><g fill="#fff"><use x="-68.31" y="-84.5" xlink:href="#is336-w5-to-be-g14-1"/><use x="-58.5" y="-84.5" xlink:href="#is336-w5-to-be-g14-59"/><use x="-51.89" y="-84.5" xlink:href="#is336-w5-to-be-g14-266"/><use x="-45.14" y="-84.5" xlink:href="#is336-w5-to-be-g14-180"/><use x="-37.11" y="-84.5" xlink:href="#is336-w5-to-be-g14-237"/><use x="-28.67" y="-84.5" xlink:href="#is336-w5-to-be-g14-263"/><use x="-23.64" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-15.73" y="-84.5" xlink:href="#is336-w5-to-be-g14-266"/><use x="-64.51" y="-68.31" xlink:href="#is336-w5-to-be-g14-228"/><use x="-60.98" y="-68.31" xlink:href="#is336-w5-to-be-g14-156"/><use x="-52.69" y="-68.31" xlink:href="#is336-w5-to-be-g14-271"/><use x="-47.22" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-36.33" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/><use x="-30.74" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-27.04" y="-68.31" xlink:href="#is336-w5-to-be-g14-266"/><use x="-20.27" y="-68.31" xlink:href="#is336-w5-to-be-g14-227"/></g></g></g></g></g></g></g></g><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke="var(--ink)"><g fill="var(--surface)"><path d="M461.71-55L440-33.29L418.29-55L440-76.71Z"/></g></g><g transform="translate(435.1055,-58.24995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g14-143"/></g></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g stroke="var(--primary)"><g fill="var(--tint)"><path d="M676-35H564C559.03-35 555-39.03 555-44V-66C555-70.97 559.03-75 564-75H676C680.97-75 685-70.97 685-66V-44C685-39.03 680.97-35 676-35ZM555-75"/></g></g><g transform="translate(575.4295,-65.49748)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-61.07" y="-84.5" xlink:href="#is336-w5-to-be-g14-115"/><use x="-53.61" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-45.12" y="-84.5" xlink:href="#is336-w5-to-be-g14-207"/><use x="-36.65" y="-84.5" xlink:href="#is336-w5-to-be-g14-407"/><use x="-29.37" y="-84.5" xlink:href="#is336-w5-to-be-g14-180"/><use x="-21.29" y="-84.5" xlink:href="#is336-w5-to-be-g14-263"/><use x="-16.26" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-8.41" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-.12" y="-84.5" xlink:href="#is336-w5-to-be-g14-271"/><use x="5.34" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/><use x="-63.29" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-55.43" y="-68.31" xlink:href="#is336-w5-to-be-g14-232"/><use x="-43.84" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-40.14" y="-68.31" xlink:href="#is336-w5-to-be-g14-233"/><use x="-32.55" y="-68.31" xlink:href="#is336-w5-to-be-g14-185"/><use x="-24.03" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-16.12" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/><use x="-7.75" y="-68.31" xlink:href="#is336-w5-to-be-g14-271"/><use x="-2.29" y="-68.31" xlink:href="#is336-w5-to-be-g14-156"/><use x="6.16" y="-68.31" xlink:href="#is336-w5-to-be-g14-266"/><use x="12.93" y="-68.31" xlink:href="#is336-w5-to-be-g14-227"/></g></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g stroke="var(--primary)"><g fill="var(--tint)"><path d="M496-225H384C379.03-225 375-229.03 375-234V-256C375-260.97 379.03-265 384-265H496C500.97-265 505-260.97 505-256V-234C505-229.03 500.97-225 496-225ZM375-265"/></g></g><g transform="translate(411.101,-255.62749)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-64.32" y="-84.5" xlink:href="#is336-w5-to-be-g14-107"/><use x="-55.94" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-48.09" y="-84.5" xlink:href="#is336-w5-to-be-g14-207"/><use x="-39.62" y="-84.5" xlink:href="#is336-w5-to-be-g14-275"/><use x="-32.1" y="-84.5" xlink:href="#is336-w5-to-be-g14-228"/><use x="-28.56" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-20.12" y="-84.5" xlink:href="#is336-w5-to-be-g14-263"/><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/><use x="-63.29" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-55.43" y="-68.31" xlink:href="#is336-w5-to-be-g14-232"/><use x="-43.84" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-40.14" y="-68.31" xlink:href="#is336-w5-to-be-g14-233"/><use x="-32.55" y="-68.31" xlink:href="#is336-w5-to-be-g14-185"/><use x="-24.03" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-16.12" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/></g></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g stroke="var(--primary)"><g fill="var(--tint)"><path d="M676-135H564C559.03-135 555-139.03 555-144V-166C555-170.97 559.03-175 564-175H676C680.97-175 685-170.97 685-166V-144C685-139.03 680.97-135 676-135ZM555-175"/></g></g><g transform="translate(582.9175,-165.67947)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-68.31" y="-84.5" xlink:href="#is336-w5-to-be-g14-107"/><use x="-59.93" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-52.33" y="-84.5" xlink:href="#is336-w5-to-be-g14-293"/><use x="-44.72" y="-84.5" xlink:href="#is336-w5-to-be-g14-214"/><use x="-41.03" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-33.42" y="-84.5" xlink:href="#is336-w5-to-be-g14-294"/><use x="-19.06" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-10.59" y="-84.5" xlink:href="#is336-w5-to-be-g14-233"/><use x="-3" y="-84.5" xlink:href="#is336-w5-to-be-g14-185"/><use x="-53.66" y="-68.31" xlink:href="#is336-w5-to-be-g14-185"/><use x="-45.14" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-37.29" y="-68.31" xlink:href="#is336-w5-to-be-g14-180"/><use x="-29.21" y="-68.31" xlink:href="#is336-w5-to-be-g14-214"/><use x="-25.52" y="-68.31" xlink:href="#is336-w5-to-be-g14-185"/><use x="-16.99" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/></g></g></g></g></g></g></g><g stroke="var(--primary)"><g fill="var(--tint)"><g stroke="var(--primary)"><g fill="var(--tint)"><path d="M676-225H564C559.03-225 555-229.03 555-234V-256C555-260.97 559.03-265 564-265H676C680.97-265 685-260.97 685-256V-234C685-229.03 680.97-225 676-225ZM555-265"/></g></g><g transform="translate(586.9085,-255.62749)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"><g fill="var(--ink)"><use x="-68.31" y="-84.5" xlink:href="#is336-w5-to-be-g14-25"/><use x="-58.24" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-49.77" y="-84.5" xlink:href="#is336-w5-to-be-g14-228"/><use x="-46.18" y="-84.5" xlink:href="#is336-w5-to-be-g14-228"/><use x="-39.61" y="-84.5" xlink:href="#is336-w5-to-be-g14-189"/><use x="-31.76" y="-84.5" xlink:href="#is336-w5-to-be-g14-156"/><use x="-23.32" y="-84.5" xlink:href="#is336-w5-to-be-g14-263"/><use x="-17.93" y="-84.5" xlink:href="#is336-w5-to-be-g14-228"/><use x="-14.35" y="-84.5" xlink:href="#is336-w5-to-be-g14-300"/><use x="-6.68" y="-84.5" xlink:href="#is336-w5-to-be-g14-407"/><use x="-65.28" y="-68.31" xlink:href="#is336-w5-to-be-g14-228"/><use x="-61.74" y="-68.31" xlink:href="#is336-w5-to-be-g14-237"/><use x="-53.36" y="-68.31" xlink:href="#is336-w5-to-be-g14-207"/><use x="-41.91" y="-68.31" xlink:href="#is336-w5-to-be-g14-263"/><use x="-36.89" y="-68.31" xlink:href="#is336-w5-to-be-g14-189"/><use x="-28.97" y="-68.31" xlink:href="#is336-w5-to-be-g14-266"/><use x="-22.15" y="-68.31" xlink:href="#is336-w5-to-be-g14-275"/><use x="-14.62" y="-68.31" xlink:href="#is336-w5-to-be-g14-228"/><use x="-11.04" y="-68.31" xlink:href="#is336-w5-to-be-g14-271"/></g></g></g></g></g></g></g><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="3.6"><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="3.6"><path d="M747-245C747-238.37 741.63-233 735-233S723-238.37 723-245S728.37-257 735-257S747-251.63 747-245ZM735-245"/></g></g></g><g transform="translate(735.0,-248.24995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"/></g></g></g></g></g></g><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="3.6"><g stroke="var(--ink)"><g fill="var(--surface)"><g stroke-width="3.6"><path d="M322-245C322-238.37 316.63-233 310-233S298-238.37 298-245S303.37-257 310-257S322-251.63 322-245ZM310-245"/></g></g></g><g transform="translate(310.0,-248.24995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--ink)"><g stroke="none"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M72.8-55H97.55" fill="none"/><g fill="var(--muted)"><g transform="translate(93.25363,-55.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M210.7-55H247.55" fill="none"/><g fill="var(--muted)"><g transform="translate(243.25363,-55.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M370.7-55H415.55" fill="none"/><g fill="var(--muted)"><g transform="translate(411.25212,-55.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M462.7-55H552.55" fill="none"/><g transform="translate(548.25363,-55.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g><g transform="translate(495.87129,-45.79996)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g12-212"/><use x="-61.25" y="-68.31" xlink:href="#is336-w5-to-be-g12-214"/><use x="-57.96" y="-68.31" xlink:href="#is336-w5-to-be-g12-207"/><use x="-50.21" y="-68.31" xlink:href="#is336-w5-to-be-g12-212"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M440-77.7V-222.55" fill="none"/><g transform="matrix(0.0,-1.0,1.0,0.0,440.0,-218.25363)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g><g transform="translate(414.132,-117.35187)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g12-228"/><use x="-65.16" y="-68.31" xlink:href="#is336-w5-to-be-g12-237"/><use x="-57.69" y="-68.31" xlink:href="#is336-w5-to-be-g12-294"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M620-75.7V-132.55" fill="none"/><g transform="matrix(0.0,-1.0,1.0,0.0,620.0,-128.25363)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g><g stroke="var(--muted)"><path d="M620-175.7V-222.55" fill="none"/><g transform="matrix(0.0,-1.0,1.0,0.0,620.0,-218.25363)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g><g transform="translate(624.7,-202.99995)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g12-156"/><use x="-60.55" y="-68.31" xlink:href="#is336-w5-to-be-g12-207"/><use x="-52.81" y="-68.31" xlink:href="#is336-w5-to-be-g12-263"/><use x="-48.38" y="-68.31" xlink:href="#is336-w5-to-be-g12-189"/><use x="-41.21" y="-68.31" xlink:href="#is336-w5-to-be-g12-189"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M554.3-155H441.75" fill="none"/><g transform="matrix(-1.0,0.0,0.0,-1.0,446.04637,-155.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g><g transform="translate(485.61536,-145.79996)"><g stroke="none" transform="scale(-1.00375,1.00375)translate(-68.31,-68.31)scale(-1,-1)"><g fill="var(--muted)"><g stroke="none"><g fill="var(--muted)"><use x="-68.31" y="-68.31" xlink:href="#is336-w5-to-be-g12-263"/><use x="-63.89" y="-68.31" xlink:href="#is336-w5-to-be-g12-189"/><use x="-56.85" y="-68.31" xlink:href="#is336-w5-to-be-g12-226"/><use x="-53.66" y="-68.31" xlink:href="#is336-w5-to-be-g12-189"/><use x="-46.48" y="-68.31" xlink:href="#is336-w5-to-be-g12-180"/><use x="-39.1" y="-68.31" xlink:href="#is336-w5-to-be-g12-271"/></g></g></g></g></g></g><g stroke="var(--muted)"><path d="M685.7-245H719.45" fill="none"/><g transform="translate(715.15363,-245.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g><g stroke="var(--muted)"><path d="M374.3-245H325.55" fill="none"/><g transform="matrix(-1.0,0.0,0.0,-1.0,329.84637,-245.0)"><g stroke-dasharray="none" stroke-dashoffset="0.0"><g stroke-linejoin="miter"><g stroke-linecap="butt"><path d="M0 4.5L5 0L0-4.5" fill="none"/></g></g></g></g></g></g></g></g></g></g></g></g></svg></div>
+          <p>A good enough TO-BE must answer: Who approves, based on what information, and <strong>what happens when AI is wrong</strong>. Here a wrongly scored customer only receives an early call and does not have orders blocked.</p>
+
+          <h3>Writing risk scores into Odoo</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># ghi_rui_ro.py
+import datetime as dt
+import pandas as pd
+from odoo_client import call, search_read, tim_hoac_tao
+
+NGUONG = 0.6                                          # an assumption, you must be able to explain it
+d = pd.read_csv("diem_rui_ro.csv")                    # columns: partner_id, xac_suat
+cao = d[d.xac_suat &gt;= NGUONG]
+ids = cao.partner_id.tolist()
+
+# 1. Label the customers
+nhan = tim_hoac_tao("res.partner.category", "name", [{"name": "AI: Late payment risk"}])
+call("res.partner", "write", ids=ids, vals={"category_id": [[4, i, 0] for i in nhan.values()]})
+
+# 2. Create reminder tasks, skipping customers who already have an open one
+da_co = {r["res_id"] for r in search_read("mail.activity", [
+    ["res_model", "=", "res.partner"], ["res_id", "in", ids],
+    ["summary", "ilike", "AI: Early reminder"]], ["res_id"])}
+model = search_read("ir.model", [["model", "=", "res.partner"]], ["id"])[0]["id"]
+loai = search_read("mail.activity.type", [], ["id"], limit=1)[0]["id"]
+ke_toan = search_read("res.users", [["login", "=", "ketoan@example.com"]], ["id"])[0]["id"]
+han = (dt.date.today() + dt.timedelta(days=2)).isoformat()
+moi = [{"res_model_id": model, "res_id": int(r.partner_id), "activity_type_id": loai,
+        "summary": f"AI: Early reminder ({r.xac_suat:.0%})", "date_deadline": han, "user_id": ke_toan}
+       for r in cao.itertuples() if r.partner_id not in da_co]
+if moi:
+    call("mail.activity", "create", vals_list=moi)
+print(len(ids), "high-risk customers,", len(moi), "new tasks")</code></pre></div>
+
+          <h3>Loading sample data and writing min/max levels</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># nap_mau.py
+from odoo_client import tim_hoac_tao
+
+mau = df[(df.InvoiceDate &gt;= "2011-11-01") &amp; df.Description.notna()]   # df cleaned in Week 2
+kh = mau["Customer ID"].drop_duplicates().head(60)
+sp = mau.drop_duplicates("StockCode").head(120)
+
+map_kh = tim_hoac_tao("res.partner", "ref", [
+    {"name": f"Customer {c}", "ref": c, "customer_rank": 1} for c in kh])
+map_sp = tim_hoac_tao("product.product", "default_code", [
+    {"name": str(r.Description), "default_code": r.StockCode,
+     "list_price": float(r.Price)} for r in sp.itertuples()])
+
+don = mau[mau["Customer ID"].isin(map_kh) &amp; mau.StockCode.isin(map_sp)]
+vals = [{"partner_id": map_kh[khach], "client_order_ref": so_hd,
+         "date_order": g.InvoiceDate.min().strftime("%Y-%m-%d %H:%M:%S"),
+         "order_line": [[0, 0, {"product_id": map_sp[r.StockCode],
+                                "product_uom_qty": float(r.Quantity),
+                                "price_unit": float(r.Price)}] for r in g.itertuples()]}
+        for (so_hd, khach), g in don.groupby(["Invoice", "Customer ID"])]
+map_so = tim_hoac_tao("sale.order", "client_order_ref", vals[:100])
+print(len(map_kh), "customers,", len(map_sp), "products,", len(map_so), "sales orders")</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># ghi_minmax.py
+import math
+from odoo_client import call, search_read
+
+# du_bao has columns: default_code, du_bao_tuan, sai_so_tuan (standard deviation of the error)
+L_TUAN, Z = 1, 1.65                                   # lead time 1 week, service level 95%
+kho = search_read("stock.warehouse", [], ["lot_stock_id"], limit=1)[0]
+vi_tri = kho["lot_stock_id"][0]
+for r in du_bao.itertuples():
+    sp = search_read("product.product", [["default_code", "=", r.default_code]], ["id"], limit=1)
+    if not sp:
+        print("Skipped, no product", r.default_code)
+        continue
+    mn = math.ceil(r.du_bao_tuan * L_TUAN + Z * r.sai_so_tuan * math.sqrt(L_TUAN))
+    muc = {"product_min_qty": mn, "product_max_qty": mn + math.ceil(r.du_bao_tuan)}
+    cu = search_read("stock.warehouse.orderpoint", [["product_id", "=", sp[0]["id"]],
+                                                    ["location_id", "=", vi_tri]], ["id"], limit=1)
+    if cu:
+        call("stock.warehouse.orderpoint", "write", ids=[cu[0]["id"]], vals=muc)
+    else:                                             # trigger manual: Odoo only suggests, it does not order by itself
+        call("stock.warehouse.orderpoint", "create", vals_list=[{
+            "product_id": sp[0]["id"], "warehouse_id": kho["id"], "location_id": vi_tri,
+            "trigger": "manual", **muc}])</code></pre></div>
+          <div class="definition"><strong>Rerunning changes nothing (idempotent).</strong> Running the script once or five times gives the same result. All three scripts above <strong>search first and only then create</strong>, so an accidental rerun creates no duplicate reminders or products.</div>
+
+          <h3>Estimating the impact</h3>
+          <p>A real rollout is not possible within the course, so the impact is estimated with clearly stated assumptions:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># what_if.py
+# yte, p: True labels and probabilities on the test set. The three numbers below are ASSUMPTIONS
+NGUONG, NGAY_TRE, PHI_GOI = 0.6, 25, 5_000
+goi = p &gt;= NGUONG
+bat_duoc = int((goi &amp; (yte == 1)).sum())
+print(f"Calls {goi.sum()} customers, including {bat_duoc}/{int((yte == 1).sum())} who will pay late")
+for ty_le in (0.1, 0.3, 0.5):                         # share of customers who pay on time thanks to a call
+    print(f"Effectiveness {ty_le:.0%}: Saves {bat_duoc * ty_le * NGAY_TRE:,.0f} late days, "
+          f"calls cost {goi.sum() * PHI_GOI:,.0f} VND")</code></pre></div>
+          <div class="inline-warning"><strong>Assumptions matter more than the model:</strong> Historical data does not tell you whether a customer who gets a call pays earlier. Find the lowest effectiveness at which the solution is still worthwhile, instead of giving only the best-looking number.</div>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">WEEK 5 EXERCISES</span>
+              <h3>Debts, cash and AI integration</h3>
+              <p>Track A reconciles debts and tests privileges, track B writes AI results into Odoo, and the whole class looks for differences among 12 customers.</p>
+            </div>
+            <a class="primary-button" href="week-5-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-4.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 4: Purchasing and inventory: Procure-to-Pay</span></a> <a href="week-6.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 6: Overall check and project defence</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>5<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:83%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="but-toan"><b>○</b> Journal entries</li>
+            <li data-section="hoa-don"><b>○</b> Adjustments</li>
+            <li data-section="doi-soat"><b>○</b> Reconciliation</li>
+            <li data-section="tuoi-no"><b>○</b> Ageing</li>
+            <li data-section="kiem-soat"><b>○</b> Controls</li>
+            <li data-section="to-be"><b>○</b> TO-BE</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

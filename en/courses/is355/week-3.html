@@ -174,10 +174,10 @@ Circulating Total Supply = 1,000 - 300 = 700 GCT</div>
 
 """
 @title Green Carbon Token (GCT) - ERC-20 Implementation
-@notice Smart Contract quản lý Token Carbon phục vụ tài chính bền vững
+@notice Smart Contract that manages Carbon Tokens for sustainable finance
 """
 
-# Các sự kiện (Events)
+# Events
 event Transfer:
     sender: indexed(address)
     receiver: indexed(address)
@@ -193,7 +193,7 @@ event CarbonRetired:
     amount: uint256
     carbon_offset_reason: String[100]
 
-# Biến trạng thái (State Variables)
+# State variables
 name: public(String[32])
 symbol: public(String[8])
 decimals: public(uint8)
@@ -251,7 +251,7 @@ def transferFrom(sender: address, recipient: address, amount: uint256) -> bool:
 
 @external
 def mint(to: address, amount: uint256):
-    # Access Control: Chỉ Admin/Issuer mới được phát hành
+    # Access Control: Only the Admin/Issuer may issue
     assert msg.sender == self.admin, "Access Denied: Only Admin can mint"
     assert to != empty(address), "Invalid address"
 
@@ -272,7 +272,7 @@ def burn(amount: uint256):
 @external
 def retireCarbon(amount: uint256, reason: String[100]):
     """
-    @notice Tiêu hủy Token để thực hiện Offset phát thải và cấp chứng nhận
+    @notice Burns Tokens to offset emissions and issue a certificate
     """
     assert self.balances[msg.sender] >= amount, "Insufficient balance to retire"
 
@@ -292,29 +292,29 @@ def retireCarbon(amount: uint256, reason: String[100]):
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">from ape import accounts, project
 
 def main():
-    # Load tài khoản đại diện
+    # Load the sample accounts
     admin = accounts.test_accounts[0]
     alice = accounts.test_accounts[1]
     bob = accounts.test_accounts[2]
 
-    # 1. Triển khai Contract
+    # 1. Deploy the Contract
     gct = admin.deploy(project.GreenCarbonToken)
     print(f"Contract Deployed at: {gct.address}")
 
-    # 2. Mint Token cho Alice (Admin thực hiện)
+    # 2. Mint Tokens to Alice (done by the Admin)
     gct.mint(alice.address, 1000 * 10**18, sender=admin)
     print(f"Alice Balance after Mint: {gct.balanceOf(alice.address) / 10**18} GCT")
 
-    # 3. Alice chuyển Token cho Bob
+    # 3. Alice transfers Tokens to Bob
     gct.transfer(bob.address, 200 * 10**18, sender=alice)
     print(f"Bob Balance: {gct.balanceOf(bob.address) / 10**18} GCT")
 
-    # 4. Alice retire 300 GCT để offset phát thải nhà máy
+    # 4. Alice retires 300 GCT to offset factory emissions
     gct.retireCarbon(300 * 10**18, "Offset emissions for Q3 2026", sender=alice)
     print(f"Alice Balance after Retirement: {gct.balanceOf(alice.address) / 10**18} GCT")
     print(f"Total Supply after Retirement: {gct.total_supply() / 10**18} GCT")
 
-    # 5. Thử nghiệm Access Control: Bob gọi mint (kỳ vọng fail/revert)
+    # 5. Test Access Control: Bob calls mint (expected to fail/revert)
     try:
         gct.mint(bob.address, 500 * 10**18, sender=bob)
     except Exception as e:

@@ -191,14 +191,27 @@ FROM SinhVien;</code></pre></div>
 FROM SinhVien;</code></pre></div>
           <p>For <code>MaSV = 22520001</code>: <code>Khoa = 225</code>, <code>SoThuTu = 001</code>.</p>
 
+          <div class="char-strip">
+            <span class="char-strip-label">LEFT(MaSV, 3)</span>
+            <div class="char-strip-chars">
+              <span class="ch is-picked">2</span><span class="ch is-picked">2</span><span class="ch is-picked">5</span><span class="ch">2</span><span class="ch">0</span><span class="ch">0</span><span class="ch">0</span><span class="ch">1</span>
+            </div>
+            <span class="char-strip-result">➜ 225</span>
+          </div>
+          <div class="char-strip">
+            <span class="char-strip-label">RIGHT(MaSV, 3)</span>
+            <div class="char-strip-chars">
+              <span class="ch">2</span><span class="ch">2</span><span class="ch">5</span><span class="ch">2</span><span class="ch">0</span><span class="ch is-picked">0</span><span class="ch is-picked">0</span><span class="ch is-picked">1</span>
+            </div>
+            <span class="char-strip-result">➜ 001</span>
+          </div>
+
           <h3>Quick Comparison</h3>
           <div class="table-wrap"><table class="ref-table">
             <tr><th>Function</th><th>Takes From</th><th>Example</th><th>Result</th></tr>
             <tr><td><code>LEFT()</code></td><td>The left</td><td><code>LEFT('abcdef',3)</code></td><td><code>abc</code></td></tr>
             <tr><td><code>RIGHT()</code></td><td>The right</td><td><code>RIGHT('abcdef',3)</code></td><td><code>def</code></td></tr>
           </table></div>
-          <div class="ascii-block">LEFT  ← ← ←
-RIGHT ➜ ➜ ➜</div>
         </section>
 
         <!-- 05 - CASE -->
@@ -217,30 +230,38 @@ END</code></pre></div>
     HoTen,
     Luong,
     CASE
-        WHEN Luong >= 20000000 THEN N'Cao'
-        WHEN Luong >= 10000000 THEN N'Trung bình'
-        ELSE N'Thấp'
+        WHEN Luong >= 20000000 THEN N'High'
+        WHEN Luong >= 10000000 THEN N'Medium'
+        ELSE N'Low'
     END AS MucLuong
 FROM NhanVien;</code></pre></div>
 
           <h3>Example: Classifying Customers</h3>
           <p>Classify by <code>TongChiTieu</code> (total spend): ≥ 10,000,000 ➜ VIP, ≥ 5,000,000 ➜ Loyal, otherwise ➜ Regular.</p>
+
+          <div class="tier-ladder">
+            <div class="tier-row is-tier1"><span class="tier-name">VIP</span><span class="tier-cond">TongChiTieu ≥ 10,000,000</span></div>
+            <div class="tier-row is-tier2"><span class="tier-name">Loyal</span><span class="tier-cond">TongChiTieu ≥ 5,000,000</span></div>
+            <div class="tier-row is-tier3"><span class="tier-name">Regular</span><span class="tier-cond">Everything else</span></div>
+          </div>
+          <p class="er-relation">CASE checks from top to bottom and stops at the first true condition, in the same order as the bands above.</p>
+
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT
     MaKH,
     HoTen,
     CASE
         WHEN TongChiTieu >= 10000000 THEN N'VIP'
-        WHEN TongChiTieu >= 5000000 THEN N'Thân thiết'
-        ELSE N'Thường'
+        WHEN TongChiTieu >= 5000000 THEN N'Loyal'
+        ELSE N'Regular'
     END AS PhanLoai
 FROM KhachHang;</code></pre></div>
 
           <h3>Condition Order Matters - A Lot</h3>
           <p>The following is <strong>logically wrong</strong>:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CASE
-    WHEN TongChiTieu >= 5000000 THEN N'Thân thiết'
+    WHEN TongChiTieu >= 5000000 THEN N'Loyal'
     WHEN TongChiTieu >= 10000000 THEN N'VIP'
-    ELSE N'Thường'
+    ELSE N'Regular'
 END</code></pre></div>
           <div class="inline-warning">Since <code>15,000,000 &gt;= 5,000,000</code> is already true at the first condition, <code>15,000,000</code> gets classified as "Loyal" instead of "VIP". <strong>Rule:</strong> more specific/higher conditions should come before broader ones (<code>&gt;=10M</code> ➜ <code>&gt;=5M</code> ➜ the rest).</div>
 
@@ -255,9 +276,9 @@ END</code></pre></div>
     MaNV,
     HoTen,
     CASE GioiTinh
-        WHEN 1 THEN N'Nam'
-        WHEN 0 THEN N'Nữ'
-        ELSE N'Không xác định'
+        WHEN 1 THEN N'Male'
+        WHEN 0 THEN N'Female'
+        ELSE N'Unknown'
     END AS PhanLoaiGioiTinh
 FROM NhanVien;</code></pre></div>
 
@@ -272,7 +293,7 @@ FROM NhanVien;</code></pre></div>
           <p><code>CASE</code> can also be used in <code>ORDER BY</code>, and even <code>WHERE</code>/<code>GROUP BY</code> when needed:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">ORDER BY
     CASE
-        WHEN TrangThai = N'Ưu tiên' THEN 1
+        WHEN TrangThai = N'Priority' THEN 1
         ELSE 2
     END;</code></pre></div>
 
@@ -369,8 +390,8 @@ FROM SanPham SP;</code></pre></div>
           <div class="table-wrap"><table class="ref-table">
             <tr><th>Product</th><th>Times Sold</th></tr>
             <tr><td>Laptop</td><td>5</td></tr>
-            <tr><td>Chuột</td><td>12</td></tr>
-            <tr><td>Bàn phím</td><td>7</td></tr>
+            <tr><td>Mouse</td><td>12</td></tr>
+            <tr><td>Keyboard</td><td>7</td></tr>
           </table></div>
 
           <h3>Correlated Subquery</h3>
@@ -415,7 +436,7 @@ FROM SinhVien SV;</code></pre></div>
             FROM DangKy DK
             WHERE DK.MaSV = SV.MaSV
         ) >= 20
-        THEN N'Đăng ký nhiều'
+        THEN N'Many registrations'
 
         WHEN
         (
@@ -423,9 +444,9 @@ FROM SinhVien SV;</code></pre></div>
             FROM DangKy DK
             WHERE DK.MaSV = SV.MaSV
         ) >= 15
-        THEN N'Bình thường'
+        THEN N'Normal'
 
-        ELSE N'Đăng ký ít'
+        ELSE N'Few registrations'
     END AS PhanLoai
 FROM SinhVien SV;</code></pre></div>
 

@@ -224,18 +224,18 @@ print(tx)
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">from web3 import Web3
 import pandas as pd
 
-# 1. Kết nối RPC và khởi tạo Contract
+# 1. Connect to RPC and create the Contract object
 w3 = Web3(Web3.HTTPProvider("https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY"))
 contract_address = "0xYourGreenLendingContractAddress"
-contract_abi = [...]  # ABI được biên dịch từ Vyper ở Tuần 5
+contract_abi = [...]  # ABI compiled from Vyper in Week 5
 
 contract = w3.eth.contract(address=contract_address, abi=contract_abi)
 
-# 2. Truy vấn Event "LoanCreated" từ Block quá khứ
+# 2. Query Event "LoanCreated" from past Blocks
 event_filter = contract.events.LoanCreated.create_filter(fromBlock=1000000, toBlock='latest')
 events = event_filter.get_all_entries()
 
-# 3. Chuyển đổi dữ liệu Event thành Pandas DataFrame
+# 3. Convert Event data into a Pandas DataFrame
 loans_data = []
 for event in events:
     args = event['args']
@@ -450,26 +450,26 @@ print(loan)</code></pre></div>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">import streamlit as st
 from sklearn.ensemble import RandomForestClassifier
 
-# Giả định mô hình đã được huấn luyện trước đó
+# Assume the model has been trained beforehand
 # X: [esg_score, collateral_ratio, amount], y: default_status (0: Paid, 1: Default)
 model = RandomForestClassifier()
 
 st.title("🌱 Green Finance Analytics & AI Risk Engine")
 
-# Trực quan hóa chỉ số chính
+# Visualize the main metrics
 col1, col2, col3 = st.columns(3)
 col1.metric("Total Loans Executed", len(df))
 col2.metric("Average ESG Score", f"{df['esg_score'].mean():.1f}")
 col3.metric("Avg Collateral Ratio", f"{df['collateral_ratio'].mean():.1f}%")
 
-# AI Prediction Panel cho khoản vay mới
+# AI Prediction Panel for a new loan
 st.subheader("🤖 AI Loan Risk Assessor")
 input_esg = st.slider("ESG Score", 0, 100, 75)
 input_collateral_ratio = st.number_input("Collateral Ratio (%)", value=130.0)
 input_amount = st.number_input("Loan Amount (ETH)", value=5.0)
 
 if st.button("Analyze Risk"):
-    # Giả lập dự đoán xác suất vỡ nợ từ Model
+    # Simulate the default probability predicted by the Model
     risk_prob = model.predict_proba([[input_esg, input_collateral_ratio, input_amount]])[0][1]
 
     if risk_prob > 0.7:

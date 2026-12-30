@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ACCT5123 Enterprise Resource Planning - Currently available in Vietnamese.">
-  <title>Week 3 · ACCT5123 · Enterprise Resource Planning - IT Learning Hub</title>
+  <meta name="description" content="ACCT5123 Week 3 · Sales: Lead-to-Order and Order-to-Cash: Run the whole chain from opportunity to payment, calculate KPIs and read the real process from an event log.">
+  <title>Week 3 · Sales: Lead-to-Order and Order-to-Cash - ACCT5123</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,267 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is336/week-3.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/week-3.html">VI</a><a href="week-3.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">ACCT5123 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>ACCT5123</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">ACCT5123</span>
-        <h1>Week 3 - Enterprise Resource Planning</h1>
-        <p class="course-en">Hoạch định nguồn lực doanh nghiệp</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span>Week 3</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">SESSION 03</span>
+        <h1>Sales: Lead-to-Order and Order-to-Cash</h1>
+        <div class="week-meta"><span>5 periods</span><span>CRM / Sales</span><span>Event log</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Run the whole chain from opportunity to payment, calculate KPIs and read the real process from an event log.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="ACCT5123 navigation">
+      <a href="index.html">Overview</a> <a href="danh-gia.html">Assessment</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html" class="active">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html">Week 6</a> <a href="do-an.html">Project</a> <a href="cong-cu.html">Tools</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#pipeline" data-toc><b>01</b> Pipeline</a> <a href="#chuoi-o2c" data-toc><b>02</b> Document chain</a> <a href="#kpi" data-toc><b>03</b> KPI</a> <a href="#event-log" data-toc><b>04</b> Event log</a> <a href="#tao-hang-loat" data-toc><b>05</b> JSON-2</a> <a href="#kham-pha" data-toc><b>06</b> Discovery</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="pipeline">
+          <p class="eyebrow">01 · PIPELINE</p>
+          <h2>From opportunity to sales order</h2>
+          <p>Each opportunity (<code>crm.lead</code>) sits in a <strong>stage</strong>. Salespeople schedule <strong>activities</strong> such as calls and meetings to move it to the next stage.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Stage</th><th>Example probability</th><th>Condition for entering</th></tr>
+            <tr><td><strong>New</strong></td><td>10%</td><td>Contact information is available</td></tr>
+            <tr><td><strong>Qualified</strong></td><td>30%</td><td>Need and budget are confirmed</td></tr>
+            <tr><td><strong>Proposition</strong></td><td>60%</td><td>A quotation has been sent</td></tr>
+            <tr><td><strong>Won</strong></td><td>100%</td><td>The customer confirms the order</td></tr>
+            <tr><td><strong>Lost</strong></td><td>0%</td><td>The reason for losing is recorded</td></tr>
+          </table></div>
+          <p>Weighted expected revenue is <code>Expected Revenue</code> times <code>Probability</code>. Odoo calculates each opportunity's probability with Predictive Lead Scoring, based on past wins and losses.</p>
+          <div class="inline-warning"><strong>An opportunity standing still is not a good one:</strong> An opportunity that has sat in Proposition for 90 days is still counted in expected revenue. Look at the time spent in each stage as well.</div>
+        </section>
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">ACCT5123 covers core business processes, master data, sales, purchasing, inventory and accounting on Odoo 20, with human-checked AI. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is336/week-3.html">Open the Vietnamese version <span>›</span></a>
+        <section class="lesson-section" id="chuoi-o2c">
+          <p class="eyebrow">02 · DOCUMENT CHAIN</p>
+          <h2>Order-to-Cash in Odoo</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Button</th><th>Model</th><th>Time field</th></tr>
+            <tr><td>Create a quotation</td><td><code>New Quotation</code></td><td><code>sale.order</code></td><td>create_date</td></tr>
+            <tr><td>Confirm the order</td><td><code>Confirm</code></td><td><code>sale.order</code></td><td>date_order</td></tr>
+            <tr><td>Deliver</td><td><code>Validate</code></td><td><code>stock.picking</code></td><td>date_done</td></tr>
+            <tr><td>Issue the invoice</td><td><code>Create Invoice</code>, <code>Confirm</code></td><td><code>account.move</code></td><td>create_date, invoice_date</td></tr>
+            <tr><td>Collect payment</td><td><code>Pay</code></td><td><code>account.payment</code></td><td>date</td></tr>
+          </table></div>
+          <p>When stock is insufficient, Odoo asks whether to create a <strong>backorder</strong>. A backorder is a new delivery for the missing part, still linked to the original sales order.</p>
+        </section>
+
+        <section class="lesson-section" id="kpi">
+          <p class="eyebrow">03 · KPI</p>
+          <h2>Measuring the sales process</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>KPI</th><th>Formula</th><th>What to watch for</th></tr>
+            <tr><td><strong>Win rate</strong></td><td>Won / (Won + Lost) in the period</td><td>Do not count opportunities that are still open</td></tr>
+            <tr><td><strong>Sales cycle time</strong></td><td>Median of closing date minus creation date</td><td>Use the median, because a few long cases distort the mean</td></tr>
+            <tr><td><strong>Quotation-to-order conversion</strong></td><td>Confirmed orders / quotations sent</td><td>Unsent draft quotations do not count</td></tr>
+            <tr><td><strong>On-time delivery (OTD)</strong></td><td>Deliveries completed on time / deliveries completed</td><td>Overdue deliveries <strong>not yet made</strong> are missed and must be reported separately</td></tr>
+            <tr><td><strong>Days sales outstanding (DSO)</strong></td><td>Closing receivables / credit sales × days in the period</td><td>A sharp rise in sales at the end of the period makes DSO high even if customers pay on time</td></tr>
+          </table></div>
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">This month OTD is 98%, but 40 overdue deliveries have still not been made. Which conclusion is right?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Delivery is going well because 98% is very high</button>
+              <button class="qc-option" type="button" data-correct="true">OTD counts only completed deliveries, so it hides the 40 late ones</button>
+              <button class="qc-option" type="button" data-correct="false">You must use a mean instead of a percentage</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! A measure that looks only at finished work never sees the work that is stuck.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="event-log">
+          <p class="eyebrow">04 · EVENT LOG</p>
+          <h2>From documents to an event log</h2>
+          <div class="definition"><strong>Event log.</strong> A table where each row is an event, with at least three columns: <strong>Case ID</strong> (what goes through the process), <strong>Activity</strong> (what was done), <strong>Timestamp</strong> (when).</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>case_id</th><th>activity</th><th>timestamp</th><th>resource</th></tr>
+            <tr><td>S00012</td><td><code>Create quotation</code></td><td><code>2026-03-02 09:14</code></td><td><code>ban.hang1</code></td></tr>
+            <tr><td>S00012</td><td><code>Confirm order</code></td><td><code>2026-03-04 15:40</code></td><td><code>ban.hang1</code></td></tr>
+            <tr><td>S00012</td><td><code>Deliver</code></td><td><code>2026-03-06 10:05</code></td><td><code>thu.kho</code></td></tr>
+            <tr><td>S00012</td><td><code>Issue invoice</code></td><td><code>2026-03-06 16:22</code></td><td><code>ke.toan</code></td></tr>
+            <tr><td>S00012</td><td><code>Receive payment</code></td><td><code>2026-03-20 08:30</code></td><td><code>ke.toan</code></td></tr>
+          </table></div>
+          <p>From an event log, an algorithm rebuilds the <strong>actual</strong> process, which often differs from the one on paper. Each distinct sequence of activities is called a <strong>variant</strong>. A few variants cover most cases, while rare variants are where you find rework, exceptions and fraud.</p>
+
+          <h3>Exporting an event log from Odoo</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># event_log.py
+import pandas as pd
+from odoo_client import search_read
+
+so = search_read("sale.order", [], ["name", "create_date", "date_order", "state"])
+pk = search_read("stock.picking", [["picking_type_code", "=", "outgoing"],
+                                   ["state", "=", "done"]], ["origin", "date_done"])
+hd = search_read("account.move", [["move_type", "=", "out_invoice"], ["state", "=", "posted"]],
+                 ["invoice_origin", "create_date"])
+
+ev = []
+for r in so:
+    ev.append((r["name"], "Create quotation", r["create_date"]))
+    if r["state"] == "sale":
+        ev.append((r["name"], "Confirm order", r["date_order"]))
+ev += [(r["origin"], "Deliver", r["date_done"]) for r in pk if r["origin"]]
+ev += [(r["invoice_origin"], "Issue invoice", r["create_date"]) for r in hd if r["invoice_origin"]]
+
+log = pd.DataFrame(ev, columns=["case_id", "activity", "timestamp"])
+log["timestamp"] = pd.to_datetime(log["timestamp"], errors="coerce")
+print("Events without a time:", log.timestamp.isna().sum())     # must be 0
+log["timestamp"] += pd.Timedelta(hours=7)                       # Odoo returns UTC times
+log = log.dropna().sort_values(["case_id", "timestamp"])
+log.to_csv("o2c_event_log.csv", index=False)
+print(log.groupby("activity").size())</code></pre></div>
+          <div class="inline-danger"><strong>Mixing two kinds of time loses data:</strong> If <code>invoice_date</code> (date only) shares a column with <code>date_done</code> (with time), pandas may turn every invoice date into an empty cell, and <code>dropna()</code> then removes them without any error. That is why the script uses <code>create_date</code> and <strong>prints the number of events without a time</strong>.</div>
+        </section>
+
+        <section class="lesson-section" id="tao-hang-loat">
+          <p class="eyebrow">05 · JSON-2</p>
+          <h2>Creating quotations in bulk</h2>
+          <p>The file <a href="cong-cu.html#json2">odoo_client.py</a> must be in the same folder:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># tao_bao_gia.py
+import random
+from odoo_client import search_read, tim_hoac_tao, call
+
+random.seed(7)
+khach = search_read("res.partner", [["customer_rank", "&gt;", 0]], ["id"], limit=200)
+hang = search_read("product.product", [["sale_ok", "=", True]], ["id", "list_price"], limit=300)
+
+vals = []
+for i in range(20):
+    dong = random.sample(hang, k=random.randint(1, 4))
+    vals.append({
+        "client_order_ref": f"LO1-{i:03d}",          # key that prevents duplicates
+        "partner_id": random.choice(khach)["id"],
+        "order_line": [[0, 0, {"product_id": p["id"],
+                               "product_uom_qty": random.randint(1, 5),
+                               "price_unit": p["list_price"]}] for p in dong],
+    })
+ids = list(tim_hoac_tao("sale.order", "client_order_ref", vals).values())
+print("There are", len(ids), "quotations")
+
+# Test data: Confirm half. Results created by AI need a person to click Confirm
+nhap = search_read("sale.order", [["id", "in", ids[:10]], ["state", "=", "draft"]], ["id"])
+if nhap:
+    call("sale.order", "action_confirm", ids=[r["id"] for r in nhap])
+print("Just confirmed", len(nhap), "orders")</code></pre></div>
+          <div class="inline-warning"><strong>Confirming by script gives every order the same time:</strong> On confirmation, Odoo sets <code>date_order</code> to the moment of the click. 50 orders confirmed in one second make every time-based KPI meaningless. Split them into several batches over several days, and state in the report which data is generated.</div>
+        </section>
+
+        <section class="lesson-section" id="kham-pha">
+          <p class="eyebrow">06 · DISCOVERY</p>
+          <h2>Baseline KPIs and variants on Olist</h2>
+          <p>Olist has no event table, but each time column is an activity.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_kpi.py
+import pandas as pd
+
+cot = ["order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date",
+       "order_delivered_customer_date", "order_estimated_delivery_date"]
+o = pd.read_csv(f"{DATA_DIR}/olist_orders_dataset.csv", parse_dates=cot)
+d = o[o.order_status == "delivered"].dropna(subset=["order_delivered_customer_date"]).copy()
+
+gio = lambda a, b: (d[a] - d[b]).dt.total_seconds() / 3600
+d["gio_duyet"] = gio("order_approved_at", "order_purchase_timestamp")
+d["ngay_nhan"] = gio("order_delivered_customer_date", "order_purchase_timestamp") / 24
+d["tre"] = d.order_delivered_customer_date.dt.normalize() &gt; d.order_estimated_delivery_date
+print(pd.Series({
+    "Orders delivered": len(d),
+    "Median hours to approve": d.gio_duyet.median(),
+    "Median days from order to receipt": d.ngay_nhan.median(),
+    "On-time delivery rate (%)": 100 * (1 - d.tre.mean()),
+}).round(2))</code></pre></div>
+          <p>Turn the wide table into an event log, count variants and measure waiting times:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_log.py
+ten = {"order_purchase_timestamp": "Place order",
+       "order_approved_at": "Approve payment",
+       "order_delivered_carrier_date": "Hand to carrier",
+       "order_delivered_customer_date": "Customer receives"}
+log = o.melt(id_vars="order_id", value_vars=list(ten), var_name="cot", value_name="timestamp")
+log = log.dropna(subset=["timestamp"]).rename(columns={"order_id": "case_id"})
+log["activity"] = log.cot.map(ten)
+log = log.sort_values(["case_id", "timestamp"])[["case_id", "activity", "timestamp"]]
+
+bien_the = log.groupby("case_id")["activity"].agg(" -&gt; ".join).value_counts().to_frame("so_case")
+bien_the["ty_le_%"] = (100 * bien_the.so_case / bien_the.so_case.sum()).round(2)
+print(bien_the.head(5))
+
+nhom = log.groupby("case_id")
+log["buoc_sau"] = nhom["activity"].shift(-1)
+log["cho_gio"] = (nhom["timestamp"].shift(-1) - log.timestamp).dt.total_seconds() / 3600
+cho = log.dropna(subset=["buoc_sau"]).groupby(["activity", "buoc_sau"])["cho_gio"]
+print(cho.agg(so_lan="count", trung_vi="median", p90=lambda s: s.quantile(0.9)).round(1))</code></pre></div>
+          <p>Draw the process with PM4Py:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_pm4py.py
+# pip install pm4py, Graphviz is also needed to draw
+import pm4py
+ev = pm4py.format_dataframe(log[["case_id", "activity", "timestamp"]], case_id="case_id",
+                            activity_key="activity", timestamp_key="timestamp")
+dfg, start, end = pm4py.discover_dfg(ev)
+pm4py.save_vis_dfg(dfg, start, end, "dfg.png")
+bpmn = pm4py.discover_bpmn_inductive(ev, noise_threshold=0.2)
+pm4py.save_vis_bpmn(bpmn, "bpmn_kham_pha.png")</code></pre></div>
+          <div class="inline-warning"><strong>Do not delete strange variants:</strong> A case with "Hand to carrier" before "Approve payment" may be a time recording error or a real process. Count them and look at a few specific cases before you conclude.</div>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">WEEK 3 EXERCISES</span>
+              <h3>Sales and process discovery</h3>
+              <p>Track A runs the full sales chain with a partial delivery, track B measures baseline KPIs and bottlenecks, and the whole class examines an event log of 30 orders.</p>
+            </div>
+            <a class="primary-button" href="week-3-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-2.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 2: Master data and data quality</span></a> <a href="week-4.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 4: Purchasing and inventory: Procure-to-Pay</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>3<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:50%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="pipeline"><b>○</b> Pipeline</li>
+            <li data-section="chuoi-o2c"><b>○</b> Document chain</li>
+            <li data-section="kpi"><b>○</b> KPI</li>
+            <li data-section="event-log"><b>○</b> Event log</li>
+            <li data-section="tao-hang-loat"><b>○</b> JSON-2</li>
+            <li data-section="kham-pha"><b>○</b> Discovery</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Sample project - See a small project from start to finish: Analysis, package, concurrency situations, recovery, performance measurement and connecting an application.">
+  <title>Sample project: Event ticket booking - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-6-do-an-mau.html">VI</a><a href="week-6-do-an-mau.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-6.html">‹ Back to Week 6</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-6.html">Week 6</a><span>/</span>Sample project</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 6 · SAMPLE PROJECT</span>
+        <h1>Sample project: Event ticket booking</h1>
+        <div class="week-meta"><span>Group project</span><span>Package</span><span>Concurrency</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> See a small project from start to finish: Analysis, package, concurrency situations, recovery, performance measurement and connecting an application.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html" class="active">Project</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">ON THIS PAGE</span> <a href="#bai-toan" data-toc><b>01</b> The problem</a> <a href="#luoc-do" data-toc><b>02</b> Schema</a> <a href="#package" data-toc><b>03</b> Package</a> <a href="#dong-thoi" data-toc><b>04</b> Concurrency</a> <a href="#su-co" data-toc><b>05</b> Failure</a> <a href="#hieu-nang" data-toc><b>06</b> Performance</a> <a href="#ung-dung" data-toc><b>07</b> Connecting an app</a> <a href="#bai-tap" data-toc><b>08</b> Exercises</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="bai-toan">
+          <p class="eyebrow">01 · THE PROBLEM</p>
+          <h2>Customers choose seats and have 5 minutes to pay</h2>
+          <p>A customer views the seat map, chooses seats and has 5 minutes to pay. After 5 minutes the seats are released automatically. Four rules must hold when many people act at once:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Rule</th><th>Topic</th><th>Kept by</th></tr>
+            <tr><td><strong>Q1</strong></td><td>One seat is sold to only one customer</td><td><code>UNIQUE (maghe)</code> on <code>ctdh</code>, a lock on the seat row</td></tr>
+            <tr><td><strong>Q2</strong></td><td>While a seat is on hold, nobody else can hold it until the hold expires</td><td><code>pkg_ve.giu_ghe</code></td></tr>
+            <tr><td><strong>Q3</strong></td><td>An order for several seats: All of them or none</td><td><code>SAVEPOINT</code> in the package</td></tr>
+            <tr><td><strong>Q4</strong></td><td>The order total equals the sum of its ticket prices</td><td><code>pkg_ve.thanh_toan</code></td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>The sample project is smaller than the course requires:</strong> It has 5 tables and 4 rules so it is easy to follow. Your group's project must meet the <a href="week-6.html#yeu-cau">Week 6 minimum</a>, including the AI assistant and the advanced parts.</div>
+          <div class="inline-danger"><strong>This example shows the method:</strong> Learn the method and choose a different problem. Resubmitting the sample counts as copying, and the whole group receives 0 for the project.</div>
+        </section>
+
+        <section class="lesson-section" id="luoc-do">
+          <p class="eyebrow">02 · SCHEMA</p>
+          <h2>Creating the user, tables and sample data</h2>
+          <p>Create the user as SYS in <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER datve IDENTIFIED BY datve123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, SELECT_CATALOG_ROLE TO datve;
+GRANT EXECUTE ON DBMS_LOCK TO datve;</code></pre></div>
+          <p>Then connect as <code>datve</code> and run the script, which contains the schema, data, package and trigger:</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Sample ticket booking project script</strong><span>SQL file · 5 tables, package pkg_ve and trigger trg_ghe_da_ban</span></div>
+            <a class="dark-button" href="../../../assets/file/en/is210-dat-ve.sql" download>Download file <span>↓</span></a>
+          </div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Table</th><th>Attributes</th><th>Foreign keys</th></tr>
+            <tr><td><code>khachhang</code></td><td><strong>makh</strong>, hoten, email</td><td>None</td></tr>
+            <tr><td><code>sukien</code></td><td><strong>mask</strong>, ten, batdau, giave</td><td>None</td></tr>
+            <tr><td><code>ghe</code></td><td><strong>maghe</strong>, mask, sohieu, trangthai, makh_giu, giu_den</td><td>mask ➜ <code>sukien</code>, makh_giu ➜ <code>khachhang</code></td></tr>
+            <tr><td><code>donhang</code></td><td><strong>madh</strong>, makh, ngaydat, tongtien</td><td>makh ➜ <code>khachhang</code></td></tr>
+            <tr><td><code>ctdh</code></td><td><strong>madh, maghe</strong>, gia</td><td>madh ➜ <code>donhang</code>, maghe ➜ <code>ghe</code></td></tr>
+          </table></div>
+          <p>The two most important tables:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ghe (
+  maghe     NUMBER PRIMARY KEY,
+  mask      NUMBER NOT NULL REFERENCES sukien,
+  sohieu    VARCHAR2(6) NOT NULL,
+  trangthai VARCHAR2(5) DEFAULT 'TRONG' NOT NULL
+            CHECK (trangthai IN ('TRONG', 'GIU', 'BAN')),
+  makh_giu  NUMBER REFERENCES khachhang,
+  giu_den   DATE,
+  CONSTRAINT uq_ghe UNIQUE (mask, sohieu),
+  CONSTRAINT ck_giu CHECK (trangthai &lt;&gt; 'GIU'
+                           OR (makh_giu IS NOT NULL AND giu_den IS NOT NULL))
+);
+
+CREATE TABLE ctdh (
+  madh  NUMBER NOT NULL REFERENCES donhang,
+  maghe NUMBER NOT NULL REFERENCES ghe,
+  gia   NUMBER NOT NULL,
+  CONSTRAINT pk_ctdh PRIMARY KEY (madh, maghe),
+  CONSTRAINT uq_ctdh_ghe UNIQUE (maghe)
+);</code></pre></div>
+          <div class="inline-ok"><strong>If a constraint can keep a rule, there must be a constraint:</strong> <code>UNIQUE (maghe)</code> on <code>ctdh</code> is the last line of defence. Even if the program is wrong, the database will not let a seat be sold twice.</div>
+          <p>The sample data has 3 customers, 1 event and 20 seats from A1 to D5, all free.</p>
+        </section>
+
+        <section class="lesson-section" id="package">
+          <p class="eyebrow">03 · PACKAGE</p>
+          <h2>The business logic is in pkg_ve</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Component</th><th>What to do</th></tr>
+            <tr><td><code>giu_ghe(p_kh, p_ds, p_phut)</code></td><td>Holds one or more seats for a number of minutes</td></tr>
+            <tr><td><code>thanh_toan(p_kh, p_sk, p_madh)</code></td><td>Turns all the seats a customer is holding into an order</td></tr>
+            <tr><td><code>don_het_han</code></td><td>Releases seats whose hold has expired and returns how many</td></tr>
+            <tr><td><code>so_do(p_sk)</code></td><td>Returns the seat map to the interface</td></tr>
+          </table></div>
+          <p>The seat-holding part of the package body:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">  PROCEDURE giu_ghe (p_kh NUMBER, p_ds sys.odcinumberlist, p_phut NUMBER DEFAULT 5) IS
+    v_so PLS_INTEGER := 0;
+  BEGIN
+    SAVEPOINT bat_dau;
+    -- Lock in seat ID order to avoid deadlock, wait at most 3 seconds
+    FOR g IN (SELECT maghe, sohieu, trangthai, makh_giu, giu_den
+              FROM ghe
+              WHERE maghe IN (SELECT COLUMN_VALUE FROM TABLE(p_ds))
+              ORDER BY maghe
+              FOR UPDATE WAIT 3) LOOP
+      IF g.trangthai = 'BAN'
+         OR (g.trangthai = 'GIU' AND g.makh_giu &lt;&gt; p_kh AND g.giu_den &gt;= SYSDATE) THEN
+        RAISE_APPLICATION_ERROR(-20101, 'Seat ' || g.sohieu || ' is no longer free');
+      END IF;
+      UPDATE ghe
+      SET trangthai = 'GIU', makh_giu = p_kh, giu_den = SYSDATE + p_phut / 1440
+      WHERE maghe = g.maghe;
+      v_so := v_so + 1;
+    END LOOP;
+    IF v_so = 0 OR v_so &lt;&gt; p_ds.COUNT THEN
+      RAISE_APPLICATION_ERROR(-20102, 'The seat list is not valid');
+    END IF;
+  EXCEPTION
+    WHEN OTHERS THEN
+      ROLLBACK TO bat_dau;
+      RAISE;
+  END giu_ghe;</code></pre></div>
+          <p>Four design decisions to state in the report:</p>
+          <ol class="question-list">
+            <li>Lock in seat ID order so no waiting circle can form.</li>
+            <li>Wait for a limited time with <code>WAIT 3</code> instead of forever.</li>
+            <li>Use a <code>SAVEPOINT</code> to keep the "all or nothing" rule.</li>
+            <li>The package does not run <code>COMMIT</code> itself, so the application decides.</li>
+          </ol>
+
+          <h3>A trigger that protects sold seats</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_ghe_da_ban
+BEFORE UPDATE OF trangthai ON ghe
+FOR EACH ROW
+WHEN (OLD.trangthai = 'BAN' AND NEW.trangthai &lt;&gt; 'BAN')
+DECLARE
+  v_so PLS_INTEGER;
+BEGIN
+  SELECT COUNT(*) INTO v_so FROM ctdh WHERE maghe = :OLD.maghe;
+  IF v_so &gt; 0 THEN
+    RAISE_APPLICATION_ERROR(-20104, 'Seat ' || :OLD.sohieu || ' is already in an order');
+  END IF;
+END;
+/</code></pre></div>
+
+          <h3>Testing the main flow</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+  v_madh NUMBER;
+BEGIN
+  pkg_ve.giu_ghe(1, sys.odcinumberlist(1, 2));
+  pkg_ve.thanh_toan(1, 1, v_madh);
+  COMMIT;
+  DBMS_OUTPUT.PUT_LINE('Order ' || v_madh);
+END;
+/
+
+SELECT d.madh, k.hoten, d.tongtien,
+       LISTAGG(g.sohieu, ', ') WITHIN GROUP (ORDER BY g.maghe) AS ghe
+FROM donhang d
+JOIN khachhang k ON k.makh = d.makh
+JOIN ctdh c ON c.madh = d.madh
+JOIN ghe g  ON g.maghe = c.maghe
+GROUP BY d.madh, k.hoten, d.tongtien;</code></pre></div>
+          <p>Result: Order 1 of Nguyễn An, 600000, seats A1 and A2. Next, test rule Q3, where seat 3 is free but seat 2 is sold:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(3, 2))
+-- ORA-20101: Seat A2 is no longer free
+
+SELECT maghe, trangthai FROM ghe WHERE maghe IN (2, 3) ORDER BY 1;
+-- Seat 2 is still BAN (sold), seat 3 is still TRONG (free)</code></pre></div>
+        </section>
+
+        <section class="lesson-section" id="dong-thoi">
+          <p class="eyebrow">04 · CONCURRENCY</p>
+          <h2>Analysis and proof</h2>
+
+          <h3>Situation table</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Situation</th><th>Type</th><th>Consequence if not handled</th><th>How to fix it</th></tr>
+            <tr><td>1</td><td>Two customers hold the same seat</td><td>Lost update</td><td>The later one overwrites the earlier one, and both think they have the seat</td><td><code>FOR UPDATE</code> before checking</td></tr>
+            <tr><td>2</td><td>Two customers choose overlapping seats in opposite orders</td><td>Deadlock</td><td>One of them gets ORA-00060</td><td>Lock by ascending seat ID</td></tr>
+            <tr><td>3</td><td>Payment at the exact moment the hold expires</td><td>Lost update</td><td>The seat is sold and released at the same time</td><td>Lock and check <code>giu_den</code> again in <code>thanh_toan</code></td></tr>
+            <tr><td>4</td><td>A revenue report while sales are going on</td><td>Non-repeatable read, phantom</td><td>The per-event totals do not match the overall total</td><td>A <code>READ ONLY</code> transaction</td></tr>
+            <tr><td>5</td><td>The cleanup process and a customer act at once</td><td>Lock waits</td><td>The customer has to wait for a background process</td><td><code>SKIP LOCKED</code></td></tr>
+          </table></div>
+
+          <h3>Reproducing the error with a naive version</h3>
+          <p>To prove the problem is real, first run a version without locking: Read the status, and write if it is free.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>SELECT trangthai FROM ghe<br>WHERE maghe = 5;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT trangthai FROM ghe<br>WHERE maghe = 5;</code></td></tr>
+            <tr><td></td><td>Sees <strong>TRONG</strong> (free)</td><td>Sees <strong>TRONG</strong> (free)</td></tr>
+            <tr><td>3</td><td><code>UPDATE ghe SET trangthai = 'GIU', makh_giu = 1,<br>giu_den = SYSDATE + 5/1440 WHERE maghe = 5;</code></td><td></td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>5</td><td></td><td><code>UPDATE ghe SET trangthai = 'GIU', makh_giu = 2,<br>giu_den = SYSDATE + 5/1440 WHERE maghe = 5;</code></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>Customer 1 was told the seat was held, but it belongs to customer 2.</p>
+
+          <h3>Trying again with the package</h3>
+          <p>Set seat 5 back to free and run again:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>EXEC pkg_ve.giu_ghe(1, sys.odcinumberlist(5))</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(5))</code></td></tr>
+            <tr><td></td><td></td><td>Has to wait for session A</td></tr>
+            <tr><td>3</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td></td><td></td><td><strong>ORA-20101:</strong> Seat A5 is no longer free</td></tr>
+          </table></div>
+          <p>Session A must <code>COMMIT</code> within 3 seconds. After that, B gets <strong>ORA-30006</strong> because of <code>WAIT 3</code>.</p>
+
+          <h3>Two groups of seats in opposite orders</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>EXEC pkg_ve.giu_ghe(1, sys.odcinumberlist(8, 9))</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(9, 8))</code></td></tr>
+            <tr><td></td><td></td><td>Has to wait for session A</td></tr>
+            <tr><td>3</td><td><code>ROLLBACK;</code></td><td></td></tr>
+            <tr><td></td><td></td><td>Continues and holds both seats</td></tr>
+            <tr><td>4</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>B only waits and does not deadlock, because both sessions lock seat 8 before seat 9.</p>
+        </section>
+
+        <section class="lesson-section" id="su-co">
+          <p class="eyebrow">05 · FAILURE</p>
+          <h2>Simulating failure and recovery</h2>
+          <div class="inline-danger"><strong>Only on a personal machine:</strong> <code>SHUTDOWN ABORT</code> stops the database at once, like pulling the plug. Never run it on a shared machine or one with important data.</div>
+
+          <h3>Step 1: Make two changes, one with COMMIT and one without</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Session B (user datve): Change a ticket price, NO COMMIT, keep the window open
+UPDATE sukien SET giave = 1 WHERE mask = 1;
+
+-- SYS window: Force all changed blocks to be written to the data files
+ALTER SYSTEM CHECKPOINT;
+
+-- Session A (user datve): Customer 2 buys seat 15, with COMMIT
+VARIABLE madh NUMBER
+EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(15))
+EXEC pkg_ve.thanh_toan(2, 1, :madh)
+COMMIT;</code></pre></div>
+          <p>Because of the checkpoint, B's change without <code>COMMIT</code> is also in the data files; this is the hard case that undo has to handle. A's order went through <code>COMMIT</code> after the checkpoint, so it is only certain to be in the redo log.</p>
+
+          <h3>Step 2: Shut down suddenly, then restart</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- SYS window, connected to the CDB with sqlplus / as sysdba
+SHUTDOWN ABORT
+STARTUP
+ALTER PLUGGABLE DATABASE orclpdb OPEN;</code></pre></div>
+          <p>If the last statement raises ORA-65019, the PDB has already opened itself; this is not a problem.</p>
+
+          <h3>Step 3: See what Oracle did</h3>
+          <p>Get the log folder with <code>SELECT value FROM v$diag_info WHERE name = 'Diag Trace';</code>, open the file <code>alert_orcl.log</code> and find the part written at <code>STARTUP</code>. It looks like this:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Beginning crash recovery of 1 threads
+Completed redo scan
+ read 25 KB redo, 20 data blocks need recovery
+Started redo application at ...
+Completed crash recovery at ...</code></pre></div>
+          <p>The <code>redo application</code> line is the roll forward step.</p>
+
+          <h3>Step 4: Check the data</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Change</th><th>Before the failure</th><th>After restarting</th><th>Thanks to</th></tr>
+            <tr><td>A sells seat 15</td><td><code>COMMIT</code> was run</td><td>Still there, status <code>BAN</code> (sold)</td><td>Redo</td></tr>
+            <tr><td>B changes the ticket price to 1</td><td>No <code>COMMIT</code></td><td>Cancelled, the ticket price is still 300000</td><td>Undo</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Gaps in order IDs are normal:</strong> Oracle keeps 20 sequence numbers ready in memory, and a sudden shutdown discards the unused ones. No data is lost, and this is also why you should not require order IDs to be consecutive.</div>
+        </section>
+
+        <section class="lesson-section" id="hieu-nang">
+          <p class="eyebrow">06 · PERFORMANCE</p>
+          <h2>Measuring and improving</h2>
+
+          <h3>Creating enough data</h3>
+          <p>With 20 seats every query is fast and nothing can be concluded. Add 200 events with 500 seats each:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">INSERT INTO sukien
+SELECT 1 + LEVEL, 'Event ' || LEVEL, SYSDATE + LEVEL, 100000
+FROM dual CONNECT BY LEVEL &lt;= 200;
+
+INSERT INTO ghe (maghe, mask, sohieu)
+SELECT 1000 + (s.mask - 2) * 500 + n.i, s.mask, 'S' || n.i
+FROM sukien s
+CROSS JOIN (SELECT LEVEL AS i FROM dual CONNECT BY LEVEL &lt;= 500) n
+WHERE s.mask &gt; 1;
+
+UPDATE ghe SET trangthai = 'GIU', makh_giu = 3, giu_den = SYSDATE - 1
+WHERE maghe &gt; 1000 AND MOD(maghe, 1000) = 0;
+COMMIT;
+
+EXEC DBMS_STATS.GATHER_SCHEMA_STATS(USER)</code></pre></div>
+
+          <h3>Finding a slow query and adding an index</h3>
+          <p>The seat cleanup process runs every minute with the query below. Look at the execution plan before and after adding an index:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">EXPLAIN PLAN FOR
+SELECT maghe FROM ghe WHERE trangthai = 'GIU' AND giu_den &lt; SYSDATE;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));
+
+CREATE INDEX ix_ghe_giuden ON ghe (giu_den);
+
+EXPLAIN PLAN FOR
+SELECT maghe FROM ghe WHERE trangthai = 'GIU' AND giu_den &lt; SYSDATE;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Before</th><th>After</th></tr>
+            <tr><td><strong>How it reads</strong></td><td><code>TABLE ACCESS FULL</code>, reading the whole table of 100,020 rows</td><td><code>INDEX RANGE SCAN</code> on <code>ix_ghe_giuden</code></td></tr>
+            <tr><td><strong>Blocks read</strong></td><td>379</td><td>9</td></tr>
+          </table></div>
+          <p>This index is very small, because <code>giu_den</code> has a value only for seats on hold and Oracle does not put rows whose key is entirely <code>NULL</code> into a B-tree index. The block count comes from the <code>buffer_gets</code> column of <code>v$sql</code>. It is more stable than time because it does not depend on how busy the machine is, so report both.</p>
+
+          <h3>Measuring throughput with many sessions booking</h3>
+          <p>Many sessions each ask for any free seat and then <code>COMMIT</code>. Each transaction pauses 10 milliseconds while holding the lock to simulate processing:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_lay_ghe_khoa (p_sk NUMBER) IS
+  v_sk  NUMBER;
+  v_ghe NUMBER;
+BEGIN
+  -- The whole event queues in one line here
+  SELECT mask INTO v_sk FROM sukien WHERE mask = p_sk FOR UPDATE;
+  SELECT MIN(maghe) INTO v_ghe FROM ghe WHERE mask = p_sk AND trangthai = 'TRONG';
+  UPDATE ghe SET trangthai = 'BAN' WHERE maghe = v_ghe;
+  DBMS_LOCK.SLEEP(0.01);
+END;
+/
+
+CREATE OR REPLACE PROCEDURE p_lay_ghe_skip (p_sk NUMBER) IS
+  -- Skip seats someone else is holding
+  CURSOR c IS
+    SELECT maghe FROM ghe
+    WHERE mask = p_sk AND trangthai = 'TRONG'
+    FOR UPDATE SKIP LOCKED;
+  v_ghe NUMBER;
+BEGIN
+  OPEN c;
+  FETCH c INTO v_ghe;
+  CLOSE c;
+  UPDATE ghe SET trangthai = 'BAN' WHERE maghe = v_ghe;
+  DBMS_LOCK.SLEEP(0.01);
+END;
+/</code></pre></div>
+          <p>A measuring program in Python; install the library with <code>pip install oracledb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import oracledb, threading, time, statistics
+
+def phien(thu_tuc, sukien, so_lan, ket_qua, san_sang):
+    with oracledb.connect(user="datve", password="datve123",
+                          dsn="localhost:1521/orclpdb") as cn:
+        cur = cn.cursor()
+        san_sang.wait()                    # All sessions start together
+        for _ in range(so_lan):
+            t = time.perf_counter()
+            cur.callproc(thu_tuc, [sukien])
+            cn.commit()
+            ket_qua.append((time.perf_counter() - t) * 1000)
+
+sukien = 2
+print("Method        Sessions  Trans/second  Average (ms)  p95 (ms)")
+for ten, thu_tuc in (("Lock event", "p_lay_ghe_khoa"),
+                     ("SKIP LOCKED", "p_lay_ghe_skip")):
+    for n in (1, 4, 8, 16):
+        kq, san_sang = [], threading.Barrier(n + 1)
+        ds = [threading.Thread(target=phien,
+                               args=(thu_tuc, sukien, 400 // n, kq, san_sang))
+              for _ in range(n)]
+        for t in ds: t.start()
+        san_sang.wait(); bat_dau = time.perf_counter()
+        for t in ds: t.join()
+        tong = time.perf_counter() - bat_dau
+        kq.sort()
+        print(f"{ten:&lt;13} {n:&gt;5} {len(kq) / tong:&gt;13.0f} "
+              f"{statistics.mean(kq):&gt;15.1f} {kq[int(len(kq) * .95)]:&gt;9.1f}")
+        sukien += 1                        # Each run uses an event that still has 500 seats</code></pre></div>
+          <p>Reference results on a 4-core machine with Oracle 26ai Free. The numbers on yours will differ, but the shape is the same:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Sessions</th><th>Lock event: Transactions/second</th><th>Lock event: Average (ms)</th><th>SKIP LOCKED: Transactions/second</th><th>SKIP LOCKED: Average (ms)</th></tr>
+            <tr><td>1</td><td>73</td><td>13,7</td><td>78</td><td>12,7</td></tr>
+            <tr><td>4</td><td>78</td><td>51,1</td><td>322</td><td>12,3</td></tr>
+            <tr><td>8</td><td>79</td><td>99,6</td><td>650</td><td>12,0</td></tr>
+            <tr><td>16</td><td>77</td><td>185,4</td><td>1147</td><td>13,0</td></tr>
+          </table></div>
+          <ul>
+            <li><strong>Lock event:</strong> More sessions do not raise throughput, only waiting time, because everyone stands in one line.</li>
+            <li><strong>SKIP LOCKED:</strong> Throughput grows almost in proportion to the number of sessions, and response time hardly changes.</li>
+          </ul>
+          <div class="inline-warning"><strong>SKIP LOCKED fits only when customers accept any seat:</strong> If a customer chooses seat A5 exactly, you still have to lock that row, as in <code>giu_ghe</code>. The general lesson: Lock as few rows as possible, for as short a time as possible.</div>
+        </section>
+
+        <section class="lesson-section" id="ung-dung">
+          <p class="eyebrow">07 · CONNECTING AN APP</p>
+          <h2>Calling the package from Java, C#, Python, PHP</h2>
+          <p>Every language goes through the same five steps:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">Open a connection</span> <span class="flow-arrow">↓</span> <span class="flow-box">Turn off automatic COMMIT</span> <span class="flow-arrow">↓</span> <span class="flow-box">Pass the parameters</span> <span class="flow-arrow">↓</span> <span class="flow-box">Call the package</span> <span class="flow-arrow">↓</span> <span class="flow-box">Handle errors, then COMMIT or ROLLBACK</span>
+          </div>
+          <p>The examples below list the free seats, hold and buy seat 7, then try to hold it again as another customer. Before each run, set seat 7 back to free:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DELETE FROM ctdh WHERE maghe = 7;
+UPDATE ghe SET trangthai = 'TRONG', makh_giu = NULL, giu_den = NULL WHERE maghe = 7;
+COMMIT;</code></pre></div>
+
+          <h3>Python</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import oracledb                 # pip install oracledb
+
+with oracledb.connect(user="datve", password="datve123",
+                      dsn="localhost:1521/orclpdb") as cn:
+    with cn.cursor() as cur:
+        cur.execute("""SELECT maghe, sohieu FROM ghe
+                       WHERE mask = :mask AND trangthai = 'TRONG'
+                       ORDER BY maghe FETCH FIRST 3 ROWS ONLY""", mask=1)
+        for maghe, sohieu in cur:
+            print(maghe, sohieu)
+        try:
+            cur.execute("BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;",
+                        kh=1, ghe=7)
+            cn.commit()
+            madh = cur.var(int)
+            cur.callproc("pkg_ve.thanh_toan", [1, 1, madh])
+            cn.commit()
+            print("Order number", madh.getvalue())
+            cur.execute("BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;",
+                        kh=2, ghe=7)
+        except oracledb.DatabaseError as e:
+            cn.rollback()
+            loi, = e.args
+            print("Code", loi.code, loi.message.split("\n")[0])</code></pre></div>
+          <p>The second attempt to hold the seat prints <code>Code 20101 ORA-20101: Seat B2 is no longer free</code>.</p>
+
+          <h3>Java</h3>
+          <p>Download <code>ojdbc11.jar</code> (for JDK 11 and later), put it in the same folder and run with <code>java -cp ".;ojdbc11.jar" DatVe</code>.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import java.sql.*;
+
+public class DatVe {
+  static final String URL = "jdbc:oracle:thin:@//localhost:1521/orclpdb";
+
+  public static void main(String[] args) throws SQLException {
+    try (Connection cn = DriverManager.getConnection(URL, "datve", "datve123")) {
+      cn.setAutoCommit(false);        // JDBC runs COMMIT after every statement by default
+
+      try (CallableStatement giu = cn.prepareCall(
+               "{call pkg_ve.giu_ghe(?, sys.odcinumberlist(?), ?)}");
+           CallableStatement tt = cn.prepareCall("{call pkg_ve.thanh_toan(?, ?, ?)}")) {
+        giu.setInt(1, 1); giu.setInt(2, 7); giu.setInt(3, 5);
+        giu.execute();
+        cn.commit();                  // The hold is now visible to everyone
+
+        tt.setInt(1, 1); tt.setInt(2, 1);
+        tt.registerOutParameter(3, Types.INTEGER);
+        tt.execute();
+        cn.commit();
+        System.out.println("Order number " + tt.getInt(3));
+
+        giu.setInt(1, 2);
+        giu.execute();                // Seat 7 is already sold
+      } catch (SQLException e) {
+        cn.rollback();
+        System.out.println("Code " + e.getErrorCode() + ": " + e.getMessage().split("\n")[0]);
+      }
+    }
+  }
+}</code></pre></div>
+
+          <h3>C#</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>// dotnet add package Oracle.ManagedDataAccess.Core
+using System.Data;
+using Oracle.ManagedDataAccess.Client;
+
+var cs = "User Id=datve;Password=datve123;Data Source=localhost:1521/orclpdb";
+using var cn = new OracleConnection(cs);
+cn.Open();
+
+void GiuGhe(int kh, int ghe)
+{
+    using var tx = cn.BeginTransaction(IsolationLevel.ReadCommitted);
+    using var cmd = new OracleCommand(
+        "BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;", cn);
+    cmd.BindByName = true;            // ODP.NET binds by position by default
+    cmd.Parameters.Add("kh", kh);
+    cmd.Parameters.Add("ghe", ghe);
+    cmd.ExecuteNonQuery();
+    tx.Commit();
+}
+
+try
+{
+    GiuGhe(1, 7);
+    using (var tx = cn.BeginTransaction())
+    using (var cmd = new OracleCommand("pkg_ve.thanh_toan", cn))
+    {
+        cmd.CommandType = CommandType.StoredProcedure;
+        cmd.Parameters.Add("p_kh", 1);
+        cmd.Parameters.Add("p_sk", 1);
+        var madh = cmd.Parameters.Add("p_madh", OracleDbType.Int32, ParameterDirection.Output);
+        cmd.ExecuteNonQuery();
+        tx.Commit();
+        Console.WriteLine($"Order number {madh.Value}");
+    }
+    GiuGhe(2, 7);
+}
+catch (OracleException e)
+{
+    Console.WriteLine($"Code {e.Number}: {e.Message.Split('\n')[0]}");
+}</code></pre></div>
+
+          <h3>PHP</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>&lt;?php
+// Requires the oci8 extension and Oracle Instant Client
+$cn = oci_connect('datve', 'datve123', 'localhost:1521/orclpdb', 'AL32UTF8');
+if (!$cn) { $e = oci_error(); exit($e['message']); }
+
+$st = oci_parse($cn, 'BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;');
+$kh = 1; $ghe = 7;
+oci_bind_by_name($st, ':kh', $kh);
+oci_bind_by_name($st, ':ghe', $ghe);
+if (@oci_execute($st, OCI_NO_AUTO_COMMIT)) {
+    oci_commit($cn);
+} else {
+    echo oci_error($st)['message'];
+    oci_rollback($cn);
+}</code></pre></div>
+          <div class="inline-warning"><strong>The PHP sample has not been run:</strong> The code follows the documentation of the <code>oci8</code> extension. Groups using PHP must check it on their own machines.</div>
+
+          <h3>Reference videos</h3>
+          <ul>
+            <li><strong>Java:</strong> <a href="https://www.youtube.com/watch?v=zvVzOcv2bhw" target="_blank" rel="noopener">Video 1</a>, <a href="https://www.youtube.com/watch?v=f_eDZMuP5gc" target="_blank" rel="noopener">Video 2</a></li>
+            <li><strong>C#:</strong> <a href="https://www.youtube.com/watch?v=mErxVrHxSGw" target="_blank" rel="noopener">Video</a></li>
+            <li><strong>PHP:</strong> <a href="https://youtube.com/playlist?list=PLLewx89u9RDat0C3EONPQmdA5jDfBVVu_" target="_blank" rel="noopener">Playlist</a></li>
+          </ul>
+
+          <h3>Errors when connecting an application</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phenomenon</th><th>Common cause</th></tr>
+            <tr><td><code>ORA-12541</code>, Connection refused</td><td>The Listener is not running; check with <code>lsnrctl status</code></td></tr>
+            <tr><td><code>ORA-12514</code></td><td>Wrong service name, or the PDB is not open. Use <code>orclpdb</code>, not <code>orcl</code></td></tr>
+            <tr><td><code>ORA-01017</code></td><td>Wrong password, or connected to the CDB while the user is in the PDB</td></tr>
+            <tr><td>Data was written but does not appear</td><td><code>commit()</code> was forgotten, or the two sides are connected to different PDBs</td></tr>
+            <tr><td>The interface hangs when a button is clicked</td><td>It is waiting for a lock held by a SQL Developer window that has not run <code>COMMIT</code></td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">08 · EXERCISES</p>
+          <h2>Project practice</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">OFFICIAL EXERCISES · BTTH6</span>
+              <h3>Project practice - Exercises 6.1 ➜ 6.12</h3>
+              <p>Exercises 6.1 to 6.5 use the sample project; 6.6 to 6.12 are for your group's project.</p>
+            </div>
+            <a class="primary-button" href="week-6-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-6.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 6: Project presentation</span></a> <a href="week-6-bai-tap.html" class="next"><span class="nav-dir">EXERCISES ›</span><span class="nav-title">Week 6 Exercises</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>6<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:100%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="bai-toan"><b>○</b> The problem</li>
+            <li data-section="luoc-do"><b>○</b> Schema</li>
+            <li data-section="package"><b>○</b> Package</li>
+            <li data-section="dong-thoi"><b>○</b> Concurrency</li>
+            <li data-section="su-co"><b>○</b> Failure</li>
+            <li data-section="hieu-nang"><b>○</b> Performance</li>
+            <li data-section="ung-dung"><b>○</b> Connecting an app</li>
+            <li data-section="bai-tap"><b>○</b> Exercises</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

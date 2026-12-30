@@ -74,7 +74,7 @@
     function showWeek(n) {
       var road = active.roadmap || [], item = road[n - 1];
       weeks[active.code] = n;
-      var info = EN && active.viOnly ? [] : (active.info || [])[n - 1] || [], base = dir(active.path) + 'week-' + n;
+      var info = (active.info || [])[n - 1] || [], base = dir(active.path) + 'week-' + n;
       q('.stage-kicker').textContent = name(active) + (item ? ' · ' + T.week + ' ' + n : '');
       q('h2').textContent = item ? (EN ? item.en : item.vi) : name(active);
       q('.stage-topics').innerHTML = item ? (EN ? item.topicsEn : item.topics).split(' · ').map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') : '';

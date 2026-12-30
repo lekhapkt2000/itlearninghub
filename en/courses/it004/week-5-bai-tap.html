@@ -148,7 +148,7 @@ BEGIN
         WHERE i.NGDK > hd.NGHD
     )
     BEGIN
-        RAISERROR(N'Ngày đăng ký thành viên phải nhỏ hơn hoặc bằng ngày mua hàng.', 16, 1);
+        RAISERROR(N'The membership date must be on or before the purchase date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -166,7 +166,7 @@ BEGIN
 
     IF (@NGHD_SomNhat IS NOT NULL AND @NGDK > @NGHD_SomNhat)
     BEGIN
-        RAISERROR(N'Ngày đăng ký thành viên phải nhỏ hơn hoặc bằng ngày mua hàng.', 16, 1);
+        RAISERROR(N'The membership date must be on or before the purchase date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -187,7 +187,7 @@ BEGIN
         WHERE i.NGHD < kh.NGDK
     )
     BEGIN
-        RAISERROR(N'Ngày lập hóa đơn phải lớn hơn hoặc bằng ngày khách hàng đăng ký thành viên.', 16, 1);
+        RAISERROR(N'The invoice date must be on or after the customer''s membership date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -206,7 +206,7 @@ BEGIN
 
     IF (@NGDK IS NOT NULL AND @NGHD < @NGDK)
     BEGIN
-        RAISERROR(N'Ngày lập hóa đơn phải lớn hơn hoặc bằng ngày khách hàng đăng ký thành viên.', 16, 1);
+        RAISERROR(N'The invoice date must be on or after the customer''s membership date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -243,7 +243,7 @@ BEGIN
         WHERE i.NGVL > hd.NGHD
     )
     BEGIN
-        RAISERROR(N'Ngày vào làm phải nhỏ hơn hoặc bằng ngày lập hóa đơn.', 16, 1);
+        RAISERROR(N'The hire date must be on or before the invoice date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -261,7 +261,7 @@ BEGIN
 
     IF (@NGHD_SomNhat IS NOT NULL AND @NGVL > @NGHD_SomNhat)
     BEGIN
-        RAISERROR(N'Ngày vào làm phải nhỏ hơn hoặc bằng ngày lập hóa đơn.', 16, 1);
+        RAISERROR(N'The hire date must be on or before the invoice date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -282,7 +282,7 @@ BEGIN
         WHERE i.NGHD < nv.NGVL
     )
     BEGIN
-        RAISERROR(N'Ngày lập hóa đơn phải lớn hơn hoặc bằng ngày nhân viên vào làm.', 16, 1);
+        RAISERROR(N'The invoice date must be on or after the employee''s hire date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -301,7 +301,7 @@ BEGIN
 
     IF (@NGHD < @NGVL)
     BEGIN
-        RAISERROR(N'Ngày lập hóa đơn phải lớn hơn hoặc bằng ngày nhân viên vào làm.', 16, 1);
+        RAISERROR(N'The invoice date must be on or after the employee''s hire date.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -447,7 +447,7 @@ BEGIN
           )
     )
     BEGIN
-        RAISERROR(N'Lớp trưởng của một lớp phải là học viên của chính lớp đó.', 16, 1);
+        RAISERROR(N'A class monitor must be a student of that class.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -470,7 +470,7 @@ BEGIN
         )
     )
     BEGIN
-        RAISERROR(N'Học viên đang là lớp trưởng - không thể xóa hoặc chuyển sang lớp khác.', 16, 1);
+        RAISERROR(N'This student is a class monitor and cannot be deleted or moved to another class.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -487,7 +487,7 @@ BEGIN
 
     IF EXISTS (SELECT * FROM LOP WHERE TRGLOP = @MAHV AND MALOP = @MALOP)
     BEGIN
-        RAISERROR(N'Học viên đang là lớp trưởng, không thể xóa.', 16, 1);
+        RAISERROR(N'This student is a class monitor and cannot be deleted.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -528,7 +528,7 @@ BEGIN
           )
     )
     BEGIN
-        RAISERROR(N'Trưởng khoa phải là giáo viên thuộc khoa và có học vị TS hoặc PTS.', 16, 1);
+        RAISERROR(N'A department head must be a teacher in the department with a TS or PTS degree.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -548,7 +548,7 @@ BEGIN
         WHERE MAGV = @TRGKHOA AND MAKHOA = @MAKHOA AND HOCVI IN (N'TS', N'PTS')
     ))
     BEGIN
-        RAISERROR(N'Trưởng khoa phải là giáo viên thuộc khoa và có học vị TS hoặc PTS.', 16, 1);
+        RAISERROR(N'A department head must be a teacher in the department with a TS or PTS degree.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -568,7 +568,7 @@ BEGIN
         WHERE i.MAKHOA <> k.MAKHOA OR i.HOCVI NOT IN (N'TS', N'PTS')
     )
     BEGIN
-        RAISERROR(N'Giáo viên đang là trưởng khoa - không thể đổi khoa hoặc hạ học vị xuống dưới TS/PTS.', 16, 1);
+        RAISERROR(N'This teacher is a department head: The department cannot be changed and the degree cannot go below TS/PTS.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -604,7 +604,7 @@ BEGIN
         )
     )
     BEGIN
-        RAISERROR(N'Học viên chỉ được thi môn học mà lớp mình đã học xong.', 16, 1);
+        RAISERROR(N'Students can only take exams in subjects their class has completed.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -625,7 +625,7 @@ BEGIN
         WHERE MALOP = @MALOP AND MAMH = @MAMH AND DENNGAY <= @NGTHI
     )
     BEGIN
-        RAISERROR(N'Học viên chỉ được thi môn học mà lớp mình đã học xong.', 16, 1);
+        RAISERROR(N'Students can only take exams in subjects their class has completed.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -658,7 +658,7 @@ BEGIN
         HAVING COUNT(*) > 3
     )
     BEGIN
-        RAISERROR(N'Mỗi học kỳ của một năm học, một lớp chỉ được học tối đa 3 môn.', 16, 1);
+        RAISERROR(N'A class can take at most 3 subjects per semester of a school year.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -676,7 +676,7 @@ BEGIN
 
     IF (@SoMon > 3)
     BEGIN
-        RAISERROR(N'Mỗi học kỳ của một năm học, một lớp chỉ được học tối đa 3 môn.', 16, 1);
+        RAISERROR(N'A class can take at most 3 subjects per semester of a school year.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -750,7 +750,7 @@ AS
 BEGIN
     IF EXISTS (SELECT * FROM inserted WHERE MAMH = MAMH_TRUOC)
     BEGIN
-        RAISERROR(N'Một môn học không thể là điều kiện tiên quyết của chính nó.', 16, 1);
+        RAISERROR(N'A subject cannot be its own prerequisite.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -760,7 +760,7 @@ BEGIN
         JOIN DIEUKIEN dk ON dk.MAMH = i.MAMH_TRUOC AND dk.MAMH_TRUOC = i.MAMH
     )
     BEGIN
-        RAISERROR(N'Không được tồn tại đồng thời (A,B) và (B,A) trong DIEUKIEN.', 16, 1);
+        RAISERROR(N'(A,B) and (B,A) cannot both exist in DIEUKIEN.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -777,14 +777,14 @@ BEGIN
 
     IF (@MAMH = @MAMH_TRUOC)
     BEGIN
-        RAISERROR(N'Một môn học không thể là điều kiện tiên quyết của chính nó.', 16, 1);
+        RAISERROR(N'A subject cannot be its own prerequisite.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
 
     IF EXISTS (SELECT * FROM DIEUKIEN WHERE MAMH = @MAMH_TRUOC AND MAMH_TRUOC = @MAMH)
     BEGIN
-        RAISERROR(N'Không được tồn tại đồng thời (A,B) và (B,A) trong DIEUKIEN.', 16, 1);
+        RAISERROR(N'(A,B) and (B,A) cannot both exist in DIEUKIEN.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -820,7 +820,7 @@ BEGIN
         WHERE gv.MUCLUONG <> i.MUCLUONG
     )
     BEGIN
-        RAISERROR(N'Giáo viên có cùng học vị, học hàm, hệ số lương thì mức lương phải bằng nhau.', 16, 1);
+        RAISERROR(N'Teachers with the same degree, title and salary coefficient must have the same salary.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -847,7 +847,7 @@ BEGIN
           AND MUCLUONG <> @MUCLUONG
     )
     BEGIN
-        RAISERROR(N'Giáo viên có cùng học vị, học hàm, hệ số lương thì mức lương phải bằng nhau.', 16, 1);
+        RAISERROR(N'Teachers with the same degree, title and salary coefficient must have the same salary.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -883,7 +883,7 @@ BEGIN
           )
     )
     BEGIN
-        RAISERROR(N'Học viên chỉ được thi lại khi điểm lần thi trước đó dưới 5.', 16, 1);
+        RAISERROR(N'Students can retake an exam only when the previous score is below 5.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -905,7 +905,7 @@ BEGIN
 
         IF (@DiemLanTruoc IS NULL OR @DiemLanTruoc >= 5)
         BEGIN
-            RAISERROR(N'Học viên chỉ được thi lại khi điểm lần thi trước đó dưới 5.', 16, 1);
+            RAISERROR(N'Students can retake an exam only when the previous score is below 5.', 16, 1);
             ROLLBACK TRANSACTION;
             RETURN;
         END
@@ -940,7 +940,7 @@ BEGIN
            OR (kq.LANTHI > i.LANTHI AND kq.NGTHI <= i.NGTHI)
     )
     BEGIN
-        RAISERROR(N'Ngày thi của lần thi sau phải lớn hơn ngày thi của lần thi trước.', 16, 1);
+        RAISERROR(N'The date of a later attempt must be after the date of the previous attempt.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -964,7 +964,7 @@ BEGIN
           )
     )
     BEGIN
-        RAISERROR(N'Ngày thi của lần thi sau phải lớn hơn ngày thi của lần thi trước.', 16, 1);
+        RAISERROR(N'The date of a later attempt must be after the date of the previous attempt.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -1011,7 +1011,7 @@ BEGIN
         )
     )
     BEGIN
-        RAISERROR(N'Lớp phải học xong các môn tiên quyết trước khi được phân công học môn liền sau.', 16, 1);
+        RAISERROR(N'A class must complete the prerequisites before it is assigned the next subject.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -1035,7 +1035,7 @@ BEGIN
           )
     )
     BEGIN
-        RAISERROR(N'Lớp phải học xong các môn tiên quyết trước khi được phân công học môn liền sau.', 16, 1);
+        RAISERROR(N'A class must complete the prerequisites before it is assigned the next subject.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -1068,7 +1068,7 @@ BEGIN
         WHERE gv.MAKHOA <> mh.MAKHOA
     )
     BEGIN
-        RAISERROR(N'Giáo viên chỉ được phân công dạy những môn học thuộc khoa mình phụ trách.', 16, 1);
+        RAISERROR(N'Teachers can only be assigned subjects in their own department.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END
@@ -1087,7 +1087,7 @@ BEGIN
 
     IF (@MAKHOA_GV <> @MAKHOA_MH)
     BEGIN
-        RAISERROR(N'Giáo viên chỉ được phân công dạy những môn học thuộc khoa mình phụ trách.', 16, 1);
+        RAISERROR(N'Teachers can only be assigned subjects in their own department.', 16, 1);
         ROLLBACK TRANSACTION;
         RETURN;
     END

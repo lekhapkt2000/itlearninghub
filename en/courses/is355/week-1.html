@@ -209,9 +209,9 @@ Energy Consumption (kWh) × Emission Factor (kgCO₂e/kWh)</div>
 
           <h3>Step 1: Create a Python virtual environment</h3>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-bash">python3 -m venv .venv
-# Trên Windows:
+# On Windows:
 .venv\Scripts\activate
-# Trên Linux/macOS:
+# On Linux/macOS:
 source .venv/bin/activate</code></pre></div>
 
           <h3>Step 2: Install the required libraries</h3>
@@ -238,11 +238,11 @@ class Block:
         block_string = json.dumps(self.__dict__, sort_keys=True)
         return hashlib.sha256(block_string.encode('utf-8')).hexdigest()
 
-# Tạo Genesis Block
+# Create the Genesis Block
 block_A = Block(1, "Ty likes cat")
 hash_A = block_A.compute_hash()
 
-# Tạo Block kế tiếp
+# Create the next Block
 block_B = Block(2, "Teo likes dog", parent_hash=hash_A)
 hash_B = block_B.compute_hash()
 
@@ -254,11 +254,11 @@ print(f"Block B Parent Hash: {block_B.parent_hash}")</code></pre></div>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.hazmat.primitives import hashes, serialization
 
-# 1. Tạo cặp khóa RSA
+# 1. Create an RSA key pair
 private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 public_key = private_key.public_key()
 
-# 2. Tạo thông điệp và ký chữ ký số
+# 2. Create a message and sign it
 message = b"Ty likes cat"
 signature = private_key.sign(
     message,
@@ -266,7 +266,7 @@ signature = private_key.sign(
     hashes.SHA256()
 )
 
-# 3. Xác thực chữ ký số thành công
+# 3. Verify the digital signature
 try:
     public_key.verify(
         signature,
@@ -274,9 +274,9 @@ try:
         padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH),
         hashes.SHA256()
     )
-    print("Xác thực chữ ký hợp lệ!")
+    print("The signature is valid!")
 except Exception as e:
-    print("Chữ ký KHÔNG hợp lệ!", e)</code></pre></div>
+    print("The signature is NOT valid!", e)</code></pre></div>
         </section>
 
         <!-- 07 - Ket noi Testnet -->
@@ -286,15 +286,15 @@ except Exception as e:
           <p>Create the file <code>connect_testnet.py</code>:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">from web3 import Web3
 
-# Kết nối RPC Node (Ví dụ: Sepolia Testnet)
+# Connect to an RPC Node (for example Sepolia Testnet)
 rpc_url = "https://rpc.sepolia.org"
 w3 = Web3(Web3.HTTPProvider(rpc_url))
 
 if w3.is_connected():
-    print("Kết nối thành công đến Testnet!")
-    print(f"Block mới nhất: {w3.eth.block_number}")
+    print("Connected to the Testnet!")
+    print(f"Latest block: {w3.eth.block_number}")
 else:
-    print("Kết nối thất bại!")</code></pre></div>
+    print("Connection failed!")</code></pre></div>
         </section>
 
         <!-- 08 - Vyper co ban -->
@@ -304,7 +304,7 @@ else:
           <p>Vyper is a programming language designed for the EVM that prioritizes safety, with syntax similar to Python. Create the file <code>DataType.vy</code>:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-vyper"># @version ^0.4.3
 
-# Kiểu dữ liệu cơ bản
+# Basic data types
 is_active: bool
 var_int: int128
 var_uint: uint256
@@ -338,25 +338,25 @@ def __init__():
 
 stored_data: uint256
 
-# @pure: Không đọc, không ghi dữ liệu trạng thái
+# @pure: Neither reads nor writes state data
 @external
 @pure
 def add(x: uint256, y: uint256) -> uint256:
     return x + y
 
-# @view: Chỉ đọc dữ liệu trạng thái, không thay đổi trạng thái
+# @view: Only reads state data, does not change state
 @external
 @view
 def read_data() -> uint256:
     return self.stored_data
 
-# @nonpayable: Thay đổi trạng thái nhưng KHÔNG nhận ETH
+# @nonpayable: Changes state but does NOT accept ETH
 @external
 @nonpayable
 def set_data(new_value: uint256):
     self.stored_data = new_value
 
-# @payable: Thay đổi trạng thái và CÓ THỂ nhận ETH
+# @payable: Changes state and CAN accept ETH
 @external
 @payable
 def deposit():
@@ -370,7 +370,7 @@ def deposit():
           <p>Create the file <code>EventLogging.vy</code>:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-vyper"># @version ^0.4.3
 
-# Khai báo sự kiện
+# Declare events
 event CarbonCreditIssued:
     issuer: indexed(address)
     amount: uint256
@@ -379,7 +379,7 @@ event CarbonCreditIssued:
 @external
 @nonpayable
 def issue_credit(amount: uint256):
-    # Sử dụng các biến môi trường: msg.sender, block.timestamp
+    # Use environment variables: msg.sender, block.timestamp
     log CarbonCreditIssued(msg.sender, amount, block.timestamp)</code></pre></div>
         </section>
 

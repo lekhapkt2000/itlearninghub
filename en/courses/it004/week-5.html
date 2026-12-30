@@ -159,7 +159,7 @@ ON KHACHHANG
 AFTER INSERT
 AS
 BEGIN
-    PRINT N'Khách hàng mới đã được thêm vào KHACHHANG.';
+    PRINT N'A new customer has been added to KHACHHANG.';
 END;</code></pre></div>
           <p>Test it:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">INSERT INTO KHACHHANG
@@ -180,7 +180,7 @@ ON KHACHHANG
 INSTEAD OF DELETE
 AS
 BEGIN
-    PRINT N'Không được xóa khách hàng.';
+    PRINT N'Customers cannot be deleted.';
 END;</code></pre></div>
           <p>When running <code>DELETE FROM KHACHHANG WHERE MAKH = 'KH01';</code>, instead of deleting, the system just prints "Customers cannot be deleted."</p>
         </section>
@@ -203,7 +203,7 @@ BEGIN
     )
     BEGIN
         RAISERROR (
-            N'Số lượng không thể âm.',
+            N'The quantity cannot be negative.',
             16,
             1
         );
@@ -311,7 +311,7 @@ BEGIN
     SELECT @MAKH = MAKH
     FROM INSERTED;
 
-    PRINT N'Khách hàng mới được thêm vào với MAKH: '
+    PRINT N'New customer added with MAKH: '
         + CAST(@MAKH AS VARCHAR);
 END;</code></pre></div>
 
@@ -343,9 +343,9 @@ BEGIN
     SELECT @NewName = HOTEN
     FROM INSERTED;
 
-    PRINT N'Tên khách hàng đã thay đổi từ "'
+    PRINT N'The customer name changed from "'
         + @OldName
-        + N'" sang "'
+        + N'" to "'
         + @NewName
         + N'".';
 

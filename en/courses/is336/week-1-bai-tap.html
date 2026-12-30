@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACCT5123 Week 1 Exercises - ERP, business processes and AI.">
+  <title>Week 1 Exercises · ERP, business processes and AI - ACCT5123</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/week-1-bai-tap.html">VI</a><a href="week-1-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-1.html">‹ Back to Week 1</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span><a href="week-1.html">Week 1</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 1 · PRACTICE EXERCISES</span>
+        <h1>Week 1 Exercises</h1>
+        <div class="week-meta"><span>ACCT5123</span><span>Tracks A and B</span><span>8% of the practice grade</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Draw a returns process, set up Odoo, profile data and find errors in a BPMN drawn by AI.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Your group's first process and system</h2>
+        <p>The goal this week is one correct process description and one working environment. See the <a href="danh-gia.html#bai-tuan">Assessment</a> page for the five graded parts.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Task</th><th>Notes</th></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-loi">Core exercise 1.1</a></td><td>Without AI</td></tr>
+          <tr><td><strong>In class</strong></td><td>Lab <a href="#lab-a">A1</a> or <a href="#lab-b">B1</a></td><td>According to your track</td></tr>
+          <tr><td><strong>At home</strong></td><td><a href="#ve-nha">Exercises 1.2, 1.3</a></td><td>AI allowed, with a log</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td><a href="do-an.html#moc-nop">Submission 1</a></td><td>Before Session 2</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">CORE EXERCISE</p>
+        <h2>Draw it yourself before asking AI</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-1" data-no="1.1">A store lets customers return goods within 7 days. The customer brings the item and an employee checks its condition. If it has a manufacturing defect, it is replaced when in stock and refunded when out of stock. If the customer damaged it, the return is refused. Draw the BPMN by hand in 20 minutes, with all lanes, gateways and end events.<span class="bai-check"><strong>Self-check:</strong> Count the different paths from start to finish. Every path must end at an event.</span><span class="bai-check"><strong>Self-check:</strong> Point out which steps change stock and which steps change money.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">TRACK A LAB</p>
+        <h2>A1: Set up a business on Odoo</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A1-1" data-no="A1.1"><strong>Create a database.</strong> The Online education version or <a href="cong-cu.html#docker">Docker</a>. Untick demo data.</li>
+          <li id="bai-A1-2" data-no="A1.2"><strong>Install apps.</strong> CRM, Sales, Inventory, Purchase, Invoicing (the education version installs Accounting).</li>
+          <li id="bai-A1-3" data-no="A1.3"><strong>Company information.</strong> An address in Vietnam, a fake tax ID, currency VND.</li>
+          <li id="bai-A1-4" data-no="A1.4"><strong>Vietnamese accounting package.</strong> Go to <code>Invoicing &gt; Configuration &gt; Settings</code>, Fiscal Localization, and choose Vietnam <strong>before creating the first invoice</strong>. Open the Chart of Accounts and check that accounts 131, 331, 511, 156 exist.<span class="bai-hint"><strong>Hint:</strong> Do not set up an e-invoice connection in a study database.</span></li>
+          <li id="bai-A1-5" data-no="A1.5"><strong>Create 5 users</strong> following the table below, then test their privileges.<span class="bai-check"><strong>Self-check:</strong> Log in as the salesperson: The accounting configuration menu is not visible and invoices cannot be posted.</span></li>
+        </ol>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>User</th><th>Role</th><th>Suggested privileges</th></tr>
+          <tr><td>Director</td><td>Approves and views everything</td><td>Administrator of every app</td></tr>
+          <tr><td>Sales manager</td><td>Manages the pipeline, approves quotations</td><td>Sales: Administrator</td></tr>
+          <tr><td>Salesperson</td><td>Creates opportunities and quotations</td><td>Sales: User, own documents only</td></tr>
+          <tr><td>Warehouse keeper, purchasing</td><td>Orders goods, handles receipts and deliveries</td><td>Purchase: User, Inventory: User</td></tr>
+          <tr><td>Accountant</td><td>Invoices, payments</td><td>Invoicing: Billing Administrator</td></tr>
+        </table></div>
+        <div class="inline-warning"><strong>The table above has a weakness:</strong> One person both orders and receives goods. What is the risk, and which control will your group use to make up for it? Answer in your submission.</div>
+        <p>Sketch the business scenario with <a href="cong-cu.html#prompt">prompt P6</a>, then compare it with a real business in the same industry: Do these product categories exist on the market, are the prices reasonable, and why are exactly 3 warehouses needed?</p>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">TRACK B LAB</p>
+        <h2>B1: Choose a topic and profile the data</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B1-1" data-no="B1.1"><strong>Choose 2 topics and 2 datasets</strong> from the <a href="do-an.html#huong-b">Project</a> page. A dataset must be real, have at least 10,000 rows and a time column if needed, have somewhere in Odoo to write results, and a licence that allows study use.</li>
+          <li id="bai-B1-2" data-no="B1.2"><strong>Profile</strong> each table with the function below. Set <code>DATA_DIR</code> to the folder with the data.</li>
+          <li id="bai-B1-3" data-no="B1.3"><strong>Decide.</strong> Compare scale, time range, missing rate in important columns, licence and fit with the process. Choose one and give your reasons in 3 to 5 sentences.<span class="bai-check"><strong>Self-check:</strong> State one research question the dataset <strong>cannot</strong> answer.</span></li>
+        </ol>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># ho_so.py
+import pandas as pd
+
+def ho_so(df, ten="dataset"):
+    """Prints an overview and returns a profile table of each column."""
+    print(f"{ten}: {len(df):,} rows x {df.shape[1]} columns, "
+          f"{df.duplicated().sum():,} fully duplicated rows")
+    rows = []
+    for c in df.columns:
+        s = df[c]
+        r = {"cot": c, "kieu": str(s.dtype),
+             "thieu_%": round(s.isna().mean() * 100, 2),
+             "so_gia_tri": s.nunique(dropna=True)}
+        if pd.api.types.is_numeric_dtype(s) or pd.api.types.is_datetime64_any_dtype(s):
+            r.update(min=s.min(), max=s.max())
+        else:
+            r.update(vi_du=", ".join(map(str, s.dropna().unique()[:3])))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+df = pd.read_excel(f"{DATA_DIR}/online_retail_II.xlsx", sheet_name="Year 2010-2011")
+ho_so(df, "Online Retail II 2010-2011")</code></pre></div>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">ERROR HUNT</p>
+        <h2>A BPMN drawn by AI for a purchasing process</h2>
+        <p>AI returned the table below for this description: "The purchasing department sends a request for quotation to the vendor. If the price is acceptable, it places the order. The warehouse receives and counts the goods and reports back if any are missing. Accounting matches the documents and then pays."</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>#</th><th>Lane</th><th>Element</th><th>Type</th><th>Goes to</th></tr>
+          <tr><td>1</td><td>Purchasing</td><td>Start</td><td>Event</td><td>2</td></tr>
+          <tr><td>2</td><td>Purchasing</td><td>Send a request for quotation</td><td>Activity</td><td>3</td></tr>
+          <tr><td>3</td><td>Purchasing</td><td>Price acceptable?</td><td>AND gateway</td><td>4 (acceptable), the other branch is not given</td></tr>
+          <tr><td>4</td><td>Purchasing</td><td>Purchase order</td><td>Activity</td><td>5</td></tr>
+          <tr><td>5</td><td>Accountant</td><td>Receive and count the goods</td><td>Activity</td><td>6</td></tr>
+          <tr><td>6</td><td>Warehouse</td><td>All received?</td><td>XOR gateway</td><td>7 (all), 8 (missing)</td></tr>
+          <tr><td>7</td><td>Accountant</td><td>Pay</td><td>Activity</td><td>9</td></tr>
+          <tr><td>8</td><td>Warehouse</td><td>Report back to the vendor</td><td>Activity</td><td>Not given</td></tr>
+          <tr><td>9</td><td>Accountant</td><td>End</td><td>Event</td><td></td></tr>
+        </table></div>
+        <p>Find <strong>at least 6 errors</strong>. For each one, state: Which row, which rule it breaks or which idea in the description is missing, and what would happen if the system were configured exactly from this diagram. Then redraw it.</p>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">AT HOME</p>
+        <h2>Process card and proof of verification</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-2" data-no="1.2"><strong>Track A:</strong> Make an Order-to-Cash <a href="cong-cu.html#bieu-mau">process card</a> for your group's business, with a BPMN that has at least 3 lanes and 1 XOR gateway. <strong>Track B:</strong> Make an AS-IS card for the process your dataset reflects, with a BPMN and a table showing which column proves which step happened, and when.<span class="bai-check"><strong>Self-check:</strong> Each KPI points to the exact data field used to calculate it.</span></li>
+          <li id="bai-1-3" data-no="1.3">Ask AI to redraw the same process with P1. Make a table comparing the two versions: Where AI did better, where AI invented steps, where AI missed the business's exceptions.<span class="bai-check"><strong>Self-check:</strong> At least three AI statements are checked against Odoo documentation or the dataset.</span></li>
+        </ol>
+
+        <h3>Submission</h3>
+        <p>A PDF with the process card, BPMN and error hunt; a screenshot of the configured database (A) or the data profiling notebook (B); the AI log.</p>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">REVIEW</p>
+        <h2>Questions for the oral part</h2>
+        <ol class="question-list">
+          <li>Why is the document chain called the backbone of ERP? Give an example of a broken chain and its consequences.</li>
+          <li>Which core processes does a business need if it sells only services and has no warehouse?</li>
+          <li>When should you use an AND gateway instead of an XOR gateway in Order-to-Cash?</li>
+          <li>Which part of the course cannot be done on Odoo Community?</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+          <a href="week-1.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 1: ERP, business processes and AI</span></a> <a href="week-2.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 2: Master data and data quality</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

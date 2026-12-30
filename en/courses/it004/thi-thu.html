@@ -414,7 +414,7 @@
               WHERE i.NgaySuDung < dp.NgayCheckIn OR i.NgaySuDung > dp.NgayCheckOut
           )
           BEGIN
-              RAISERROR (N'Ngay su dung dich vu khong nam trong thoi gian luu tru!', 16, 1);
+              RAISERROR (N'The service date must fall within the stay period!', 16, 1);
               ROLLBACK TRANSACTION;
               RETURN;
           END

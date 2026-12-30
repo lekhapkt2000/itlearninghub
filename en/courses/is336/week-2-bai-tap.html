@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACCT5123 Week 2 Exercises - Master data and data quality.">
+  <title>Week 2 Exercises · Master data and data quality - ACCT5123</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/week-2-bai-tap.html">VI</a><a href="week-2-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-2.html">‹ Back to Week 2</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span><a href="week-2.html">Week 2</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 2 · PRACTICE EXERCISES</span>
+        <h1>Week 2 Exercises</h1>
+        <div class="week-meta"><span>ACCT5123</span><span>Tracks A and B</span><span>8% of the practice grade</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Set up warehouses, import master data, clean a dataset and find 8 errors in a product file.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Data clean enough to go into operation</h2>
+        <p>If master data is wrong, every document after it is wrong too. This week your group must prove the data is clean with rules you write yourselves.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Task</th><th>Notes</th></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-loi">Core exercises 2.1, 2.2</a></td><td>Without AI</td></tr>
+          <tr><td><strong>In class</strong></td><td>Lab <a href="#lab-a">A2</a> or <a href="#lab-b">B2</a></td><td>According to your track</td></tr>
+          <tr><td><strong>At home</strong></td><td><a href="#ve-nha">Exercises 2.3 to 2.5</a></td><td>AI allowed, with a log</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td><a href="do-an.html#moc-nop">Submission 2</a></td><td>Before Session 3</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">CORE EXERCISE</p>
+        <h2>Write the rules before you have the data</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-2-1" data-no="2.1">Write on paper 8 rules to check a list of products and customers, at least 3 of them comparing <strong>two or more columns</strong>. State which quality dimension each rule belongs to.<span class="bai-check"><strong>Self-check:</strong> Swap with the person next to you: Find a wrong data row that still gets past all 8 rules.</span></li>
+          <li id="bai-2-2" data-no="2.2">An import has three tables: Products, product categories, opening stock. Put them in order and say what happens if the order is reversed. If products are imported twice, once with an <code>id</code> column and once without, how many records does the system have?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">TRACK A LAB</p>
+        <h2>A2: Master data on Odoo</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A2-1" data-no="A2.1"><strong>Product categories.</strong> Create a two-level tree with at least 20 leaf categories, for example <code>All / Living room / Sofas</code>.</li>
+          <li id="bai-A2-2" data-no="A2.2"><strong>Warehouses.</strong> Go to <code>Inventory &gt; Configuration &gt; Settings</code> and turn on Storage Locations. Create 3 warehouses with different roles, such as a central warehouse, a northern warehouse and a returns warehouse.<span class="bai-check"><strong>Self-check:</strong> Explain why each warehouse receives goods in one step or in several.</span></li>
+          <li id="bai-A2-3" data-no="A2.3"><strong>Storage locations.</strong> Create at least 30 locations in the form Aisle-Rack-Level, such as <code>A-01-01</code>, by CSV import with the columns <code>name</code>, <code>location_id</code>, <code>usage</code>.</li>
+          <li id="bai-A2-4" data-no="A2.4"><strong>Products.</strong> Import at least 500 products. Click Test, fix the errors and then Import.<span class="bai-check"><strong>Self-check:</strong> The number of products in the list equals the number of rows in the file. After importing again, the number does not change.</span></li>
+          <li id="bai-A2-5" data-no="A2.5"><strong>Customers and vendors.</strong> Import into Contacts; vendors have <code>supplier_rank</code> = 1.<span class="bai-check"><strong>Self-check:</strong> Filter products whose cost is equal to or higher than the price: The result must be empty.</span></li>
+        </ol>
+        <div class="inline-warning"><strong>Do not ask AI to write the rules for data it has just generated:</strong> AI will check exactly what it thought of while generating. A person must write the rules first, as in Exercise 2.1.</div>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">TRACK B LAB</p>
+        <h2>B2: Cleaning and mapping</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B2-1" data-no="B2.1"><strong>Cleaning with a log.</strong> Use the template <a href="week-2.html#lam-sach">lam_sach.py</a> and adjust the rules for your dataset. AI may propose rules with <a href="cong-cu.html#prompt">prompt P8</a>; your group decides which to keep.</li>
+          <li id="bai-B2-2" data-no="B2.2"><strong>Six-dimension report.</strong> The first four dimensions with rules, the last two with comments that cite sources.</li>
+          <li id="bai-B2-3" data-no="B2.3"><strong>Data dictionary.</strong> One row for each column used: Name, type, meaning, example, process step, quality notes.</li>
+          <li id="bai-B2-4" data-no="B2.4"><strong>Sensitivity test.</strong> Calculate one main KPI of your topic on the data before and after each cleaning rule. Which rule changes the KPI most?<span class="bai-check"><strong>Self-check:</strong> At least one AI suggestion is rejected, with a reason.</span></li>
+          <li id="bai-B2-5" data-no="B2.5"><strong>Mapping table</strong> to Odoo models.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">ERROR HUNT</p>
+        <h2>A file of 60 products with 8 planted errors</h2>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>san-pham-loi.csv</strong><span>CSV file · 60 furniture products, prices in VND, Vietnamese names</span></div>
+          <a class="dark-button" href="../../../assets/file/is336/san-pham-loi.csv" download>Download file <span>↓</span></a>
+        </div>
+        <p>This file was generated by a script, and Odoo may accept most of its rows. Find all 8 errors and for each one state: Which row, which dimension, which rule detects it, and <strong>what happens in Odoo if it is imported anyway</strong>.</p>
+        <div class="inline-warning"><strong>False alarms lose points:</strong> A cheap product is not necessarily wrongly priced. You must give evidence, such as a comparison with the price range of the same category.</div>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">AT HOME</p>
+        <h2>Quality report</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-2-3" data-no="2.3"><strong>Track A:</strong> A master data quality report with the count of each type, the list of rules, and error rates before and after fixing. <strong>Track B:</strong> A six-dimension report, cleaning log, dictionary, mapping table and a notebook that can be rerun.</li>
+          <li id="bai-2-4" data-no="2.4">Ask AI to generate 100 records with <a href="cong-cu.html#prompt">prompt P2</a> <strong>without telling it</strong> your rules. Run the 8 rules from Exercise 2.1. Which rules did AI break? Add them to the prompt and measure again.<span class="bai-check"><strong>Self-check:</strong> There is a table of error rows for attempts 1 and 2.</span></li>
+          <li id="bai-2-5" data-no="2.5">Open 10 random products in Odoo (A) or 10 random rows in the original file (B) and compare them with the processed data. State how you chose them at random.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">REVIEW</p>
+        <h2>Questions for the oral part</h2>
+        <ol class="question-list">
+          <li>Why does Odoo use one model, <code>res.partner</code>, for both customers and vendors? What are the advantages and disadvantages?</li>
+          <li>What happens if you import 500 products twice without an <code>id</code> column?</li>
+          <li>Give an example of a consistency error that cannot be found by checking each column separately.</li>
+          <li>A dataset has 30% of its rows without a customer ID. When should you drop them and when should you keep them?</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+          <a href="week-2.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 2: Master data and data quality</span></a> <a href="week-3.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 3: Sales: Lead-to-Order and Order-to-Cash</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

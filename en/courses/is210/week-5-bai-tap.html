@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Week 5 Exercises - 22 exercises on transactions, locks, isolation levels and deadlocks in Oracle.">
+  <title>Week 5 Exercises · Transactions and concurrency - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-5-bai-tap.html">VI</a><a href="week-5-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-5.html">‹ Back to Week 5</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-5.html">Week 5</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 5 · PRACTICE EXERCISES</span>
+        <h1>Week 5 Exercises</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH5</span><span>22 exercises</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Three core exercises with two sessions, an analysis for your project and one code review exercise.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Transactions and concurrency - Exercises 5.1 ➜ 5.22</h2>
+        <p>For each exercise, draw a table of the result at each moment: Predict first, write it down, and only then run. Where you predicted wrongly is where you need to learn. Sessions A and B both log in as user <code>giaotac</code>.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Transaction data script</strong><span>SQL file · Rerun before each exercise to restore the original data</span></div>
+          <a class="dark-button" href="../../../assets/file/is210-giao-tac.sql" download>Download file <span>↓</span></a>
+        </div>
+        <div class="inline-warning"><strong>Rerunning the script with an open transaction:</strong> The script raises ORA-00054 if another session has not run <code>COMMIT</code> or <code>ROLLBACK</code>. Close the transactions in both sessions first. If you see ORA-01466 right after running the script, <code>ROLLBACK</code>, wait a moment and start the transaction again.</div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">PLAN</p>
+        <h2>Which exercise, and when?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Exercise</th><th>How to do it</th></tr>
+          <tr><td><strong>Before class</strong></td><td>5.1 to 5.4</td><td>Do these alone with one session</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-5-8">5.8</a>, <a href="#bai-5-11">5.11</a>, <a href="#bai-5-13">5.13</a></td><td>Core exercises, no AI. Fill in the prediction column before running</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#soi-ma">Code review S5.1</a></td><td>Run the <a href="week-5.html#thu-tai">8-session test</a> before and after the fix</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#hoc-ai">A5.1</a></td><td>Learning with AI: Put AI's code through the 8-session test</td></tr>
+          <tr><td><strong>At home</strong></td><td>5.18 to 5.22</td><td>AI allowed, with an <a href="cach-hoc.html#nhat-ky">AI log</a></td></tr>
+          <tr><td><strong>Optional</strong></td><td>The remaining exercises</td><td>Extra practice. Stronger groups can redo the on-call doctor example in PostgreSQL and explain why the result differs from Oracle</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td>Table of concurrency situations</td><td>The first three situations reproduced, with a working interface and AI assistant. The final report needs all five</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">BASIC PART</p>
+        <h2>Exercises 5.1 ➜ 5.12</h2>
+
+        <h3>Part A: One session, PROJECT table</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-1" data-no="5.1"><strong>Rollback.</strong> Run the steps below in order and record the result of each. From which step does the named transaction appear?<ul><li><code>COMMIT;</code></li><li><code>SET TRANSACTION NAME 'cost_update';</code> then look at <code>v$transaction</code>.</li><li>Change the <code>cost</code> of <code>id</code> = 1 to 8000, look at <code>v$transaction</code>, look at the table.</li><li><code>ROLLBACK;</code> then look at the table and at <code>v$transaction</code>.</li></ul></li>
+          <li id="bai-5-2" data-no="5.2"><strong>Commit.</strong> Change the <code>cost</code> of <code>id</code> = 2 to 6000, insert the row <code>(4, 'neptune', 19000)</code>, look at <code>v$transaction</code> after each statement, then <code>COMMIT</code>. How many transactions do the two DML statements belong to?</li>
+          <li id="bai-5-3" data-no="5.3"><strong>Savepoint.</strong> Run in order, then answer: After going back to the first savepoint, can the second one still be used?<ul><li>Change jupiter to 400000 and set the first savepoint.</li><li>Change jupiter to 130 and set the second savepoint.</li><li><code>ROLLBACK TO</code> the first savepoint, look at the table.</li><li>Change mercury to 170, <code>ROLLBACK</code>, look at the table.</li></ul></li>
+          <li id="bai-5-4" data-no="5.4"><strong>DDL.</strong> Change jupiter to 12300; <code>CREATE TABLE test (id NUMBER)</code>; insert 26 into <code>test</code>; <code>ROLLBACK</code>; look at both tables. Explain, then drop the <code>test</code> table.</li>
+        </ol>
+
+        <h3>Part B: Two sessions, PROJECT table</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-5" data-no="5.5">Session A changes jupiter to 467. Both sessions look at the table. Session A runs <code>ROLLBACK</code>. Both look again. Repeat with the value 1900 and <code>COMMIT</code>. Compare the two runs.</li>
+          <li id="bai-5-6" data-no="5.6">Session A changes mercury to 3456, session B inserts <code>(5, 'mars', 14500)</code>. Look at the table in both sessions after each step. Session A runs <code>ROLLBACK</code>, session B runs <code>COMMIT</code>, look again.</li>
+          <li id="bai-5-7" data-no="5.7">Session A changes mercury to 3490, session B changes saturn to 298. Session A runs <code>CREATE TABLE test1 (id NUMBER)</code> and then <code>ROLLBACK</code>. Session B runs <code>COMMIT</code>. What are the final values of the two rows? Why did <code>ROLLBACK</code> have no effect?</li>
+        </ol>
+
+        <h3>Part C: Locks</h3>
+        <p>Create the table for this part:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE test (
+  id   NUMBER PRIMARY KEY,
+  name VARCHAR2(50),
+  note VARCHAR2(1000)
+);</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-8" data-no="5.8">Both sessions insert <code>id</code> = 1. Session A runs <code>COMMIT</code>. Repeat with <code>id</code> = 2, session A running <code>ROLLBACK</code>. What does session B get in each case?</li>
+          <li id="bai-5-9" data-no="5.9">Try three pairs on the same row, session A going first. For each pair, try both A running <code>COMMIT</code> and A running <code>ROLLBACK</code>. Make a table of the six cases.<ul><li><code>UPDATE</code> then <code>UPDATE</code>.</li><li><code>UPDATE</code> then <code>DELETE</code>.</li><li><code>DELETE</code> then <code>UPDATE</code>.</li></ul></li>
+          <li id="bai-5-10" data-no="5.10">Session A runs <code>UPDATE</code> without <code>COMMIT</code>. Session B tries <code>FOR UPDATE</code>, <code>FOR UPDATE NOWAIT</code>, and <code>ALTER TABLE test MODIFY note VARCHAR2(2000)</code>. Use <code>v$lock</code> to point out the TX and TM locks.</li>
+        </ol>
+
+        <h3>Part D: Deadlock</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-11" data-no="5.11">Use <code>dollparts</code> (HEAD, BODY, ARM, LEG, 17 each) and <code>dolls</code> (Barbie, Ken at 0). Run in this order: A updates HEAD; B updates Barbie; A updates Barbie; B updates HEAD. What happens, and how does Oracle handle it? Fix it so there is no deadlock.</li>
+          <li id="bai-5-12" data-no="5.12">Redo the exercise above with two PL/SQL blocks running at the same time, using <code>SELECT ... FOR UPDATE</code> with <code>DBMS_LOCK.SLEEP(5)</code> in between. Why is <code>SLEEP</code> needed?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">EXTENDED PART</p>
+        <h2>Exercises 5.13 ➜ 5.22</h2>
+
+        <h3>Part E: Isolation levels, ACCOUNT table</h3>
+        <p>The table <code>account (acctname, acctbal)</code> has John 100, David 200, Mary 300, Cathy 100. Before each scenario, set John back to 100. The two transactions <strong>TOP</strong> and <strong>BOT</strong> have these steps:</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>TOP steps</th><th>BOT steps</th><th>What to do</th></tr>
+          <tr><td>1, 2</td><td>1', 2'</td><td>Read John's balance into variable x</td></tr>
+          <tr><td>3</td><td>3'</td><td>TOP: <code>x := x + 10</code>. BOT: <code>x := x + 20</code></td></tr>
+          <tr><td>4</td><td>4'</td><td>Write x to John's balance</td></tr>
+          <tr><td>5c or 5r</td><td>5'c or 5'r</td><td><code>COMMIT</code> (c) or <code>ROLLBACK</code> (r)</td></tr>
+        </table></div>
+        <p>A template for one transaction in SQL*Plus:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">VARIABLE x NUMBER
+BEGIN SELECT acctbal INTO :x FROM account WHERE acctname = 'John'; END;
+/
+BEGIN :x := :x + 10; END;
+/
+UPDATE account SET acctbal = :x WHERE acctname = 'John';
+COMMIT;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-13" data-no="5.13">Run the order 1, 2, 1', 2', 3, 4, 5c, 3', 4', 5'c at <code>READ COMMITTED</code>, then at <code>SERIALIZABLE</code>.<span class="bai-check"><strong>Self-check:</strong> At the first level John has 120 instead of 130.</span></li>
+          <li id="bai-5-14" data-no="5.14">Run the order 1, 2, 3, 4, 1', 2', 5r, 3', 4', 5'c. Is the result 120 right or wrong this time?</li>
+          <li id="bai-5-15" data-no="5.15">Change BOT to: Read John's balance twice, with TOP updating and running <code>COMMIT</code> in between. Compare the two isolation levels.</li>
+          <li id="bai-5-16" data-no="5.16">Change BOT to: Calculate <code>AVG(acctbal)</code> of the accounts above 100 twice, with TOP changing John to 110 and running <code>COMMIT</code> in between. Which anomaly is this?<span class="bai-check"><strong>Self-check:</strong> At <code>READ COMMITTED</code>, the average goes from 250 to about 203.33.</span></li>
+          <li id="bai-5-17" data-no="5.17">Try setting <code>READ UNCOMMITTED</code> and <code>REPEATABLE READ</code>. What does Oracle report? Fill in a summary table: For each scenario 5.13 to 5.16, at the two levels Oracle supports, is the result as desired?</li>
+        </ol>
+
+        <h3>Part F: System analysis</h3>
+        <p>The Library Management database:</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Table</th><th>Attributes</th></tr>
+          <tr><td><code>SACH</code></td><td><strong>MaSach</strong>, TenSach, SoLuong</td></tr>
+          <tr><td><code>DOCGIA</code></td><td><strong>MaDG</strong>, HoTen, SoSachDangMuon</td></tr>
+          <tr><td><code>PHIEUMUON</code></td><td><strong>MaPM</strong>, MaDG, NgayMuon</td></tr>
+          <tr><td><code>CTPM</code></td><td><strong>MaPM, MaSach</strong>, TinhTrang</td></tr>
+        </table></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-18" data-no="5.18">Find at least four concurrency situations that can cause errors in the library database. What type of anomaly is each, in what sequence does it happen, and how do you fix it?</li>
+          <li id="bai-5-19" data-no="5.19">In the same database, find two situations that can deadlock and propose a locking order.</li>
+          <li id="bai-5-20" data-no="5.20">Write a book-borrowing procedure that takes a reader ID and a list of book IDs. Rules: Each person borrows at most 5 books, and the books must be available. The procedure must be correct when two librarians work at the same time.</li>
+          <li id="bai-5-21" data-no="5.21">Do Exercises 5.18 and 5.19 for your group's project. This is also a required part of the <a href="week-6.html#dong-thoi">Week 6</a> report.</li>
+          <li id="bai-5-22" data-no="5.22"><strong>Advanced.</strong> Write <code>p_chuyen_thu_lai</code>: On ORA-00060 or ORA-08177, <code>ROLLBACK</code>, pause for a random time under one second, and retry at most three times before reporting the error. This procedure has to run <code>ROLLBACK</code> and <code>COMMIT</code> itself. Why can't a savepoint be used?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">CODE REVIEW</p>
+        <h2>One seat, eight people booking</h2>
+        <p>Request: Each seat can be booked by only one customer, and later ones must be told so. When called twice in a row, the second call is rejected as expected. This code uses the test harness in <a href="week-5.html#thu-tai">Week 5</a>:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ghe_thu (maghe NUMBER PRIMARY KEY, khach NUMBER);
+INSERT INTO ghe_thu VALUES (1, NULL);
+COMMIT;
+
+CREATE OR REPLACE PROCEDURE p_thu (p_phien NUMBER) IS
+  v_khach NUMBER;
+BEGIN
+  SELECT khach INTO v_khach FROM ghe_thu WHERE maghe = 1;
+  IF v_khach IS NOT NULL THEN
+    RAISE_APPLICATION_ERROR(-20070, 'The seat is already booked');
+  END IF;
+  DBMS_LOCK.SLEEP(0.05);
+  UPDATE ghe_thu SET khach = p_phien WHERE maghe = 1;
+END p_thu;
+/
+
+EXEC p_thu_tai(8)
+SELECT * FROM ghe_thu;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S5-1" data-no="S5.1">Before each run, set <code>khach</code> back to <code>NULL</code> and <code>COMMIT</code>.<ol><li>How many people are told they succeeded? Who really has the seat?</li><li>Draw the sequence of the two sessions that leads to this result.</li><li>Fix <code>p_thu</code>, rerun 5 times and make a before-and-after table.</li><li>Give another fix and compare the price of the two.</li></ol><span class="bai-check"><strong>Self-check:</strong> In a correct version, 1 session succeeds and 7 get ORA-20070 in all 5 runs.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">LEARNING WITH AI</p>
+        <h2>Put AI's code through the 8-session test</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A5-1" data-no="A5.1">Do all three attempts described in the <a href="week-5.html#hoc-ai">Week 5 guide</a> with the seat-booking problem.<ol><li>Copy each version AI writes into <code>p_thu</code> and run <code>p_thu_tai(8)</code> five times.</li><li>Make a table: Attempt, the locking AI used, successful sessions in each run, whether the rule holds.</li><li>Which version is right when run alone but wrong with 8 sessions? If there is none, remove the locking yourself to see the difference.</li></ol></li>
+          <li id="bai-A5-2" data-no="A5.2">Take the scenarios of Exercises 5.13 and 5.16. Record your prediction, AI's prediction and the real result in three columns. Where was AI wrong, and was it because of missing information or a misunderstanding of how Oracle works?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">SUBMISSION</p>
+        <h2>Submission requirements</h2>
+        <ul>
+          <li>The table of figures from Exercise A5.1, with the questions you asked AI.</li>
+          <li><code>tuan5_MSSV.pdf</code>: A timeline table for each exercise, with "predicted" and "actual" columns.</li>
+          <li><code>tuan5_MSSV.sql</code>: Scripts reproducing Exercises 5.8, 5.11, 5.13, stating the session and running order, instead of a screenshot for every step.</li>
+          <li>Code review exercise: A table of figures from 5 runs before and after the fix, with an explanation.</li>
+          <li>An AI log for homework exercises where you used AI.</li>
+          <li>Part F written as a table: Situation, type of anomaly, sequence, fix.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+        <a href="week-5.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 5: Transactions and concurrency control</span></a> <a href="week-6.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 6: Project presentation</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

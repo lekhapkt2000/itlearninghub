@@ -102,8 +102,8 @@
             <tr><th colspan="2">SanPham</th></tr>
             <tr><th>MaSP</th><th>TenSP</th></tr>
             <tr><td>SP01</td><td>Laptop</td></tr>
-            <tr><td>SP02</td><td>Chuột</td></tr>
-            <tr><td>SP03</td><td>Bàn phím</td></tr>
+            <tr><td>SP02</td><td>Mouse</td></tr>
+            <tr><td>SP03</td><td>Keyboard</td></tr>
           </table></div>
           <div class="table-wrap"><table class="ref-table">
             <tr><th colspan="2">MuaHang</th></tr>
@@ -117,12 +117,15 @@
             <tr><td>KH03</td><td>SP03</td></tr>
           </table></div>
           <p>We need to find: <strong>customers who bought all products.</strong></p>
-          <div class="ascii-block">All products: SP01, SP02, SP03
-
-KH01: ✓SP01 ✓SP02 ✓SP03 ➜ Passes
-KH02: ✓SP01 ✓SP02 ✗SP03 ➜ Fails
-KH03: ✓SP01 ✗SP02 ✓SP03 ➜ Fails</div>
-          <p>Result: <code>KH01</code>. This is exactly the way of thinking behind division.</p>
+          <div class="division-matrix">
+            <table class="division-table">
+              <tr><th></th><th>SP01</th><th>SP02</th><th>SP03</th><th>Result</th></tr>
+              <tr class="is-pass"><th>KH01</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="verdict pass">✓ Pass</td></tr>
+              <tr><th>KH02</th><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td class="verdict fail">Fail</td></tr>
+              <tr><th>KH03</th><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="verdict fail">Fail</td></tr>
+            </table>
+          </div>
+          <p>Result: <code>KH01</code> - The only row with ✓ in every product column. This is exactly the way of thinking behind division.</p>
 
           <h3>The Core Idea</h3>
           <p>The problem "Find A that has done all of B" can be understood as:</p>
@@ -203,15 +206,15 @@ HAVING COUNT(DISTINCT TG.MaDA) =
           <p class="eyebrow">03 · CONDITIONAL DIVISION</p>
           <h2>Conditional Division</h2>
           <div class="definition"><strong>Conditional division</strong> is basic division, but the set of objects to check is limited by a condition.</div>
-          <p>Example: "Find customers who bought <strong>all products in the Electronics category</strong>" - this is no longer "all products," but "all products <code>WHERE DanhMuc = 'Điện tử'</code>".</p>
+          <p>Example: "Find customers who bought <strong>all products in the Electronics category</strong>" - this is no longer "all products," but "all products <code>WHERE DanhMuc = N'Electronics'</code>".</p>
 
           <div class="table-wrap"><table class="ref-table">
             <tr><th colspan="3">SanPham</th></tr>
             <tr><th>Code</th><th>Name</th><th>Category</th></tr>
-            <tr><td>SP01</td><td>Laptop</td><td>Điện tử</td></tr>
-            <tr><td>SP02</td><td>Điện thoại</td><td>Điện tử</td></tr>
-            <tr><td>SP03</td><td>Bàn phím</td><td>Phụ kiện</td></tr>
-            <tr><td>SP04</td><td>Áo</td><td>Thời trang</td></tr>
+            <tr><td>SP01</td><td>Laptop</td><td>Electronics</td></tr>
+            <tr><td>SP02</td><td>Phone</td><td>Electronics</td></tr>
+            <tr><td>SP03</td><td>Keyboard</td><td>Accessories</td></tr>
+            <tr><td>SP04</td><td>Shirt</td><td>Fashion</td></tr>
           </table></div>
           <p>The set to check is only <code>SP01, SP02</code>, not all 4 products.</p>
 
@@ -221,13 +224,13 @@ JOIN MuaHang MH
     ON KH.MaKH = MH.MaKH
 JOIN SanPham SP
     ON MH.MaSP = SP.MaSP
-WHERE SP.DanhMuc = N'Điện tử'
+WHERE SP.DanhMuc = N'Electronics'
 GROUP BY KH.MaKH
 HAVING COUNT(DISTINCT MH.MaSP) =
 (
     SELECT COUNT(*)
     FROM SanPham
-    WHERE DanhMuc = N'Điện tử'
+    WHERE DanhMuc = N'Electronics'
 );</code></pre></div>
 
           <h3>The Thinking Formula</h3>
@@ -293,7 +296,7 @@ WHERE NOT EXISTS
 (
     SELECT *
     FROM SanPham SP
-    WHERE SP.DanhMuc = N'Điện tử'
+    WHERE SP.DanhMuc = N'Electronics'
       AND NOT EXISTS
       (
           SELECT *
@@ -510,6 +513,40 @@ WHERE PC.MaDA IS NULL;</code></pre></div>
             <tr><td><code>RIGHT JOIN</code></td><td>All of the right table</td></tr>
             <tr><td><code>FULL OUTER JOIN</code></td><td>All of both sides</td></tr>
           </table></div>
+
+          <div class="venn-grid">
+            <div class="venn-card">
+              <svg viewBox="0 0 140 90" role="img" aria-label="LEFT JOIN: keeps all of the left table">
+                <circle cx="52" cy="45" r="28" style="fill:var(--primary);fill-opacity:.35"/>
+                <circle cx="52" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <circle cx="88" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <text x="24" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Left</text>
+                <text x="98" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Right</text>
+              </svg>
+              <span class="venn-label">LEFT JOIN</span>
+            </div>
+            <div class="venn-card">
+              <svg viewBox="0 0 140 90" role="img" aria-label="RIGHT JOIN: keeps all of the right table">
+                <circle cx="88" cy="45" r="28" style="fill:var(--primary);fill-opacity:.35"/>
+                <circle cx="52" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <circle cx="88" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <text x="24" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Left</text>
+                <text x="98" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Right</text>
+              </svg>
+              <span class="venn-label">RIGHT JOIN</span>
+            </div>
+            <div class="venn-card">
+              <svg viewBox="0 0 140 90" role="img" aria-label="FULL OUTER JOIN: keeps all of both sides">
+                <circle cx="52" cy="45" r="28" style="fill:var(--primary);fill-opacity:.35"/>
+                <circle cx="88" cy="45" r="28" style="fill:var(--primary);fill-opacity:.35"/>
+                <circle cx="52" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <circle cx="88" cy="45" r="28" style="fill:none;stroke:var(--primary);stroke-width:1.5"/>
+                <text x="24" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Left</text>
+                <text x="98" y="20" style="font:700 10px var(--font-mono);fill:var(--muted)">Right</text>
+              </svg>
+              <span class="venn-label">FULL OUTER</span>
+            </div>
+          </div>
         </section>
 
         <!-- 08 - Cheat Sheet -->
@@ -567,7 +604,7 @@ WHERE PC.MaDA IS NULL;</code></pre></div>
           <div class="challenge-list">
             <article class="challenge-card">
               <div class="challenge-card-head"><span class="challenge-num">01</span><h4>"Bought Everything"</h4></div>
-              <p>Find customers who bought all products in the <code>Điện tử</code> (Electronics) category.</p>
+              <p>Find customers who bought all products in the <code>Electronics</code> category.</p>
               <details><summary>Hint</summary><div class="ascii-block">"all" ➜ division ➜ GROUP BY ➜ HAVING COUNT</div></details>
             </article>
 

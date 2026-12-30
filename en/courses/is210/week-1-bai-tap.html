@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Week 1 Exercises - 38 SQL query exercises on Oracle with the Summit sales data.">
+  <title>Week 1 Exercises · Querying the sales data - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-1-bai-tap.html">VI</a><a href="week-1-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-1.html">‹ Back to Week 1</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-1.html">Week 1</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 1 · PRACTICE EXERCISES</span>
+        <h1>Week 1 Exercises</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH1</span><span>38 exercises</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Five core exercises in class, a choice of 8 for homework and one code review exercise.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Querying the sales data - Exercises 1.1 ➜ 1.38</h2>
+        <p>The exercises use the Summit data of a sporting goods company, working as user <code>banhang</code>. The <strong>Self-check</strong> line describes signs of a correct result, so you can compare before submitting.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Summit sales data script</strong><span>SQL file · Run with F5 as the user banhang created in Week 1</span></div>
+          <a class="dark-button" href="../../../assets/file/is210-du-lieu-ban-hang.sql" download>Download file <span>↓</span></a>
+        </div>
+
+        <h3>Data schema</h3>
+        <p>Attributes in bold are primary keys.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Table</th><th>Attributes</th><th>Foreign keys</th></tr>
+          <tr><td><code>s_region</code></td><td><strong>id</strong>, name</td><td>None</td></tr>
+          <tr><td><code>s_dept</code></td><td><strong>id</strong>, name, region_id</td><td>region_id ➜ <code>s_region</code></td></tr>
+          <tr><td><code>s_title</code></td><td><strong>title</strong></td><td>None</td></tr>
+          <tr><td><code>s_emp</code></td><td><strong>id</strong>, last_name, first_name, userid, start_date, comments, manager_id, title, dept_id, salary, commission_pct</td><td>manager_id ➜ <code>s_emp</code>, title ➜ <code>s_title</code>, dept_id ➜ <code>s_dept</code></td></tr>
+          <tr><td><code>s_customer</code></td><td><strong>id</strong>, name, phone, address, city, state, country, zip_code, credit_rating, sales_rep_id, region_id, comments</td><td>sales_rep_id ➜ <code>s_emp</code>, region_id ➜ <code>s_region</code></td></tr>
+          <tr><td><code>s_ord</code></td><td><strong>id</strong>, customer_id, date_ordered, date_shipped, sales_rep_id, total, payment_type, order_filled</td><td>customer_id ➜ <code>s_customer</code>, sales_rep_id ➜ <code>s_emp</code></td></tr>
+          <tr><td><code>s_item</code></td><td><strong>ord_id, item_id</strong>, product_id, price, quantity, quantity_shipped</td><td>ord_id ➜ <code>s_ord</code>, product_id ➜ <code>s_product</code></td></tr>
+          <tr><td><code>s_product</code></td><td><strong>id</strong>, name, short_desc, longtext_id, image_id, suggested_whlsl_price, whlsl_units</td><td>longtext_id ➜ <code>s_longtext</code>, image_id ➜ <code>s_image</code></td></tr>
+          <tr><td><code>s_warehouse</code></td><td><strong>id</strong>, region_id, address, city, state, country, zip_code, phone, manager_id</td><td>region_id ➜ <code>s_region</code>, manager_id ➜ <code>s_emp</code></td></tr>
+          <tr><td><code>s_inventory</code></td><td><strong>product_id, warehouse_id</strong>, amount_in_stock, reorder_point, max_in_stock, out_of_stock_explanation, restock_date</td><td>product_id ➜ <code>s_product</code>, warehouse_id ➜ <code>s_warehouse</code></td></tr>
+          <tr><td><code>s_image</code></td><td><strong>id</strong>, format, use_filename, filename, image</td><td>None</td></tr>
+          <tr><td><code>s_longtext</code></td><td><strong>id</strong>, use_filename, filename, text</td><td>None</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">PLAN</p>
+        <h2>Which exercise, and when?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Exercise</th><th>How to do it</th></tr>
+          <tr><td><strong>Before class</strong></td><td><a href="#bai-1-1">1.1</a></td><td>Install and connect successfully 2 days before the session</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-1-11">1.11</a>, <a href="#bai-1-15">1.15</a>, <a href="#bai-1-19">1.19</a>, <a href="#bai-1-21">1.21</a>, <a href="#bai-1-30">1.30</a></td><td>Core exercises, no AI. Predict the row count before running</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#soi-ma">Code review S1.1, S1.2</a></td><td>Find what is wrong, fix it and explain</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#hoc-ai">A1.1</a></td><td>Learning with AI: Ask in two ways, count the correct statements</td></tr>
+          <tr><td><strong>At home</strong></td><td>Choose 8 of the remaining exercises</td><td>AI allowed, with an <a href="cach-hoc.html#nhat-ky">AI log</a></td></tr>
+          <tr><td><strong>At home</strong></td><td>Optimize one query</td><td>One-page report following the <a href="week-1.html#ke-hoach">execution plan section</a></td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">BASIC PART</p>
+        <h2>Exercises 1.1 ➜ 1.20</h2>
+
+        <h3>Part A: Environment and schema</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-1" data-no="1.1">Install the environment, create user <code>banhang</code>, load the data. Take a screenshot of <code>SHOW USER</code>, <code>SHOW CON_NAME</code> and the number of tables.<span class="bai-check"><strong>Self-check:</strong> 12 tables, user <code>BANHANG</code>, container <code>ORCLPDB</code>.</span></li>
+          <li id="bai-1-2" data-no="1.2">Without using the script, write your own <code>CREATE TABLE</code> statements for <code>s_region</code>, <code>s_dept</code>, <code>s_customer</code>, <code>s_ord</code> in a new user named <code>banhang2</code>. Include all primary keys, foreign keys, <code>NOT NULL</code> and a constraint so <code>credit_rating</code> accepts only <code>EXCELLENT</code>, <code>GOOD</code>, <code>POOR</code>. Open the script to compare only after you finish.<span class="bai-hint"><strong>Hint:</strong> Create parent tables first, child tables after.</span></li>
+          <li id="bai-1-3" data-no="1.3">Save the customer query from Exercise 1.4 to <code>KH.sql</code> with <code>SAVE</code>. Open it with <code>EDIT</code>, change it to query <code>s_region</code>, save and rerun with <code>@</code>. Record the buffer contents before and after.</li>
+        </ol>
+
+        <h3>Part B: Single-table queries</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-4" data-no="1.4">Show customer names and IDs, with columns named "Tên khách hàng" and "Mã khách hàng" (customer name and customer ID), sorted by ID descending.<span class="bai-check"><strong>Self-check:</strong> 15 rows, the first is Sporta Russia.</span></li>
+          <li id="bai-1-5" data-no="1.5">Show the login name (<code>userid</code>) of employee 23.<span class="bai-check"><strong>Self-check:</strong> <code>rpatel</code>.</span></li>
+          <li id="bai-1-6" data-no="1.6">Show the full name and department ID of employees in departments 10 and 50, sorted by first name. Join the last and first names into one column called <code>Employees</code>.<span class="bai-check"><strong>Self-check:</strong> 3 rows.</span></li>
+          <li id="bai-1-7" data-no="1.7">Show employees whose last or first name contains the letter "S", ignoring case.<span class="bai-check"><strong>Self-check:</strong> 8 rows.</span></li>
+          <li id="bai-1-8" data-no="1.8">Show the login name and start date of employees hired from 14/5/1990 to 26/5/1991, sorted by start date.<span class="bai-check"><strong>Self-check:</strong> 11 rows, the last is <code>amarkari</code>.</span></li>
+          <li id="bai-1-9" data-no="1.9">Show the name and salary of employees earning from 1000 to 2000.<span class="bai-check"><strong>Self-check:</strong> 17 rows.</span></li>
+          <li id="bai-1-10" data-no="1.10">List the name and salary of employees in departments 31, 42, 50 earning over 1350. Name the columns <code>Employee Name</code> and <code>Monthly Salary</code>.<span class="bai-check"><strong>Self-check:</strong> 4 rows.</span></li>
+          <li id="bai-1-11" data-no="1.11">Show the name and start date of employees hired in 1991.<span class="bai-check"><strong>Self-check:</strong> 11 rows.</span><span class="bai-hint"><strong>Hint:</strong> Compare a date range instead of <code>TO_CHAR(start_date, 'YYYY') = '1991'</code>, so an index added later can still be used.</span></li>
+        </ol>
+
+        <h3>Part C: Functions</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-12" data-no="1.12">Show the ID, name and salary after a 15% raise.</li>
+          <li id="bai-1-13" data-no="1.13">Show the name, hire date and salary review date. The review date is the first Monday after 6 months of work, printed in the style "Eighth of October 1990".<span class="bai-check"><strong>Self-check:</strong> Employee LaDoris has the review date "Tenth of September 1990".</span><span class="bai-hint"><strong>Hint:</strong> <code>NEXT_DAY(ADD_MONTHS(start_date, 6), 'MONDAY')</code> and the format model <code>'fmDdspth "of" Month YYYY'</code>.</span></li>
+          <li id="bai-1-14" data-no="1.14">Show products whose name contains "ski", ignoring case.<span class="bai-check"><strong>Self-check:</strong> 5 rows.</span></li>
+          <li id="bai-1-15" data-no="1.15">Calculate each employee's seniority in months, rounded, sorted ascending.<span class="bai-check"><strong>Self-check:</strong> No negative values.</span></li>
+          <li id="bai-1-16" data-no="1.16">How many managers are there?<span class="bai-check"><strong>Self-check:</strong> 8.</span></li>
+          <li id="bai-1-17" data-no="1.17">Show the highest and lowest order values, naming the columns <code>Highest</code> and <code>Lowest</code>.<span class="bai-check"><strong>Self-check:</strong> 1020935 and 377.</span></li>
+        </ol>
+
+        <h3>Part D: Joins</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-18" data-no="1.18">Show the name, ID and quantity of each product in order 101. The quantity column is named <code>ORDERED</code>.<span class="bai-check"><strong>Self-check:</strong> 7 rows.</span></li>
+          <li id="bai-1-19" data-no="1.19">Show the customer ID and order ID of all customers, including those with no orders, sorted by customer ID.<span class="bai-check"><strong>Self-check:</strong> 18 rows, customers 207 and 215 have an empty order ID.</span></li>
+          <li id="bai-1-20" data-no="1.20">Show the customer ID, product ID and quantity for orders with a total above 100,000.<span class="bai-check"><strong>Self-check:</strong> 26 rows, from 4 orders.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">EXTENDED PART</p>
+        <h2>Exercises 1.21 ➜ 1.38</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-21" data-no="1.21">Show the full names of employees who are not managers.<span class="bai-check"><strong>Self-check:</strong> 17 rows.</span></li>
+          <li id="bai-1-22" data-no="1.22">Show, in alphabetical order, the products whose name starts with "Pro".<span class="bai-check"><strong>Self-check:</strong> 8 rows.</span></li>
+          <li id="bai-1-23" data-no="1.23">Show the name and short description of products whose description contains "bicycle", ignoring case.<span class="bai-check"><strong>Self-check:</strong> 5 rows.</span></li>
+          <li id="bai-1-24" data-no="1.24">Show every <code>short_desc</code>, then rewrite the query to remove duplicates and compare the row counts.</li>
+          <li id="bai-1-25" data-no="1.25">Show each employee's name with the job title in parentheses, for example "Carmen Velasquez (President)".</li>
+          <li id="bai-1-26" data-no="1.26">For each manager, show the ID and the number of employees they manage.<span class="bai-check"><strong>Self-check:</strong> 8 rows, with no <code>NULL</code> row.</span></li>
+          <li id="bai-1-27" data-no="1.27">Show managers with 20 or more employees. If the result is empty, explain why, then lower the threshold to 5.</li>
+          <li id="bai-1-28" data-no="1.28">Show the region ID, region name and number of departments in each region.<span class="bai-check"><strong>Self-check:</strong> 5 regions, North America has 4 departments.</span></li>
+          <li id="bai-1-29" data-no="1.29">Show each customer's name and number of orders, including customers with 0 orders.<span class="bai-check"><strong>Self-check:</strong> 15 rows.</span></li>
+          <li id="bai-1-30" data-no="1.30">Which customer has the most orders?<span class="bai-check"><strong>Self-check:</strong> 3 customers are tied.</span></li>
+          <li id="bai-1-31" data-no="1.31">Which customer has the largest purchase total?<span class="bai-check"><strong>Self-check:</strong> Big John's Sports Emporium.</span></li>
+          <li id="bai-1-32" data-no="1.32">Show the last name, first name and hire date of employees in the same department as Colin, excluding Colin. The query must still work when you change to another name and several people share that name.</li>
+          <li id="bai-1-33" data-no="1.33">Show the ID, last name, first name and login name of employees earning above the average.<span class="bai-check"><strong>Self-check:</strong> 13 rows.</span></li>
+          <li id="bai-1-34" data-no="1.34">Same as above, adding the condition that the last or first name contains the letter "L".<span class="bai-check"><strong>Self-check:</strong> 7 rows.</span></li>
+          <li id="bai-1-35" data-no="1.35">Show customers who have never placed an order. Write it in all three ways: <code>NOT EXISTS</code>, <code>LEFT JOIN</code> and <code>MINUS</code>.<span class="bai-check"><strong>Self-check:</strong> 2 customers.</span></li>
+        </ol>
+
+        <h3>Advanced exercises</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-36" data-no="1.36">Print the company's management hierarchy as a tree, indented by level.<span class="bai-hint"><strong>Hint:</strong> <code>CONNECT BY PRIOR id = manager_id START WITH manager_id IS NULL</code>, using <code>LPAD(' ', 2 * (LEVEL - 1))</code>.</span></li>
+          <li id="bai-1-37" data-no="1.37">For each region, find the customer with the highest purchase total in that region.<span class="bai-hint"><strong>Hint:</strong> <code>RANK() OVER (PARTITION BY region_id ORDER BY tong DESC)</code>.</span></li>
+          <li id="bai-1-38" data-no="1.38">Find products that have never appeared in any order but are still in stock in at least two warehouses.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">CODE REVIEW</p>
+        <h2>Two queries that run but are wrong</h2>
+        <p>The two statements below raise no error. For each one, show where the result is wrong and why, then fix it. See <a href="cach-hoc.html#soi-ma">How to study</a> for the format.</p>
+
+        <h3>S1.1: Number of credit orders per customer</h3>
+        <p>Request: Show the name and the number of orders whose <code>payment_type</code> is <code>CREDIT</code> for <strong>every</strong> customer; write 0 for customers with none.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT c.name, COUNT(*) AS so_don
+FROM s_customer c
+LEFT JOIN s_ord o ON o.customer_id = c.id
+WHERE o.payment_type = 'CREDIT'
+GROUP BY c.name
+ORDER BY so_don DESC;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S1-1" data-no="S1.1">The company has 15 customers. How many rows does the statement above return? Fix it so there are 15 rows with correct order counts.<span class="bai-hint"><strong>Hint:</strong> Two places need fixing. Fixing one gives you all the rows but some numbers are still wrong.</span></li>
+        </ol>
+
+        <h3>S1.2: Purchase total and number of items</h3>
+        <p>Request: For each customer, calculate the total of their orders and the total number of items bought.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT o.customer_id, SUM(o.total) AS tong_mua, COUNT(*) AS so_mat_hang
+FROM s_ord o
+JOIN s_item i ON i.ord_id = o.id
+GROUP BY o.customer_id
+ORDER BY tong_mua DESC;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S1-2" data-no="S1.2">Customer 213 has only one order. Compare this customer's <code>tong_mua</code> with the <code>total</code> column in <code>s_ord</code>, explain the difference and fix it.<span class="bai-hint"><strong>Hint:</strong> Look at the join result before grouping: How many times does each order appear?</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">LEARNING WITH AI</p>
+        <h2>Measure how often AI writes correct SQL</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A1-1" data-no="A1.1">Use the five requests in Exercises 1.26, 1.28, 1.29, 1.32, 1.35.<ol><li>Ask AI the first time: Paste only the request, without the schema.</li><li>Ask AI the second time in a new conversation: Include the schema, state Oracle and the data characteristics.</li><li>Run all 10 statements and compare them with the "Self-check" line or with your own statement. Make a table: Does it run, is the result correct, what type of error is it.</li><li>Sort the errors into groups: Wrong Oracle syntax, invented column names, wrong <code>NULL</code> handling, wrong joins, misunderstood request.</li></ol><span class="bai-hint"><strong>Hint:</strong> Getting the same result both times is still a valid finding, as long as you have the table of figures.</span></li>
+          <li id="bai-A1-2" data-no="A1.2">Choose one statement AI got right. Create data or change the request so that statement becomes wrong, then rewrite the question so AI handles the new case.</li>
+        </ol>
+        <p>See <a href="week-1.html#hoc-ai">Week 1</a> for how to ask and how to check.</p>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">SUBMISSION</p>
+        <h2>Submission requirements</h2>
+        <ul>
+          <li>The table of figures from Exercise A1.1, with the questions you asked AI.</li>
+          <li>Code review exercise: Breaking case, cause, fix, limits.</li>
+          <li>A one-page report on the optimized query: Execution plans before and after, with comments.</li>
+          <li>An AI log for homework exercises where you used AI.</li>
+          <li>One file <code>tuan1_MSSV.sql</code> (MSSV is your student ID), with a comment giving the exercise number for each statement, that runs from start to finish with F5.</li>
+          <li>A result file created with <code>SPOOL</code>.</li>
+          <li>A screenshot of a successful connection in SQL Developer.</li>
+          <li>The group leader submits on Moodle on time. Late or emailed submissions count as not submitted.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+        <a href="week-1.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 1: Installing Oracle and querying with SQL</span></a> <a href="week-2.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 2: Users, roles and privileges</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

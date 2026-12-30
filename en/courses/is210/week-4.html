@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IS210 Database Management Systems - Currently available in Vietnamese.">
-  <title>Week 4 · IS210 · Database Management Systems - IT Learning Hub</title>
+  <meta name="description" content="IS210 Week 4 - Procedures, packages, cursors and triggers: Package business logic into subprograms and automate it with triggers.">
+  <title>Week 4 · Procedures, packages, cursors and triggers - IS210</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,729 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is210/week-4.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-4.html">VI</a><a href="week-4.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">IS210 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>IS210</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">IS210</span>
-        <h1>Week 4 - Database Management Systems</h1>
-        <p class="course-en">Hệ quản trị cơ sở dữ liệu</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span>Week 4</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">PRACTICE 04 · BTTH4</span>
+        <h1>Procedures, packages, cursors and triggers</h1>
+        <div class="week-meta"><span>5 periods</span><span>Cursors</span><span>Triggers</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Package business logic into subprograms and automate it with triggers.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html" class="active">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html">Project</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#tong-quan" data-toc><b>01</b> Overview</a> <a href="#tham-so" data-toc><b>02</b> Parameters</a> <a href="#cursor" data-toc><b>03</b> Cursors</a> <a href="#package" data-toc><b>04</b> Packages</a> <a href="#trigger" data-toc><b>05</b> Triggers</a> <a href="#quan-ly" data-toc><b>06</b> Management</a> <a href="#loi" data-toc><b>07</b> Common errors</a> <a href="#hoc-ai" data-toc><b>08</b> Learning with AI</a> <a href="#bai-tap" data-toc><b>09</b> Exercises</a> <a href="#checklist" data-toc><b>10</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="tong-quan">
+          <p class="eyebrow">01 · OVERVIEW</p>
+          <h2>Four tools for bringing business logic into the database</h2>
+          <p>In Week 3 you wrote individual procedures and functions. This week adds four things: Returning several values, going through many rows, grouping related programs, and running automatically when data changes.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>What do you need to do?</th><th>Use</th></tr>
+            <tr><td>Return more than one value</td><td><code>OUT</code> or <code>IN OUT</code> parameters</td></tr>
+            <tr><td>Process a query row by row</td><td>Cursor</td></tr>
+            <tr><td>Group procedures and functions on the same topic</td><td>Package</td></tr>
+            <tr><td>Run automatically on <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Trigger</td></tr>
+          </table></div>
+          <p>The exercises keep using user <code>qlsv</code> and the Student Management data from Week 3, plus two tables <code>employee</code> (4 employees) and <code>employee_change</code>:</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Employee tables script</strong><span>SQL file · Run with F5 after loading the Week 3 data</span></div>
+            <a class="dark-button" href="../../../assets/file/is210-nhan-vien.sql" download>Download file <span>↓</span></a>
+          </div>
+          <div class="inline-warning"><strong>Vietnamese names show wrong accents:</strong> The file is saved in UTF-8. In SQL Developer, set Encoding under Tools, Preferences, Environment to <code>UTF-8</code>, then reopen the file before running it.</div>
+          <div class="inline-warning"><strong>These examples change data:</strong> Run <code>ROLLBACK;</code> after trying them to restore the data, unless you really want to keep the changes.</div>
+        </section>
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">IS210 covers Oracle setup, privileges, PL/SQL, triggers, transactions and concurrency control. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is210/week-4.html">Open the Vietnamese version <span>›</span></a>
+        <section class="lesson-section" id="tham-so">
+          <p class="eyebrow">02 · PARAMETERS</p>
+          <h2>IN, OUT and IN OUT</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Type</th><th>Direction</th><th>Inside the subprogram</th><th>What the caller must pass</th></tr>
+            <tr><td><code>IN</code> (default)</td><td>In</td><td>Read-only</td><td>A constant, variable or expression</td></tr>
+            <tr><td><code>OUT</code></td><td>Out</td><td>Starts as <code>NULL</code>, must be assigned</td><td>A variable</td></tr>
+            <tr><td><code>IN OUT</code></td><td>In, then out</td><td>Can be read and assigned</td><td>A variable that already has a value</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
+
+CREATE OR REPLACE PROCEDURE thong_tin_khoa_hoc (
+  p_course_no IN  course.course_no%TYPE,
+  p_mo_ta     OUT course.description%TYPE,
+  p_so_lop    OUT NUMBER
+) AS
+BEGIN
+  SELECT description INTO p_mo_ta FROM course WHERE course_no = p_course_no;
+  SELECT COUNT(*) INTO p_so_lop FROM section WHERE course_no = p_course_no;
+END thong_tin_khoa_hoc;
+/
+
+CREATE OR REPLACE PROCEDURE nhan_doi (p_so IN OUT NUMBER) AS
+BEGIN
+  p_so := p_so * 2;
+END nhan_doi;
+/
+
+DECLARE
+  v_mo_ta  course.description%TYPE;
+  v_so_lop NUMBER;
+  v_so     NUMBER := 10;
+BEGIN
+  thong_tin_khoa_hoc(25, v_mo_ta, v_so_lop);
+  DBMS_OUTPUT.PUT_LINE(v_mo_ta || ': ' || v_so_lop || ' sections');
+
+  nhan_doi(v_so);
+  DBMS_OUTPUT.PUT_LINE('After doubling: ' || v_so);
+END;
+/</code></pre></div>
+          <p>Passing a constant to an <code>OUT</code> parameter raises <strong>PLS-00363</strong>, because there is nowhere to write the result. If the procedure ends with an exception, the value assigned to an <code>OUT</code> parameter is not copied back to the caller's variable.</p>
+
+          <h3>Default values and named notation</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE in_hoc_phi (
+  p_course_no IN course.course_no%TYPE,
+  p_giam      IN NUMBER DEFAULT 0,
+  p_phu_phi   IN NUMBER DEFAULT 0
+) AS
+  v_hoc_phi course.cost%TYPE;
+BEGIN
+  SELECT cost INTO v_hoc_phi FROM course WHERE course_no = p_course_no;
+  DBMS_OUTPUT.PUT_LINE('Amount due: ' || (v_hoc_phi - p_giam + p_phu_phi));
+END in_hoc_phi;
+/
+
+BEGIN
+  in_hoc_phi(10);                                        -- All defaults
+  in_hoc_phi(10, 100);                                   -- Discount of 100
+  in_hoc_phi(p_course_no =&gt; 10, p_phu_phi =&gt; 50);        -- Skips p_giam
+END;
+/</code></pre></div>
+          <div class="inline-ok"><strong>Use named notation when there are many parameters:</strong> <code>p_phu_phi =&gt; 50</code> lets you skip a parameter in the middle and tells the reader at once what the 50 is.</div>
+        </section>
+
+        <section class="lesson-section" id="cursor">
+          <p class="eyebrow">03 · CURSOR</p>
+          <h2>Going through many rows</h2>
+          <p><code>SELECT INTO</code> accepts exactly one row. When a query returns many rows, use a cursor to fetch them one by one.</p>
+
+          <h3>Cursor FOR loop: The default choice</h3>
+          <p>Oracle opens the cursor, fetches each row, stops at the end and closes it automatically:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  FOR r IN (SELECT course_no, description, cost
+            FROM course
+            WHERE cost &gt; 1195
+            ORDER BY course_no) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.course_no || ' ' || r.description || ' ' || r.cost);
+  END LOOP;
+END;
+/</code></pre></div>
+
+          <h3>Explicit cursors</h3>
+          <p>Use one when you need to control each step, for example to fetch only the first few rows and stop:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">OPEN: Run the query</span> <span class="flow-arrow">↓</span> <span class="flow-box">FETCH: Get one row</span> <span class="flow-arrow">↓</span> <span class="flow-box">EXIT WHEN %NOTFOUND: Check whether a row is left</span> <span class="flow-arrow">↓</span> <span class="flow-box">Process the row, go back to FETCH</span> <span class="flow-arrow">↓</span> <span class="flow-box">CLOSE: Release the cursor</span>
+          </div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_nv IS SELECT name, salary FROM employee ORDER BY salary DESC;
+  r_nv c_nv%ROWTYPE;
+BEGIN
+  OPEN c_nv;
+  LOOP
+    FETCH c_nv INTO r_nv;
+    EXIT WHEN c_nv%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(c_nv%ROWCOUNT || '. ' || r_nv.name || ': ' || r_nv.salary);
+  END LOOP;
+  CLOSE c_nv;
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Attributes</th><th>Meaning</th></tr>
+            <tr><td><code>%FOUND</code>, <code>%NOTFOUND</code></td><td>Whether the latest <code>FETCH</code> got a row or not</td></tr>
+            <tr><td><code>%ROWCOUNT</code></td><td>The number of rows fetched so far. For an implicit cursor: The number of rows the last DML statement affected</td></tr>
+            <tr><td><code>%ISOPEN</code></td><td>Whether the cursor is open</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>EXIT WHEN must come right after FETCH:</strong> If it comes after the processing, the last row is processed twice, because a failed <code>FETCH</code> leaves the old values in the variables.</div>
+
+          <h3>Cursors with parameters and nested loops</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_lop (p_course_no NUMBER) IS
+    SELECT section_id, location FROM section
+    WHERE course_no = p_course_no
+    ORDER BY section_id;
+BEGIN
+  FOR k IN (SELECT course_no, description FROM course WHERE course_no &lt;= 25) LOOP
+    DBMS_OUTPUT.PUT_LINE(k.course_no || ' - ' || k.description);
+    FOR l IN c_lop(k.course_no) LOOP
+      DBMS_OUTPUT.PUT_LINE('   Section ' || l.section_id || ', room ' || l.location);
+    END LOOP;
+  END LOOP;
+END;
+/</code></pre></div>
+          <div class="inline-warning"><strong>Nested loops cost many queries:</strong> This approach runs one extra query for each row of the outer loop. With 25 courses that is fine; with 50,000 students it is 50,001 queries. For large data, use one <code>JOIN</code> with <code>ORDER BY</code> and print a heading each time the outer ID changes.</div>
+
+          <h3>Updating while looping</h3>
+          <p><code>FOR UPDATE</code> locks the rows as soon as the cursor opens, and <code>WHERE CURRENT OF</code> updates exactly the current row:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_nv IS SELECT salary FROM employee WHERE salary &lt; 1000 FOR UPDATE;
+BEGIN
+  FOR r IN c_nv LOOP
+    UPDATE employee SET salary = r.salary * 1.1 WHERE CURRENT OF c_nv;
+  END LOOP;
+END;
+/
+ROLLBACK;</code></pre></div>
+
+          <h3>Implicit cursors</h3>
+          <p>Every <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> has its own cursor named <code>SQL</code>. Use it to find out how many rows the last statement affected:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  UPDATE employee SET salary = salary + 100 WHERE employee_id = 999;
+  IF SQL%ROWCOUNT = 0 THEN
+    DBMS_OUTPUT.PUT_LINE('No employee 999');
+  END IF;
+END;
+/</code></pre></div>
+          <p>An <code>UPDATE</code> that finds no rows does <strong>not</strong> raise <code>NO_DATA_FOUND</code>. You must check <code>SQL%ROWCOUNT</code> or <code>SQL%NOTFOUND</code> yourself.</p>
+          <div class="inline-ok"><strong>When is a cursor unnecessary?:</strong> If one <code>UPDATE</code> can do it, use one <code>UPDATE</code>; the program is shorter and much faster. Cursors are for cases where each row needs different processing or must be printed.</div>
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">An UPDATE in PL/SQL matches no rows. What happens?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">NO_DATA_FOUND exception</button>
+              <button class="qc-option" type="button" data-correct="false">TOO_MANY_ROWS exception</button>
+              <button class="qc-option" type="button" data-correct="true">No exception, SQL%ROWCOUNT is 0</button>
+              <button class="qc-option" type="button" data-correct="false">The program does not compile</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! <code>NO_DATA_FOUND</code> comes only from <code>SELECT INTO</code>. For <code>UPDATE</code> and <code>DELETE</code>, check <code>SQL%ROWCOUNT</code>.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="package">
+          <p class="eyebrow">04 · PACKAGE</p>
+          <h2>Grouping subprograms into a package</h2>
+          <p>A package has two parts, created separately:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Contains</th><th>Visible from outside</th></tr>
+            <tr><td><strong>Specification</strong></td><td>Declares the names and parameters of public procedures and functions</td><td>Yes</td></tr>
+            <tr><td><strong>Body</strong></td><td>The detailed code and internal components</td><td>No</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PACKAGE pkg_khoa_hoc AS
+  FUNCTION  so_lop   (p_course_no IN NUMBER) RETURN NUMBER;
+  PROCEDURE in_tom_tat (p_course_no IN NUMBER);
+END pkg_khoa_hoc;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_khoa_hoc AS
+
+  -- Used only inside the package, cannot be called from outside
+  FUNCTION ten_khoa_hoc (p_course_no IN NUMBER) RETURN VARCHAR2 IS
+    v_ten course.description%TYPE;
+  BEGIN
+    SELECT description INTO v_ten FROM course WHERE course_no = p_course_no;
+    RETURN v_ten;
+  END ten_khoa_hoc;
+
+  FUNCTION so_lop (p_course_no IN NUMBER) RETURN NUMBER IS
+    v_so NUMBER;
+  BEGIN
+    SELECT COUNT(*) INTO v_so FROM section WHERE course_no = p_course_no;
+    RETURN v_so;
+  END so_lop;
+
+  PROCEDURE in_tom_tat (p_course_no IN NUMBER) IS
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE(ten_khoa_hoc(p_course_no) || ': ' || so_lop(p_course_no) || ' sections');
+  END in_tom_tat;
+
+END pkg_khoa_hoc;
+/
+
+BEGIN
+  pkg_khoa_hoc.in_tom_tat(25);
+END;
+/</code></pre></div>
+          <p>Declarations in the body must match the specification completely: Name, order and parameter types. One mismatch causes a compilation error in the body.</p>
+          <div class="inline-ok"><strong>The benefit for maintenance:</strong> If you change the body without changing the specification, programs that call the package are not affected.</div>
+
+          <h3>Overloading and session variables</h3>
+          <p>Two programs in the same package may share a name if their parameters differ (overloading); Oracle picks the right one from the arguments. A variable declared in a package lives for the whole session and is private to each session:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PACKAGE pkg_nhan_vien AS
+  PROCEDURE tang_luong (p_id NUMBER, p_tien NUMBER);
+  PROCEDURE tang_luong (p_chuc_danh VARCHAR2, p_phan_tram NUMBER);
+  FUNCTION so_lan_tang RETURN NUMBER;
+END pkg_nhan_vien;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_nhan_vien AS
+  g_dem NUMBER := 0;
+
+  PROCEDURE ghi_nhan (p_so NUMBER) IS
+  BEGIN
+    g_dem := g_dem + p_so;
+  END ghi_nhan;
+
+  PROCEDURE tang_luong (p_id NUMBER, p_tien NUMBER) IS
+  BEGIN
+    UPDATE employee SET salary = salary + p_tien WHERE employee_id = p_id;
+    ghi_nhan(SQL%ROWCOUNT);
+  END tang_luong;
+
+  PROCEDURE tang_luong (p_chuc_danh VARCHAR2, p_phan_tram NUMBER) IS
+  BEGIN
+    UPDATE employee SET salary = salary * (1 + p_phan_tram / 100) WHERE title = p_chuc_danh;
+    ghi_nhan(SQL%ROWCOUNT);
+  END tang_luong;
+
+  FUNCTION so_lan_tang RETURN NUMBER IS
+  BEGIN
+    RETURN g_dem;
+  END so_lan_tang;
+END pkg_nhan_vien;
+/
+
+BEGIN
+  pkg_nhan_vien.tang_luong(1, 100);
+  pkg_nhan_vien.tang_luong('Nhân viên', 5);
+END;
+/
+ROLLBACK;
+SELECT pkg_nhan_vien.so_lan_tang FROM dual;</code></pre></div>
+          <p>The counter is still 3 after <code>ROLLBACK</code>, because package variables are not part of the transaction. Calling <code>pkg_nhan_vien.ghi_nhan(1)</code> from outside raises <strong>PLS-00302</strong>, because this procedure exists only in the body.</p>
+
+          <h3>Functions that return a list</h3>
+          <p>A function returns only one value, but that value can be an open cursor of type <code>SYS_REFCURSOR</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION ds_lop (p_course_no IN NUMBER) RETURN SYS_REFCURSOR AS
+  c SYS_REFCURSOR;
+BEGIN
+  OPEN c FOR SELECT section_id, location FROM section WHERE course_no = p_course_no;
+  RETURN c;
+END ds_lop;
+/
+
+DECLARE
+  c       SYS_REFCURSOR;
+  v_id    section.section_id%TYPE;
+  v_phong section.location%TYPE;
+BEGIN
+  c := ds_lop(10);
+  LOOP
+    FETCH c INTO v_id, v_phong;
+    EXIT WHEN c%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_id || ' ' || v_phong);
+  END LOOP;
+  CLOSE c;
+END;
+/</code></pre></div>
+          <p>Java, C# and Python applications also receive lists from Oracle this way; you will use it again in Week 6.</p>
+
+          <h3>Fetching a whole set with BULK COLLECT</h3>
+          <p>Instead of running <code>FETCH</code> for each row, load the whole result into memory at once:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_diem IS
+    SELECT st.first_name || ' ' || st.last_name AS ten,
+           ROUND(AVG(g.numeric_grade), 1) AS tb
+    FROM enrollment e
+    JOIN student st ON st.student_id = e.student_id
+    LEFT JOIN grade g ON g.student_id = e.student_id AND g.section_id = e.section_id
+    WHERE e.section_id = 89
+    GROUP BY st.student_id, st.first_name, st.last_name
+    ORDER BY tb DESC NULLS LAST, ten;
+  TYPE t_diem IS TABLE OF c_diem%ROWTYPE;
+  ds t_diem;
+BEGIN
+  OPEN c_diem;
+  FETCH c_diem BULK COLLECT INTO ds LIMIT 5;
+  CLOSE c_diem;
+  FOR i IN 1 .. ds.COUNT LOOP
+    DBMS_OUTPUT.PUT_LINE(i || '. ' || ds(i).ten || ': ' || ds(i).tb);
+  END LOOP;
+END;
+/</code></pre></div>
+          <p><code>BULK COLLECT</code> does not raise <code>NO_DATA_FOUND</code> when empty, so check <code>ds.COUNT</code> yourself. For large tables always use <code>LIMIT</code>, to avoid loading a million rows into memory.</p>
+        </section>
+
+        <section class="lesson-section" id="trigger">
+          <p class="eyebrow">05 · TRIGGER</p>
+          <h2>Running automatically when data changes</h2>
+          <div class="definition"><strong>Trigger.</strong> A PL/SQL block attached to a table that runs by itself on <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code>. Nobody calls a trigger directly.</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Option</th><th>Meaning</th><th>Used for</th></tr>
+            <tr><td><code>BEFORE</code></td><td>Runs before the data is written</td><td>Checking or changing the values about to be written</td></tr>
+            <tr><td><code>AFTER</code></td><td>Runs after the data is written</td><td>Recording history, updating other tables</td></tr>
+            <tr><td><code>FOR EACH ROW</code></td><td>Runs once per row</td><td>Reading the old and new values of each row</td></tr>
+            <tr><td>Without <code>FOR EACH ROW</code></td><td>Runs once for the whole statement</td><td>General checks, such as working hours</td></tr>
+          </table></div>
+
+          <h3>Firing order</h3>
+          <p>One <code>UPDATE</code> that changes 2 rows fires in this order:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">Statement-level BEFORE, once</span> <span class="flow-arrow">↓</span> <span class="flow-box">BEFORE EACH ROW, write the row, AFTER EACH ROW: Repeated for every row</span> <span class="flow-arrow">↓</span> <span class="flow-box">Statement-level AFTER, once</span>
+          </div>
+          <p>If the statement matches no rows, statement-level triggers still run once, while row-level triggers do not.</p>
+
+          <h3>:NEW and :OLD</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Statement</th><th><code>:OLD</code></th><th><code>:NEW</code></th></tr>
+            <tr><td><code>INSERT</code></td><td><code>NULL</code></td><td>The value about to be inserted</td></tr>
+            <tr><td><code>UPDATE</code></td><td>The value before the change</td><td>The value after the change</td></tr>
+            <tr><td><code>DELETE</code></td><td>The value about to be deleted</td><td><code>NULL</code></td></tr>
+          </table></div>
+          <p>An example that checks a course's new tuition. No single change may cut the tuition by more than half:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_course_cost
+BEFORE UPDATE OF cost ON course
+FOR EACH ROW
+BEGIN
+  IF :NEW.cost &lt; :OLD.cost * 0.5 THEN
+    RAISE_APPLICATION_ERROR(-20010, 'Tuition cannot be cut by more than 50%');
+  END IF;
+  :NEW.modified_date := SYSDATE;
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE course SET cost = 100 WHERE course_no = 10;
+-- ORA-20010: Tuition cannot be cut by more than 50%</code></pre></div>
+          <p>An error in a trigger cancels the whole statement, so wrong data never gets into the table. You can assign to <code>:NEW</code> only in a <code>BEFORE ... FOR EACH ROW</code> trigger.</p>
+
+          <h3>One trigger for several events</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_grade_type_log
+AFTER INSERT OR UPDATE OR DELETE ON grade_type
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    DBMS_OUTPUT.PUT_LINE('Insert ' || :NEW.grade_type_code);
+  ELSIF UPDATING THEN
+    DBMS_OUTPUT.PUT_LINE('Change ' || :OLD.description || ' to ' || :NEW.description);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Delete ' || :OLD.grade_type_code);
+  END IF;
+END;
+/
+
+UPDATE grade_type SET description = 'Quiz test' WHERE grade_type_code = 'QZ';
+ROLLBACK;</code></pre></div>
+
+          <h3>Filling in dates and writing a log automatically</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_employee_biu
+BEFORE INSERT OR UPDATE ON employee
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    :NEW.created_date := SYSDATE;
+  ELSE
+    :NEW.modified_date := SYSDATE;
+    :NEW.created_date := :OLD.created_date;
+  END IF;
+END;
+/
+
+CREATE TABLE nhat_ky (
+  luc      TIMESTAMP DEFAULT SYSTIMESTAMP,
+  ai       VARCHAR2(128) DEFAULT USER,
+  viec     VARCHAR2(10),
+  noi_dung VARCHAR2(200)
+);
+
+CREATE OR REPLACE TRIGGER trg_employee_log
+AFTER INSERT OR DELETE OR UPDATE OF salary ON employee
+FOR EACH ROW
+WHEN (NVL(OLD.salary, -1) &lt;&gt; NVL(NEW.salary, -1))
+DECLARE
+  v_viec nhat_ky.viec%TYPE;
+BEGIN
+  v_viec := CASE WHEN INSERTING THEN 'THEM' WHEN DELETING THEN 'XOA' ELSE 'SUA' END;
+  INSERT INTO nhat_ky (viec, noi_dung)
+  VALUES (v_viec, 'NV ' || NVL(:NEW.employee_id, :OLD.employee_id)
+          || ', salary ' || :OLD.salary || ' -&gt; ' || :NEW.salary);
+END;
+/
+
+UPDATE employee SET salary = 1600 WHERE employee_id = 1;
+UPDATE employee SET salary = salary WHERE employee_id = 2;
+SELECT ai, viec, noi_dung FROM nhat_ky ORDER BY luc;
+ROLLBACK;</code></pre></div>
+          <p>There is only one log row, because the second <code>UPDATE</code> does not change the value and is skipped by the <code>WHEN</code> clause. In <code>WHEN</code>, write <code>OLD</code> and <code>NEW</code> without a colon; in the trigger body the colon is required.</p>
+          <div class="inline-warning"><strong>The log is lost on ROLLBACK:</strong> A trigger runs in the same transaction as the statement that fired it. If the transaction is cancelled, the log row is lost too. Exercise 4.24 handles the case where it must be kept.</div>
+
+          <h3>The mutating table error</h3>
+          <p>A <code>FOR EACH ROW</code> trigger may not read or modify the very table being changed. For example, to keep total salaries at or below 20000:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_tong_luong
+AFTER INSERT OR UPDATE OF salary ON employee
+FOR EACH ROW
+DECLARE
+  v_tong NUMBER;
+BEGIN
+  SELECT SUM(salary) INTO v_tong FROM employee;   -- Reads the very table being changed
+  IF v_tong &gt; 20000 THEN
+    RAISE_APPLICATION_ERROR(-20011, 'Total salary exceeds 20000');
+  END IF;
+END;
+/</code></pre></div>
+          <p>This trigger compiles, but running <code>UPDATE employee SET salary = salary + 1;</code> raises <strong>ORA-04091</strong>: The table is only partly changed, so Oracle does not allow reading it. For rules that need to see the whole table, drop <code>FOR EACH ROW</code> and check once after the statement finishes:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_tong_luong
+AFTER INSERT OR UPDATE OF salary ON employee
+DECLARE
+  v_tong NUMBER;
+BEGIN
+  SELECT SUM(salary) INTO v_tong FROM employee;
+  IF v_tong &gt; 20000 THEN
+    RAISE_APPLICATION_ERROR(-20011, 'Total salary exceeds 20000');
+  END IF;
+END;
+/
+
+UPDATE employee SET salary = salary + 1;
+ROLLBACK;</code></pre></div>
+          <p>When you need both per-row information and a whole-table check, use a <strong>compound trigger</strong>: The <code>AFTER EACH ROW</code> part remembers the changed rows, and the <code>AFTER STATEMENT</code> part processes them.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_nv_tong_hop
+FOR UPDATE OF salary ON employee
+COMPOUND TRIGGER
+  v_so_nguoi NUMBER := 0;
+
+  AFTER EACH ROW IS
+  BEGIN
+    IF :NEW.salary &gt; :OLD.salary THEN
+      v_so_nguoi := v_so_nguoi + 1;
+    END IF;
+  END AFTER EACH ROW;
+
+  AFTER STATEMENT IS
+    v_tb NUMBER;
+  BEGIN
+    SELECT AVG(salary) INTO v_tb FROM employee;
+    DBMS_OUTPUT.PUT_LINE(v_so_nguoi || ' people got a raise, average salary ' || v_tb);
+  END AFTER STATEMENT;
+END trg_nv_tong_hop;
+/
+
+UPDATE employee SET salary = salary + 100;
+ROLLBACK;</code></pre></div>
+
+          <h3>Example: Blocking enrolment over capacity</h3>
+          <p>Writing <code>BEFORE INSERT ... FOR EACH ROW</code> and counting in <code>enrollment</code> looks right when tested with a single-row <code>INSERT ... VALUES</code>, but raises ORA-04091 when several rows are added with <code>INSERT ... SELECT</code>. So always test triggers with statements that affect many rows too. The correct version remembers the affected sections and counts afterwards:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_suc_chua
+FOR INSERT OR UPDATE OF section_id ON enrollment
+COMPOUND TRIGGER
+  TYPE t_lop IS TABLE OF BOOLEAN INDEX BY PLS_INTEGER;
+  ds t_lop;
+
+  AFTER EACH ROW IS
+  BEGIN
+    ds(:NEW.section_id) := TRUE;
+  END AFTER EACH ROW;
+
+  AFTER STATEMENT IS
+    v_lop PLS_INTEGER := ds.FIRST;
+    v_cho section.capacity%TYPE;
+    v_co  PLS_INTEGER;
+  BEGIN
+    WHILE v_lop IS NOT NULL LOOP
+      SELECT capacity INTO v_cho FROM section WHERE section_id = v_lop;
+      SELECT COUNT(*) INTO v_co FROM enrollment WHERE section_id = v_lop;
+      IF v_co &gt; v_cho THEN
+        RAISE_APPLICATION_ERROR(-20043, 'Section ' || v_lop || ' has only ' || v_cho || ' seats');
+      END IF;
+      v_lop := ds.NEXT(v_lop);
+    END LOOP;
+  END AFTER STATEMENT;
+END trg_suc_chua;
+/
+
+-- Section 112 still has seats: 3 rows can be added
+INSERT INTO enrollment (student_id, section_id, enroll_date,
+                        created_by, created_date, modified_by, modified_date)
+SELECT student_id, 112, SYSDATE, USER, SYSDATE, USER, SYSDATE
+FROM student WHERE student_id IN (103, 104, 105);
+ROLLBACK;</code></pre></div>
+          <p>Enrolling one more in section 99, which already has 12 out of 12, raises <code>ORA-20043: Section 99 has only 12 seats</code>.</p>
+          <div class="inline-danger"><strong>Do not put COMMIT or ROLLBACK in a trigger:</strong> A trigger is part of the running transaction. A <code>COMMIT</code> inside it raises ORA-04092 when the trigger runs.</div>
+          <div class="inline-warning"><strong>Whole-table checks still leave a gap when many people write at once:</strong> Each session cannot see data that other sessions have not run <code>COMMIT</code> for, so two sessions adding rows together may each be valid on their own but exceed the limit combined. The solution is in Week 5.</div>
+
+          <h3>Triggers on views</h3>
+          <p>A view joining several tables usually cannot be updated directly. An <code>INSTEAD OF</code> trigger runs <strong>in place of</strong> the original statement, and inside it you write the statement that updates the right table:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER ten_trigger
+INSTEAD OF UPDATE ON ten_view
+FOR EACH ROW
+BEGIN
+  UPDATE bang_goc SET cot = :NEW.cot WHERE khoa = :OLD.khoa;
+END;
+/</code></pre></div>
+
+          <h3>Where should a business rule live?</h3>
+          <p>The same rule can be placed in a constraint, a trigger, a procedure or application code. Go from top to bottom and stop at the first row that can express the rule:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Place</th><th>Advantages</th><th>Limits</th></tr>
+            <tr><td><strong>Constraint</strong></td><td>Holds for every program, even when many sessions write at once</td><td>Can express only simple rules</td></tr>
+            <tr><td><strong>Procedure, package</strong></td><td>Easy to read and test, can lock the shared row before checking</td><td>Anyone writing directly to the table bypasses it, so write privileges on the table must be revoked</td></tr>
+            <tr><td><strong>Trigger</strong></td><td>Also catches statements that write directly to the table</td><td>Runs in the background, so errors are hard to trace; still has a gap with many sessions if nothing is locked</td></tr>
+            <tr><td><strong>Application code</strong></td><td>Friendly error messages right in the interface</td><td>Other applications or SQL users do not go through it. Use it only as an extra layer</td></tr>
+          </table></div>
+          <p>Applied to some rules:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Rule</th><th>Recommended</th></tr>
+            <tr><td>Salary must be 0 or more</td><td><code>CHECK</code></td></tr>
+            <tr><td>Emails must be unique</td><td><code>UNIQUE</code></td></tr>
+            <tr><td>An order must belong to a real customer</td><td><code>FOREIGN KEY</code></td></tr>
+            <tr><td>The new salary must not be lower than the old one</td><td>Trigger, because <code>:OLD</code> and <code>:NEW</code> must be compared</td></tr>
+            <tr><td>Keep a history of changes</td><td>Trigger</td></tr>
+            <tr><td>A section must not exceed its capacity</td><td>A procedure that locks the section's row before counting, see <a href="week-5.html#write-skew">Week 5</a></td></tr>
+          </table></div>
+          <p>Constraints are always simpler and more reliable. Write a trigger only when a constraint cannot express the rule.</p>
+
+          <h3>A package is the gateway to the data</h3>
+          <p>The application is granted only <code>EXECUTE</code> on the package and no write privileges on the tables. Every action then goes through a place that checks it, whatever language the interface is written in. See how to call a package from Python, Java and C# in the <a href="week-6-do-an-mau.html#ung-dung">sample project</a>.</p>
+        </section>
+
+        <section class="lesson-section" id="quan-ly">
+          <p class="eyebrow">06 · MANAGEMENT</p>
+          <h2>Viewing, disabling and dropping objects</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Task</th><th>Statement</th></tr>
+            <tr><td>List objects and their status</td><td><code>SELECT object_name, object_type, status FROM user_objects;</code></td></tr>
+            <tr><td>View compilation errors</td><td><code>SELECT name, line, text FROM user_errors;</code></td></tr>
+            <tr><td>View the source code</td><td><code>SELECT text FROM user_source WHERE name = 'DS_LOP' ORDER BY line;</code></td></tr>
+            <tr><td>Disable a trigger</td><td><code>ALTER TRIGGER trg_course_cost DISABLE;</code></td></tr>
+            <tr><td>Enable it again</td><td><code>ALTER TRIGGER trg_course_cost ENABLE;</code></td></tr>
+            <tr><td>Drop</td><td><code>DROP TRIGGER trg_tong_luong;</code></td></tr>
+          </table></div>
+          <p>Before doing the exercises, drop the example triggers so they do not affect your results:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DROP TRIGGER trg_course_cost;
+DROP TRIGGER trg_grade_type_log;
+DROP TRIGGER trg_tong_luong;
+DROP TRIGGER trg_nv_tong_hop;
+DROP TRIGGER trg_employee_biu;
+DROP TRIGGER trg_employee_log;
+DROP TRIGGER trg_suc_chua;</code></pre></div>
+          <div class="inline-warning"><strong>A trigger that fails to compile still blocks its table:</strong> When a trigger is <code>INVALID</code> and cannot be recompiled, every write to that table raises ORA-04098. Fix or drop the trigger and the table works again.</div>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">07 · COMMON ERRORS</p>
+          <h2>Reading subprogram error codes</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Message</th><th>Cause</th><th>How to fix it</th></tr>
+            <tr><td><code>PLS-00306</code></td><td>Wrong number, type or name of parameters</td><td>Use <code>DESC ten_procedure</code> to check</td></tr>
+            <tr><td><code>PLS-00323</code></td><td>Parameters in the specification and the body do not match</td><td>Copy the declaration line into the body exactly</td></tr>
+            <tr><td><code>ORA-01001</code></td><td><code>FETCH</code> or <code>CLOSE</code> on a cursor that is not open</td><td>Check <code>%ISOPEN</code>, or switch to a cursor <code>FOR</code> loop</td></tr>
+            <tr><td><code>ORA-04068</code></td><td>The package was just recompiled and the old session variables were lost</td><td>Run it again</td></tr>
+            <tr><td><code>ORA-04084</code></td><td>Assigning <code>:NEW</code> in an <code>AFTER</code> trigger</td><td>Change it to <code>BEFORE</code></td></tr>
+            <tr><td><code>ORA-04091</code></td><td>A row-level trigger reads the table being changed</td><td>Use a compound trigger</td></tr>
+            <tr><td><code>ORA-04092</code></td><td>There is a <code>COMMIT</code> in the trigger</td><td>Remove it and let the caller decide</td></tr>
+            <tr><td><code>ORA-04098</code></td><td>The trigger failed to compile, so every write to the table is blocked</td><td><code>SHOW ERRORS TRIGGER ten_trigger</code>, then fix or disable the trigger</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">08 · LEARNING WITH AI</p>
+          <h2>Using AI to critique your design</h2>
+          <p>This week the hard question is no longer "how to write it" but "where to put it". Decide for yourself first, then let AI argue:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Rule: An instructor is in charge of at most 10 sections.
+I chose to put this rule in [a constraint / trigger / package] because [reason].
+Give three situations that break this choice in Oracle 19c,
+each with specific statements I can run.
+Then compare it with the other two approaches.</code></pre></div>
+          <p>Test each situation, then record it in a table:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Situation raised by AI</th><th>What the test showed</th><th>Conclusion</th></tr>
+            <tr><td>Adding several rows with one statement</td><td>Record the real result</td><td>Correct, fixed</td></tr>
+            <tr><td>Two sessions adding at the same time</td><td>Record the real result</td><td>Correct, left for Week 5</td></tr>
+            <tr><td>A situation that cannot be reproduced</td><td>Record the statements tried</td><td>False alarm by AI</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>A trigger written by AI must pass all three tests:</strong> One valid row, one violating row, and one statement that affects many rows. The third test exposes ORA-04091.</div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">09 · EXERCISES</p>
+          <h2>Practice with procedures, packages, cursors and triggers</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">OFFICIAL EXERCISES · BTTH4</span>
+              <h3>Procedures, packages, cursors and triggers - Exercises 4.1 ➜ 4.24</h3>
+              <p>Two core exercises in class, homework and one code review exercise.</p>
+            </div>
+            <a class="primary-button" href="week-4-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">10 · CHECKLIST</p>
+          <h2>Check yourself before moving to Week 5</h2>
+          <ul>
+            <li>Choose <code>IN</code>, <code>OUT</code> or <code>IN OUT</code> correctly for each parameter.</li>
+            <li>Write cursor <code>FOR</code> loops and explicit cursors, and know when no cursor is needed.</li>
+            <li>Create a package with a public part and an internal part.</li>
+            <li>Tell <code>BEFORE</code> from <code>AFTER</code>, and row-level from statement-level triggers.</li>
+            <li>Explain and fix ORA-04091.</li>
+            <li>Choose where to place each business rule and give the reason.</li>
+            <li>Use AI to critique a design and tell valid comments from false alarms.</li>
+          </ul>
+
+          <h3>Short questions</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">The variable x is 5 and is passed to an <code>OUT</code> parameter. What value does the procedure read?<details class="tl-details"><summary>Show answer</summary><p><code>NULL</code>.</p></details></li>
+            <li data-no="2">Does a cursor <code>FOR</code> loop need <code>CLOSE</code>?<details class="tl-details"><summary>Show answer</summary><p>No, it closes by itself.</p></details></li>
+            <li data-no="3">An <code>UPDATE</code> changes 100 rows. How many times does an <code>AFTER UPDATE</code> trigger without <code>FOR EACH ROW</code> run?<details class="tl-details"><summary>Show answer</summary><p>Once.</p></details></li>
+            <li data-no="4">To fill in a column value automatically, do you use <code>BEFORE</code> or <code>AFTER</code>?<details class="tl-details"><summary>Show answer</summary><p><code>BEFORE ... FOR EACH ROW</code>.</p></details></li>
+            <li data-no="5">Is a variable declared in a package body lost on <code>ROLLBACK</code>?<details class="tl-details"><summary>Show answer</summary><p>No. It is lost when the session ends or the package is recompiled.</p></details></li>
+            <li data-no="6">Why is testing a trigger with a single-row <code>INSERT ... VALUES</code> not enough?<details class="tl-details"><summary>Show answer</summary><p>Because the mutating table error appears only when one statement adds several rows.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-3.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 3: PL/SQL programming basics</span></a> <a href="week-5.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 5: Transactions and concurrency control</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>4<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:66%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="tong-quan"><b>○</b> Overview</li>
+            <li data-section="tham-so"><b>○</b> Parameters</li>
+            <li data-section="cursor"><b>○</b> Cursor</li>
+            <li data-section="package"><b>○</b> Package</li>
+            <li data-section="trigger"><b>○</b> Trigger</li>
+            <li data-section="quan-ly"><b>○</b> Management</li>
+            <li data-section="loi"><b>○</b> Common errors</li>
+            <li data-section="hoc-ai"><b>○</b> Learning with AI</li>
+            <li data-section="bai-tap"><b>○</b> Exercises</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

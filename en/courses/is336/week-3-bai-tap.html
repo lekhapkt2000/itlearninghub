@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACCT5123 Week 3 Exercises - Sales: Lead-to-Order and Order-to-Cash.">
+  <title>Week 3 Exercises · Sales: Lead-to-Order and Order-to-Cash - ACCT5123</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/week-3-bai-tap.html">VI</a><a href="week-3-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Back to Week 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span><a href="week-3.html">Week 3</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 3 · PRACTICE EXERCISES</span>
+        <h1>Week 3 Exercises</h1>
+        <div class="week-meta"><span>ACCT5123</span><span>Tracks A and B</span><span>8% of the practice grade</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Run a sales chain with a partial delivery, measure baseline KPIs and examine an event log of 30 sales orders.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Making sales, and measuring how they were made</h2>
+        <p>The hard part this week is not creating 100 quotations but keeping the document chain correct when a customer changes their mind or stock runs short.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Task</th><th>Notes</th></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-loi">Core exercises 3.1, 3.2</a></td><td>Without AI</td></tr>
+          <tr><td><strong>In class</strong></td><td>Lab <a href="#lab-a">A3</a> or <a href="#lab-b">B3</a></td><td>According to your track</td></tr>
+          <tr><td><strong>At home</strong></td><td><a href="#ve-nha">Exercises 3.3 to 3.5</a></td><td>AI allowed, with a log</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td>Update the Gantt</td><td>Prepare to present in Session 4</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">CORE EXERCISE</p>
+        <h2>Read the numbers before clicking</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-3-1" data-no="3.1">A sales order has 10 chairs at 1,200,000 VND each, with 10% tax. The warehouse has 6 chairs. 6 chairs are delivered, the delivered part is invoiced, and the customer pays 5,000,000 VND. Write down: The quantity on the backorder, the invoice total, the amount still receivable, the invoice status. Then do it on Odoo and compare.<span class="bai-check"><strong>Self-check:</strong> If your prediction was wrong, write down why. The explanation is graded.</span></li>
+          <li id="bai-3-2" data-no="3.2">From the table of 5 opportunities below, calculate the win rate, weighted expected revenue and median sales cycle time by hand. Which opportunity makes the mean and median differ most?</li>
+        </ol>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Opportunity</th><th>Status</th><th>Expected revenue</th><th>Probability</th><th>Created</th><th>Closed</th></tr>
+          <tr><td>A</td><td>Won</td><td>40 million</td><td>100%</td><td>02/03</td><td>12/03</td></tr>
+          <tr><td>B</td><td>Won</td><td>15 million</td><td>100%</td><td>03/03</td><td>09/03</td></tr>
+          <tr><td>C</td><td>Lost</td><td>80 million</td><td>0%</td><td>05/03</td><td>25/03</td></tr>
+          <tr><td>D</td><td>Proposition</td><td>120 million</td><td>60%</td><td>10/03</td><td>Not closed</td></tr>
+          <tr><td>E</td><td>Won</td><td>22 million</td><td>100%</td><td>01/02</td><td>28/03</td></tr>
+        </table></div>
+        <p>The numbers may be changed in class; the method stays the same.</p>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">TRACK A LAB</p>
+        <h2>A3: CRM and Sales</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A3-1" data-no="A3.1"><strong>Configure the pipeline</strong> for your group's industry in <code>CRM &gt; Configuration</code>: Stages, activity types, a plan of 3 activities for new opportunities, lost reasons, sales teams.<span class="bai-check"><strong>Self-check:</strong> Each stage has a clear entry condition written in one sentence.</span></li>
+          <li id="bai-A3-2" data-no="A3.2"><strong>A smooth chain.</strong> One opportunity goes all the way from creation to payment, done by hand.</li>
+          <li id="bai-A3-3" data-no="A3.3"><strong>Chains with exceptions.</strong> One order delivered in two batches, and one customer returning part of the goods after paying.<span class="bai-check"><strong>Self-check:</strong> Stock, invoices, credit notes and the customer's debt match after handling.</span></li>
+          <li id="bai-A3-4" data-no="A3.4"><strong>Lead scoring.</strong> In <code>CRM &gt; Configuration &gt; Settings</code>, choose the variables used, click Update Probabilities and compare the probabilities of 5 opportunities before and after.<span class="bai-check"><strong>Self-check:</strong> Explain why this probability has no predictive meaning with randomly generated data.</span></li>
+          <li id="bai-A3-5" data-no="A3.5"><strong>Create in bulk</strong> at least 100 opportunities, at least 10 in each stage, and at least 100 quotations with the <a href="week-3.html#tao-hang-loat">script</a> or CSV import.<span class="bai-check"><strong>Self-check:</strong> Run the script twice and the number of quotations does not grow. Calculate the totals of 5 random quotations by hand.</span></li>
+        </ol>
+        <div class="inline-ok"><strong>There is no opening stock yet:</strong> Full stock is entered in Week 4. In class, enter temporary quantities for a few products in <code>Inventory &gt; Operations &gt; Adjustments &gt; Physical Inventory</code>.</div>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">TRACK B LAB</p>
+        <h2>B3: Baseline KPIs and process discovery</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B3-1" data-no="B3.1"><strong>Baseline KPIs.</strong> At least 3 KPIs, with formula, value and source column.<span class="bai-check"><strong>Self-check:</strong> Each KPI is calculated in two ways, for example pandas and a hand check on 10 rows.</span></li>
+          <li id="bai-B3-2" data-no="B3.2"><strong>Event log.</strong> Build it from the dataset and count the cases, events and events without a time.</li>
+          <li id="bai-B3-3" data-no="B3.3"><strong>Variants and waiting times.</strong> The 5 largest variants, the median and p90 between steps.<span class="bai-check"><strong>Self-check:</strong> The total cases in the variant table equal the cases in the event log.</span></li>
+          <li id="bai-B3-4" data-no="B3.4"><strong>Discovery with PM4Py</strong> with <code>noise_threshold</code> at 0 and 0.2. Where do the two maps differ, and how many cases does the removed part cover?</li>
+          <li id="bai-B3-5" data-no="B3.5"><strong>Three bottlenecks.</strong> Each has figures, its effect on KPIs, a hypothesis about the cause and <strong>a test that could reject that hypothesis</strong>.<span class="bai-check"><strong>Self-check:</strong> At least one hypothesis is rejected by the data and kept in the report.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">ERROR HUNT</p>
+        <h2>An event log of 30 sales orders with 6 unusual cases</h2>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>event-log-loi.csv</strong><span>CSV file · 30 sales orders, 4 columns case_id, activity, timestamp, resource, activity names in Vietnamese</span></div>
+          <a class="dark-button" href="../../../assets/file/is336/event-log-loi.csv" download>Download file <span>↓</span></a>
+        </div>
+        <p>Find the 6 unusual cases. Put each one into one of three types and explain:</p>
+        <ol class="question-list">
+          <li><strong>Data error:</strong> Cannot happen in reality.</li>
+          <li><strong>Control violation:</strong> Can happen but the process does not allow it.</li>
+          <li><strong>Valid exception:</strong> Unusual but with a business reason; ask more before you conclude.</li>
+        </ol>
+        <div class="inline-warning"><strong>Not every case is an error:</strong> Calling something fraud when you have only seen something unusual is worse than missing it. In one case, the order of activities alone shows nothing strange.</div>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">AT HOME</p>
+        <h2>Sales figures and evidence</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-3-3" data-no="3.3"><strong>Track A:</strong> All 100 opportunities, 100 quotations, 50 sales orders; screenshots of the pipeline and sales report; document numbers of the two chains with exceptions. <strong>Track B:</strong> Baseline KPI table, discovered map, 5 variants, 3 bottlenecks.</li>
+          <li id="bai-3-4" data-no="3.4">Export an event log from Odoo (A) or the dataset (B) and ask AI to read 20 cases and describe the process in words. Check three AI statements with code, at least one of them about a <strong>number</strong>.</li>
+          <li id="bai-3-5" data-no="3.5">Choose one KPI from the <a href="week-3.html#kpi">KPI table</a>. Give a way to make it look better while the business is no better off, and a second measure to watch alongside it to detect this.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">REVIEW</p>
+        <h2>Questions for the oral part</h2>
+        <ol class="question-list">
+          <li>Why should weighted expected revenue not be used as an accurate forecast?</li>
+          <li>Why is the median usually better than the mean for measuring time?</li>
+          <li>If a sales order is delivered in 2 batches, how many "Deliver" events are in the event log? How does this affect the variants?</li>
+          <li>Give a question that an event log can answer but a pivot report cannot.</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+          <a href="week-3.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 3: Sales: Lead-to-Order and Order-to-Cash</span></a> <a href="week-4.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 4: Purchasing and inventory: Procure-to-Pay</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IS210 Database Management Systems - Currently available in Vietnamese.">
-  <title>Week 6 · IS210 · Database Management Systems - IT Learning Hub</title>
+  <meta name="description" content="IS210 Week 6 - Project presentation: Choose the right brief, prepare a complete report and demo it in class.">
+  <title>Week 6 · Project presentation - IS210</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,453 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is210/week-6.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-6.html">VI</a><a href="week-6.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">IS210 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>IS210</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">IS210</span>
-        <h1>Week 6 - Database Management Systems</h1>
-        <p class="course-en">Hệ quản trị cơ sở dữ liệu</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span>Week 6</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">SESSION 06 · PROJECT</span>
+        <h1>Project presentation</h1>
+        <div class="week-meta"><span>5 periods</span><span>Group project</span><span>Demo</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Choose the right brief, prepare a complete report and demo it in class.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html" class="active">Project</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#quy-dinh" data-toc><b>01</b> Rules</a> <a href="#chon-de" data-toc><b>02</b> Choosing a brief</a> <a href="#yeu-cau" data-toc><b>03</b> General requirements</a> <a href="#de-1" data-toc><b>04</b> Brief 1</a> <a href="#de-2" data-toc><b>05</b> Brief 2</a> <a href="#dong-thoi" data-toc><b>06</b> Concurrency situations</a> <a href="#phuc-hoi" data-toc><b>07</b> Recovery, performance</a> <a href="#bao-cao" data-toc><b>08</b> Report</a> <a href="#demo" data-toc><b>09</b> Demo</a> <a href="#nop-bai" data-toc><b>10</b> Submission</a> <a href="#hoc-ai" data-toc><b>11</b> Learning with AI</a> <a href="#bai-tap" data-toc><b>12</b> Exercises</a> <a href="#checklist" data-toc><b>13</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="quy-dinh">
+          <p class="eyebrow">01 · RULES</p>
+          <h2>How is the project graded?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Item</th><th>Rule</th></tr>
+            <tr><td><strong>Weight</strong></td><td>Practice counts for 30% of the final grade; within it, in-class and homework exercises are 30% and the project is 70% (demo and report), with at most 1 bonus point</td></tr>
+            <tr><td><strong>Group</strong></td><td>3 to 4 students, one topic per group, submitted on Moodle by the group leader</td></tr>
+            <tr><td><strong>Report</strong></td><td>Submit both a <code>.doc</code> or <code>.docx</code> version and a <code>.pdf</code> version</td></tr>
+            <tr><td><strong>Source code</strong></td><td>Upload to Google Drive, open access, and paste the link into the file submitted on Moodle</td></tr>
+            <tr><td><strong>Late submission</strong></td><td>Late or emailed submissions count as not submitted</td></tr>
+          </table></div>
+          <p>Five groups of grading criteria:</p>
+          <ol class="question-list">
+            <li>Database design.</li>
+            <li>Installation and data operations.</li>
+            <li>PL/SQL programming with procedures, functions and triggers.</li>
+            <li>Transaction and concurrency handling.</li>
+            <li>Demo and presentation.</li>
+          </ol>
+          <div class="inline-danger"><strong>Copying a project:</strong> Groups may consult other projects but may not copy or rework them as their own. If this is discovered, the whole group receives 0 for the project. Resubmitting the <a href="week-6-do-an-mau.html">sample project</a> also counts as copying.</div>
+        </section>
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">IS210 covers Oracle setup, privileges, PL/SQL, triggers, transactions and concurrency control. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is210/week-6.html">Open the Vietnamese version <span>›</span></a>
+        <section class="lesson-section" id="chon-de">
+          <p class="eyebrow">02 · CHOOSING A BRIEF</p>
+          <h2>Each group chooses one of two briefs</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Brief 1</th><th>Brief 2</th></tr>
+            <tr><td><strong>Content</strong></td><td>Study, present and install a relational DBMS</td><td>Build a database for a specific problem and handle concurrent transactions</td></tr>
+            <tr><td><strong>DBMS</strong></td><td>Your choice, <strong>but not Oracle</strong></td><td>Any relational DBMS</td></tr>
+            <tr><td><strong>Focus</strong></td><td>Understanding the internal mechanisms</td><td>Correctness with many users</td></tr>
+            <tr><td><strong>Reuses the 5 weeks of learning</strong></td><td>Partly; you must learn new syntax</td><td>Almost entirely if you use Oracle</td></tr>
+            <tr><td><strong>Hardest part</strong></td><td>Explaining differences through mechanisms, with experiments on two DBMSs</td><td>Keeping the rules with many users and with an AI assistant</td></tr>
+          </table></div>
+
+          <h3>Project milestones from Week 1</h3>
+          <p>Concurrency and the report take the most time, so design and programming must be finished before Session 5:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>When</th><th>What to do</th><th>Deliverable</th></tr>
+            <tr><td>After Session 1</td><td><strong>Form a group:</strong> Name three problems you are considering</td><td>Group list</td></tr>
+            <tr><td>Session 2</td><td><strong>Finalize the problem:</strong> Functions, ten business rules, privilege matrix</td><td>A one-page topic description, two advanced parts chosen</td></tr>
+            <tr><td>Session 3</td><td><strong>Design the database:</strong> Schema, constraints, sample data, the three most important procedures with tests</td><td><code>01_schema.sql</code>, <code>02_data.sql</code>, <code>run_test.sql</code></td></tr>
+            <tr><td>Session 4</td><td><strong>Design review:</strong> Which rules go in constraints, triggers or packages, and why</td><td><code>03_package.sql</code>, <code>04_trigger.sql</code></td></tr>
+            <tr><td>Session 5</td><td><strong>Concurrency:</strong> The interface and AI assistant work, the first three situations reproduced</td><td><code>05_dongthoi.sql</code></td></tr>
+            <tr><td>Between Sessions 5 and 6</td><td><strong>Complete:</strong> All five situations, failure recovery, performance, two advanced parts</td><td>Tables of figures, AI file</td></tr>
+            <tr><td>Three days before Session 6</td><td><strong>Peer reading:</strong> Record a 5-minute demo video, write a draft report, send three questions to another group</td><td>Video, draft</td></tr>
+            <tr><td>Session 6</td><td><strong>Defence:</strong> Demo, live changes, answering questions</td><td><code>.docx</code>, <code>.pdf</code>, Drive link</td></tr>
+          </table></div>
+
+          <h3>A project good enough for your job portfolio</h3>
+          <p>The points below are not required; they are for groups who want to use the project after the course ends:</p>
+          <ul>
+            <li>A stranger can install and run it from the instruction file alone, without asking the group.</li>
+            <li>An introduction page with pictures, key figures and a short demo video.</li>
+            <li>A Git history that shows what each member did.</li>
+            <li>One page explaining the three hardest design decisions.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="yeu-cau">
+          <p class="eyebrow">03 · GENERAL REQUIREMENTS</p>
+          <h2>The minimum for both briefs</h2>
+          <p>AI makes writing code much faster, so the project asks for more: The system must be <strong>correct with many users</strong>, <strong>measurable</strong> and <strong>provable</strong>. Every group must have all six parts:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Minimum requirement</th><th>Evidence</th></tr>
+            <tr><td><strong>1. Data</strong></td><td>The largest table has at least 100,000 rows, generated by a script, with reasonable <code>NULL</code> and duplicate values</td><td>A script that can be rerun from scratch</td></tr>
+            <tr><td><strong>2. Concurrency</strong></td><td>5 situations, including lost update, write skew and deadlock</td><td>Reproduction scripts, a table of 8 sessions run 5 times before and after the fix</td></tr>
+            <tr><td><strong>3. Recovery</strong></td><td>Shut down suddenly while several sessions are writing, restart, check the rules</td><td>The startup log and the results of the invariant checks</td></tr>
+            <tr><td><strong>4. Performance</strong></td><td>Optimize 3 queries; measure throughput with 1, 4, 8, 16 sessions</td><td>Execution plans and figures before and after; every measurement repeated at least 5 times</td></tr>
+            <tr><td><strong>5. Testing</strong></td><td>One command runs all tests and prints how many pass and fail</td><td>The file <code>run_test.sql</code> and its results</td></tr>
+            <tr><td><strong>6. AI file</strong></td><td>The AI log, and three AI mistakes your group discovered through testing</td><td>The question, the wrong code, the test, the fix</td></tr>
+          </table></div>
+          <p>If Brief 1 chooses a DBMS that already prevents an anomaly, for example SQLite allowing only one writer, still run that scenario and prove which mechanism blocks it.</p>
+
+          <h3>Invariant checks</h3>
+          <p>An invariant is something that must always hold, no matter how many users there are or whether the machine has just been shut down. Write each rule as a query that finds violating rows. For example, on the sample ticket-booking project:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT 'Wrong total' AS quy_tac, d.madh AS ma
+FROM donhang d LEFT JOIN ctdh c ON c.madh = d.madh
+GROUP BY d.madh, d.tongtien
+HAVING d.tongtien &lt;&gt; NVL(SUM(c.gia), 0)
+UNION ALL
+SELECT 'Seat sold but no ticket', g.maghe
+FROM ghe g
+WHERE g.trangthai = 'BAN'
+  AND NOT EXISTS (SELECT 1 FROM ctdh c WHERE c.maghe = g.maghe);</code></pre></div>
+          <p>No rows means it passes. Run this after every 8-session test and after recovery.</p>
+
+          <h3>Advanced parts: Choose at least two</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Direction</th><th>What to do</th></tr>
+            <tr><td><strong>Query the data in Vietnamese</strong></td><td>AI turns questions into SQL, run under a read-only account. Measure accuracy on 30 questions you write yourselves</td></tr>
+            <tr><td><strong>Compare two DBMSs</strong></td><td>Reimplement one concurrency situation on another DBMS and explain the difference through mechanisms</td></tr>
+            <tr><td><strong>Compare two locking methods</strong></td><td>Pessimistic and optimistic locking for the same operation, measuring throughput with low and high contention</td></tr>
+            <tr><td><strong>Safe automatic retry</strong></td><td>Rerun after a deadlock or lost connection, without writing twice even if the request is sent twice</td></tr>
+            <tr><td><strong>Tamper-evident log</strong></td><td>Record every important change and detect if anyone edits the log</td></tr>
+            <tr><td><strong>Data partitioning</strong></td><td>Split a large table by time, then measure queries and the deletion of old data again</td></tr>
+            <tr><td><strong>One-command installation</strong></td><td>Set up the database, data and application with Docker on a machine with nothing installed</td></tr>
+            <tr><td><strong>Message queue</strong></td><td>Move slow work to later processing, proving that no message is lost or repeated</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Quality matters more than quantity:</strong> One situation with a clear sequence, figures and explanation is better than five with only screenshots. Say plainly what your group has not managed to do.</div>
+          <div class="inline-ok"><strong>No need to pay:</strong> The AI parts can be done with free tools. Without an API, copy the questions and answers by hand and still run the SQL through the read-only account.</div>
+        </section>
+
+        <section class="lesson-section" id="de-1">
+          <p class="eyebrow">04 · BRIEF 1</p>
+          <h2>Study a relational DBMS</h2>
+          <p>Your group demonstrates how the chosen DBMS organizes, stores and queries data. The report includes:</p>
+          <ol class="question-list">
+            <li>An overview of the chosen DBMS.</li>
+            <li>The storage model and query mechanism.</li>
+            <li>The data manipulation language.</li>
+            <li>Strengths and weaknesses of the DBMS, its storage and query mechanisms and how its components are organized.</li>
+            <li>Transaction management and concurrency control.</li>
+            <li>A demo of commands: Creating a database, storage, queries, transactions, concurrency control.</li>
+          </ol>
+
+          <h3>Requirements specific to Brief 1</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Minimum requirement</th></tr>
+            <tr><td><strong>Experiments</strong></td><td>6 scripted experiments: 1 on storage, 1 on indexes, 3 on concurrency, 1 on recovery</td></tr>
+            <tr><td><strong>Compared with Oracle</strong></td><td>Each experiment runs on both DBMSs, with differences explained through internal mechanisms</td></tr>
+            <tr><td><strong>Porting code</strong></td><td>Rewrite one package from Week 4 or Week 5 on the chosen DBMS and list what cannot be ported directly</td></tr>
+            <tr><td><strong>Verifying AI</strong></td><td>Take 10 statements AI makes about that DBMS and check each against official documentation or an experiment</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Optional bonus:</strong> Present how to scale for large data, or deploy the DBMS together with a message queue of your choice.</div>
+
+          <h3>Suggested DBMSs and experiments</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>DBMS</th><th>Worth studying</th><th>Suggested demo</th></tr>
+            <tr><td><strong>PostgreSQL</strong></td><td>Old row versions stay in the table itself and need <code>VACUUM</code>. <code>SERIALIZABLE</code> detects write skew</td><td>Redo the on-call doctor example from Week 5: PostgreSQL cancels one transaction, Oracle does not</td></tr>
+            <tr><td><strong>MySQL (InnoDB)</strong></td><td>Tables stored by primary key (clustered index). The default is <code>REPEATABLE READ</code></td><td>Two sessions at the default level; gap locks with <code>SELECT ... FOR UPDATE</code></td></tr>
+            <tr><td><strong>SQL Server</strong></td><td>Reads take shared locks by default; versioned reads can be turned on</td><td>A reader blocked by a writer, then turn on <code>READ_COMMITTED_SNAPSHOT</code></td></tr>
+            <tr><td><strong>SQLite</strong></td><td>The whole database in one file, only one writer at a time</td><td>Two processes writing at once, WAL mode</td></tr>
+          </table></div>
+          <p>Present each topic (storage, queries, transactions, concurrency) in the same format: How the mechanism works, one drawing, one experiment as proof, and a comparison with the Oracle you studied.</p>
+        </section>
+
+        <section class="lesson-section" id="de-2">
+          <p class="eyebrow">05 · BRIEF 2</p>
+          <h2>Build a database and handle concurrency</h2>
+          <p>Your group chooses a problem, builds the database, analyses the transactions and solves them with SQL and PL/SQL. The report includes:</p>
+          <ol class="question-list">
+            <li>An overview of the chosen DBMS.</li>
+            <li>A description of the problem being solved.</li>
+            <li>The database schema used.</li>
+            <li>A list of transactions and concurrency situations to handle, the problems that may arise and why they must be handled.</li>
+          </ol>
+          <p>The transactions and concurrency part must cover three topics:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Topic</th><th>Requirement</th></tr>
+            <tr><td><strong>Concurrency handling</strong></td><td>The application serves many users at once and avoids dirty reads, unrepeatable reads, phantom reads and deadlocks</td></tr>
+            <tr><td><strong>Recovery</strong></td><td>Simulate a system failure and present the recovery mechanism (undo/redo log, checkpoint)</td></tr>
+            <tr><td><strong>Performance</strong></td><td>Analyse performance when many transactions run at once and propose improvements, for example through response time, throughput or query optimization</td></tr>
+          </table></div>
+
+          <h3>Requirements specific to Brief 2</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Minimum requirement</th></tr>
+            <tr><td><strong>Schema</strong></td><td>8 tables and 10 business rules, 3 of which depend on several rows or tables</td></tr>
+            <tr><td><strong>Data gateway</strong></td><td>Every write goes through a package. The application account has only <code>EXECUTE</code> and read privileges on views</td></tr>
+            <tr><td><strong>Privileges</strong></td><td>3 roles, with a privilege matrix and tests that include the forbidden cells</td></tr>
+            <tr><td><strong>Two solutions</strong></td><td>At least one concurrency situation solved in two ways, compared with figures</td></tr>
+            <tr><td><strong>Application</strong></td><td>Two users can work at the same time, with clear error messages when rejected</td></tr>
+            <tr><td><strong>AI assistant</strong></td><td>Answers questions about the data through a read-only account and logs every SQL statement. Prove that it blocks 3 kinds of attack, for example instructions hidden in the data</td></tr>
+          </table></div>
+          <p>The AI assistant does not need an API: Your group may copy SQL from an AI tool into the application, as long as that SQL runs only under the read-only account.</p>
+
+          <h3>What makes a good problem?</h3>
+          <p>A suitable problem must have <strong>a limited resource that many people compete for</strong>. Without contention there is nothing to analyse.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Problem</th><th>Where the contention is</th></tr>
+            <tr><td>Hotel room booking</td><td>Two guests book the same room with overlapping dates</td></tr>
+            <tr><td>Flash sale</td><td>Thousands of people buying 100 items</td></tr>
+            <tr><td>Online auction</td><td>Two people bid at almost the same moment</td></tr>
+            <tr><td>E-wallet</td><td>Cross transfers between two wallets, withdrawals when the balance is nearly empty</td></tr>
+            <tr><td>Clinic</td><td>Two patients book the same time slot with one doctor</td></tr>
+            <tr><td>Multi-branch warehouse management</td><td>Stock transfers in opposite directions, stocktaking during shipping</td></tr>
+            <tr><td>Course registration</td><td>The last seat, waiting lists, switching classes</td></tr>
+            <tr><td>Clinic with an AI assistant</td><td>The assistant may read only through views, and every write goes through a package</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="dong-thoi">
+          <p class="eyebrow">06 · CONCURRENCY SITUATIONS</p>
+          <h2>Finding and presenting concurrency situations</h2>
+          <p>For each function, answer four questions. Each one that leads to a wrong result is a row in the situation table:</p>
+          <ol class="question-list">
+            <li>Which tables does this function read?</li>
+            <li>Which tables does this function write?</li>
+            <li>What if two people run this function at once?</li>
+            <li>What if this function runs together with another one?</li>
+          </ol>
+          <p>Each situation in the report covers five points. For example, for ticket booking:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Topic</th></tr>
+            <tr><td><strong>Description</strong></td><td>Two customers choose seat A5 while the seat map still shows it as free</td></tr>
+            <tr><td><strong>Sequence causing the error</strong></td><td>A timeline from step 1 to step 5, with screenshots of both sessions</td></tr>
+            <tr><td><strong>Why</strong></td><td>At <code>READ COMMITTED</code>, a <code>SELECT</code> holds no lock. The value read has become out of date by the time of writing</td></tr>
+            <tr><td><strong>Solution and reason</strong></td><td>Pessimistic locking with <code>FOR UPDATE WAIT 3</code>. Optimistic locking was considered, but good seats are in high demand, so users would see "try again" too often</td></tr>
+            <tr><td><strong>Verification</strong></td><td>Run the same sequence again; B gets a rejection message. Screenshot attached</td></tr>
+          </table></div>
+          <div class="flow-diagram">
+            <span class="flow-box">Make the situation table</span> <span class="flow-arrow">↓</span> <span class="flow-box">Reproduce the error with two sessions</span> <span class="flow-arrow">↓</span> <span class="flow-box">Choose a solution</span> <span class="flow-arrow">↓</span> <span class="flow-box">Rerun the same sequence to verify</span>
+          </div>
+          <p>The full work for each step is in the <a href="week-6-do-an-mau.html">sample event ticket booking project</a>.</p>
+        </section>
+
+        <section class="lesson-section" id="phuc-hoi">
+          <p class="eyebrow">07 · RECOVERY AND PERFORMANCE</p>
+          <h2>Theory needed for the report</h2>
+
+          <h3>How does Oracle recover from a failure?</h3>
+          <p>Data is changed in memory first and written to the data files later. If the power fails now, the data files may be <strong>missing</strong> changes that went through <code>COMMIT</code> and may <strong>contain</strong> changes that did not. Redo and undo handle these two sides.</p>
+          <figure class="bai-figure"><img src="../../../assets/img/courses/is210/phuc-hoi-redo.png" alt="Diagram of a session writing to the buffer cache and redo log buffer; DBWn writes data files at a checkpoint, LGWR writes the online redo log at COMMIT" loading="lazy"><figcaption>The left side is lost in a failure, the right side remains on disk</figcaption></figure>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Component</th><th>Role</th></tr>
+            <tr><td><strong>Redo log</strong></td><td>Records every change. <code>COMMIT</code> reports success only after the redo is on disk</td></tr>
+            <tr><td><strong>Checkpoint</strong></td><td>Writes changed blocks to the data files, so recovery does not have to replay redo from the beginning</td></tr>
+            <tr><td><strong>Undo</strong></td><td>Keeps old values, used for <code>ROLLBACK</code> and to rebuild data for readers</td></tr>
+          </table></div>
+          <div class="flow-diagram">
+            <span class="flow-box">STARTUP</span> <span class="flow-arrow">↓</span> <span class="flow-box">Roll forward: Replay redo from the checkpoint</span> <span class="flow-arrow">↓</span> <span class="flow-box">Open the database</span> <span class="flow-arrow">↓</span> <span class="flow-box">Roll back: Cancel unfinished transactions</span>
+          </div>
+
+          <h3>Two performance measures</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Measure</th><th>Meaning</th><th>How to measure</th></tr>
+            <tr><td><strong>Response time</strong></td><td>How long one request takes. Report both the average and the 95th percentile (p95)</td><td>Record the time before and after each call</td></tr>
+            <tr><td><strong>Throughput</strong></td><td>Transactions completed per second</td><td>Total transactions divided by total time, with several sessions running together</td></tr>
+          </table></div>
+          <p>As sessions increase, throughput rises to a certain level and then stops, while response time keeps growing. The most common cause is many sessions waiting for one lock.</p>
+        </section>
+
+        <section class="lesson-section" id="bao-cao">
+          <p class="eyebrow">08 · REPORT</p>
+          <h2>Outline for Brief 2</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Chapter</th><th>Topic</th><th>Must include</th></tr>
+            <tr><td>1</td><td>About the DBMS</td><td>The version used, why it was chosen, the architecture in one figure. No more than 3 pages</td></tr>
+            <tr><td>2</td><td>Problem</td><td>Users, functions, a list of rules numbered Q1, Q2</td></tr>
+            <tr><td>3</td><td>Database schema</td><td>A schema diagram, table descriptions, which constraint keeps which rule</td></tr>
+            <tr><td>4</td><td>PL/SQL programming and privileges</td><td>The privilege matrix with test results. A table of procedures, functions and triggers: Name, job, related rule. Quote only the important code</td></tr>
+            <tr><td>5</td><td>Transactions and concurrency</td><td>The situation table; each situation has the error sequence, a before screenshot, the fix and an after screenshot</td></tr>
+            <tr><td>6</td><td>Failure and recovery</td><td>The scenario, screenshots of shutdown and restart, log extracts, an explanation of redo, undo and checkpoint</td></tr>
+            <tr><td>7</td><td>Performance</td><td>How it was measured, machine configuration, tables of figures, execution plans before and after, comments</td></tr>
+            <tr><td>8</td><td>Application and AI assistant</td><td>Interface screenshots, how the package is called, the three attacks blocked</td></tr>
+            <tr><td>9</td><td>Advanced parts</td><td>The two chosen directions: Method, figures, comments</td></tr>
+            <tr><td>10</td><td>Use of AI</td><td>What AI did, three AI mistakes and how the group found them</td></tr>
+            <tr><td>11</td><td>Conclusion</td><td>What was achieved, limits stated plainly, future work</td></tr>
+            <tr><td>Appendix</td><td>Division of work</td><td>Who did what, contribution percentages; installation and running instructions; references</td></tr>
+          </table></div>
+          <p>This outline is a suggestion; adjust it to fit your problem.</p>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="eyebrow">09 · DEMO</p>
+          <h2>Presentation script</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>When</th><th>Action</th><th>What to say</th></tr>
+            <tr><td>Before the start</td><td>Rerun files 01 to 04. Have two SQL windows open with a large font. Turn off notifications</td><td></td></tr>
+            <tr><td>Minute 0</td><td>Opening: The problem, who uses it, what is hard</td><td>"Each seat is sold only once. The difficulty is that hundreds of people click at the same time"</td></tr>
+            <tr><td>Minute 3</td><td>Open the interface and run the main flow once</td><td>Introduce the functions</td></tr>
+            <tr><td>Minute 5</td><td>Run the version without locking in two windows</td><td>"Both are told they succeeded. This is a lost update"</td></tr>
+            <tr><td>Minute 7</td><td>Run the version using the package</td><td>"Session B is waiting for the row lock. Now I run <code>COMMIT</code> in A"</td></tr>
+            <tr><td>Minute 9</td><td>Shut down suddenly and restart, on a personal machine</td><td>"The order that went through <code>COMMIT</code> is still there, the unfinished change was cancelled"</td></tr>
+            <tr><td>Minute 10</td><td>Ask the AI assistant a question, then try one attack</td><td>"The instruction hidden in the data is rejected because the account can only read"</td></tr>
+            <tr><td>Minute 11</td><td>Tables of figures</td><td>"How much this change raised throughput, and why"</td></tr>
+          </table></div>
+          <p>The times above are suggestions; concurrency should take the most time. Record a demo video in case the machine fails, and rehearse at least twice with a timer.</p>
+
+          <h3>Live changes and individual questions</h3>
+          <p>After the demo, the group receives a small change and makes it on the spot without AI. For example, hold a seat for 3 minutes instead of 5, or remove a locking statement and say what will break. Each member then answers for about 2 minutes, including one question about a part done by a teammate. See <a href="cach-hoc.html#van-dap">How to study</a> for how answers are judged.</p>
+
+          <h3>Common questions in the defence</h3>
+          <ul>
+            <li>Why use <code>FOR UPDATE</code> and not <code>SERIALIZABLE</code>?</li>
+            <li>What if the application hangs while holding a lock? When is the lock released?</li>
+            <li>If this trigger is removed, is the system still correct? What about the <code>UNIQUE</code> constraint?</li>
+            <li>If the power fails right after <code>COMMIT</code>, is data lost? Why?</li>
+            <li>Which operations does this index slow down?</li>
+            <li>How many times was performance measured, on which machine, and how was the average taken?</li>
+            <li>Who wrote this code? Explain this line.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="nop-bai">
+          <p class="eyebrow">10 · SUBMISSION</p>
+          <h2>What to submit</h2>
+          <ul>
+            <li><strong>Report:</strong> A <code>.doc</code> or <code>.docx</code> file, with a <code>.pdf</code> version.</li>
+            <li><strong>Source code:</strong> Upload to Google Drive, open access, and put the link in a <code>.docx</code> or <code>.txt</code> file.</li>
+            <li><strong>AI log:</strong> The file <code>nhat_ky_ai.md</code> following the <a href="cach-hoc.html#nhat-ky">five-line template</a>, placed in the project folder.</li>
+            <li><strong>Where to submit:</strong> The group leader submits everything on Moodle. Late or emailed submissions count as not submitted.</li>
+          </ul>
+
+          <h3>Folder structure on Drive</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Nhom05_DatVe/
+  README.txt             Installation, accounts, running order
+  sql/01_schema.sql      Creates the tables, can be rerun many times
+  sql/02_data.sql
+  sql/03_package.sql
+  sql/04_trigger.sql
+  sql/05_dongthoi.sql    Each situation, clearly marked session A or B
+  sql/06_batbien.sql     The checking query for each rule
+  sql/run_test.sql       Runs all tests with one command
+  app/                   Application source code
+  baocao/                .docx, .pdf
+  nhat_ky_ai.md          Where AI was used and how it was verified</code></pre></div>
+          <p>Before submitting, give the link to someone outside the group and have them open it in a private window.</p>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">11 · LEARNING WITH AI</p>
+          <h2>What does AI do in the project?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Stage</th><th>Ask AI to</th><th>The group must</th></tr>
+            <tr><td><strong>Choosing a problem</strong></td><td>List situations where many people compete</td><td>Choose the rules and take responsibility for what they mean</td></tr>
+            <tr><td><strong>Design</strong></td><td>Critique the schema, find missing constraints</td><td>Decide where each rule goes</td></tr>
+            <tr><td><strong>Programming</strong></td><td>Write first versions of procedures, generate sample data</td><td>Write test cases before looking at the code</td></tr>
+            <tr><td><strong>Concurrency</strong></td><td>Suggest sequences that may cause errors</td><td>Run 8 sessions, read the figures, choose the locking</td></tr>
+            <tr><td><strong>Report</strong></td><td>Edit wording, ask practice questions</td><td>Figures, images, conclusions</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Do not ask AI to create figures:</strong> Every number, screenshot and log in the report must come from your group's real runs and be reproducible.</div>
+          <p>A sample prompt for practising oral questions:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>These are the rules and concurrency solutions in my project: [paste the tables].
+Act as an examiner. Ask one question at a time and wait for my answer before the next.
+Prefer questions such as: What if this line is removed, what if two people do it at once, why not choose another way.
+After five questions, point out my weakest answer.</code></pre></div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">12 · EXERCISES</p>
+          <h2>Sample project and practice exercises</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">SAMPLE PROJECT</span>
+              <h3>Event ticket booking: From schema to demo</h3>
+              <p>Package, concurrency situations, recovery, performance measurement and connecting an application.</p>
+            </div>
+            <a class="primary-button" href="week-6-do-an-mau.html">See the sample project <span>›</span></a>
+          </div>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">OFFICIAL EXERCISES · BTTH6</span>
+              <h3>Project practice - Exercises 6.1 ➜ 6.12</h3>
+              <p>Exercises 6.1 to 6.5 use the sample project; 6.6 to 6.12 are for your group's project.</p>
+            </div>
+            <a class="primary-button" href="week-6-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">13 · CHECKLIST</p>
+          <h2>Check before submitting</h2>
+          <ul>
+            <li>All scripts run correctly under a newly created user with no manual edits.</li>
+            <li>No <code>INVALID</code> objects remain. No <code>WHEN OTHERS THEN NULL</code> remains.</li>
+            <li>All six parts of the <a href="week-6.html#yeu-cau">general requirements</a>, the brief's own requirements and two advanced parts are present.</li>
+            <li>The invariant checks return no rows after the 8-session test and after recovery.</li>
+            <li>Every business rule has at least one violating test.</li>
+            <li>Every concurrency situation has before and after screenshots, clearly showing both sessions and the time.</li>
+            <li>There is a failure section with log extracts and a performance table with the machine configuration.</li>
+            <li>Figures have numbers and captions, references have links.</li>
+            <li>There is an AI log that says how results were verified.</li>
+            <li>There is a division-of-work table. Every member can explain every part.</li>
+            <li>Both <code>.docx</code> and <code>.pdf</code> are included. The Drive link opens without logging in.</li>
+            <li>There are backup screenshots or a video in case the demo fails.</li>
+            <li>The group leader submits on Moodle before the deadline and downloads the submitted file to check it.</li>
+          </ul>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-5.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 5: Transactions and concurrency control</span></a> <a href="index.html" class="next"><span class="nav-dir">TO COURSE PAGE ›</span><span class="nav-title">Course overview</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>6<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:100%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="quy-dinh"><b>○</b> Rules</li>
+            <li data-section="chon-de"><b>○</b> Choosing a brief</li>
+            <li data-section="yeu-cau"><b>○</b> General requirements</li>
+            <li data-section="de-1"><b>○</b> Brief 1</li>
+            <li data-section="de-2"><b>○</b> Brief 2</li>
+            <li data-section="dong-thoi"><b>○</b> Concurrency situations</li>
+            <li data-section="phuc-hoi"><b>○</b> Recovery, performance</li>
+            <li data-section="bao-cao"><b>○</b> Report</li>
+            <li data-section="demo"><b>○</b> Demo</li>
+            <li data-section="nop-bai"><b>○</b> Submission</li>
+            <li data-section="hoc-ai"><b>○</b> Learning with AI</li>
+            <li data-section="bai-tap"><b>○</b> Exercises</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

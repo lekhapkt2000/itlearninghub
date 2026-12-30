@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IS210 Database Management Systems - Currently available in Vietnamese.">
-  <title>Week 3 · IS210 · Database Management Systems - IT Learning Hub</title>
+  <meta name="description" content="IS210 Week 3 - PL/SQL programming basics: Write PL/SQL blocks with variables, conditions, loops and exception handling.">
+  <title>Week 3 · PL/SQL programming basics - IS210</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,662 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is210/week-3.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-3.html">VI</a><a href="week-3.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">IS210 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>IS210</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">IS210</span>
-        <h1>Week 3 - Database Management Systems</h1>
-        <p class="course-en">Hệ quản trị cơ sở dữ liệu</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span>Week 3</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">PRACTICE 03 · BTTH3</span>
+        <h1>PL/SQL programming basics</h1>
+        <div class="week-meta"><span>5 periods</span><span>PL/SQL</span><span>Exceptions</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Write PL/SQL blocks with variables, conditions, loops and exception handling.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html" class="active">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html">Project</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#tong-quan" data-toc><b>01</b> Overview</a> <a href="#du-lieu" data-toc><b>02</b> Data</a> <a href="#bien" data-toc><b>03</b> Variables</a> <a href="#dieu-khien" data-toc><b>04</b> Control flow</a> <a href="#ngoai-le" data-toc><b>05</b> Exceptions</a> <a href="#chuong-trinh-con" data-toc><b>06</b> Subprograms</a> <a href="#kiem-thu" data-toc><b>07</b> Testing</a> <a href="#vong-lap-sql" data-toc><b>08</b> Loop or SQL</a> <a href="#loi" data-toc><b>09</b> Common errors</a> <a href="#hoc-ai" data-toc><b>10</b> Learning with AI</a> <a href="#bai-tap" data-toc><b>11</b> Exercises</a> <a href="#checklist" data-toc><b>12</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="tong-quan">
+          <p class="eyebrow">01 · OVERVIEW</p>
+          <h2>What is PL/SQL?</h2>
+          <p>SQL describes the data to fetch or change, but has no variables, conditions or loops. <strong>PL/SQL</strong> adds those parts and runs right inside Oracle, close to the data.</p>
+          <p>Sending one block instead of ten separate SQL statements reduces network round trips, and business rules sit in one place for every application.</p>
+          <div class="definition"><strong>PL/SQL block.</strong> The basic unit of a program, made of a declaration part (<code>DECLARE</code>), an execution part (<code>BEGIN</code>), an error-handling part (<code>EXCEPTION</code>) and closed by <code>END;</code>. Only <code>BEGIN</code> and <code>END</code> are required.</div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">IS210 covers Oracle setup, privileges, PL/SQL, triggers, transactions and concurrency control. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is210/week-3.html">Open the Vietnamese version <span>›</span></a>
+DECLARE
+  v_ten VARCHAR2(30) := 'IS210';
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Hello ' || v_ten);
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE(SQLERRM);
+    RAISE;
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Component</th><th>Meaning</th></tr>
+            <tr><td><code>SET SERVEROUTPUT ON</code></td><td>Turns on display of <code>DBMS_OUTPUT</code> results; run once per session</td></tr>
+            <tr><td><code>:=</code></td><td>Assignment. The <code>=</code> sign is only for comparison</td></tr>
+            <tr><td><code>||</code></td><td>Concatenate strings</td></tr>
+            <tr><td><code>/</code></td><td>Marks the end of the block and runs it; put it on its own line with no leading space</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>If one SQL statement can do the job, do not write a loop:</strong> Each time a block calls SQL, Oracle has to switch between the PL/SQL engine and the SQL engine (context switch). A loop running 10,000 <code>UPDATE</code> statements is always slower than one <code>UPDATE</code> that changes 10,000 rows.</div>
+          <div class="inline-warning"><strong>It ran but nothing appeared:</strong> If you see "PL/SQL procedure successfully completed" with no result, you have not run <code>SET SERVEROUTPUT ON</code>.</div>
+        </section>
+
+        <section class="lesson-section" id="du-lieu">
+          <p class="eyebrow">02 · DATA</p>
+          <h2>Loading the Student Management database</h2>
+          <p>Weeks 3 and 4 share a 10-table data set about students, courses, sections and grades. Create a separate user <code>qlsv</code>, running as SYS in <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER qlsv IDENTIFIED BY qlsv123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, CREATE VIEW TO qlsv;</code></pre></div>
+          <p>Connect as user <code>qlsv</code>, open the file and press F5.</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Student Management script</strong><span>SQL file · 10 tables, sequences and sample data</span></div>
+            <a class="dark-button" href="../../../assets/file/is210-du-lieu-sinh-vien.sql" download>Download file <span>↓</span></a>
+          </div>
+          <figure class="bai-figure"><img src="../../../assets/img/courses/is210/luoc-do-sinh-vien.png" alt="Relationship diagram of the tables course, section, instructor, student, enrollment, grade, grade_type, grade_type_weight, zipcode" loading="lazy"><figcaption>The Student Management schema. Underlined attributes are primary keys, and arrows go from the foreign key to the referenced table</figcaption></figure>
+          <div class="inline-warning"><strong>Do not load it together with the data of Exercise 2.5:</strong> The two scripts share many table names but use different column names (<code>STUDENT_ID</code> and <code>StudentID</code>), so you must use two different users.</div>
+          <p>The user also needs the privileges to create procedures and triggers. Run as SYS in <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT CREATE PROCEDURE, CREATE TRIGGER TO is210;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Table</th><th>Each row is</th><th>Number of rows</th></tr>
+            <tr><td><code>student</code></td><td>One student</td><td>268</td></tr>
+            <tr><td><code>course</code></td><td>One course</td><td>30</td></tr>
+            <tr><td><code>section</code></td><td>One section opened for a course</td><td>78</td></tr>
+            <tr><td><code>enrollment</code></td><td>One student enrolled in a section</td><td>226</td></tr>
+            <tr><td><code>instructor</code></td><td>One instructor</td><td>10</td></tr>
+            <tr><td><code>grade</code></td><td>One grade item</td><td>2004</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>A course is not a section:</strong> One course (<code>course_no</code>) opens several sections. <code>section_no</code> is the section's number within the course, while <code>section_id</code> is unique across the school. For example, the section with <code>section_id</code> 85 is section 1 of course 25.</div>
+        </section>
+
+        <section class="lesson-section" id="bien">
+          <p class="eyebrow">03 · VARIABLES</p>
+          <h2>Declaring variables and reading data from tables</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Declaration</th><th>Use when</th></tr>
+            <tr><td><code>v_tong NUMBER := 0;</code></td><td>The type and initial value are known</td></tr>
+            <tr><td><code>c_thue CONSTANT NUMBER := 0.1;</code></td><td>The value never changes</td></tr>
+            <tr><td><code>v_ten student.last_name%TYPE;</code></td><td>You need exactly the type of a column</td></tr>
+            <tr><td><code>v_sv student%ROWTYPE;</code></td><td>You need to hold a whole table row</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Prefer %TYPE:</strong> When a column changes from <code>VARCHAR2(25)</code> to <code>VARCHAR2(50)</code>, a variable declared with <code>%TYPE</code> follows automatically. A variable with a hard-coded length raises ORA-06502 when it meets a longer string.</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Common type</th><th>Applies to</th></tr>
+            <tr><td><code>NUMBER(p, s)</code></td><td>A number with at most p digits, s of them decimal</td></tr>
+            <tr><td><code>PLS_INTEGER</code></td><td>An integer, fast to calculate, good for counters</td></tr>
+            <tr><td><code>VARCHAR2(n CHAR)</code></td><td>A string of n characters. Without <code>CHAR</code>, n counts bytes, and accented letters take 2 to 3 bytes</td></tr>
+            <tr><td><code>DATE</code></td><td>A date, including hours, minutes and seconds</td></tr>
+            <tr><td><code>BOOLEAN</code></td><td><code>TRUE</code>, <code>FALSE</code>, <code>NULL</code>. Before 23ai it cannot be used as a column type</td></tr>
+          </table></div>
+
+          <h3>SELECT INTO</h3>
+          <p>A <code>SELECT</code> in PL/SQL must put its result into variables:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ho  student.last_name%TYPE;
+  v_ten student.first_name%TYPE;
+  r_kh  course%ROWTYPE;
+BEGIN
+  SELECT last_name, first_name INTO v_ho, v_ten
+  FROM student
+  WHERE student_id = 105;
+  DBMS_OUTPUT.PUT_LINE(v_ten || ' ' || v_ho);
+
+  SELECT * INTO r_kh FROM course WHERE course_no = 10;
+  DBMS_OUTPUT.PUT_LINE(r_kh.description || ': ' || r_kh.cost);
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>SELECT INTO returns</th><th>Result</th></tr>
+            <tr><td>Exactly one row</td><td>Assigned to the variables</td></tr>
+            <tr><td>No rows</td><td><code>NO_DATA_FOUND</code> exception</td></tr>
+            <tr><td>Two or more rows</td><td><code>TOO_MANY_ROWS</code> exception</td></tr>
+            <tr><td><code>COUNT(*)</code> with no matching rows</td><td>Still returns one row with the value 0, no exception</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Do not give a variable the same name as a column:</strong> In <code>WHERE student_id = student_id</code>, Oracle reads both sides as the column, so the condition is true for every row. With <code>DELETE</code> or <code>UPDATE</code>, this mistake affects the whole table. Prefix variables with <code>v_</code> and parameters with <code>p_</code>.</div>
+          <p>Try it with an <code>UPDATE</code> and then undo it to see the consequence:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  student_id NUMBER := 105;
+BEGIN
+  UPDATE student SET employer = 'UIT' WHERE student_id = student_id;
+  -- Prints 268, which is the whole table
+  DBMS_OUTPUT.PUT_LINE('Rows changed: ' || SQL%ROWCOUNT);
+  ROLLBACK;
+END;
+/</code></pre></div>
+          <div class="inline-ok"><strong>Test the SQL statement on its own first:</strong> Move it into PL/SQL and add <code>INTO</code> only after it works. If you do both at once, you will not know where the error is.</div>
+
+          <h3>Reading values from the keyboard</h3>
+          <p>Use the substitution variable <code>&amp;</code>. The tool asks for the value first, puts it where <code>&amp;</code> is, and only then sends the block to Oracle:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_n NUMBER := &amp;nhap_n;
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Squared: ' || v_n * v_n);
+END;
+/</code></pre></div>
+          <p>String values need single quotes: <code>v_ten VARCHAR2(30) := '&amp;nhap_ten';</code></p>
+          <p><code>&amp;</code> is a text substitution made by the tool, not a PL/SQL read command, so even inside a loop you are asked only once.</p>
+
+          <h3>INSERT, UPDATE, DELETE and DDL</h3>
+          <p>Write <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> directly in the block. Afterwards <code>SQL%ROWCOUNT</code> tells you how many rows were affected. An <code>UPDATE</code> that matches no rows is not an error. DDL statements must be placed in a string and run with <code>EXECUTE IMMEDIATE 'CREATE TABLE ...'</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="dieu-khien">
+          <p class="eyebrow">04 · CONTROL FLOW</p>
+          <h2>Branches and loops</h2>
+
+          <h3>IF and CASE</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_diem NUMBER := 7.5;
+  v_loai VARCHAR2(20);
+BEGIN
+  IF v_diem &gt;= 8 THEN
+    v_loai := 'Excellent';
+  ELSIF v_diem &gt;= 6.5 THEN
+    v_loai := 'Good';
+  ELSE
+    v_loai := 'Average or below';
+  END IF;
+  DBMS_OUTPUT.PUT_LINE(v_loai);
+
+  v_loai := CASE MOD(4, 2) WHEN 0 THEN 'Even' ELSE 'Odd' END;
+  DBMS_OUTPUT.PUT_LINE(v_loai);
+END;
+/</code></pre></div>
+          <p>Watch the spelling: <code>ELSIF</code> is one word and has no second E.</p>
+          <div class="inline-warning"><strong>A CASE statement needs ELSE:</strong> With <code>CASE ... END CASE;</code>, if no branch matches and <code>ELSE</code> is missing, the <code>CASE_NOT_FOUND</code> exception is raised. A <code>CASE</code> expression like the one above returns <code>NULL</code> instead.</div>
+
+          <h3>Three kinds of loops</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Loop</th><th>Use when</th><th>Stops when</th></tr>
+            <tr><td><code>FOR i IN 1 .. 10 LOOP</code></td><td>The number of iterations is known</td><td>The range runs out</td></tr>
+            <tr><td><code>WHILE dieu_kien LOOP</code></td><td>Check before running</td><td>The condition is no longer true</td></tr>
+            <tr><td><code>LOOP ... EXIT WHEN</code></td><td>Must run at least once</td><td><code>EXIT WHEN</code> becomes true</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_tong NUMBER := 0;
+  v_n    NUMBER := 1;
+BEGIN
+  FOR i IN 1 .. 5 LOOP
+    v_tong := v_tong + i;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('FOR: ' || v_tong);
+
+  WHILE v_n &lt; 100 LOOP
+    v_n := v_n * 2;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('WHILE: ' || v_n);
+
+  LOOP
+    v_n := v_n - 50;
+    EXIT WHEN v_n &lt; 0;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('LOOP: ' || v_n);
+END;
+/</code></pre></div>
+          <p>The variable <code>i</code> of <code>FOR</code> is declared automatically, is read-only and exists only inside the loop. To count down, write <code>FOR i IN REVERSE 1 .. 10</code>, still with the smaller number first.</p>
+          <p><code>EXIT</code> leaves the loop completely; <code>CONTINUE</code> skips the rest of the current iteration.</p>
+
+          <h3>Example: Testing for a prime number</h3>
+          <p>A number n of 2 or more is prime if it is not divisible by any number from 2 to √n:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  n     PLS_INTEGER := 91;
+  v_nt  BOOLEAN := (n &gt;= 2);
+  v_uoc PLS_INTEGER;
+BEGIN
+  FOR i IN 2 .. FLOOR(SQRT(GREATEST(n, 0))) LOOP
+    IF MOD(n, i) = 0 THEN
+      v_nt := FALSE;
+      v_uoc := i;
+      EXIT;
+    END IF;
+  END LOOP;
+
+  IF v_nt THEN
+    DBMS_OUTPUT.PUT_LINE(n || ' is a prime number');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE(n || ' is not a prime number'
+      || CASE WHEN v_uoc IS NOT NULL THEN ', divisible by ' || v_uoc END);
+  END IF;
+END;
+/</code></pre></div>
+          <p>Result: <code>91 is not a prime number, divisible by 7</code>. Also try boundary values: 1, 2, 4, 9, 97 and a negative number.</p>
+          <div class="inline-warning"><strong>Comparing with NULL:</strong> <code>NULL &gt; 0</code> and <code>NULL &lt;= 0</code> are both not true, so <code>IF</code> falls into the <code>ELSE</code> branch. Test with <code>IS NULL</code> or replace the value with <code>NVL</code> before comparing.</div>
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">The variable <code>v_n</code> is NULL. Which branch does <code>IF v_n &gt; 0 THEN ... ELSE ... END IF;</code> run?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">The THEN branch</button>
+              <button class="qc-option" type="button" data-correct="true">The ELSE branch</button>
+              <button class="qc-option" type="button" data-correct="false">Raises NO_DATA_FOUND</button>
+              <button class="qc-option" type="button" data-correct="false">Neither branch</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! Comparing with NULL gives NULL, not TRUE, so the program goes to <code>ELSE</code>.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="ngoai-le">
+          <p class="eyebrow">05 · EXCEPTIONS</p>
+          <h2>Handling errors with EXCEPTION</h2>
+          <p>When an error occurs, Oracle skips the rest of <code>BEGIN</code> and moves to <code>EXCEPTION</code>. If no branch matches, the error is passed to the caller.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ten student.last_name%TYPE;
+BEGIN
+  SELECT last_name INTO v_ten FROM student WHERE student_id = 25;
+  DBMS_OUTPUT.PUT_LINE(v_ten);
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('No student with ID 25');
+  WHEN TOO_MANY_ROWS THEN
+    DBMS_OUTPUT.PUT_LINE('More than one student');
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Built-in exception</th><th>Error code</th><th>Raised when</th></tr>
+            <tr><td><code>NO_DATA_FOUND</code></td><td>ORA-01403</td><td><code>SELECT INTO</code> returns no rows</td></tr>
+            <tr><td><code>TOO_MANY_ROWS</code></td><td>ORA-01422</td><td><code>SELECT INTO</code> returns several rows</td></tr>
+            <tr><td><code>ZERO_DIVIDE</code></td><td>ORA-01476</td><td>Division by 0</td></tr>
+            <tr><td><code>DUP_VAL_ON_INDEX</code></td><td>ORA-00001</td><td>A primary key or <code>UNIQUE</code> column is duplicated</td></tr>
+            <tr><td><code>VALUE_ERROR</code></td><td>ORA-06502</td><td>The type is wrong or the string is longer than the variable</td></tr>
+            <tr><td><code>INVALID_NUMBER</code></td><td>ORA-01722</td><td>A string cannot be converted to a number in a SQL statement</td></tr>
+            <tr><td><code>CASE_NOT_FOUND</code></td><td>ORA-06592</td><td><code>CASE</code> matches no branch and has no <code>ELSE</code></td></tr>
+            <tr><td><code>OTHERS</code></td><td>Any other error</td><td>Always put it last</td></tr>
+          </table></div>
+
+          <h3>How do errors propagate?</h3>
+          <p>If no branch matches, the error propagates to the enclosing block and on to the calling program. After it is handled, execution continues <strong>after the block that caught it</strong> and does not return to the failing statement. So if you do not want one bad item to stop the whole loop, put an inner block inside the loop:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ten student.last_name%TYPE;
+BEGIN
+  FOR i IN 101 .. 105 LOOP
+    BEGIN
+      SELECT last_name INTO v_ten FROM student WHERE student_id = i;
+      DBMS_OUTPUT.PUT_LINE(i || ': ' || v_ten);
+    EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE(i || ': Not found');
+    END;
+  END LOOP;
+END;
+/</code></pre></div>
+          <p>Result: 101 is not found, and the other four students are still printed.</p>
+          <div class="inline-warning"><strong>Errors in the DECLARE part:</strong> The <code>EXCEPTION</code> part of the same block cannot catch them; only the enclosing block can.</div>
+
+          <h3>Raising your own business errors</h3>
+          <p><code>RAISE_APPLICATION_ERROR</code> stops the program with your own code and message. The code must be between -20999 and -20000.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  RAISE_APPLICATION_ERROR(-20001, 'The section has too many students');
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>ORA-20001: The section has too many students</code></pre></div>
+          <p>When you only need to control the flow inside the block, declare your own exception and use <code>RAISE</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  e_het_cho  EXCEPTION;
+  v_suc_chua section.capacity%TYPE;
+  v_da_dk    PLS_INTEGER;
+BEGIN
+  SELECT capacity INTO v_suc_chua FROM section WHERE section_id = 101;
+  SELECT COUNT(*) INTO v_da_dk FROM enrollment WHERE section_id = 101;
+  IF v_da_dk &gt;= v_suc_chua THEN
+    RAISE e_het_cho;
+  END IF;
+  DBMS_OUTPUT.PUT_LINE('Seats available, enrolment allowed');
+EXCEPTION
+  WHEN e_het_cho THEN
+    DBMS_OUTPUT.PUT_LINE('Full: Already has ' || v_da_dk || ', capacity ' || v_suc_chua);
+END;
+/</code></pre></div>
+          <p>Result: <code>Full: Already has 12, capacity 10</code>. The sample data already exceeds the capacity because this rule was never checked on entry; Week 4 blocks it with a trigger.</p>
+          <div class="inline-danger"><strong>Do not write WHEN OTHERS THEN NULL:</strong> Every error disappears without a trace, and the data is wrong with nobody knowing. If you need to catch every error to log it, end the branch with <code>RAISE;</code> so the error is still reported.</div>
+        </section>
+
+        <section class="lesson-section" id="chuong-trinh-con">
+          <p class="eyebrow">06 · SUBPROGRAMS</p>
+          <h2>Procedures and functions</h2>
+          <p>The blocks above are anonymous: They run once and are gone. Give a block a name and store it in the database, and it becomes a subprogram you can call again and again.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Procedure</th><th>Function</th></tr>
+            <tr><td><strong>Purpose</strong></td><td>Performs a task</td><td>Calculates and returns one value</td></tr>
+            <tr><td><strong>Returns results</strong></td><td>Through <code>OUT</code> parameters (Week 4)</td><td>With <code>RETURN</code></td></tr>
+            <tr><td><strong>How to call</strong></td><td>As a separate statement</td><td>Inside an expression or a <code>SELECT</code></td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE in_khoa_hoc (p_course_no IN course.course_no%TYPE)
+AS
+  v_mo_ta course.description%TYPE;
+BEGIN
+  SELECT description INTO v_mo_ta FROM course WHERE course_no = p_course_no;
+  DBMS_OUTPUT.PUT_LINE(p_course_no || ': ' || v_mo_ta);
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('No course ' || p_course_no);
+END in_khoa_hoc;
+/
+
+CREATE OR REPLACE FUNCTION dem_lop (p_course_no IN course.course_no%TYPE)
+  RETURN NUMBER
+AS
+  v_so NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_so FROM section WHERE course_no = p_course_no;
+  RETURN v_so;
+END dem_lop;
+/
+
+BEGIN
+  in_khoa_hoc(10);
+  in_khoa_hoc(999);
+  DBMS_OUTPUT.PUT_LINE('Number of sections: ' || dem_lop(25));
+END;
+/
+
+SELECT course_no, dem_lop(course_no) AS so_lop
+FROM course
+WHERE course_no &lt;= 25;</code></pre></div>
+          <p>Parameter types and return types have no length: Write <code>VARCHAR2</code>, not <code>VARCHAR2(50)</code>.</p>
+
+          <h3>Compilation errors</h3>
+          <p>When you see "created with compilation errors", the program has been stored but cannot be used yet. View the details right away:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SHOW ERRORS
+-- Or
+SELECT line, position, text FROM user_errors WHERE name = 'DEM_LOP' ORDER BY sequence;</code></pre></div>
+          <p>Fix the first error first. The later ones often disappear with it.</p>
+          <p>The <code>line</code> column counts from the <code>CREATE</code> line. Objects with errors have the status <code>INVALID</code>; check with <code>SELECT object_name, status FROM user_objects;</code></p>
+
+          <h3>Combined example: One student's grade report</h3>
+          <p>Take a student ID and a section ID, print the average of the grade items and the letter grade from the <code>grade_conversion</code> table. The procedure calls the grading function:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_xep_loai (p_diem NUMBER) RETURN VARCHAR2 IS
+  v_chu grade_conversion.letter_grade%TYPE;
+BEGIN
+  SELECT letter_grade INTO v_chu
+  FROM grade_conversion
+  WHERE ROUND(p_diem) BETWEEN min_grade AND max_grade;
+  RETURN v_chu;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN RETURN NULL;
+END f_xep_loai;
+/
+
+CREATE OR REPLACE PROCEDURE p_phieu_diem (
+  p_sv  student.student_id%TYPE,
+  p_lop section.section_id%TYPE
+) IS
+  v_ten VARCHAR2(60);
+  v_mon course.description%TYPE;
+  v_tb  NUMBER;
+BEGIN
+  SELECT s.first_name || ' ' || s.last_name, c.description
+  INTO v_ten, v_mon
+  FROM enrollment e
+  JOIN student s  ON s.student_id = e.student_id
+  JOIN section se ON se.section_id = e.section_id
+  JOIN course c   ON c.course_no = se.course_no
+  WHERE e.student_id = p_sv AND e.section_id = p_lop;
+
+  SELECT AVG(numeric_grade) INTO v_tb
+  FROM grade
+  WHERE student_id = p_sv AND section_id = p_lop;
+
+  DBMS_OUTPUT.PUT_LINE(v_ten || ' - ' || v_mon);
+  IF v_tb IS NULL THEN
+    DBMS_OUTPUT.PUT_LINE('No grades yet');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Average: ' || ROUND(v_tb, 1) || ', grade ' || f_xep_loai(v_tb));
+  END IF;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('Student ' || p_sv || ' is not enrolled in section ' || p_lop);
+END p_phieu_diem;
+/
+
+BEGIN
+  p_phieu_diem(102, 86);
+  p_phieu_diem(102, 85);
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Fred Crocitto - Intro to Programming
+Average: 89.2, grade B+
+Student 102 is not enrolled in section 85</code></pre></div>
+          <p>The two <code>SELECT INTO</code> statements here differ: The first can raise <code>NO_DATA_FOUND</code>; the second has <code>AVG</code>, so it always returns one row, with <code>NULL</code> when there are no grades.</p>
+        </section>
+
+        <section class="lesson-section" id="kiem-thu">
+          <p class="eyebrow">07 · TESTING</p>
+          <h2>Write the tests before the code</h2>
+          <p>A test is code that calls the program with values whose results are known in advance and compares them itself. After each change you run a single command to see whether anything broke. Start with a shared comparison procedure:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_kiem_tra (
+  p_ten      VARCHAR2,
+  p_mong_doi VARCHAR2,
+  p_thuc_te  VARCHAR2
+) IS
+BEGIN
+  IF p_mong_doi = p_thuc_te OR (p_mong_doi IS NULL AND p_thuc_te IS NULL) THEN
+    DBMS_OUTPUT.PUT_LINE('Pass: ' || p_ten);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('FAIL: ' || p_ten || '. Expected '
+      || NVL(p_mong_doi, 'NULL') || ', got ' || NVL(p_thuc_te, 'NULL'));
+  END IF;
+END p_kiem_tra;
+/</code></pre></div>
+
+          <h3>Step 1: Write the test cases</h3>
+          <p>The function <code>f_ten_sv</code> returns a full name by ID; when there is no student it lets <code>NO_DATA_FOUND</code> reach the caller. For now the function is only a shell:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_ten_sv (p_sv student.student_id%TYPE) RETURN VARCHAR2 IS
+BEGIN
+  RETURN 'Not written yet';
+END f_ten_sv;
+/
+
+CREATE OR REPLACE PROCEDURE test_ten_sv IS
+  v VARCHAR2(60);
+BEGIN
+  p_kiem_tra('Existing ID', 'Fred Crocitto', f_ten_sv(102));
+
+  BEGIN
+    v := f_ten_sv(25);
+    p_kiem_tra('Non-existent ID', 'NO_DATA_FOUND', v);
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      p_kiem_tra('Non-existent ID', 'NO_DATA_FOUND', 'NO_DATA_FOUND');
+  END;
+END test_ten_sv;
+/
+
+EXEC test_ten_sv</code></pre></div>
+          <p>Both cases report <code>FAIL</code>. This step is not wasted: It proves that the tests can detect wrong code.</p>
+
+          <h3>Step 2: Write code until every case passes</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_ten_sv (p_sv student.student_id%TYPE) RETURN VARCHAR2 IS
+  v_ten VARCHAR2(60);
+BEGIN
+  SELECT first_name || ' ' || last_name INTO v_ten
+  FROM student WHERE student_id = p_sv;
+  RETURN v_ten;
+END f_ten_sv;
+/
+
+EXEC test_ten_sv</code></pre></div>
+          <p>Every program needs at least three kinds of cases: The correct case, boundary values and the error case.</p>
+        </section>
+
+        <section class="lesson-section" id="vong-lap-sql">
+          <p class="eyebrow">08 · LOOP OR SQL</p>
+          <h2>When is a loop unnecessary?</h2>
+          <p>Calculate the average grade of every student in two ways, running each 50 times so the time can be measured:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE diem_tb (student_id NUMBER, diem NUMBER);
+
+DECLARE
+  t0   NUMBER;
+  v_tb NUMBER;
+BEGIN
+  t0 := DBMS_UTILITY.GET_TIME;
+  FOR lan IN 1 .. 50 LOOP
+    DELETE FROM diem_tb;
+    FOR r IN (SELECT student_id FROM student) LOOP
+      SELECT AVG(numeric_grade) INTO v_tb FROM grade WHERE student_id = r.student_id;
+      INSERT INTO diem_tb VALUES (r.student_id, v_tb);
+    END LOOP;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Loop: ' || (DBMS_UTILITY.GET_TIME - t0) * 10 || ' ms');
+
+  t0 := DBMS_UTILITY.GET_TIME;
+  FOR lan IN 1 .. 50 LOOP
+    DELETE FROM diem_tb;
+    INSERT INTO diem_tb
+    SELECT s.student_id, AVG(g.numeric_grade)
+    FROM student s LEFT JOIN grade g ON g.student_id = s.student_id
+    GROUP BY s.student_id;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('One SQL statement: ' || (DBMS_UTILITY.GET_TIME - t0) * 10 || ' ms');
+  ROLLBACK;
+END;
+/</code></pre></div>
+          <p>On one Oracle 19c machine, the loop takes over 1,100 ms and the single SQL statement about 100 ms. The loop has to run two statements per student, while the SQL statement processes the whole set at once.</p>
+          <div class="inline-ok"><strong>Which one to choose:</strong> If one SQL statement can do it, use SQL. Use a loop when each row needs its own processing that SQL cannot express, or when you must catch errors row by row.</div>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">09 · COMMON ERRORS</p>
+          <h2>Reading PL/SQL error messages</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Message</th><th>Common cause</th></tr>
+            <tr><td><code>PLS-00103</code></td><td>Missing <code>;</code>, missing <code>END IF</code> or <code>END LOOP</code>, or a misspelled <code>ELSIF</code></td></tr>
+            <tr><td><code>PLS-00201</code></td><td>Undeclared variable, mistyped name, or missing privilege on the object</td></tr>
+            <tr><td><code>PLS-00428</code></td><td>A <code>SELECT</code> in PL/SQL without <code>INTO</code></td></tr>
+            <tr><td><code>ORA-06502</code></td><td>The value does not fit the variable</td></tr>
+            <tr><td><code>ORA-01403</code></td><td><code>SELECT INTO</code> found no data and nothing caught it</td></tr>
+            <tr><td><code>ORA-06550</code></td><td>The block cannot be compiled; read the <code>PLS-</code> or <code>ORA-</code> line that follows</td></tr>
+            <tr><td><code>ORA-06503</code></td><td>The function has a path that never reaches <code>RETURN</code>, including in the <code>EXCEPTION</code> branch</td></tr>
+            <tr><td>It ran, but line numbers 5, 6, 7 keep appearing</td><td>Missing <code>/</code> on its own line</td></tr>
+          </table></div>
+          <p><code>ORA-06512: at line 5</code> tells you which line caused the error. Read these lines from top to bottom: The first is where the error happened, the following ones are where it was called from.</p>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">10 · LEARNING WITH AI</p>
+          <h2>Separate who writes the code from who writes the tests</h2>
+          <p>If you ask AI to write both the code and its tests in one request, the tests easily share the same misunderstanding as the code. So split the work:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">You write the requirements and test cases</span> <span class="flow-arrow">↓</span> <span class="flow-box">AI writes the code from the requirements</span> <span class="flow-arrow">↓</span> <span class="flow-box">Run your own tests</span> <span class="flow-arrow">↓</span> <span class="flow-box">Break one line of code on purpose</span> <span class="flow-arrow">↓</span> <span class="flow-box">The tests must report FAIL</span>
+          </div>
+          <p>The last two steps test the test suite itself. For example, change <code>&gt;</code> to <code>&gt;=</code>, remove an <code>EXCEPTION</code> branch, or remove a <code>WHERE</code> condition. If every case still passes, the test suite is missing something.</p>
+
+          <h3>Ask AI for more test cases</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>These are the requirements of a PL/SQL procedure: [paste the requirements].
+These are the test cases I already have: [list them].
+List only the missing cases: Boundary values, NULL, no data, many rows.
+Do not write the procedure's code.</code></pre></div>
+
+          <h3>What to look for first when reading PL/SQL written by AI</h3>
+          <ul>
+            <li><code>WHEN OTHERS THEN NULL</code> or returning 0: The error is being hidden.</li>
+            <li><code>COMMIT</code> inside a procedure: The caller can no longer cancel the transaction.</li>
+            <li>A parameter with the same name as a column: The <code>WHERE</code> condition is always true.</li>
+            <li>Hard-coded data types instead of <code>%TYPE</code>.</li>
+            <li>A loop doing what one SQL statement could do.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">11 · EXERCISES</p>
+          <h2>PL/SQL practice</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">OFFICIAL EXERCISES · BTTH3</span>
+              <h3>PL/SQL programming - Exercises 3.1 ➜ 3.30</h3>
+              <p>Four core exercises in class, homework and two code reviews.</p>
+            </div>
+            <a class="primary-button" href="week-3-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">12 · CHECKLIST</p>
+          <h2>Check yourself before moving to Week 4</h2>
+          <ul>
+            <li>Write a block with declarations, processing and error handling.</li>
+            <li>Know when <code>SELECT INTO</code> raises <code>NO_DATA_FOUND</code> and when it does not.</li>
+            <li>Use <code>%TYPE</code> and <code>%ROWTYPE</code> instead of hard-coded types.</li>
+            <li>Create and call procedures and functions; view compilation errors.</li>
+            <li>Write tests before the code, with correct, boundary and error cases.</li>
+            <li>Report business errors with <code>RAISE_APPLICATION_ERROR</code>.</li>
+            <li>Use your own tests to evaluate code written by AI.</li>
+          </ul>
+
+          <h3>Short questions</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">Does <code>SELECT COUNT(*) INTO n FROM student WHERE student_id = 999</code> raise <code>NO_DATA_FOUND</code>?<details class="tl-details"><summary>Show answer</summary><p>No, n is 0.</p></details></li>
+            <li data-no="2">What about <code>SELECT last_name INTO v FROM student WHERE student_id = 999</code>?<details class="tl-details"><summary>Show answer</summary><p>Yes, because there are no rows.</p></details></li>
+            <li data-no="3">In <code>FOR i IN 5 .. 1 LOOP</code>, how many times does the loop body run?<details class="tl-details"><summary>Show answer</summary><p>Never. To count down you must use <code>REVERSE</code>.</p></details></li>
+            <li data-no="4">An <code>UPDATE</code> matches no rows. How can you tell?<details class="tl-details"><summary>Show answer</summary><p><code>SQL%ROWCOUNT</code> is 0.</p></details></li>
+            <li data-no="5">Why does <code>WHERE student_id = student_id</code> change the whole table?<details class="tl-details"><summary>Show answer</summary><p>Column names take priority over variable names, so the column is compared with itself.</p></details></li>
+            <li data-no="6">Which block catches an exception raised in the <code>DECLARE</code> part?<details class="tl-details"><summary>Show answer</summary><p>The enclosing block. The <code>EXCEPTION</code> part of the same block cannot catch it.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-2.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 2: Users, roles and privileges</span></a> <a href="week-4.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 4: Procedures, packages, cursors and triggers</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>3<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:50%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="tong-quan"><b>○</b> Overview</li>
+            <li data-section="du-lieu"><b>○</b> Data</li>
+            <li data-section="bien"><b>○</b> Variables</li>
+            <li data-section="dieu-khien"><b>○</b> Control flow</li>
+            <li data-section="ngoai-le"><b>○</b> Exceptions</li>
+            <li data-section="chuong-trinh-con"><b>○</b> Subprograms</li>
+            <li data-section="kiem-thu"><b>○</b> Testing</li>
+            <li data-section="vong-lap-sql"><b>○</b> Loop or SQL</li>
+            <li data-section="loi"><b>○</b> Common errors</li>
+            <li data-section="hoc-ai"><b>○</b> Learning with AI</li>
+            <li data-section="bai-tap"><b>○</b> Exercises</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

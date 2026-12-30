@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Week 4 Exercises - 24 exercises on procedures, packages, cursors and triggers.">
+  <title>Week 4 Exercises · Subprograms, cursors and triggers - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-4-bai-tap.html">VI</a><a href="week-4-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-4.html">‹ Back to Week 4</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-4.html">Week 4</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 4 · PRACTICE EXERCISES</span>
+        <h1>Week 4 Exercises</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH4</span><span>24 exercises</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Two core exercises in class, three at home and one code review exercise.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Procedures, packages, cursors and triggers - Exercises 4.1 ➜ 4.24</h2>
+        <p>The exercises use the Student Management data from Week 3 and the tables <code>employee</code> and <code>employee_change</code>, working as user <code>qlsv</code>. Each exercise needs a test block with one correct case and one error case where there is one.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Student Management script</strong><span>SQL file · Skip if already loaded in Week 3</span></div>
+          <a class="dark-button" href="../../../assets/file/is210-du-lieu-sinh-vien.sql" download>Download file <span>↓</span></a>
+        </div>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Employee tables script</strong><span>SQL file · Tables employee and employee_change, 4 sample employees</span></div>
+          <a class="dark-button" href="../../../assets/file/is210-nhan-vien.sql" download>Download file <span>↓</span></a>
+        </div>
+
+        <h3>Employee tables</h3>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Table</th><th>Attributes</th></tr>
+          <tr><td><code>employee</code></td><td><strong>employee_id</strong>, name, salary, title, created_date, modified_date</td></tr>
+          <tr><td><code>employee_change</code></td><td><strong>change_id</strong> (auto-increment), employee_id, name, salary, title, changed_by, changed_date</td></tr>
+        </table></div>
+        <p>The schema of the other 10 tables is in <a href="week-3-bai-tap.html#de-bai">Week 3 Exercises</a>.</p>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">PLAN</p>
+        <h2>Which exercise, and when?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Exercise</th><th>How to do it</th></tr>
+          <tr><td><strong>Before class</strong></td><td>4.1 to 4.4</td><td>Parameter practice; you may ask AI when stuck</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-4-9">4.9</a>, <a href="#bai-4-15">4.15</a></td><td>Core exercises, no AI. Do Exercise 4.9 in two ways: A cursor and one SQL statement</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#soi-ma">Code review S4.1</a></td><td>Find two different errors</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#hoc-ai">A4.1</a></td><td>Learning with AI: Defend your design against a critic</td></tr>
+          <tr><td><strong>At home</strong></td><td><a href="#bai-4-6">4.6</a>, <a href="#bai-4-12">4.12</a>, <a href="#bai-4-20">4.20</a></td><td>AI allowed, with an <a href="cach-hoc.html#nhat-ky">AI log</a></td></tr>
+          <tr><td><strong>Optional</strong></td><td>The remaining exercises</td><td>Extra practice on your weak points</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td>Design document</td><td>The schema, the list of rules and <a href="week-4.html#trigger">where to place</a> each rule</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">BASIC PART</p>
+        <h2>Exercises 4.1 ➜ 4.16</h2>
+
+        <h3>Part A: Procedures</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-1" data-no="4.1">Write a factorial procedure in two ways: <code>factorial(val IN, result OUT)</code> and <code>factorial2(val IN OUT)</code>.<span class="bai-check"><strong>Self-check:</strong> 5 gives 120.</span></li>
+          <li id="bai-4-2" data-no="4.2">Write a procedure that finds a student's name and address and returns them through two <code>OUT</code> parameters. Write a block that calls it with ID 114 and prints the result.<span class="bai-check"><strong>Self-check:</strong> Winsome Laporte, 268 E. 3rd St.</span></li>
+          <li id="bai-4-3" data-no="4.3">Write a procedure that prints the name, address and number of enrolled courses, reusing the procedure from Exercise 4.2. Call it with ID 106.<span class="bai-check"><strong>Self-check:</strong> Judith Olvsade, 2 courses.</span></li>
+          <li id="bai-4-4" data-no="4.4">Write a salary update procedure with three parameters: <code>emp_id</code>, <code>amount</code> defaulting to 100, <code>extra</code> defaulting to 50. The new salary is the old salary plus <code>amount</code> plus <code>extra</code>.<ul><li>Call it for employee 2 with the default values.</li><li>Call it for employee 3 with <code>amount</code> set to 250.</li><li>Call it once more changing only <code>extra</code> to 0, keeping the default <code>amount</code>.</li></ul><span class="bai-check"><strong>Self-check:</strong> Employee 2 goes from 800 to 950, employee 3 from 900 to 1200.</span></li>
+        </ol>
+
+        <h3>Part B: Packages</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-5" data-no="4.5">Create a package with three functions: Add three integers, subtract two integers, multiply three integers.</li>
+          <li id="bai-4-6" data-no="4.6">Create an enrolment management package containing:<ol><li>A function that enrols a student in a section, taking <code>student_id</code> and <code>section_id</code>. It returns 1 on success, 0 if the student is already enrolled in this course, including in another section of the same course.</li><li>A procedure that assigns an instructor to a section, taking <code>section_id</code> and <code>instructor_id</code>. The instructor must exist and be teaching no more than 10 sections.</li><li>A function that calculates a student's average grade by <code>student_id</code>.</li></ol><span class="bai-check"><strong>Self-check:</strong> Student 102 enrolling in section 85 returns 0, student 103 enrolling in section 85 returns 1.</span><span class="bai-hint"><strong>Hint:</strong> The audit columns of <code>enrollment</code> are mandatory; use <code>USER</code> and <code>SYSDATE</code>. Run <code>ROLLBACK</code> after testing.</span></li>
+        </ol>
+
+        <h3>Part C: Cursors</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-7" data-no="4.7">Print <code>instructor_id</code>, <code>salutation</code>, <code>first_name</code>, <code>last_name</code> of every instructor. Do it twice: A four-step cursor and a cursor <code>FOR</code> loop.<span class="bai-check"><strong>Self-check:</strong> 10 rows.</span></li>
+          <li id="bai-4-8" data-no="4.8">Write a procedure that shows employees whose salary is greater than a given value. Call it with 900.<span class="bai-check"><strong>Self-check:</strong> With the original data: An and Dung. Cường has exactly 900 and is not included.</span></li>
+          <li id="bai-4-9" data-no="4.9">Reduce tuition by 5% for courses with 8 or more enrolled students. Use a cursor <code>FOR</code> loop. Print the number of courses reduced, then <code>ROLLBACK</code>.<span class="bai-check"><strong>Self-check:</strong> 12 courses.</span><span class="bai-hint"><strong>Hint:</strong> Count through <code>section</code>, grouped by <code>course_no</code>.</span></li>
+          <li id="bai-4-10" data-no="4.10">Write two nested cursor <code>FOR</code> loops: The outer one prints students with <code>student_id</code> &lt; 110, the inner one prints the <code>course_no</code> and <code>description</code> of their courses.</li>
+          <li id="bai-4-11" data-no="4.11">Write a function that returns 1 if a course exists, compared by <code>description</code>, and 0 otherwise. Write a procedure that adds a course and calls the function first. Ignore case and extra spaces when comparing.</li>
+          <li id="bai-4-12" data-no="4.12">Write a function that returns the list of instructors as a <code>SYS_REFCURSOR</code>, and a block that prints the ID, full name and address.</li>
+        </ol>
+
+        <h3>Part D: Triggers</h3>
+        <div class="inline-warning"><strong>Drop the lesson's example triggers first:</strong> Old triggers on the <code>employee</code> table can spoil your results. List them with <code>SELECT trigger_name, table_name FROM user_triggers;</code></div>
+        <ol class="question-list bai-list">
+          <li id="bai-4-13" data-no="4.13">When a row is inserted into <code>employee</code>, <code>created_date</code> is the current date and time; when updated, <code>modified_date</code> is the current date and time.</li>
+          <li id="bai-4-14" data-no="4.14">When <code>name</code>, <code>salary</code> or <code>title</code> is updated, copy the old data to <code>employee_change</code>.<span class="bai-check"><strong>Self-check:</strong> One update for 4 people must produce 4 rows.</span></li>
+          <li id="bai-4-15" data-no="4.15">The salary of a newly added employee must not be below 100. Write a trigger, then rewrite it as a <code>CHECK</code> constraint and compare the two.</li>
+          <li id="bai-4-16" data-no="4.16">When an employee is added, capitalize the first letters of the name automatically with <code>INITCAP</code>.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">EXTENDED PART</p>
+        <h2>Exercises 4.17 ➜ 4.24</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-4-17" data-no="4.17">Write a procedure that takes <code>student_id</code> and returns a status number through <code>OUT</code>: 0 does not exist, 1 exists but not enrolled, 2 enrolled. The caller uses <code>CASE</code> to print a message.</li>
+          <li id="bai-4-18" data-no="4.18">Write a trigger that prevents deleting a course that has sections, reporting how many. Why do people still write this trigger when the foreign key already blocks the deletion?</li>
+          <li id="bai-4-19" data-no="4.19">Write a trigger that prevents a grade (<code>grade.numeric_grade</code>) from being lowered by more than 10 points in one change, and records every grade change in the <code>nhat_ky</code> table.</li>
+          <li id="bai-4-20" data-no="4.20">Each student may enrol in at most 3 sections. Write a trigger that is correct even when several rows are added. The sample data already has students in 4 sections: Does the trigger affect them?</li>
+          <li id="bai-4-21" data-no="4.21">Create the view <code>v_sv_diachi</code> joining <code>student</code> with <code>zipcode</code> (name, address, city). Write an <code>INSTEAD OF UPDATE</code> trigger so <code>street_address</code> can be changed through the view.</li>
+          <li id="bai-4-22" data-no="4.22">Write the package <code>pkg_thong_ke</code> with: A function returning a section's fill rate; a procedure printing the 5 fullest sections; a shared constant <code>c_nguong</code>. Can the rate exceed 100%?</li>
+          <li id="bai-4-23" data-no="4.23">Write a procedure that takes <code>course_no</code> and prints the chain of prerequisites up to a course with none. Do it with a loop, then again with <code>CONNECT BY</code>.<span class="bai-hint"><strong>Hint:</strong> The <code>prerequisite</code> column of <code>course</code>.</span></li>
+          <li id="bai-4-24" data-no="4.24">Change the log in <a href="week-4.html#trigger">Week 4</a> so that log rows survive when the transaction runs <code>ROLLBACK</code>. What harm does this do when the log records a change that never happened?<span class="bai-hint"><strong>Hint:</strong> Move the <code>INSERT</code> into a procedure with <code>PRAGMA AUTONOMOUS_TRANSACTION</code>.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">CODE REVIEW</p>
+        <h2>A trigger limiting students to 3 sections</h2>
+        <p>Request: Each student may enrol in at most 3 sections. Adding rows one by one for student 319, the first three are accepted and the fourth is rejected, just as expected:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_toi_da_3
+BEFORE INSERT ON enrollment
+FOR EACH ROW
+DECLARE
+  n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM enrollment WHERE student_id = :NEW.student_id;
+  IF n &gt;= 3 THEN
+    RAISE_APPLICATION_ERROR(-20044, 'Each student may enrol in at most 3 sections');
+  END IF;
+END;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S4-1" data-no="S4.1">There are two different ways to break this trigger:<ol><li>Find a valid <code>INSERT</code> that the trigger makes fail.</li><li>Find a sequence of steps that leaves a student with 4 sections without anyone getting an error.</li><li>Fix the first problem. Does the fix also prevent the second? Why?</li></ol><span class="bai-hint"><strong>Hint:</strong> Part a: Add several rows at once. Part b: Open two sessions. The full solution to part b is in Week 5; this week you only need to state the cause.</span></li>
+        </ol>
+        <p>When finished, run <code>DROP TRIGGER trg_toi_da_3;</code> so it does not affect other exercises.</p>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">LEARNING WITH AI</p>
+        <h2>Defend your design against a critic</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A4-1" data-no="A4.1">Choose three rules in your project, including at least one that depends on several rows.<ol><li>Decide where to place each one yourself and write down the reason.</li><li>Use the <a href="week-4.html#hoc-ai">Week 4 critique prompt</a> and test every situation AI raises.</li><li>Make a table: Valid situations, false alarms, and what changed in the design after the critique.</li></ol></li>
+          <li id="bai-A4-2" data-no="A4.2">Ask AI to write a trigger for the rule "an instructor is in charge of at most 10 sections" on the <code>section</code> table. Test it with one valid row, one violating row and one statement that changes many rows. How many tests does the trigger pass?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">SUBMISSION</p>
+        <h2>Submission requirements</h2>
+        <ul>
+          <li>The table of figures from Exercise A4.1, with the questions you asked AI.</li>
+          <li><code>tuan4_MSSV.sql</code> runs from start to finish under a user that has just loaded the two scripts above.</li>
+          <li>The code review exercise and the AI log.</li>
+          <li>Each trigger has at least three tests: Valid, violating, and one statement affecting many rows.</li>
+          <li>No <code>INVALID</code> objects remain: <code>SELECT object_name FROM user_objects WHERE status = 'INVALID';</code></li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+        <a href="week-4.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 4: Procedures, packages, cursors and triggers</span></a> <a href="week-5.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 5: Transactions and concurrency control</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

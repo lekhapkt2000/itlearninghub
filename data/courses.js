@@ -9,7 +9,6 @@
  * Học kỳ chỉ dùng để chọn môn cho trang chủ và sắp xếp trong admin, không hiện trên trang sinh viên.
  * Môn chưa xếp kỳ: term = '' và status = 'coming-soon', hiện ở nhóm "Sắp mở".
  * info: Mỗi tuần [số bài tập, số phần nội dung, số từ] để hiện trên thẻ ở đầu trang chủ. 0 bài tập = Chưa có trang bài tập riêng.
- * viOnly: true = Nội dung tuần chưa có bản tiếng Anh nên trang tiếng Anh không hiện số liệu.
  * Đường dẫn tính từ trang chủ của từng ngôn ngữ (courses/... và en/courses/... song song nhau).
  */
 window.TERMS = [
@@ -110,7 +109,6 @@ window.COURSES = [
   },
   {
     code: 'IS210',
-    viOnly: true,
     info: [[38, 13, 3387], [7, 14, 3309], [30, 12, 2794], [24, 10, 2811], [22, 14, 3900], [12, 13, 3955]],
     cover: 'assets/img/courses/IS210.svg',
     lucide: 'server',
@@ -141,7 +139,6 @@ window.COURSES = [
   },
   {
     code: 'IS336',
-    viOnly: true,
     info: [[11, 5, 1091], [15, 6, 958], [15, 6, 949], [17, 6, 1153], [16, 6, 1141], [0, 6, 1222]],
     codeEn: 'ACCT5123',
     cover: 'assets/img/courses/IS336.svg',

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACCT5123 Tools, prompts and templates: Set up Odoo on your machine, call it from Python and have prompts and templates ready for the whole course.">
+  <title>Tools, prompts and templates - ACCT5123</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is336/cong-cu.html">VI</a><a href="cong-cu.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">ACCT5123 overview <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">ACCT5123</a><span>/</span>Tools</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">ACCT5123 · GENERAL GUIDE</span>
+        <h1>Tools, prompts and templates</h1>
+        <div class="week-meta"><span>Docker</span><span>JSON-2 API</span><span>12 prompts</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Set up Odoo on your machine, call it from Python and have prompts and templates ready for the whole course.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="ACCT5123 navigation">
+      <a href="index.html">Overview</a> <a href="danh-gia.html">Assessment</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html">Week 6</a> <a href="do-an.html">Project</a> <a href="cong-cu.html" class="active">Tools</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">ON THIS PAGE</span> <a href="#chon-ban" data-toc><b>01</b> Choosing an Odoo version</a> <a href="#docker" data-toc><b>02</b> Docker</a> <a href="#json2" data-toc><b>03</b> JSON-2 API</a> <a href="#python" data-toc><b>04</b> Python</a> <a href="#prompt" data-toc><b>05</b> Prompts</a> <a href="#bieu-mau" data-toc><b>06</b> Templates</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="chon-ban">
+          <p class="eyebrow">01 · CHOOSING AN ODOO VERSION</p>
+          <h2>Odoo Online for education or Docker?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Odoo Online for education</th><th>Odoo Community on Docker</th></tr>
+            <tr><td><strong>Cost</strong></td><td>Free for classes, usable for 10 months</td><td>Free</td></tr>
+            <tr><td><strong>Installation</strong></td><td>Nothing to install</td><td>Needs Docker Desktop</td></tr>
+            <tr><td><strong>Accounting</strong></td><td>Complete, with bank reconciliation and ageing reports</td><td>Invoices, payments, taxes</td></tr>
+            <tr><td><strong>Calling by API</strong></td><td>Odoo's documentation says the external API comes only with the Custom plan, so test it first</td><td>JSON-2 is open, no limits</td></tr>
+            <tr><td><strong>Suits</strong></td><td>Track A, working in the interface</td><td>Track B, and scripts that create data in bulk</td></tr>
+          </table></div>
+          <p>If the Online version does not allow API calls, track A uses CSV import instead of scripts.</p>
+          <div class="inline-ok"><strong>Keep the interface in English during labs:</strong> This site writes menus in English, such as <code>Inventory &gt; Configuration &gt; Settings</code>. Menu names may differ slightly between versions; if you cannot find one, use Odoo's menu search box.</div>
+        </section>
+
+        <section class="lesson-section" id="docker">
+          <p class="eyebrow">02 · DOCKER</p>
+          <h2>Running Odoo 20 Community on your machine</h2>
+          <p>Create the folder <code>odoo20</code> and save the file below as <code>docker-compose.yml</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - odoo-db:/var/lib/postgresql/data
+  odoo:
+    image: odoo:20
+    depends_on: [db]
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo-data:/var/lib/odoo
+volumes:
+  odoo-db:
+  odoo-data:</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Statement</th><th>Effect</th></tr>
+            <tr><td><code>docker compose up -d</code></td><td>Run it, then open <code>http://localhost:8069</code> to create a database</td></tr>
+            <tr><td><code>docker compose down</code></td><td>Stop, data is kept</td></tr>
+            <tr><td><code>docker compose down -v</code></td><td>Stop and <strong>delete all data</strong></td></tr>
+          </table></div>
+          <p>When creating the database, choose Vietnam as the Country and untick Demo data.</p>
+          <div class="inline-warning"><strong>Open the port only to your own machine:</strong> The <code>127.0.0.1</code> part keeps other computers on the network out. The password <code>odoo</code> is only for a study machine.</div>
+        </section>
+
+        <section class="lesson-section" id="json2">
+          <p class="eyebrow">03 · JSON-2 API</p>
+          <h2>Calling Odoo from Python</h2>
+          <p>Each call is a <code>POST</code> request to <code>/json/2/&lt;model&gt;/&lt;method&gt;</code>, with parameters passed <strong>by name</strong> in JSON.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Part</th><th>Topic</th></tr>
+            <tr><td>Header <code>Authorization</code></td><td><code>bearer</code> with the API key</td></tr>
+            <tr><td>Header <code>X-Odoo-Database</code></td><td>Database name, needed when the server has several databases</td></tr>
+            <tr><td>Success</td><td>HTTP 200, the body is the return value</td></tr>
+            <tr><td>Error</td><td>HTTP 4xx or 5xx, the body has <code>name</code> and <code>message</code></td></tr>
+          </table></div>
+          <p>Each call is a separate transaction. If a script stops halfway, the calls already made are still saved, so scripts must be <strong>safe to rerun without creating duplicates</strong>.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># odoo_client.py
+"""A minimal library for calling Odoo through the JSON-2 API."""
+import os
+import requests
+
+URL = os.environ["ODOO_URL"].rstrip("/")     # for example http://localhost:8069
+DB = os.environ.get("ODOO_DB")               # needed when the server has several DBs
+KEY = os.environ["ODOO_API_KEY"]             # never write the key in code
+
+_s = requests.Session()
+_s.headers.update({"Authorization": f"bearer {KEY}",
+                   "Content-Type": "application/json; charset=utf-8"})
+if DB:
+    _s.headers["X-Odoo-Database"] = DB
+
+
+class OdooError(RuntimeError):
+    pass
+
+
+def call(model, method, **kwargs):
+    """Calls model.method with named parameters, raises OdooError on failure."""
+    r = _s.post(f"{URL}/json/2/{model}/{method}", json=kwargs, timeout=120)
+    if r.status_code != 200:
+        try:
+            e = r.json()
+            msg = f"{e.get('name')}: {e.get('message')}"
+        except ValueError:
+            msg = r.text[:500]
+        raise OdooError(f"{model}.{method} -&gt; HTTP {r.status_code} {msg}")
+    return r.json()
+
+
+def search_read(model, domain=None, fields=None, limit=None, order=None):
+    args = {"domain": domain or [], "fields": fields or []}
+    if limit:
+        args["limit"] = limit
+    if order:
+        args["order"] = order
+    return call(model, "search_read", **args)
+
+
+def tim_hoac_tao(model, khoa, vals_list, size=100):
+    """Creates missing records, compared by the field khoa. Rerunning creates no duplicates."""
+    gia_tri = [v[khoa] for v in vals_list]
+    co = {r[khoa]: r["id"] for r in search_read(model, [[khoa, "in", gia_tri]], [khoa])}
+    moi = list({v[khoa]: v for v in vals_list if v[khoa] not in co}.values())
+    for i in range(0, len(moi), size):
+        lo = moi[i:i + size]
+        co.update(zip([v[khoa] for v in lo], call(model, "create", vals_list=lo)))
+    return co                                # {key value: id}</code></pre></div>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>odoo_client.py</strong><span>Shared library for every script in the course</span></div>
+            <a class="dark-button" href="../../../assets/file/en/is336/odoo_client.py" download>Download file <span>↓</span></a>
+          </div>
+
+          <h3>Creating an API key</h3>
+          <p>Create a separate user for scripts, such as <code>ai.bot</code>, with only the privileges it needs. Log in as that user and go to <code>My Preferences &gt; Account Security &gt; New API Key</code>. The key is shown only once and lasts at most 3 months.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># macOS, Linux
+export ODOO_URL=http://localhost:8069
+export ODOO_DB=is336_nhom7
+export ODOO_API_KEY=...
+
+# Windows PowerShell
+$env:ODOO_URL = "http://localhost:8069"
+$env:ODOO_DB = "is336_nhom7"
+$env:ODOO_API_KEY = "..."</code></pre></div>
+          <p>Test the connection:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>from odoo_client import call
+print(call("res.partner", "search_count", domain=[]))</code></pre></div>
+          <div class="inline-danger"><strong>Never write an API key in a notebook or Git:</strong> On Google Colab, use <code>getpass.getpass("API key: ")</code> to enter it on each run. If a key is exposed, delete it in Odoo at once and create a new one.</div>
+          <div class="inline-warning"><strong>Colab cannot call localhost:</strong> Colab runs on Google's machines. If Odoo runs with Docker on your machine, the script must run on your machine too.</div>
+
+          <h3>Commands for relational fields</h3>
+          <p>Fields such as <code>order_line</code>, <code>category_id</code> take a list of commands:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Statement</th><th>Meaning</th></tr>
+            <tr><td>[0, 0, {...}]</td><td>Create a new child record</td></tr>
+            <tr><td>[1, id, {...}]</td><td>Update a child record</td></tr>
+            <tr><td>[2, id, 0]</td><td>Delete a child record</td></tr>
+            <tr><td>[4, id, 0]</td><td>Link an existing record</td></tr>
+            <tr><td>[6, 0, [ids]]</td><td>Replace all links</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Where to look up model and field names:</strong> Open the <code>/doc</code> page of the database you are using, or turn on developer mode and hover over a field. Online material and AI often use field names from old versions. XML-RPC and JSON-RPC are marked as deprecated, so this course uses only JSON-2.</div>
+        </section>
+
+        <section class="lesson-section" id="python">
+          <p class="eyebrow">04 · PYTHON</p>
+          <h2>Libraries for the research track</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Library</th><th>Used for</th></tr>
+            <tr><td><code>pandas</code>, <code>numpy</code></td><td>Data processing</td></tr>
+            <tr><td><code>openpyxl</code>, <code>xlrd</code></td><td>Reading <code>.xlsx</code> and <code>.xls</code></td></tr>
+            <tr><td><code>scikit-learn</code></td><td>Models and evaluation</td></tr>
+            <tr><td><code>pm4py</code></td><td>Process mining, needs Graphviz to draw</td></tr>
+            <tr><td><code>faker</code></td><td>Generating fake data</td></tr>
+            <tr><td><code>pyarrow</code></td><td>Saving parquet files</td></tr>
+            <tr><td><code>requests</code></td><td>Calling Odoo</td></tr>
+          </table></div>
+          <p>Before submitting, run <code>pip freeze &gt; requirements.txt</code> to record the exact versions. Draw BPMN with <code>bpmn.io</code>, <code>draw.io</code> or Camunda Modeler, all free.</p>
+        </section>
+
+        <section class="lesson-section" id="prompt">
+          <p class="eyebrow">05 · PROMPT</p>
+          <h2>Prompt library P1 to P12</h2>
+          <p>The prompts below are starting points; replace the parts in square brackets with your group's content. A good prompt states the role, the specific input, the output format and asks AI to <strong>list its assumptions and what it is unsure about</strong>.</p>
+
+          <h3>For everyone</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P1 - Draw a process (Week 1)
+Here is a process description [paste it]. List the steps, roles, documents and
+decision points using BPMN notation (pool, lane, start/end event, task, XOR/AND
+gateway), presented as a table. Then point out what is still vague and what the
+analyst needs to ask the business.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P2 - Generate master data (Week 2)
+Write a Python script using Faker locale vi_VN to create [quantity] [type of data] with exactly
+the columns of this Odoo 20 import template: [paste headers]. Constraints: [cost below
+price; no duplicate codes; prices by product category]. Add an id column as External ID with
+the prefix [nhomX]. Fix the seed.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P3 - Call Odoo JSON-2 (Weeks 3 to 6)
+Write a Python script calling the Odoo 20 JSON-2 API to [create/read/update] [document] for the model
+[model name]. Use the functions in this odoo_client.py file: [paste]. Read the URL, DB name and
+API key from environment variables. Stop and print name, message when Odoo returns an error. Rerunning
+must not create duplicates: Search by [key] before creating.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P5 - Review the report against the criteria (Week 6)
+Here are the grading criteria [paste] and our group's report [paste]. For each criterion, give the
+evidence found in the report and list what is missing. Do not rewrite the report.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P9 - Draft WBS and Gantt (submission 2)
+Make a 3-level WBS and a Gantt schedule for a [track, topic] project by a group of [number], from [date]
+to [date], with these milestones: [paste the 4 submissions]. Assign work by role [paste]. Output a table with:
+Task ID, name, person in charge, start date, end date, dependencies.</code></pre></div>
+
+          <h3>Applied track</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P6 - Business scenario (Week 1)
+Our group is setting up Odoo for a [industry] business in Vietnam, size [number of employees,
+revenue]. Propose: (1) a description of the business and its sales channels; (2) a two-level product
+category tree with at least 20 leaf categories, price range and gross margin for each; (3) 3 warehouses and
+the role of each; (4) departments and 5 user roles; (5) seasonality during the year.
+State clearly which parts are assumptions.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P12 - Reconcile debts (Week 5)
+Here is the table of debts by customer in Odoo [paste] and the list of those customers'
+documents: Invoices, credit notes, payments, opening balances [paste]. Write pandas code to recalculate
+the debts from the documents, compare with Odoo, and list customers with differences and the documents
+likely to cause them.</code></pre></div>
+
+          <h3>Research track</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P4 - Critique a model (Week 4)
+Here is how our group split the data, the list of features and the model results: [paste]. Act as
+a strict reviewer: Look for data leakage (time, labels), class imbalance,
+unsuitable metrics, unfair comparison with the baseline, conclusions beyond the figures.
+For each problem, point to the line of code or number involved and how to check it.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P7 - Explore the data (Week 1)
+Write pandas code to read the file [file name, format] with columns [paste]. Print rows, columns,
+data types, missing rates, distinct values, time range; plot the distributions of the 3 most
+important numeric columns. Summarize the dataset in 5 sentences, each with a number and the line of code behind it.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P8 - Cleaning rules (Week 2)
+Here is a data profile [paste] and the goal of the topic [describe]. Propose cleaning rules
+in the order to apply them. For each rule: The reason, the effect on the topic, the risk of losing
+information, and pandas code that records the row counts before and after.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P10 - Process mining (Week 3)
+The event log has columns [case, activity, timestamp, ...], [number] cases, [number] events. Suggest
+a suitable discovery algorithm in PM4Py (DFG, Inductive Miner, Heuristics Miner), explain its
+strengths and weaknesses, write code to draw the map, list the top 5 variants and waiting times.
+Explain what the noise filter parameter means.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P11 - Read an invoice from an image (Week 4)
+Read the attached invoice image and return exactly one JSON object with the keys:
+ten_nguoi_ban, ma_so_thue_nguoi_ban, so_hoa_don, ngay (YYYY-MM-DD), dong (a list
+with mo_ta, so_luong, don_gia, thanh_tien), tong_truoc_thue, thue, tong_tien. If a field
+cannot be read, use null and do not guess. Add a key ghi_chu listing what you are unsure about.</code></pre></div>
+        </section>
+
+        <section class="lesson-section" id="bieu-mau">
+          <p class="eyebrow">06 · TEMPLATES</p>
+          <h2>Four templates used throughout the course</h2>
+
+          <h3>Process card</h3>
+          <p>A shared template for both tracks. Track A uses it to know what to configure, track B to know which column matches which step. Here is a filled-in example for the Order-to-Cash process of a furniture company:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Step</th><th>Role</th><th>Document</th><th>Odoo model</th></tr>
+            <tr><td>1</td><td>Create a quotation</td><td>Salesperson</td><td>Quotation</td><td><code>sale.order</code></td></tr>
+            <tr><td>2</td><td>Confirm the order</td><td>Salesperson</td><td>Sales Order</td><td><code>sale.order</code></td></tr>
+            <tr><td>3</td><td>Pick and deliver</td><td>Warehouse keeper</td><td>Delivery Order</td><td><code>stock.picking</code></td></tr>
+            <tr><td>4</td><td>Issue the invoice</td><td>Accountant</td><td>Customer Invoice</td><td><code>account.move</code></td></tr>
+            <tr><td>5</td><td>Record the payment</td><td>Accountant</td><td>Payment</td><td><code>account.payment</code></td></tr>
+          </table></div>
+          <p>Below the table add four items: <strong>KPI</strong> (name, formula, data source), <strong>bottleneck</strong> (step, sign, figures), <strong>AI opportunity</strong> (input, output) and <strong>who approves</strong> the AI result. Track B adds a "Dataset column" column.</p>
+
+          <h3>AI log</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Date, tool          :
+Purpose             :
+Prompt (or P#)      :
+AI result           :
+What changed and why:
+How it was verified :</code></pre></div>
+
+          <h3>"AI says, we check" table</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>AI statement</th><th>How it was checked</th><th>Result</th><th>Match?</th></tr>
+            <tr><td>"Invoices starting with C are company customers"</td><td>Look at the sign of <code>Quantity</code> in those rows</td><td>Quantities are negative, so these are cancelled invoices</td><td>No</td></tr>
+          </table></div>
+
+          <h3>Bottleneck</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Supporting figures</th><th>Effect on KPIs</th><th>Hypothesis about the cause</th><th>How to test the hypothesis</th></tr>
+            <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+          </table></div>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="do-an.html"><span class="nav-dir">‹ REVIEW</span><span class="nav-title">Project requirements</span></a> <a href="week-1.html" class="next"><span class="nav-dir">START ›</span><span class="nav-title">Week 1: ERP, business processes and AI</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="chon-ban"><b>○</b> Choosing an Odoo version</li>
+            <li data-section="docker"><b>○</b> Docker</li>
+            <li data-section="json2"><b>○</b> JSON-2 API</li>
+            <li data-section="python"><b>○</b> Python</li>
+            <li data-section="prompt"><b>○</b> Prompt</li>
+            <li data-section="bieu-mau"><b>○</b> Templates</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

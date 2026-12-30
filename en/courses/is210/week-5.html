@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IS210 Database Management Systems - Currently available in Vietnamese.">
-  <title>Week 5 · IS210 · Database Management Systems - IT Learning Hub</title>
+  <meta name="description" content="IS210 Week 5 - Transactions and concurrency control: Control transactions, reproduce the errors of simultaneous access and choose a suitable solution.">
+  <title>Week 5 · Transactions and concurrency control - IS210</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
@@ -21,46 +21,643 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is210/week-5.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-5.html">VI</a><a href="week-5.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">IS210 overview <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
-    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>IS210</p>
-
-    <div class="course-header">
-      <div>
-        <span class="course-code">IS210</span>
-        <h1>Week 5 - Database Management Systems</h1>
-        <p class="course-en">Hệ quản trị cơ sở dữ liệu</p>
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span>Week 5</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">PRACTICE 05 · BTTH5</span>
+        <h1>Transactions and concurrency control</h1>
+        <div class="week-meta"><span>5 periods</span><span>Transactions</span><span>Deadlock</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Objective:</strong> Control transactions, reproduce the errors of simultaneous access and choose a suitable solution.</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
     </div>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html" class="active">Week 5</a> <a href="week-6.html">Project</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Table of contents">
+        <span class="side-label">IN THIS WEEK</span> <a href="#giao-tac" data-toc><b>01</b> Transactions</a> <a href="#chuan-bi" data-toc><b>02</b> Setup</a> <a href="#loi-dong-thoi" data-toc><b>03</b> Concurrency errors</a> <a href="#khoa" data-toc><b>04</b> Locks</a> <a href="#muc-co-lap" data-toc><b>05</b> Isolation levels</a> <a href="#lost-update" data-toc><b>06</b> Lost update</a> <a href="#write-skew" data-toc><b>07</b> Write skew</a> <a href="#deadlock" data-toc><b>08</b> Deadlock</a> <a href="#theo-doi" data-toc><b>09</b> Monitoring</a> <a href="#thu-tai" data-toc><b>10</b> Load testing</a> <a href="#loi" data-toc><b>11</b> Common errors</a> <a href="#hoc-ai" data-toc><b>12</b> Learning with AI</a> <a href="#bai-tap" data-toc><b>13</b> Exercises</a> <a href="#checklist" data-toc><b>14</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="giao-tac">
+          <p class="eyebrow">01 · TRANSACTIONS</p>
+          <h2>When does a transaction start and end?</h2>
+          <p>A money transfer has two statements: Subtract from one account, add to the other. If the machine shuts down between them, money disappears. A transaction groups the statements into one unit: Either all of them take effect or none do.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Property</th><th>Meaning in the transfer example</th><th>How Oracle guarantees it</th></tr>
+            <tr><td><strong>Atomicity</strong></td><td>Money is never subtracted without being added</td><td>Undo data</td></tr>
+            <tr><td><strong>Consistency</strong></td><td>Balances are not negative and every constraint still holds after the transaction</td><td>Constraints, triggers and program logic</td></tr>
+            <tr><td><strong>Isolation</strong></td><td>Others do not see a half-finished transfer</td><td>Row locks and multiversioning (MVCC)</td></tr>
+            <tr><td><strong>Durability</strong></td><td>Once <code>COMMIT</code> has run, the data survives a power cut</td><td>The redo log is written to disk before success is reported</td></tr>
+          </table></div>
+          <p>Oracle needs no statement to open a transaction. The first <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> starts one automatically, and it ends when:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Event</th><th>Result</th></tr>
+            <tr><td><code>COMMIT</code></td><td>Saved permanently, other sessions start to see it</td></tr>
+            <tr><td><code>ROLLBACK</code></td><td>Cancels every change of the transaction</td></tr>
+            <tr><td>A DDL statement such as <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td><td>Runs <code>COMMIT</code> automatically first</td></tr>
+            <tr><td>Typing <code>exit</code> in SQL*Plus</td><td>Runs <code>COMMIT</code> by default</td></tr>
+            <tr><td>Lost connection, window closed suddenly</td><td>Runs <code>ROLLBACK</code> automatically</td></tr>
+          </table></div>
+          <p>The PL/SQL keyword <code>BEGIN</code> only opens a block and has nothing to do with starting a transaction.</p>
+          <div class="inline-danger"><strong>DDL also saves your unfinished work:</strong> If you run <code>CREATE TABLE</code> after an unsaved <code>UPDATE</code>, that change has gone through <code>COMMIT</code> and <code>ROLLBACK</code> can no longer undo it. Even if <code>CREATE TABLE</code> fails because the table already exists, the <code>UPDATE</code> is still saved.</div>
 
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">IS210 covers Oracle setup, privileges, PL/SQL, triggers, transactions and concurrency control. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is210/week-5.html">Open the Vietnamese version <span>›</span></a>
+          <h3>SAVEPOINT: Going back part of the way</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE project SET cost = 400000 WHERE pname = 'jupiter';
+SAVEPOINT sau_jupiter;
+
+UPDATE project SET cost = 170 WHERE pname = 'mercury';
+-- Cancels only the mercury change
+ROLLBACK TO SAVEPOINT sau_jupiter;
+
+-- The value of jupiter is still 400000
+SELECT pname, cost FROM project;
+
+-- Cancels the whole transaction
+ROLLBACK;</code></pre></div>
+          <p><code>ROLLBACK TO SAVEPOINT</code> does not end the transaction. You still need <code>COMMIT</code> or <code>ROLLBACK</code> afterwards.</p>
+
+          <h3>Errors halfway through PL/SQL</h3>
+          <p>When an error escapes from a block, Oracle cancels all of that block's changes. But if <code>EXCEPTION</code> catches the error and ignores it, the statements already run <strong>remain</strong> in the transaction, waiting for the user to <code>COMMIT</code>.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>How it is written</th><th>When the subtraction fails, the addition that ran before it is</th></tr>
+            <tr><td>No <code>EXCEPTION</code></td><td>Cancelled</td></tr>
+            <tr><td><code>WHEN OTHERS THEN</code> only prints a message</td><td>Still there, easy to <code>COMMIT</code> by mistake</td></tr>
+            <tr><td><code>WHEN OTHERS THEN ROLLBACK; RAISE;</code></td><td>Cancelled, and the error is reported</td></tr>
+            <tr><td>A <code>COMMIT</code> between the two statements</td><td>Saved permanently, money created out of nothing</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>The pattern to use for multi-step operations:</strong> Place a <code>SAVEPOINT</code> at the start; on error, <code>ROLLBACK TO</code> it and then <code>RAISE</code>. The procedure does not run <code>COMMIT</code> itself, because the transfer may be part of a larger transaction and the caller should decide.</div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_chuyen (p_tu NUMBER, p_den NUMBER, p_tien NUMBER) IS
+BEGIN
+  SAVEPOINT truoc_chuyen;
+  IF p_tien IS NULL OR p_tien &lt;= 0 THEN
+    RAISE_APPLICATION_ERROR(-20060, 'The amount must be greater than 0');
+  END IF;
+
+  UPDATE accounts SET balance = balance + p_tien WHERE accid = p_den;
+  IF SQL%ROWCOUNT = 0 THEN
+    RAISE_APPLICATION_ERROR(-20061, 'No receiving account ' || p_den);
+  END IF;
+
+  UPDATE accounts SET balance = balance - p_tien WHERE accid = p_tu;
+  IF SQL%ROWCOUNT = 0 THEN
+    RAISE_APPLICATION_ERROR(-20062, 'No sending account ' || p_tu);
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    ROLLBACK TO truoc_chuyen;
+    RAISE;
+END p_chuyen;
+/</code></pre></div>
+          <p>Transfer 500 from account 7730, which has only 90: The money has already been added to the receiver, but the <code>CHECK</code> constraint blocks the subtraction (ORA-02290) and <code>ROLLBACK TO</code> restores both.</p>
+          <div class="inline-warning"><strong>SAVEPOINT must be the first statement in the procedure:</strong> If it comes after the checks, an error before it makes <code>ROLLBACK TO</code> raise ORA-01086 and hides the original message.</div>
+        </section>
+
+        <section class="lesson-section" id="chuan-bi">
+          <p class="eyebrow">02 · SETUP</p>
+          <h2>Opening two sessions</h2>
+          <p>From here on you need two independent sessions, called <strong>session A</strong> and <strong>session B</strong>, both logged in as user <code>giaotac</code>.</p>
+          <p>Create this user as SYS in <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER giaotac IDENTIFIED BY giaotac123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, SELECT_CATALOG_ROLE TO giaotac;
+GRANT EXECUTE ON DBMS_LOCK TO giaotac;</code></pre></div>
+          <p><code>SELECT_CATALOG_ROLE</code> lets you read <code>v$transaction</code>, <code>v$session</code>, <code>v$lock</code>. It is a broad privilege; grant it only to the practice user.</p>
+          <ul>
+            <li><strong>SQL Developer:</strong> Press Ctrl + Shift + N to open a worksheet with its own session. Worksheets opened the usual way share one session, so you will not see any locking.</li>
+            <li><strong>SQL*Plus:</strong> Open two Command Prompt windows.</li>
+          </ul>
+          <p>Check with <code>SELECT SYS_CONTEXT('USERENV', 'SID') FROM dual;</code> on each side. Two different numbers mean it is right.</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Transaction data script</strong><span>SQL file · 6 small tables, rerun to restore the original data</span></div>
+            <a class="dark-button" href="../../../assets/file/is210-giao-tac.sql" download>Download file <span>↓</span></a>
+          </div>
+          <p>Every example starts with a new transaction in both sessions, so type <code>ROLLBACK;</code> first. Run the statements in the exact order of the steps, from top to bottom.</p>
+          <div class="inline-warning"><strong>Turn off auto-commit:</strong> In SQL*Plus run <code>SET AUTOCOMMIT OFF</code>. In SQL Developer, check that Autocommit under Tools, Preferences, Database, Advanced is off.</div>
+        </section>
+
+        <section class="lesson-section" id="loi-dong-thoi">
+          <p class="eyebrow">03 · CONCURRENCY ERRORS</p>
+          <h2>What can go wrong when two people work at once?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phenomenon</th><th>Description</th><th>Example</th></tr>
+            <tr><td><strong>Dirty read</strong></td><td>Reading data another person has not run <code>COMMIT</code> for</td><td>You see the new salary, then the other person runs <code>ROLLBACK</code></td></tr>
+            <tr><td><strong>Non-repeatable read</strong></td><td>Reading a row again gives a different value</td><td>The balance is 7000 at the start of the report and 5000 at the end</td></tr>
+            <tr><td><strong>Phantom read</strong></td><td>Running the query again gives a different number of rows</td><td>You count 2 accounts, then 3 the next time</td></tr>
+            <tr><td><strong>Lost update</strong></td><td>Two people read the same value and then overwrite each other</td><td>7 sold and 5 sold, but stock falls by only 5</td></tr>
+            <tr><td><strong>Write skew</strong></td><td>Both read the same set of rows, then write to different rows; together they break a rule</td><td>A class has 1 seat left and two people both get it</td></tr>
+          </table></div>
+
+          <h3>Oracle lets you read the old version instead of waiting</h3>
+          <p>When session A changes a row without <code>COMMIT</code>, session B can still read it at once and gets the value <strong>before the change</strong>. Oracle rebuilds the old value from the undo area.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>UPDATE accounts SET balance = 0<br>WHERE accid = 7715;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT balance FROM accounts<br>WHERE accid = 7715;</code></td></tr>
+            <tr><td></td><td></td><td><strong>5000</strong>, no waiting</td></tr>
+            <tr><td>3</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>SELECT balance FROM accounts<br>WHERE accid = 7715;</code></td></tr>
+            <tr><td></td><td></td><td><strong>0</strong></td></tr>
+          </table></div>
+          <div class="definition"><strong>Two sentences to remember about Oracle.</strong> Readers do not block writers, and writers do not block readers. Only two sessions <strong>writing</strong> to the same row have to wait for each other.</div>
+          <div class="inline-warning"><strong>Different from material written for SQL Server:</strong> Many textbooks say that reading data places a shared lock on the row. Oracle does not do this for an ordinary <code>SELECT</code>, so some deadlock scenarios in that material do not happen on Oracle.</div>
+        </section>
+
+        <section class="lesson-section" id="khoa">
+          <p class="eyebrow">04 · LOCKS</p>
+          <h2>Row locks and table locks</h2>
+          <p>Every <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> places two kinds of locks and holds them until the transaction ends. Oracle never escalates many row locks into a table lock.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lock</th><th>Scope</th><th>What it blocks</th></tr>
+            <tr><td><strong>TX</strong></td><td>The changed rows</td><td>Other sessions changing or deleting exactly those rows</td></tr>
+            <tr><td><strong>TM</strong></td><td>The whole table, at a light level</td><td>Other sessions running <code>ALTER</code> or <code>DROP</code> on the table. Does not block changes to other rows</td></tr>
+            <tr><td><code>LOCK TABLE ... IN EXCLUSIVE MODE</code></td><td>The whole table, requested by the user</td><td>All writes from other sessions. Reading is still allowed</td></tr>
+          </table></div>
+
+          <h3>When session B is waiting, the outcome depends on session A</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Session A did, not yet saved</th><th>Session B does and has to wait</th><th>A <code>COMMIT</code></th><th>A <code>ROLLBACK</code></th></tr>
+            <tr><td>Insert a row with primary key 1</td><td>Insert a row that also has primary key 1</td><td>B gets ORA-00001</td><td>B inserts successfully</td></tr>
+            <tr><td>Update row 3</td><td>Update row 3</td><td>B's update overwrites it</td><td>B updates successfully</td></tr>
+            <tr><td>Delete row 5</td><td>Update row 5</td><td>B reports 0 rows updated</td><td>B updates successfully</td></tr>
+          </table></div>
+
+          <h3>Locking on purpose with SELECT FOR UPDATE</h3>
+          <p>Use it when you need to read, calculate and then write, and do not want anyone to come in between:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>How it is written</th><th>When the row is locked</th></tr>
+            <tr><td><code>FOR UPDATE</code></td><td>Waits until it is released</td></tr>
+            <tr><td><code>FOR UPDATE NOWAIT</code></td><td>Raises ORA-00054 at once</td></tr>
+            <tr><td><code>FOR UPDATE WAIT 5</code></td><td>Waits at most 5 seconds, then raises ORA-30006 (26ai raises ORA-00054)</td></tr>
+            <tr><td><code>FOR UPDATE SKIP LOCKED</code></td><td>Skips locked rows and returns the rest. Good for work queues</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Do not hold a lock while waiting for the user:</strong> If opening an edit form holds <code>FOR UPDATE</code> until Save is clicked, the whole office waits while that user is at lunch. Use the optimistic locking in section 06 for this case.</div>
+
+          <h3>Foreign keys without an index</h3>
+          <p>Deleting a row from the parent table while another session is inserting into the child table has to wait, <strong>even if the two rows are unrelated</strong>, when the foreign key column has no index. Oracle creates an index for primary keys automatically but not for foreign keys.</p>
+          <div class="inline-ok"><strong>Create an index on foreign key columns:</strong> Do this when rows of the parent table are deleted or their primary keys change. The index also speeds up joins.</div>
+        </section>
+
+        <section class="lesson-section" id="muc-co-lap">
+          <p class="eyebrow">05 · ISOLATION LEVELS</p>
+          <h2>READ COMMITTED and SERIALIZABLE</h2>
+          <p>The SQL standard has four isolation levels. Oracle supports two, plus the <code>READ ONLY</code> mode. Declaring <code>READ UNCOMMITTED</code> or <code>REPEATABLE READ</code> raises <strong>ORA-02179</strong>.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th><code>READ COMMITTED</code> (default)</th><th><code>SERIALIZABLE</code></th></tr>
+            <tr><td><strong>Each query sees</strong></td><td>Data saved at the time the <strong>statement</strong> started</td><td>Data saved at the time the <strong>transaction</strong> started</td></tr>
+            <tr><td><strong>Dirty read</strong></td><td>Does not happen</td><td>Does not happen</td></tr>
+            <tr><td><strong>Non-repeatable read</strong></td><td>Can happen</td><td>Does not happen</td></tr>
+            <tr><td><strong>Phantom read</strong></td><td>Can happen</td><td>Does not happen</td></tr>
+            <tr><td><strong>Lost update</strong></td><td>Can happen</td><td>Blocked with ORA-08177</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Only for the coming transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- For every transaction in the session
+ALTER SESSION SET ISOLATION_LEVEL = SERIALIZABLE;
+
+-- Read only, for reports
+SET TRANSACTION READ ONLY;</code></pre></div>
+          <p><code>SET TRANSACTION</code> must be the first statement in the transaction. Running it with unsaved changes raises ORA-01453, so <code>COMMIT</code> or <code>ROLLBACK</code> first.</p>
+
+          <h3>Reporting with a read-only transaction</h3>
+          <p>At the default level, session A running the same summary query twice may get two different numbers. With <code>READ ONLY</code>, A always sees the data as of the start of the transaction, while B is not held up:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>SET TRANSACTION READ ONLY;</code></td><td></td></tr>
+            <tr><td>2</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td><strong>4 rows, 12169</strong></td><td></td></tr>
+            <tr><td>3</td><td></td><td><code>UPDATE accounts SET balance = balance - 100<br>WHERE accid = 7720;</code></td></tr>
+            <tr><td>4</td><td></td><td><code>INSERT INTO accounts<br>VALUES (7135, 'Sarah', 90);</code></td></tr>
+            <tr><td>5</td><td></td><td><code>COMMIT;</code></td></tr>
+            <tr><td>6</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td>Still <strong>4 rows, 12169</strong></td><td></td></tr>
+            <tr><td>7</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>8</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td><strong>5 rows, 12159</strong></td><td></td></tr>
+          </table></div>
+          <p>Without step 1, step 6 would already show 12159: The change in Tiger's balance is a non-repeatable read, and Sarah's row is a phantom. A report that runs too long may hit <strong>ORA-01555</strong>, because the undo data it needs has been overwritten.</p>
+
+          <h3>SERIALIZABLE does not make you wait, it raises an error</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code></td><td><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code></td></tr>
+            <tr><td>2</td><td><code>UPDATE account SET acctbal = acctbal + 10<br>WHERE acctname = 'John';</code></td><td></td></tr>
+            <tr><td>3</td><td></td><td><code>UPDATE account SET acctbal = acctbal + 20<br>WHERE acctname = 'John';</code></td></tr>
+            <tr><td></td><td></td><td>Has to wait for session A</td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td></td><td></td><td><strong>ORA-08177:</strong> Can't serialize access for this transaction</td></tr>
+            <tr><td>5</td><td></td><td><code>ROLLBACK;</code></td></tr>
+          </table></div>
+          <p>An application using <code>SERIALIZABLE</code> must catch ORA-08177, <code>ROLLBACK</code> and run the transaction again from the start.</p>
+          <div class="inline-warning"><strong>Oracle's SERIALIZABLE still has a gap:</strong> Take the rule "at least one doctor is always on call": Two sessions both see 2 doctors on call, and each gives a different one the day off. The rows are different, so there is no error, and in the end nobody is on call. This is <strong>write skew</strong>; the fix is in section 07.</div>
+          <div class="quick-check">
+            <p class="eyebrow">QUICK CHECK</p>
+            <p class="qc-question">A report has three SELECT statements that must all see the data at the same moment. Which approach fits best?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Keep the default READ COMMITTED</button>
+              <button class="qc-option" type="button" data-correct="true">SET TRANSACTION READ ONLY before the first statement</button>
+              <button class="qc-option" type="button" data-correct="false">READ UNCOMMITTED to read faster</button>
+              <button class="qc-option" type="button" data-correct="false">LOCK TABLE so nobody can change it</button>
+            </div>
+            <div class="qc-feedback correct">✓ Correct! All three statements see the data as of the start of the transaction, and nobody is blocked.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="lost-update">
+          <p class="eyebrow">06 · LOST UPDATE</p>
+          <h2>Four ways to avoid overwriting each other</h2>
+          <p>The warehouse has 20 items. Two employees look at the quantity; A sells 7 and writes 13, B sells 5 and writes 15. 12 have been sold, so 8 should remain, but the real result is 15 and no error is reported:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>SELECT quantity FROM product<br>WHERE id = 1;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT quantity FROM product<br>WHERE id = 1;</code></td></tr>
+            <tr><td></td><td>Sees <strong>20</strong></td><td>Sees <strong>20</strong></td></tr>
+            <tr><td>3</td><td><code>UPDATE product SET quantity = 13<br>WHERE id = 1;</code></td><td></td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>5</td><td></td><td><code>UPDATE product SET quantity = 15<br>WHERE id = 1;</code></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+
+          <h3>Way 1: Calculate inside the UPDATE</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE product SET quantity = quantity - 5
+WHERE id = 1 AND quantity &gt;= 5;
+ROLLBACK;</code></pre></div>
+          <p>Session B waits for A to finish and then calculates from the latest value, giving the correct result 8. The condition <code>quantity &gt;= 5</code> prevents overselling, and <code>SQL%ROWCOUNT</code> of 0 means there is not enough stock. This is the simplest way and should be your first thought.</p>
+
+          <h3>Way 2: Pessimistic locking</h3>
+          <p>Read with <code>FOR UPDATE</code> so other sessions wait from the moment of reading, for cases with complex calculations in between:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_con product.quantity%TYPE;
+BEGIN
+  SELECT quantity INTO v_con
+  FROM product WHERE id = 1
+  FOR UPDATE;
+
+  -- Multi-step checks and calculations go here
+  UPDATE product SET quantity = v_con - 5 WHERE id = 1;
+  COMMIT;
+END;
+/</code></pre></div>
+
+          <h3>Way 3: Optimistic locking</h3>
+          <p>Do not lock when reading. When writing, use a version column to check whether anyone has changed the row since it was read:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">ALTER TABLE product ADD (version NUMBER DEFAULT 1 NOT NULL);
+
+DECLARE
+  v_con     product.quantity%TYPE;
+  v_version product.version%TYPE;
+BEGIN
+  SELECT quantity, version INTO v_con, v_version
+  FROM product WHERE id = 1;
+
+  UPDATE product
+  SET quantity = v_con - 5, version = version + 1
+  WHERE id = 1 AND version = v_version;
+
+  IF SQL%ROWCOUNT = 0 THEN
+    ROLLBACK;
+    RAISE_APPLICATION_ERROR(-20003, 'The data was just changed by someone else, please reload');
+  END IF;
+  COMMIT;
+END;
+/</code></pre></div>
+          <p>Good for web applications: A user may keep a form open for 10 minutes, and you cannot hold a lock all that time.</p>
+
+          <h3>Way 4: SERIALIZABLE</h3>
+          <p>Both sessions set <code>SERIALIZABLE</code> before reading. The one that writes later gets <strong>ORA-08177</strong> instead of overwriting. The program must <code>ROLLBACK</code> and rerun the whole transaction.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Way</th><th>Use when</th><th>The price</th></tr>
+            <tr><td>Calculate in <code>UPDATE</code></td><td>The calculation can be written in SQL</td><td>Almost none</td></tr>
+            <tr><td>Pessimistic locking</td><td>Conflicts are frequent, processing is short</td><td>Other sessions wait, deadlocks are possible</td></tr>
+            <tr><td>Optimistic locking</td><td>Conflicts are rare, users think for a long time</td><td>You must handle failed writes</td></tr>
+            <tr><td><code>SERIALIZABLE</code></td><td>The transaction reads several tables and then writes</td><td>You must write the retry logic</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="write-skew">
+          <p class="eyebrow">07 · WRITE SKEW</p>
+          <h2>The last seat: Two people both get it</h2>
+          <p>The capacity trigger from Week 4 still has a gap with several sessions. Class L01 has 2 seats and already has 1 student:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE lop (malop VARCHAR2(5) PRIMARY KEY, succhua NUMBER);
+CREATE TABLE dangky (
+  malop VARCHAR2(5) REFERENCES lop,
+  masv  NUMBER,
+  PRIMARY KEY (malop, masv)
+);
+INSERT INTO lop VALUES ('L01', 2);
+INSERT INTO dangky VALUES ('L01', 100);
+COMMIT;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>SELECT COUNT(*) FROM dangky<br>WHERE malop = 'L01';</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT COUNT(*) FROM dangky<br>WHERE malop = 'L01';</code></td></tr>
+            <tr><td></td><td>Sees <strong>1</strong> of 2, a seat is left</td><td>Sees <strong>1</strong> of 2, a seat is left</td></tr>
+            <tr><td>3</td><td><code>INSERT INTO dangky VALUES ('L01', 101);</code></td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>INSERT INTO dangky VALUES ('L01', 102);</code></td></tr>
+            <tr><td>5</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>The result is 3 students in a class with 2 seats. The two sessions write two different rows, so neither blocks the other.</p>
+
+          <h3>The fix: Lock a shared row before counting</h3>
+          <p>Every transaction enrolling in class L01 must pass through one gate, that class's row in the <code>lop</code> table:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_dang_ky (p_lop VARCHAR2, p_sv NUMBER) IS
+  v_cho NUMBER;
+  v_co  NUMBER;
+BEGIN
+  -- Sessions queue here
+  SELECT succhua INTO v_cho FROM lop WHERE malop = p_lop FOR UPDATE;
+  SELECT COUNT(*) INTO v_co FROM dangky WHERE malop = p_lop;
+  IF v_co &gt;= v_cho THEN
+    RAISE_APPLICATION_ERROR(-20063, 'Class ' || p_lop || ' is full');
+  END IF;
+  INSERT INTO dangky VALUES (p_lop, p_sv);
+END;
+/</code></pre></div>
+          <p>Session B has to wait, counts again when its turn comes and gets <code>ORA-20063</code>. Enrolments in two different classes do not wait for each other. Use this pattern for ticket booking, room booking and course registration in your project.</p>
+          <div class="inline-warning"><strong>Do not rely on SERIALIZABLE for this rule:</strong> For rules that depend on several rows, Oracle's <code>SERIALIZABLE</code> does not guarantee protection. You need a shared row to lock, at any isolation level.</div>
+        </section>
+
+        <section class="lesson-section" id="deadlock">
+          <p class="eyebrow">08 · DEADLOCK</p>
+          <h2>Two sessions waiting for each other in a circle</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Step</th><th>Session A</th><th>Session B</th></tr>
+            <tr><td>1</td><td><code>UPDATE dollparts SET cnt = 100<br>WHERE name = 'HEAD';</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>UPDATE dolls SET cnt = 20<br>WHERE name = 'Barbie';</code></td></tr>
+            <tr><td>3</td><td><code>UPDATE dolls SET cnt = 10<br>WHERE name = 'Barbie';</code></td><td></td></tr>
+            <tr><td></td><td>Waits for B</td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>UPDATE dollparts SET cnt = 200<br>WHERE name = 'HEAD';</code></td></tr>
+            <tr><td></td><td></td><td>Waits for A, closing the circle</td></tr>
+          </table></div>
+          <p>A few seconds later, Oracle detects this and raises <strong>ORA-00060</strong> in one of the two sessions. Three things people often get wrong:</p>
+          <ul>
+            <li>Oracle cancels only the <strong>statement</strong> that caused the error, not the whole transaction. The session's earlier changes remain and still hold their locks.</li>
+            <li>So the other session <strong>still has to wait</strong> until the session with the error runs <code>ROLLBACK</code> or <code>COMMIT</code>.</li>
+            <li>The session with the error is not disconnected. The program must catch the error, <code>ROLLBACK</code> and try again.</li>
+          </ul>
+          <div class="inline-danger"><strong>Never swallow ORA-00060:</strong> If the program catches this error, carries on and runs <code>COMMIT</code>, only half of the transfer is saved. Money disappears.</div>
+          <div class="inline-warning"><strong>Waiting for a lock is not a deadlock:</strong> Session B standing still because A has not run <code>COMMIT</code> is just an ordinary lock wait and can last forever. A deadlock is when both sides wait for each other, and Oracle always breaks that circle itself.</div>
+
+          <h3>Prevention</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Way</th><th>Example</th></tr>
+            <tr><td>Always change data in the same order</td><td>Transfers always lock the account with the smaller ID first, whichever way the money goes</td></tr>
+            <tr><td>Lock all the rows you need from the start</td><td><code>SELECT ... FROM accounts WHERE accid IN (...) ORDER BY accid FOR UPDATE</code></td></tr>
+            <tr><td>Keep transactions short</td><td>Calculate first, open the transaction afterwards, <code>COMMIT</code> early</td></tr>
+            <tr><td>Create indexes on foreign keys</td><td>Keeps locks from spreading to the child table</td></tr>
+          </table></div>
+
+          <h3>Fixing the transfer: Lock by ascending ID</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_chuyen_at (p_tu NUMBER, p_den NUMBER, p_tien NUMBER) IS
+BEGIN
+  -- The loop only takes locks in ID order
+  FOR r IN (SELECT accid FROM accounts
+            WHERE accid IN (p_tu, p_den)
+            ORDER BY accid FOR UPDATE) LOOP
+    NULL;
+  END LOOP;
+  p_chuyen(p_tu, p_den, p_tien);
+END;
+/</code></pre></div>
+          <p>Whether A transfers from 7715 to 7720 or B goes the other way, both lock 7715 first. B waits from the beginning, before holding any lock, so no circle can form.</p>
+        </section>
+
+        <section class="lesson-section" id="theo-doi">
+          <p class="eyebrow">09 · MONITORING</p>
+          <h2>Who is blocking whom?</h2>
+          <p>The user needs the privilege to read system views. If you did not grant it in section 02, run this as SYS in <code>orclpdb</code> and log in again:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT SELECT_CATALOG_ROLE TO giaotac;</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Which session is waiting, and for which one
+SELECT sid, serial#, username, blocking_session, event, seconds_in_wait
+FROM v$session
+WHERE blocking_session IS NOT NULL;
+
+-- Open transactions and their names
+SELECT xid, name, status, start_time FROM v$transaction;
+
+-- TX and TM locks being held or waited for
+SELECT s.sid, l.type, l.lmode, l.request
+FROM v$lock l JOIN v$session s ON s.sid = l.sid
+WHERE l.type IN ('TX', 'TM') AND s.username = USER;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Column</th><th>How to read it</th></tr>
+            <tr><td><code>blocking_session</code></td><td>The <code>SID</code> of the session holding the lock</td></tr>
+            <tr><td><code>lmode</code> greater than 0</td><td>Holding the lock. <code>TX</code> is usually 6, <code>TM</code> usually 3</td></tr>
+            <tr><td><code>request</code> greater than 0</td><td>Waiting for the lock</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Killing a session is the last resort:</strong> <code>ALTER SYSTEM KILL SESSION 'sid,serial#';</code> cancels all of that session's unsaved changes. Ask the person using the session before you run it.</div>
+        </section>
+
+        <section class="lesson-section" id="thu-tai">
+          <p class="eyebrow">10 · LOAD TESTING</p>
+          <h2>Running 8 sessions at once</h2>
+          <p>Typing in two windows helps you understand the cause but is hard to repeat. To prove code correct, let the database open many sessions itself and count the results. Grant the privilege to create jobs as SYS in <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT CREATE JOB TO giaotac;</code></pre></div>
+          <p>The test harness has three procedures. Just replace the body of <code>p_thu</code> with the operation you want to test:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ket_qua_thu (phien NUMBER, ket_qua VARCHAR2(200));
+
+-- Sell 1 item, version without locking
+CREATE OR REPLACE PROCEDURE p_thu (p_phien NUMBER) IS
+  v_con NUMBER;
+BEGIN
+  SELECT quantity INTO v_con FROM product WHERE id = 1;
+  DBMS_LOCK.SLEEP(0.05);              -- Processing time between read and write
+  UPDATE product SET quantity = v_con - 1 WHERE id = 1;
+END p_thu;
+/
+
+CREATE OR REPLACE PROCEDURE p_mot_phien (p_phien NUMBER, p_luc VARCHAR2) IS
+  v_loi VARCHAR2(200);
+BEGIN
+  -- All sessions start at the same moment
+  WHILE TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') &lt; p_luc LOOP
+    DBMS_LOCK.SLEEP(0.01);
+  END LOOP;
+  p_thu(p_phien);
+  INSERT INTO ket_qua_thu VALUES (p_phien, 'Success');
+  COMMIT;
+EXCEPTION
+  WHEN OTHERS THEN
+    v_loi := SUBSTR(SQLERRM, 1, 200);
+    ROLLBACK;
+    INSERT INTO ket_qua_thu VALUES (p_phien, v_loi);
+    COMMIT;
+END p_mot_phien;
+/
+
+CREATE OR REPLACE PROCEDURE p_thu_tai (p_so_phien NUMBER DEFAULT 8) IS
+  v_luc  VARCHAR2(14) := TO_CHAR(SYSDATE + 5 / 86400, 'YYYYMMDDHH24MISS');
+  v_xong NUMBER := 0;
+BEGIN
+  DELETE FROM ket_qua_thu;
+  COMMIT;
+  FOR i IN 1 .. p_so_phien LOOP
+    DBMS_SCHEDULER.CREATE_JOB(
+      job_name   =&gt; 'THU_TAI_' || i,
+      job_type   =&gt; 'PLSQL_BLOCK',
+      job_action =&gt; 'BEGIN p_mot_phien(' || i || ', ''' || v_luc || '''); END;',
+      enabled    =&gt; TRUE);
+  END LOOP;
+  FOR giay IN 1 .. 60 LOOP
+    SELECT COUNT(*) INTO v_xong FROM ket_qua_thu;
+    EXIT WHEN v_xong = p_so_phien;
+    DBMS_LOCK.SLEEP(1);
+  END LOOP;
+  FOR r IN (SELECT ket_qua, COUNT(*) AS so FROM ket_qua_thu GROUP BY ket_qua) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.so || ' sessions: ' || r.ket_qua);
+  END LOOP;
+END p_thu_tai;
+/</code></pre></div>
+          <p>Reset the stock to 20 and let 8 sessions sell 1 item each:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE product SET quantity = 20 WHERE id = 1;
+COMMIT;
+EXEC p_thu_tai(8)
+SELECT quantity FROM product WHERE id = 1;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Version of <code>p_thu</code></th><th>Sessions reporting success</th><th>Stock left</th></tr>
+            <tr><td>No locking</td><td>8</td><td>19, although 8 were sold</td></tr>
+            <tr><td><code>FOR UPDATE</code> added to the <code>SELECT</code></td><td>8</td><td>12, correct</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Count against the rule, not against errors:</strong> Both versions report 8 successful sessions. Only when you compare the stock with the quantity sold do you see that the first version is wrong. Every business rule needs a checking query like this after the run.</div>
+          <p><code>DBMS_LOCK.SLEEP</code> widens the gap between reading and writing so the error shows up easily. Remove it when you measure real performance.</p>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">11 · COMMON ERRORS</p>
+          <h2>Reading error codes in concurrent work</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phenomenon</th><th>Cause</th><th>How to fix it</th></tr>
+            <tr><td>B immediately sees a change A has not run <code>COMMIT</code> for</td><td>The two worksheets share one session, or A has automatic <code>COMMIT</code> on</td><td>Open with Ctrl + Shift + N, run <code>SET AUTOCOMMIT OFF</code></td></tr>
+            <tr><td>A session hangs forever</td><td>It is waiting for another session's lock, often an old window where <code>COMMIT</code> was forgotten</td><td>Look at <code>blocking_session</code>, then end that transaction</td></tr>
+            <tr><td><code>ORA-01453</code></td><td><code>SET TRANSACTION</code> when a transaction is already open</td><td><code>COMMIT</code> or <code>ROLLBACK</code> first</td></tr>
+            <tr><td><code>ORA-01086</code></td><td>Wrong savepoint name, or the savepoint was lost through <code>COMMIT</code> or DDL</td><td>Check whether a DDL statement got in between</td></tr>
+            <tr><td><code>ORA-00054</code></td><td>Someone holds a lock on the row or table</td><td>Wait, or find the session holding it</td></tr>
+            <tr><td><code>ORA-08177</code></td><td>The row was changed by another transaction after yours started</td><td><code>ROLLBACK</code> and run again from the start</td></tr>
+            <tr><td><code>ORA-00060</code></td><td>Two sessions locked in opposite orders</td><td><code>ROLLBACK</code>, then fix the locking order</td></tr>
+            <tr><td><code>PLS-00201: DBMS_LOCK</code></td><td>The privilege has not been granted</td><td><code>GRANT EXECUTE ON DBMS_LOCK</code>, or use <code>DBMS_SESSION.SLEEP</code> from version 18c</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">12 · LEARNING WITH AI</p>
+          <h2>The code passes with one person, but what about eight?</h2>
+          <p>Transaction code is the hardest kind to check: It reads well, works when run alone, and is wrong only with several sessions. So do not judge it by reading; put AI's code into the <a href="week-5.html#thu-tai">8-session test harness</a>.</p>
+
+          <h3>Ask three times, adding one piece of information each time</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Attempt</th><th>Question</th></tr>
+            <tr><td>1</td><td>"Write an Oracle procedure to book a seat: If the seat is free, assign it to the customer"</td></tr>
+            <tr><td>2</td><td>Add: "Many people may book the same seat at the same time, and only one may succeed"</td></tr>
+            <tr><td>3</td><td>Add: The measured results of attempt 2 and the query that checks the rule</td></tr>
+          </table></div>
+          <p>For each version, run 8 sessions 5 times and record how many people were told they succeeded. The table shows how the way you ask affects correctness.</p>
+
+          <h3>Use AI to predict, use Oracle to verify</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Oracle 19c, READ COMMITTED level. Two sessions run in exactly this order:
+[paste the step table for sessions A and B].
+After each step, tell me: Which session has to wait, which value each session sees,
+and what the final result is. Explain briefly.</code></pre></div>
+          <p>Record your prediction, AI's prediction and the real result in three columns. Always name the DBMS when you ask: Oracle's and PostgreSQL's <code>SERIALIZABLE</code> share a name but give different guarantees.</p>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">13 · EXERCISES</p>
+          <h2>Transaction and concurrency practice</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">OFFICIAL EXERCISES · BTTH5</span>
+              <h3>Transactions and concurrency - Exercises 5.1 ➜ 5.22</h3>
+              <p>Core exercises with two sessions in class, an analysis applied to your project and one code review exercise.</p>
+            </div>
+            <a class="primary-button" href="week-5-bai-tap.html">View the exercises <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">14 · CHECKLIST</p>
+          <h2>Check yourself before the project presentation</h2>
+          <ul>
+            <li>Explain why DDL and a <code>COMMIT</code> in the middle can break an operation.</li>
+            <li>Reproduce lost update, non-repeatable read and phantom read with two sessions.</li>
+            <li>Know which isolation levels Oracle supports and what each one prevents.</li>
+            <li>Choose the right way to handle lost updates for each situation.</li>
+            <li>Run an 8-session test and compare the result with the business rule.</li>
+            <li>Create a deadlock, read ORA-00060 and handle it correctly afterwards.</li>
+            <li>Prove with figures whether transaction code written by AI is right or wrong.</li>
+          </ul>
+
+          <h3>Short questions</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">A changes a row without <code>COMMIT</code>. Does B have to wait to read it?<details class="tl-details"><summary>Show answer</summary><p>No.</p></details></li>
+            <li data-no="2">You type <code>DROP TABLE x</code> while a transaction is open. What happens to the earlier changes?<details class="tl-details"><summary>Show answer</summary><p>They have gone through <code>COMMIT</code> and cannot be undone.</p></details></li>
+            <li data-no="3">Two sessions both run <code>UPDATE t SET n = n + 1 WHERE id = 1</code>. Is an update lost?<details class="tl-details"><summary>Show answer</summary><p>No. The later session waits and then adds to the new value.</p></details></li>
+            <li data-no="4">After ORA-00060, do the locks of the transaction's earlier statements remain?<details class="tl-details"><summary>Show answer</summary><p>Yes, you must run <code>ROLLBACK</code> yourself.</p></details></li>
+            <li data-no="5">Does Oracle's <code>SERIALIZABLE</code> guarantee the rule "at least one person is always on duty"?<details class="tl-details"><summary>Show answer</summary><p>No, you need to lock a shared row before checking.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-4.html"><span class="nav-dir">‹ PREVIOUS WEEK</span><span class="nav-title">Week 4: Procedures, packages, cursors and triggers</span></a> <a href="week-6.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 6: Project presentation</span></a>
+        </nav>
       </div>
-    </section>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">PROGRESS</span> <strong>5<span>/6 weeks</span></strong>
+          <div class="mini-progress"><b style="width:83%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">YOU ARE STUDYING</span>
+          <ul class="checklist">
+            <li data-section="giao-tac"><b>○</b> Transactions</li>
+            <li data-section="chuan-bi"><b>○</b> Setup</li>
+            <li data-section="loi-dong-thoi"><b>○</b> Concurrency errors</li>
+            <li data-section="khoa"><b>○</b> Locks</li>
+            <li data-section="muc-co-lap"><b>○</b> Isolation levels</li>
+            <li data-section="lost-update"><b>○</b> Lost update</li>
+            <li data-section="write-skew"><b>○</b> Write skew</li>
+            <li data-section="deadlock"><b>○</b> Deadlock</li>
+            <li data-section="theo-doi"><b>○</b> Monitoring</li>
+            <li data-section="thu-tai"><b>○</b> Load testing</li>
+            <li data-section="loi"><b>○</b> Common errors</li>
+            <li data-section="hoc-ai"><b>○</b> Learning with AI</li>
+            <li data-section="bai-tap"><b>○</b> Exercises</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>
   <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
 </body>
 </html>

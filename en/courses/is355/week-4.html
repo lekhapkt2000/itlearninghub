@@ -169,10 +169,10 @@
 
 """
 @title GreenCertificateNFT
-@notice Smart Contract quản lý NFT Chứng nhận Dự án Xanh / Lô hàng Chuỗi cung ứng
+@notice Smart Contract that manages NFT Certificates for Green Projects / Supply Chain Batches
 """
 
-# Khai báo Event
+# Declare events
 event Transfer:
     sender: indexed(address)
     receiver: indexed(address)
@@ -192,7 +192,7 @@ event CertificateRevoked:
     tokenId: indexed(uint256)
     reason: String[100]
 
-# Trạng thái Chứng nhận
+# Certificate status
 enum CertStatus:
     ACTIVE
     EXPIRED
@@ -222,7 +222,7 @@ def __init__():
 @external
 def mint(to: address, tokenId: uint256, uri: String[256]):
     """
-    @notice Phát hành NFT Chứng nhận Xanh mới
+    @notice Issues a new Green Certificate NFT
     """
     assert msg.sender == self.admin, "Only Admin can mint"
     assert to != empty(address), "Invalid recipient"
@@ -249,7 +249,7 @@ def approve(approved: address, tokenId: uint256):
 @external
 def transferFrom(sender: address, recipient: address, tokenId: uint256):
     """
-    @notice Chuyển nhượng NFT Chứng nhận giữa các bên trong chuỗi cung ứng
+    @notice Transfers a Certificate NFT between parties in the supply chain
     """
     assert self.ownerOf[tokenId] == sender, "Sender is not owner"
     assert recipient != empty(address), "Invalid recipient"
@@ -269,7 +269,7 @@ def transferFrom(sender: address, recipient: address, tokenId: uint256):
 @external
 def revokeCertificate(tokenId: uint256, reason: String[100]):
     """
-    @notice Tác vụ thu hồi chứng nhận khi phát hiện sai phạm / Greenwashing
+    @notice Revokes a certificate when a violation / Greenwashing is found
     """
     assert msg.sender == self.admin, "Only Admin/Auditor can revoke"
     assert self.ownerOf[tokenId] != empty(address), "Token does not exist"
@@ -294,18 +294,18 @@ def main():
     # 1. Deploy Contract
     nft = admin.deploy(project.GreenCertificateNFT)
 
-    # 2. Mint NFT Chứng nhận cho Cà phê Hữu cơ (Batch #1001)
+    # 2. Mint a Certificate NFT for Organic Coffee (Batch #1001)
     metadata_ipfs = "ipfs://QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/metadata.json"
     nft.mint(farm.address, 1001, metadata_ipfs, sender=admin)
 
     print(f"Owner of Token 1001: {nft.ownerOf(1001)}")
     print(f"Token URI: {nft.tokenURI(1001)}")
 
-    # 3. Nông trại chuyển nhượng lô hàng (và NFT đính kèm) cho Nhà phân phối
+    # 3. The farm transfers the batch (and its NFT) to the Distributor
     nft.transferFrom(farm.address, distributor.address, 1001, sender=farm)
     print(f"New Owner after transfer: {nft.ownerOf(1001)}")
 
-    # 4. Kiểm toán viên (Admin) phát hiện vi phạm, thu hồi chứng nhận
+    # 4. The auditor (Admin) finds a violation and revokes the certificate
     nft.revokeCertificate(1001, "Failed organic residue test on-site", sender=admin)
     print(f"Certificate Status (2 = REVOKED): {nft.statusOf(1001)}")</code></pre></div>
         </section>
@@ -317,7 +317,7 @@ def main():
           <p>Students initialize a <code>metadata.json</code> file representing 1 shipment/green certificate:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-json">{
   "name": "Organic Coffee Batch #2026-001",
-  "description": "Chứng nhận Cà phê Hữu cơ xuất khẩu - Lâm Đồng",
+  "description": "Organic Coffee Export Certificate - Lam Dong",
   "image": "ipfs://QmZ4tDuvesSSp1D2C2A1k5UvG8wF3eH4k1xP9L/coffee.jpg",
   "attributes": [
     { "trait_type": "Project", "value": "Lam Dong Organic Farm" },
@@ -351,26 +351,26 @@ def main():
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">import networkx as nx
 import matplotlib.pyplot as plt
 
-# Khởi tạo đồ thị chuỗi cung ứng
+# Create the supply chain graph
 G = nx.DiGraph()
 
-# Thêm các giao dịch chuyển nhượng từ Event Logs
+# Add transfer transactions from the Event Logs
 events = [
     ("Farm_A", "Processing_B", 1001),
     ("Processing_B", "Distributor_C", 1001),
     ("Distributor_C", "Retailer_D", 1001),
-    ("Farm_A", "Company_X", 1002),  # Luồng bất thường
+    ("Farm_A", "Company_X", 1002),  # Unusual flow
     ("Company_X", "Retailer_D", 1002)
 ]
 
 for sender, receiver, token_id in events:
     G.add_edge(sender, receiver, label=f"NFT #{token_id}")
 
-# Tính toán các chỉ số Graph Analytics
+# Calculate Graph Analytics metrics
 degree_centrality = nx.degree_centrality(G)
 print("Degree Centrality:", degree_centrality)
 
-# Phát hiện điểm bất thường (ví dụ: luồng đi qua node trung gian không có chứng chỉ)
+# Detect anomalies (for example a flow through an intermediate node without a certificate)
 print("Shortest Path (1001):", nx.shortest_path(G, "Farm_A", "Retailer_D"))</code></pre></div>
         </section>
 

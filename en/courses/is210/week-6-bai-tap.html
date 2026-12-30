@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Week 6 Exercises - 12 project exercises: Concurrency, recovery, performance and connecting an application.">
+  <title>Week 6 Exercises · Project practice - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-6-bai-tap.html">VI</a><a href="week-6-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-6.html">‹ Back to Week 6</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-6.html">Week 6</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 6 · PRACTICE EXERCISES</span>
+        <h1>Week 6 Exercises</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH6</span><span>12 exercises</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Do these between Session 5 and Session 6 to prepare for the project defence.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>Project practice - Exercises 6.1 ➜ 6.12</h2>
+        <p>The first five exercises use the <a href="week-6-do-an-mau.html">sample event ticket booking project</a> to learn the method. The rest apply it to your group's project, and the results go straight into the report.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Sample ticket booking project script</strong><span>SQL file · Schema, data, package and trigger, run with F5 as user datve</span></div>
+          <a class="dark-button" href="../../../assets/file/en/is210-dat-ve.sql" download>Download file <span>↓</span></a>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">PLAN</p>
+        <h2>Which exercise, and when?</h2>
+        <p>Session 6 is for the project defence, so do these exercises between Session 5 and Session 6:</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Exercise</th><th>How to do it</th></tr>
+          <tr><td><strong>First week</strong></td><td>6.1 to 6.5</td><td>Work on the sample project, choosing at least two of 6.2 to 6.5</td></tr>
+          <tr><td><strong>First week</strong></td><td><a href="#bai-6-9">6.9</a>, <a href="#bai-6-10">6.10</a>, <a href="#bai-6-11">6.11</a></td><td>Failure and performance on your group's project</td></tr>
+          <tr><td><strong>Second week</strong></td><td>6.6, 6.7, 6.8</td><td>Review the rules and concurrency situations for the report</td></tr>
+          <tr><td><strong>Second week</strong></td><td><a href="#hoc-ai">A6.1, A6.2</a></td><td>Learning with AI: Practise oral questions, finish the AI verification file</td></tr>
+          <tr><td><strong>3 days before the session</strong></td><td><a href="#bai-6-12">6.12</a></td><td>Exchange videos and drafts with another group</td></tr>
+        </table></div>
+        <p>AI allowed, with an <a href="cach-hoc.html#nhat-ky">AI log</a>. The live changes during the defence are the exception.</p>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">SAMPLE PROJECT</p>
+        <h2>Exercises 6.1 ➜ 6.5</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-6-1" data-no="6.1">Install the sample project, run all of its schema, package and concurrency parts, and take screenshots of the results.</li>
+          <li id="bai-6-2" data-no="6.2">Write the function <code>pkg_ve.so_ghe_trong(p_sk)</code>. Does a seat whose hold has expired count as free?</li>
+          <li id="bai-6-3" data-no="6.3">Write the procedure <code>huy_don(p_madh)</code>: Delete the details and set the seats back to free. The order of the steps must fit the trigger <code>trg_ghe_da_ban</code>. What if two people cancel the same order?</li>
+          <li id="bai-6-4" data-no="6.4">Reproduce situation 3: A customer pays at the very moment the cleanup process is running.<span class="bai-hint"><strong>Hint:</strong> Hold a seat with a very small <code>p_phut</code>.</span></li>
+          <li id="bai-6-5" data-no="6.5">Write two revenue report queries: Per event and overall. Show that the two numbers can differ at <code>READ COMMITTED</code>, then fix it.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">YOUR GROUP'S PROJECT</p>
+        <h2>Exercises 6.6 ➜ 6.12 for your group's project</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-6-6" data-no="6.6">Write the list of rules Q1 to Qn. For each rule state clearly: Which constraint, trigger or procedure keeps it.</li>
+          <li id="bai-6-7" data-no="6.7">Make a concurrency situation table with at least five rows, including lost update, write skew and deadlock.</li>
+          <li id="bai-6-8" data-no="6.8">Reproduce each situation with two sessions, then run the <a href="week-5.html#thu-tai">8-session test</a> 5 times, before and after the fix.</li>
+          <li id="bai-6-9" data-no="6.9">Simulate failure and recovery with your group's data, following the <a href="week-6-do-an-mau.html#su-co">sample project</a>. After restarting, run the <a href="week-6.html#yeu-cau">invariant checks</a>.</li>
+          <li id="bai-6-10" data-no="6.10">Create at least 100,000 rows in the largest table, find three slow queries, improve them, and report the blocks read before and after.</li>
+          <li id="bai-6-11" data-no="6.11">Measure throughput with 1, 4, 8, 16 sessions. Draw a chart and explain where the curve stops rising.</li>
+          <li id="bai-6-12" data-no="6.12">Exchange reports with another group; each group asks the other three questions.</li>
+        </ol>
+        <div class="inline-danger"><strong>Simulate failures only on a personal machine:</strong> Exercise 6.9 uses <code>SHUTDOWN ABORT</code>, which is like pulling the server's plug. Do not run it on a shared machine or on a database with important data.</div>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">LEARNING WITH AI</p>
+        <h2>Preparing the defence with AI</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A6-1" data-no="A6.1">Ask AI to act as an examiner: Paste your rules table and concurrency table, and tell it to ask one question at a time and continue only after your group answers. Each member answers at least five questions without looking at the code.</li>
+          <li id="bai-A6-2" data-no="A6.2">Complete the project's <strong>AI verification file</strong>: Three AI mistakes, each with the question, the wrong code or statement, the test that exposed it and the fix.</li>
+          <li id="bai-A6-3" data-no="A6.3">Give your group's test script to another group. They break one line in the package without telling you, and you run the tests to find that line.</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+        <a href="week-6.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 6: Project presentation</span></a> <a href="index.html" class="next"><span class="nav-dir">TO COURSE PAGE ›</span><span class="nav-title">Course overview</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

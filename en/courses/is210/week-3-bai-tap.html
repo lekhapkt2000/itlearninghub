@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Week 3 Exercises - 30 PL/SQL exercises on the Student Management database.">
+  <title>Week 3 Exercises · PL/SQL programming - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=70">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../en/index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/week-3-bai-tap.html">VI</a><a href="week-3-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Back to Week 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-3.html">Week 3</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 3 · PRACTICE EXERCISES</span>
+        <h1>Week 3 Exercises</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH3</span><span>30 exercises</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Four core exercises in class, one main homework exercise and two code reviews.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">EXERCISES</p>
+        <h2>PL/SQL programming - Exercises 3.1 ➜ 3.30</h2>
+        <p>Parts A and B practise variables, conditions and loops. The later parts use the Student Management database to write procedures and functions with exception handling, working as user <code>qlsv</code>.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Student Management script</strong><span>SQL file · 10 tables, run with F5 as user qlsv</span></div>
+          <a class="dark-button" href="../../../assets/file/is210-du-lieu-sinh-vien.sql" download>Download file <span>↓</span></a>
+        </div>
+
+        <h3>Data schema</h3>
+        <p>Attributes in bold are primary keys. Every table also has four audit columns <code>created_by</code>, <code>created_date</code>, <code>modified_by</code>, <code>modified_date</code>, all of them mandatory.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Table</th><th>Attributes</th><th>Foreign keys</th></tr>
+          <tr><td><code>student</code></td><td><strong>student_id</strong>, salutation, first_name, last_name, street_address, zip, phone, employer, registration_date</td><td>zip ➜ <code>zipcode</code></td></tr>
+          <tr><td><code>course</code></td><td><strong>course_no</strong>, description, cost, prerequisite</td><td>prerequisite ➜ <code>course</code></td></tr>
+          <tr><td><code>section</code></td><td><strong>section_id</strong>, course_no, section_no, start_date_time, location, instructor_id, capacity</td><td>course_no ➜ <code>course</code>, instructor_id ➜ <code>instructor</code></td></tr>
+          <tr><td><code>enrollment</code></td><td><strong>student_id, section_id</strong>, enroll_date, final_grade</td><td>student_id ➜ <code>student</code>, section_id ➜ <code>section</code></td></tr>
+          <tr><td><code>instructor</code></td><td><strong>instructor_id</strong>, salutation, first_name, last_name, street_address, zip, phone</td><td>zip ➜ <code>zipcode</code></td></tr>
+          <tr><td><code>grade</code></td><td><strong>student_id, section_id, grade_type_code, grade_code_occurrence</strong>, numeric_grade, comments</td><td>(student_id, section_id) ➜ <code>enrollment</code></td></tr>
+          <tr><td><code>grade_type</code></td><td><strong>grade_type_code</strong>, description</td><td>None</td></tr>
+          <tr><td><code>grade_type_weight</code></td><td><strong>section_id, grade_type_code</strong>, number_per_section, percent_of_final_grade, drop_lowest</td><td>section_id ➜ <code>section</code>, grade_type_code ➜ <code>grade_type</code></td></tr>
+          <tr><td><code>grade_conversion</code></td><td><strong>letter_grade</strong>, grade_point, max_grade, min_grade</td><td>None</td></tr>
+          <tr><td><code>zipcode</code></td><td><strong>zip</strong>, city, state</td><td>None</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">PLAN</p>
+        <h2>Which exercise, and when?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>When</th><th>Exercise</th><th>How to do it</th></tr>
+          <tr><td><strong>Before class</strong></td><td>3.1 to 3.9</td><td>Syntax practice; you may ask AI when stuck</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#bai-3-14">3.14</a>, <a href="#bai-3-17">3.17</a>, <a href="#bai-3-22">3.22</a>, <a href="#bai-3-23">3.23</a></td><td>Core exercises, no AI. For Exercise 3.22, <a href="week-3.html#kiem-thu">write the tests</a> first, then the procedure</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#soi-ma">Code review S3.1, S3.2</a></td><td>Find the breaking cases and write them as tests</td></tr>
+          <tr><td><strong>In class</strong></td><td><a href="#hoc-ai">A3.1</a></td><td>Learning with AI: Your tests, AI's code</td></tr>
+          <tr><td><strong>At home</strong></td><td><a href="#bai-3-29">3.29</a></td><td>Main exercise. AI allowed, with an <a href="cach-hoc.html#nhat-ky">AI log</a></td></tr>
+          <tr><td><strong>Optional</strong></td><td>The remaining exercises</td><td>Extra practice on your weak points</td></tr>
+          <tr><td><strong>Project milestone</strong></td><td>The schema and the three most important procedures</td><td>Each procedure has a list of test cases</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">BASIC PART</p>
+        <h2>Exercises 3.1 ➜ 3.14</h2>
+
+        <h3>Part A: Basic algorithms</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-1" data-no="3.1">Read n and check whether it is a prime number. Rewrite it as a function returning 1 or 0 for use in the next exercise.<span class="bai-check"><strong>Self-check:</strong> 1 is not prime, 2 is, 91 is not, 97 is.</span></li>
+          <li id="bai-3-2" data-no="3.2">Read n and print the first n prime numbers.<span class="bai-check"><strong>Self-check:</strong> With n = 10, the last number is 29.</span><span class="bai-hint"><strong>Hint:</strong> Use <code>WHILE</code>, because you do not know in advance how far to go.</span></li>
+          <li id="bai-3-3" data-no="3.3">Solve and discuss the equation ax² + bx + c = 0. Cover all the cases a = 0, then b = 0, then c = 0.<span class="bai-check"><strong>Self-check:</strong> (1, -3, 2) has roots 1 and 2; (0, 0, 0) has infinitely many solutions; (0, 0, 5) has none; (1, 2, 5) has no real roots.</span></li>
+          <li id="bai-3-4" data-no="3.4">Read three sides, check whether they form a valid triangle and state its type: Equilateral, right isosceles, isosceles, right, scalene. Does the order of checks matter?<span class="bai-hint"><strong>Hint:</strong> A side may be √2, so test for a right angle with <code>ABS(a*a + b*b - c*c) &lt; 0.0001</code>, not with an equals sign.</span></li>
+        </ol>
+
+        <h3>Part B: Blocks</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-5" data-no="3.5">Assign a value to a variable and print it.</li>
+          <li id="bai-3-6" data-no="3.6">Check whether a number is even or odd.</li>
+          <li id="bai-3-7" data-no="3.7">Check whether a number is greater than, less than or equal to 0. What does the program print when you enter <code>NULL</code>? Change it to print "not entered".</li>
+          <li id="bai-3-8" data-no="3.8">Check whether the section with <code>section_id</code> = 85 is full; a section is full with 15 or more students.<span class="bai-check"><strong>Self-check:</strong> It has 5 students, not full.</span></li>
+          <li id="bai-3-9" data-no="3.9">Calculate 10! with a <code>FOR</code> loop.<span class="bai-check"><strong>Self-check:</strong> 3628800.</span></li>
+        </ol>
+
+        <h3>Part C: Procedures and functions</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-10" data-no="3.10">Redo Exercise 3.8 as a procedure with two parameters: The course number (<code>course_no</code>) and the section number within the course (<code>section_no</code>). Use the two values to find <code>section_id</code>, then count. Call it with course 25, section 1.<span class="bai-check"><strong>Self-check:</strong> Course 25, section 1 is the section with <code>section_id</code> 85.</span></li>
+          <li id="bai-3-11" data-no="3.11">Write a procedure that calculates the factorial of a number, and a block that calls it.</li>
+          <li id="bai-3-12" data-no="3.12">Write a function that calculates a factorial. Call it in a block and in a <code>SELECT</code>.</li>
+          <li id="bai-3-13" data-no="3.13">Write a procedure that calculates and prints the result of a division. Catch the <code>ZERO_DIVIDE</code> exception to print "Cannot divide a number by 0". Do not use <code>IF</code> to avoid the error.</li>
+          <li id="bai-3-14" data-no="3.14">Write a function that returns the result of a division. When the denominator is 0, choose one of two options: Return <code>NULL</code>, or report an error with <code>RAISE_APPLICATION_ERROR</code>. Give the reason for your choice.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">EXTENDED PART</p>
+        <h2>Exercises 3.15 ➜ 3.30</h2>
+
+        <h3>Part D: Working with the student database</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-15" data-no="3.15">Write a procedure that prints a student's name and address by ID. Handle <code>NO_DATA_FOUND</code> when the student is not found. Call it with 25 and 105.<span class="bai-check"><strong>Self-check:</strong> 25 does not exist, 105 is Angel Moskowitz.</span></li>
+          <li id="bai-3-16" data-no="3.16">Redo the exercise above as a function returning <code>student%ROWTYPE</code>. The calling block prints the name, address and phone. Should the function handle <code>NO_DATA_FOUND</code>, or leave it to the caller?</li>
+          <li id="bai-3-17" data-no="3.17">Write a procedure that checks whether a student is enrolled in any section. No rows leads to the <code>NO_DATA_FOUND</code> branch, more than one to the <code>TOO_MANY_ROWS</code> branch. Call it with 102, 103, 319.<span class="bai-check"><strong>Self-check:</strong> 102 has several sections, 103 exactly one, 319 none.</span><span class="bai-hint"><strong>Hint:</strong> Let <code>SELECT section_id INTO</code> raise the exception itself; there is no need to count and then <code>RAISE</code>.</span></li>
+          <li id="bai-3-18" data-no="3.18">Write a procedure that prints an instructor's full name by ID, from the <code>instructor</code> table. Call it with 107 and 120.<span class="bai-check"><strong>Self-check:</strong> 107 is Marilyn Frantzen, 120 does not exist.</span></li>
+          <li id="bai-3-19" data-no="3.19">Write a function that returns an instructor's full name by ID, and a block that calls it.</li>
+          <li id="bai-3-20" data-no="3.20">Write a procedure that prints a student's name and the number of courses they are enrolled in.<span class="bai-hint"><strong>Hint:</strong> Count <code>DISTINCT course_no</code> through the <code>section</code> table, because a student can enrol in two sections of the same course.</span></li>
+          <li id="bai-3-21" data-no="3.21">Write a function that counts the courses a student is enrolled in, and a procedure that prints the student's name with that count by calling the function. Call it with 109 and 530.<span class="bai-check"><strong>Self-check:</strong> 109 is Larry Walter, 2 courses; 530 does not exist.</span></li>
+          <li id="bai-3-22" data-no="3.22">Write a procedure that counts the students in a section, taking <code>course_no</code> and <code>section_id</code>. The section must belong to that course. With more than 10 students, report an error with <code>RAISE_APPLICATION_ERROR</code>.</li>
+          <li id="bai-3-23" data-no="3.23">Call the procedure of Exercise 3.22 with section 89 (course 25) and section 155 (course 122). The calling block must catch the error so the second call still runs.<span class="bai-check"><strong>Self-check:</strong> Section 89 has 12 students, reporting an error; section 155 has 5.</span></li>
+        </ol>
+
+        <h3>Part E: Additional exercises to submit</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-24" data-no="3.24">Write a procedure that counts the students who enrolled in a section in February 2007. More than 9 reports an error. Call it with sections 101 and 112.<span class="bai-check"><strong>Self-check:</strong> 10 and 2.</span></li>
+          <li id="bai-3-25" data-no="3.25">Write a function that counts a student's courses and a procedure that prints the student's name. Call it with 106 and 25.<span class="bai-check"><strong>Self-check:</strong> 106 is Judith Olvsade, 2 courses; 25 does not exist.</span></li>
+          <li id="bai-3-26" data-no="3.26">Write a function that returns course information (<code>course%ROWTYPE</code>) by course number. The calling block prints the description, tuition and creator for courses 10 and 440. Handle courses that do not exist.</li>
+          <li id="bai-3-27" data-no="3.27">Write a procedure that takes values from the user and inserts one row into <code>course</code>. Catch <code>DUP_VAL_ON_INDEX</code> for a duplicate number, and the foreign key error when the prerequisite course does not exist.<span class="bai-hint"><strong>Hint:</strong> The foreign key error ORA-02291 has no name. Declare <code>e_fk EXCEPTION;</code> and <code>PRAGMA EXCEPTION_INIT(e_fk, -2291);</code> then catch it with <code>WHEN e_fk</code>.</span></li>
+        </ol>
+
+        <h3>Advanced exercises</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-28" data-no="3.28">Print the multiplication tables from 2 to 9, four tables side by side per row, with columns aligned using <code>RPAD</code>.</li>
+          <li id="bai-3-29" data-no="3.29">Calculate the weighted final grade: For each grade type, take the average times <code>percent_of_final_grade</code>. If <code>drop_lowest</code> = 'Y', drop the lowest grade of that type.</li>
+          <li id="bai-3-30" data-no="3.30">Write a function that spells out a three-digit number in Vietnamese, taking care of the special forms "mười", "mốt", "lăm", "linh".<span class="bai-check"><strong>Self-check:</strong> 105 is read "một trăm linh năm", 121 is read "một trăm hai mươi mốt".</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">CODE REVIEW</p>
+        <h2>Two functions that answer wrongly without raising an error</h2>
+        <p>For each function, first write a test that exposes the mistake, then fix it until every case passes. See <a href="cach-hoc.html#soi-ma">How to study</a> for the format.</p>
+
+        <h3>S3.1: Getting one grade</h3>
+        <p>Request: Return a student's grade in a section by grade type. Calling <code>f_diem(102, 86, 'FI')</code> correctly returns 85.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_diem (
+  p_sv   grade.student_id%TYPE,
+  p_lop  grade.section_id%TYPE,
+  p_loai grade.grade_type_code%TYPE
+) RETURN NUMBER IS
+  v NUMBER;
+BEGIN
+  SELECT numeric_grade INTO v
+  FROM grade
+  WHERE student_id = p_sv AND section_id = p_lop AND grade_type_code = p_loai;
+  RETURN v;
+EXCEPTION
+  WHEN OTHERS THEN RETURN 0;
+END f_diem;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S3-1" data-no="S3.1">Call the function with grade type <code>HM</code> for the same student, then with student ID 25. What would a reader think the returned number means, and what is it really? What should each case return, and who is responsible for handling it?<span class="bai-hint"><strong>Hint:</strong> Look directly at the rows of the <code>grade</code> table before drawing a conclusion.</span></li>
+        </ol>
+
+        <h3>S3.2: Does the section still have seats?</h3>
+        <p>Request: Return "Full" when the section cannot take more students. Section 99 returns "Full" and section 85 returns "Available", and both are correct.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_tinh_trang (p_lop section.section_id%TYPE) RETURN VARCHAR2 IS
+  v_cho NUMBER;
+  v_co  NUMBER;
+BEGIN
+  SELECT capacity INTO v_cho FROM section WHERE section_id = p_lop;
+  SELECT COUNT(*) INTO v_co FROM enrollment WHERE section_id = p_lop;
+  IF v_co = v_cho THEN
+    RETURN 'Full';
+  END IF;
+  RETURN 'Available';
+END f_tinh_trang;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S3-2" data-no="S3.2">The sample data already contains one section for which this function answers wrongly. Write a query to find it, explain, and fix the function.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">LEARNING WITH AI</p>
+        <h2>Your tests, AI's code</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A3-1" data-no="A3.1">Use the requirements of Exercise 3.24.<ol><li>Write at least five test cases yourself first.</li><li>Ask AI to write the procedure, giving only the requirements and the schema, not the test cases.</li><li>Run the tests. Record how many cases the first version passes and how many follow-up questions it takes to pass them all.</li><li>Break the code on purpose in three different places, one at a time. How many does the test suite detect? Add the missing cases.</li></ol></li>
+          <li id="bai-A3-2" data-no="A3.2">Give AI your list of test cases and ask what is missing. Among the cases AI adds, which ones really find errors, and which are duplicates or make no sense?</li>
+        </ol>
+        <p>See <a href="week-3.html#hoc-ai">Week 3</a> for how to separate code from tests.</p>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">SUBMISSION</p>
+        <h2>Submission requirements</h2>
+        <ul>
+          <li>The table of figures from Exercise A3.1, with the questions you asked AI.</li>
+          <li><code>tuan3_MSSV.sql</code>: Each exercise includes the source code, the calling block and the result copied into a comment.</li>
+          <li>Every object has the status <code>VALID</code>. Check with <code>SELECT object_name, status FROM user_objects;</code></li>
+          <li>A test file that runs with one command, for Exercise 3.22 and the two code reviews.</li>
+          <li>An AI log for homework exercises where you used AI.</li>
+          <li>Each procedure is tried with at least one correct case and one error case.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Navigation">
+        <a href="week-3.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 3: PL/SQL programming basics</span></a> <a href="week-4.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 4: Procedures, packages, cursors and triggers</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

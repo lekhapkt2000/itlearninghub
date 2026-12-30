@@ -217,22 +217,22 @@
 from cryptography.hazmat.primitives import hashes
 from cryptography.exceptions import InvalidSignature
 
-# 1. Tạo cặp khóa SECP256K1 (chuẩn Ethereum)
+# 1. Create a SECP256K1 key pair (Ethereum standard)
 private_key = ec.generate_private_key(ec.SECP256K1())
 public_key = private_key.public_key()
 
-# 2. Ký thông điệp (Sign)
+# 2. Sign the message
 message = b"Transfer 100 ETH to Alice"
 signature = private_key.sign(message, ec.ECDSA(hashes.SHA256()))
 
-# 3. Xác minh chữ ký (Verify)
+# 3. Verify the signature
 try:
     public_key.verify(signature, message, ec.ECDSA(hashes.SHA256()))
     print("Signature Valid")
 except InvalidSignature:
     print("Signature Invalid")
 
-# 4. Thử sửa đổi dữ liệu, chữ ký lập tức thất bại
+# 4. Try changing the data, the signature fails at once
 tampered_message = b"Transfer 1000 ETH to Alice"
 try:
     public_key.verify(signature, tampered_message, ec.ECDSA(hashes.SHA256()))
@@ -295,7 +295,7 @@ def verify_certificate(company: address, approved: bool):
           <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-python">from ape import accounts, project
 
 def main():
-    # Load account đã import sẵn trong Ape
+    # Load an account already imported in Ape
     dev = accounts.load("is355_")
     dev.set_autosign(True, passphrase="your_passphrase")
 

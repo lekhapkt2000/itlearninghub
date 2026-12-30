@@ -226,7 +226,7 @@
 
 """
 @title GreenLending
-@notice Smart Contract mô phỏng cho vay xanh với lãi suất điều chỉnh theo ESG Score
+@notice Smart Contract simulating green lending with interest rates adjusted by ESG Score
 """
 
 enum LoanStatus:
@@ -281,12 +281,12 @@ def __init__():
 @pure
 def calculate_rate(esg_score: uint256) -> uint256:
     if esg_score >= 90:
-        return 5  # 5% APY cho doanh nghiệp xanh xuất sắc
+        return 5  # 5% APY for outstanding green businesses
     elif esg_score >= 80:
         return 6  # 6% APY
     elif esg_score >= 70:
         return 7  # 7% APY
-    return 9      # 9% APY phạt doanh nghiệp có chỉ số ESG thấp
+    return 9      # 9% APY penalty for businesses with a low ESG score
 
 @external
 def createLoan(borrower: address, principal: uint256, collateral: uint256, esg_score: uint256) -> uint256:
@@ -383,12 +383,12 @@ def test_create_loan_sets_rate_from_esg_score(green_lending, admin, borrower):
 def test_oracle_updates_esg_score_and_recalculates_rate(green_lending, admin, borrower):
     loan_id = green_lending.createLoan(borrower, 10_000, 15_000, 85, sender=admin)
 
-    # Oracle cập nhật ESG Score mới (tăng) cho khoản vay
+    # The Oracle updates the loan with a new (higher) ESG Score
     green_lending.updateESGScore(loan_id, 92, sender=admin)
     loan = green_lending.loans(loan_id)
 
     assert loan.esg_score == 92
-    assert loan.interest_rate == 5  # Lãi suất giảm khi ESG tăng
+    assert loan.interest_rate == 5  # The rate falls when ESG rises
 
 def test_update_esg_score_rejects_non_oracle_caller(green_lending, admin, borrower):
     loan_id = green_lending.createLoan(borrower, 10_000, 15_000, 85, sender=admin)
@@ -399,7 +399,7 @@ def test_update_esg_score_rejects_non_oracle_caller(green_lending, admin, borrow
 def test_liquidate_loan_when_ratio_drops_below_threshold(green_lending, admin, borrower):
     loan_id = green_lending.createLoan(borrower, 10_000, 15_000, 85, sender=admin)
 
-    # Giá Collateral giảm xuống 11,000 -> Ratio = 110% < 120% threshold
+    # The Collateral price falls to 11,000 -> Ratio = 110% < 120% threshold
     green_lending.liquidateLoan(loan_id, 11_000, sender=admin)
     loan = green_lending.loans(loan_id)
 
@@ -408,7 +408,7 @@ def test_liquidate_loan_when_ratio_drops_below_threshold(green_lending, admin, b
 def test_liquidate_loan_rejects_when_ratio_still_safe(green_lending, admin, borrower):
     loan_id = green_lending.createLoan(borrower, 10_000, 15_000, 85, sender=admin)
 
-    # Collateral vẫn giữ 15,000 -> Ratio = 150% > 120% threshold, không đủ điều kiện thanh lý
+    # Collateral stays at 15,000 -> Ratio = 150% > 120% threshold, not eligible for liquidation
     with pytest.raises(Exception):
         green_lending.liquidateLoan(loan_id, 15_000, sender=admin)</code></pre></div>
           <p>Run the whole test suite with:</p>

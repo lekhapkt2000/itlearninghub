@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IS210 Database Management Systems - Currently available in Vietnamese.">
+  <meta name="description" content="IS210 Database Management Systems - A 6-week practical path with Oracle: SQL queries, privileges, PL/SQL, triggers, transactions and concurrency control.">
   <title>IS210 · Database Management Systems - IT Learning Hub</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
@@ -21,43 +21,108 @@
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a>
       </nav>
-      <div class="topbar-actions">
-        <div class="lang-switch"><a href="../../../courses/is210/index.html">VI</a><a href="index.html" class="active">EN</a></div>
-        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-        <a class="outline-button" href="../it004/index.html">Study IT004 <span>›</span></a>
-      </div>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is210/index.html">VI</a><a href="index.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="../../../en/index.html#courses">All courses <span>›</span></a></div>
     </div>
   </header>
 
   <main class="course-shell">
     <p class="breadcrumb"><a href="../../../en/index.html">Home</a><span>/</span><a href="../../../en/index.html#courses">Courses</a><span>/</span>IS210</p>
-
     <div class="course-header">
       <div>
         <span class="course-code">IS210</span>
         <h1>Database Management Systems</h1>
-        <p class="course-en">Hệ quản trị cơ sở dữ liệu</p>
+        <p class="course-en">Practical course</p>
       </div>
-      <span class="week-status">Vietnamese only for now</span>
+      <div class="course-header-right">
+        <div class="stat-row">
+          <div class="stat-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 6v4l3 2"/></svg></span><span><strong>30</strong><span>PERIODS</span></span></div>
+          <div class="stat-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="13" rx="1.4"/><path d="M3.5 8h13"/><path d="M7 2.5v3M13 2.5v3"/></svg></span><span><strong>6</strong><span>SESSIONS</span></span></div>
+          <div class="stat-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8M8 16V4M13 16v-9M18 16H2"/></svg></span><span><strong>5</strong><span>PERIODS/SESSION</span></span></div>
+          <div class="stat-card"><span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 12 0 6 6 0 0 0-12 0Z"/><path d="M8 10h4M10 8v4"/></svg></span><span><strong>30%</strong><span>OF FINAL GRADE</span></span></div>
+        </div>
+      </div>
     </div>
-
-    <section class="panel">
-      <p class="eyebrow">LANGUAGE</p>
-      <h2>This course is currently available in Vietnamese</h2>
-      <p class="panel-lead">IS210 covers Oracle setup, privileges, PL/SQL, triggers, transactions and concurrency control. The English version has not been written yet.</p>
-      <div class="hero-actions" style="margin-top:22px">
-        <a class="ghost-button" href="../../../courses/is210/index.html">Open the Vietnamese version <span>›</span></a>
-      </div>
-    </section>
+    <nav class="course-nav" aria-label="IS210 navigation">
+      <a href="index.html" class="active">Overview</a> <a href="cach-hoc.html">How to study</a> <a href="week-1.html">Week 1</a> <a href="week-2.html">Week 2</a> <a href="week-3.html">Week 3</a> <a href="week-4.html">Week 4</a> <a href="week-5.html">Week 5</a> <a href="week-6.html">Project</a>
+    </nav>
+    <div class="course-main">
+        <section class="panel">
+          <p class="eyebrow">ABOUT THIS COURSE</p>
+          <h2>From database user to database operator</h2>
+          <p class="panel-lead">The Databases course teaches how to design tables and write queries. IS210 goes further inside the database system: Who is allowed to do what, how to handle business logic inside the database, and what happens when several people change the same row. The practice sessions use <strong>Oracle Database</strong> and the <strong>PL/SQL</strong> language.</p>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">LEARNING PATH</p>
+          <h2>6 practice sessions</h2>
+          <div class="roadmap"><div class="roadmap-track">
+              <a class="roadmap-step" href="week-1.html"><span class="roadmap-node">01</span><span class="roadmap-label">WEEK 01</span><span class="roadmap-title">Installing Oracle and querying with SQL</span><span class="roadmap-topics">Oracle 21c · SQL Developer · Measuring AI-written SQL</span></a> <a class="roadmap-step" href="week-2.html"><span class="roadmap-node">02</span><span class="roadmap-label">WEEK 02</span><span class="roadmap-title">Users, roles and privileges</span><span class="roadmap-topics">PDB · GRANT · Privileges for an AI assistant</span></a> <a class="roadmap-step" href="week-3.html"><span class="roadmap-node">03</span><span class="roadmap-label">WEEK 03</span><span class="roadmap-title">PL/SQL programming basics</span><span class="roadmap-topics">Exceptions · Testing AI code</span></a> <a class="roadmap-step" href="week-4.html"><span class="roadmap-node">04</span><span class="roadmap-label">WEEK 04</span><span class="roadmap-title">Procedures, packages, cursors and triggers</span><span class="roadmap-topics">Packages · Triggers · Critiquing with AI</span></a> <a class="roadmap-step" href="week-5.html"><span class="roadmap-node">05</span><span class="roadmap-label">WEEK 05</span><span class="roadmap-title">Transactions and concurrency control</span><span class="roadmap-topics">Locks · Deadlocks · 8-session test</span></a> <a class="roadmap-step" href="week-6.html"><span class="roadmap-node">06</span><span class="roadmap-label">WEEK 06</span><span class="roadmap-title">Project presentation</span><span class="roadmap-topics">Demo · AI assistant · Oral questions</span></a>
+          </div></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">HOW TO STUDY</p>
+          <h2>AI is allowed, but you must verify it</h2>
+          <p class="panel-lead">AI writes code quickly, so this course focuses on knowing whether that code is right or wrong. Each week has core exercises to do on your own, a code review exercise to find what is wrong, and a Learning with AI section: Give AI a task, run the result and measure how correct it is.</p>
+          <div class="hero-actions" style="margin-top:22px"><a class="ghost-button" href="cach-hoc.html">See how to study and the rules for using AI <span>›</span></a></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">DURATION &amp; ASSESSMENT</p>
+          <h2>Practice counts for 30% of the final grade</h2>
+          <div class="score-grid">
+            <div class="score-card"><strong>30%</strong><span>In-class and homework exercises</span></div>
+            <div class="score-card"><strong>70%</strong><span>Project: Demo and report</span></div>
+            <div class="score-card"><strong>+1</strong><span>Bonus point in the theory class (maximum)</span></div>
+          </div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">GENERAL REQUIREMENTS</p>
+          <h2>Attendance and submission rules</h2>
+          <div class="req-grid">
+            <div class="req-card"><h3>Attendance</h3><ul>
+              <li>Arrive 5-10 minutes early to start your machine and tools</li>
+              <li>Use your own laptop or a lab computer</li>
+              <li>Come with your registered group so you can do the group exercises</li></ul></div>
+            <div class="req-card"><h3>Groups</h3><ul>
+              <li>Each group has <strong>3-4 students</strong> and one leader</li>
+              <li>Exercises are done individually or in groups, depending on the week</li>
+              <li>Each group chooses its own project topic</li></ul></div>
+            <div class="req-card"><h3>Submission</h3><ul>
+              <li>The group leader submits group work on Moodle</li>
+              <li>Late or emailed submissions count as not submitted</li></ul></div>
+          </div>
+          <div class="warning-box"><h3>Plagiarism rules</h3>
+            <p>Groups may consult other projects but may not copy or rework them as their own. If this is discovered, the whole group receives <strong>0 for the project</strong>.</p></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">TOOLS</p>
+          <h2>Install these before you start</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tool</th><th>Role</th><th>Used in</th></tr>
+            <tr><td>Oracle Database 21c</td><td>Database Management Systems</td><td>Week 1 to Week 5</td></tr>
+            <tr><td>SQL Developer</td><td>Write and run SQL and PL/SQL in a graphical interface</td><td>Week 1 to Week 5</td></tr>
+            <tr><td>SQL*Plus</td><td>Command-line administration, included with Oracle</td><td>Weeks 1, 2 and 5</td></tr>
+          </table></div>
+          <div class="hero-actions" style="margin-top:22px"><a class="ghost-button" href="week-1.html#cai-dat">Installation guide <span>›</span></a></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">PROJECT</p>
+          <h2>Choose one of two briefs</h2>
+          <p class="panel-lead">Both briefs require you to reproduce 5 concurrency situations, measure performance on a table of at least 100,000 rows, and include automated tests, an AI verification file and two advanced parts of your choice.</p>
+          <div class="req-grid">
+            <div class="req-card"><h3>Brief 1</h3><p>Study and install a relational DBMS <strong>other than Oracle</strong>, and support your findings with 6 experiments run side by side with Oracle.</p></div>
+            <div class="req-card"><h3>Brief 2</h3><p>Build a database for a specific problem that stays correct with many simultaneous users and has an AI assistant with read-only access to the data.</p></div>
+          </div>
+          <div class="hero-actions" style="margin-top:22px"><a class="ghost-button" href="week-6.html">See the project requirements <span>›</span></a></div>
+        </section>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-grid">
+        <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
-        <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
       </div>
-      <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
+    <nav class="footer-links"><a href="../../../en/index.html#courses">Courses</a><a href="../../../en/index.html#about">About</a><a href="../../../en/index.html#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom">© 2026 IT Learning Hub</div>
   </footer>

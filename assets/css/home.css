@@ -21,8 +21,6 @@
 .hero-head>div:first-child>p{margin:8px 0 0;color:var(--muted);font-size:16px;line-height:1.6}
 
 /* Terminal: Gõ từ khóa, trả về tuần có dạy từ khóa đó */
-.topbar .brand>span{display:inline;color:var(--ink)}
-.topbar .brand-mark{height:34px}
 .term{flex:0 1 500px;min-width:0;box-sizing:border-box;padding:14px 20px 16px;border:1px solid rgb(255 255 255 / .12);border-radius:18px;background:#0b1220;color:#e5e7eb;font:500 16px/1.7 var(--font-mono);box-shadow:0 24px 48px -28px rgb(15 23 42 / .55)}
 .term p{margin:0}
 .term-bar{display:flex;align-items:center;gap:7px;color:#94a3b8;font:500 12.5px/1.7 var(--font-sans)}

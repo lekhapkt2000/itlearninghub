@@ -123,7 +123,7 @@
     errOtpEmail: 'Vui lòng chọn email nhận mã OTP.',
     errOtp: 'Vui lòng nhập mã OTP 6 số đã gửi tới email.',
     errNetwork: 'Không thể kết nối máy chủ. Nếu mạng vẫn hoạt động bình thường, thử tắt trình chặn quảng cáo (ad-blocker) hoặc mở bằng cửa sổ ẩn danh rồi thử lại.',
-    okNew: 'Đã nhận đăng ký. Giảng viên sẽ xem xét và phản hồi đề tài của nhóm.',
+    okNew: 'Đã nhận đăng ký. Đề tài của nhóm sẽ được xem xét và phản hồi.',
     okUpdated: 'Đã cập nhật đăng ký. Bản mới thay thế bản nhóm đã gửi trước đó.',
     mailOk: 'Email xác nhận đã được gửi tới tất cả thành viên trong nhóm.',
     mailFail: 'Đăng ký đã được lưu nhưng chưa gửi được email xác nhận. Hãy chụp lại màn hình này để lưu.',

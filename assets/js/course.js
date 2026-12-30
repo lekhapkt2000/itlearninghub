@@ -288,30 +288,10 @@ safeRun(function () {
   });
   if (!sections.length) return;
 
-  var panelItems = document.querySelectorAll('.learning-panel .checklist li[data-section]');
-
   function setActive(id) {
-    var activeIndex = sectionIds.indexOf(id);
-
     tocLinks.forEach(function (link) {
       var isActive = link.getAttribute('href') === '#' + id;
       link.classList.toggle('active', isActive);
-    });
-
-    panelItems.forEach(function (li) {
-      var itemIndex = sectionIds.indexOf(li.dataset.section);
-      var marker = li.querySelector('b');
-      li.classList.remove('done', 'current');
-      if (itemIndex === -1) return;
-      if (itemIndex < activeIndex) {
-        li.classList.add('done');
-        if (marker) marker.textContent = '✓';
-      } else if (itemIndex === activeIndex) {
-        li.classList.add('current');
-        if (marker) marker.textContent = '→';
-      } else if (marker) {
-        marker.textContent = '○';
-      }
     });
   }
 
@@ -346,6 +326,131 @@ safeRun(function () {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   updateActiveSection();
+});
+
+// Trang bài học: Thẻ đầu trang gọn (mục tiêu ẩn sau nút), nút Mục trước / Mục tiếp cuối mỗi mục,
+// và tiến độ tính theo mục đã đọc. Một mục được tính là đã đọc khi người học ở lại mục đó vài giây
+// và thấy tới cuối mục, hoặc bấm "Mục tiếp". Nhảy lướt qua bằng mục lục thì không tính.
+safeRun(function () {
+  var layout = document.querySelector('.lesson-layout');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.lesson-toc a[data-toc]'));
+  if (!layout || !links.length) return;
+
+  var T = IS_EN
+    ? { goal: 'View objective', hide: 'Hide objective', prev: 'Previous section', next: 'Next section', progress: 'PROGRESS', of: ' sections read', resume: 'Continue: ', done: 'You have read every section', reset: 'Start over', read: 'Read', nav: 'Section navigation' }
+    : { goal: 'Xem mục tiêu', hide: 'Ẩn mục tiêu', prev: 'Mục trước', next: 'Mục tiếp', progress: 'TIẾN ĐỘ', of: ' mục đã đọc', resume: 'Đọc tiếp: ', done: 'Bạn đã đọc hết các mục', reset: 'Đọc lại từ đầu', read: 'Đã đọc', nav: 'Chuyển mục' };
+
+  /* Mục tiêu và ghi nhớ gom vào một khối mở ra khi cần */
+  var header = document.querySelector('.week-header-content');
+  var panel = document.querySelector('.learning-panel');
+  var goal = header && header.querySelector(':scope > p');
+  var note = panel && panel.querySelector('.note-box');
+  if (goal) {
+    var more = document.createElement('div');
+    more.className = 'week-goal';
+    more.id = 'week-goal';
+    more.hidden = true;
+    goal.removeAttribute('style');
+    more.appendChild(goal);
+    if (note) more.appendChild(note);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'week-goal-toggle';
+    btn.textContent = T.goal;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'week-goal');
+    btn.addEventListener('click', function () {
+      more.hidden = !more.hidden;
+      btn.setAttribute('aria-expanded', String(!more.hidden));
+      btn.textContent = more.hidden ? T.goal : T.hide;
+    });
+    (header.querySelector('.week-meta') || header).appendChild(btn);
+    header.appendChild(more);
+  }
+
+  var items = links.map(function (a) {
+    var clone = a.cloneNode(true), num = clone.querySelector('b');
+    if (num) num.remove();
+    return { link: a, el: document.querySelector(a.getAttribute('href')), name: clone.textContent.trim(), time: 0 };
+  }).filter(function (x) { return x.el; });
+
+  /* Tiến độ */
+  var KEY = 'read:' + location.pathname, read = {};
+  try { (JSON.parse(localStorage.getItem(KEY)) || []).forEach(function (id) { read[id] = true; }); } catch (e) { /* bỏ qua */ }
+  if (panel) {
+    var dup = panel.querySelector('.checklist');
+    if (dup) dup.closest('.panel-box').remove();
+  } else {
+    panel = document.createElement('aside');
+    panel.className = 'learning-panel';
+    layout.appendChild(panel);
+  }
+  var box = panel.querySelector('.panel-progress');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'panel-box panel-progress';
+    panel.insertBefore(box, panel.firstChild);
+  }
+  box.innerHTML = '<span class="side-label">' + T.progress + '</span><strong></strong><div class="mini-progress"><b></b></div><a class="panel-resume"></a><button type="button" class="panel-reset">' + T.reset + '</button>';
+
+  function render() {
+    var n = 0, nextItem = null;
+    items.forEach(function (x) {
+      var done = !!read[x.el.id];
+      if (done) n++; else if (!nextItem) nextItem = x;
+      x.link.classList.toggle('is-read', done);
+      if (done) x.link.title = T.read; else x.link.removeAttribute('title');
+    });
+    box.querySelector('strong').innerHTML = n + '<span>/' + items.length + T.of + '</span>';
+    box.querySelector('.mini-progress b').style.width = (n / items.length * 100) + '%';
+    var resume = box.querySelector('.panel-resume');
+    resume.textContent = nextItem ? T.resume + nextItem.name : T.done;
+    if (nextItem) resume.href = '#' + nextItem.el.id; else resume.removeAttribute('href');
+    box.querySelector('.panel-reset').hidden = !n;
+  }
+  function mark(x) {
+    if (read[x.el.id]) return;
+    read[x.el.id] = true;
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(read))); } catch (e) { /* bỏ qua */ }
+    render();
+  }
+  box.querySelector('.panel-reset').addEventListener('click', function () {
+    read = {};
+    items.forEach(function (x) { x.time = 0; });
+    try { localStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ }
+    render();
+  });
+  render();
+
+  setInterval(function () {
+    if (document.hidden) return;
+    var vh = window.innerHeight;
+    items.forEach(function (x) {
+      if (read[x.el.id]) return;
+      var r = x.el.getBoundingClientRect(), seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (seen >= vh * 0.4 || seen >= r.height * 0.7) x.time += 0.5;
+      if (x.time >= 4 && r.bottom > 0 && r.bottom <= vh + 40) mark(x);
+    });
+  }, 500);
+
+  /* Mục trước / Mục tiếp */
+  items.forEach(function (x, i) {
+    var nav = document.createElement('nav');
+    nav.className = 'section-nav';
+    nav.setAttribute('aria-label', T.nav);
+    [[items[i - 1], T.prev, 'prev'], [items[i + 1], T.next, 'next']].forEach(function (s) {
+      if (!s[0]) return;
+      var a = document.createElement('a'), dir = document.createElement('small'), nm = document.createElement('span');
+      a.href = '#' + s[0].el.id;
+      a.className = 'section-' + s[2];
+      dir.textContent = s[1];
+      nm.textContent = s[0].name;
+      a.appendChild(dir); a.appendChild(nm);
+      if (s[2] === 'next') a.addEventListener('click', function () { mark(x); });
+      nav.appendChild(a);
+    });
+    if (nav.children.length) x.el.appendChild(nav);
+  });
 });
 
 // Nested sub-TOC: for each top-level .lesson-toc link, auto-build a

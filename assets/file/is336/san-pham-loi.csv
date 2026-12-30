@@ -1,0 +1,61 @@
+﻿id,name,default_code,categ_id,standard_price,list_price
+nhom0.prod_0001,Sofa mẫu 01,SP00001,All / Phòng khách / Sofa,11980000,15410000
+nhom0.prod_0002,Giường mẫu 02,SP00002,All / Phòng ngủ / Giường,17660000,30370000
+nhom0.prod_0003,Ghế xoay mẫu 03,SP00003,All / Văn phòng / Ghế xoay,760000,1137000
+nhom0.prod_0004,Giường mẫu 04,SP00004,All / Phòng ngủ / Giường,3810000,6310000
+nhom0.prod_0005,Sofa mẫu 05,SP00005,All / Phòng khách / Sofa,24380000,35576000
+nhom0.prod_0006,Giường mẫu 06,SP00006,All / Phòng ngủ / Giường,6160000,10725000
+nhom0.prod_0007,Giường mẫu 07,SP00007,All / Phòng ngủ / Giường,9500000,16322000
+nhom0.prod_0008,Giường mẫu 08,SP00008,All / Phòng ngủ / Giường,13250000,20643000
+nhom0.prod_0009,Sofa mẫu 09,SP00009,All / Phòng khách / Sofa,13860000,24268000
+nhom0.prod_0010,Bàn trà mẫu 10,SP00010,All / Phòng khách / Bàn trà,2600000,3212000
+nhom0.prod_0011,Ghế xoay mẫu 11,SP00011,All / Văn phòng / Ghế xoay,5570000,7411000
+nhom0.prod_0012,Sofa mẫu 12,SP00012,All / Phòng khách / Sofa,20110000,29338000
+nhom0.prod_0013,Tủ hồ sơ mẫu 13,SP00013,All / Văn phòng / Tủ hồ sơ,1740000,2555000
+nhom0.prod_0014,Bàn trà mẫu 14,SP00014,All / Phòng khách / Bàn trà,2990000,5028000
+nhom0.prod_0015,Ghế xoay mẫu 15,SP00015,All / Văn phòng / Ghế xoay,5690000,9354000
+nhom0.prod_0016,Tủ hồ sơ mẫu 16,SP00016,All / Văn phòng / Tủ hồ sơ,3040000,5324000
+nhom0.prod_0017,Ghế xoay mẫu 17,SP00009,All / Văn phòng / Ghế xoay,2720000,4016000
+nhom0.prod_0018,Ghế xoay mẫu 18,SP00018,All / Văn phòng / Ghế xoay,4180000,5377000
+nhom0.prod_0019,Tủ hồ sơ mẫu 19,SP00019,All / Văn phòng / Tủ hồ sơ,5690000,10001000
+nhom0.prod_0020,Sofa mẫu 20,SP00020,All / Phòng khách / Sofa,17660000,24585000
+nhom0.prod_0021,Ghế xoay mẫu 21,SP00021,All / Văn phòng / Ghế xoay,5460000,8063000
+nhom0.prod_0022,Ghế xoay mẫu 22,SP00022,All / Văn phòng / Ghế xoay,4970000,6985000
+nhom0.prod_0023,Bàn trà mẫu 23,SP00023,All / Phòng khách / Bàn trà,2034000,1690000
+nhom0.prod_0024,Ghế xoay mẫu 24,SP00024,All / Văn phòng / Ghế xoay,950000,1146000
+nhom0.prod_0025,Giường mẫu 25,SP00025,All / Phòng ngủ / Giường,5460000,8445000
+nhom0.prod_0026,Ghế xoay mẫu 26,SP00026,All / Văn phòng / Ghế xoay,5470000,9413000
+nhom0.prod_0027,Ghế xoay mẫu 27,SP00027,All / Văn phòng / Ghế xoay,3410000,5298000
+nhom0.prod_0028,Tủ hồ sơ mẫu 28,SP00028,All / Văn phòng / Tủ hồ sơ,5800000,9724000
+nhom0.prod_0029,Tủ hồ sơ mẫu 29,SP00029,All / Văn phòng / Tủ hồ sơ,6900000,9434000
+nhom0.prod_0030,Ghế xoay mẫu 30,SP00030,All / Văn phòng / Ghế xoay,1200000,1710000
+nhom0.prod_0031,Tủ hồ sơ mẫu 31,SP00031,All / Văn phòng / Tủ hồ sơ,180,260
+nhom0.prod_0032,Ghế xoay mẫu 32,SP00032,All / Văn phòng / Ghế xoay,1820000,2282000
+nhom0.prod_0033,Ghế xoay mẫu 33,SP00033,All / Văn phòng / Ghế xoay,3520000,4820000
+nhom0.prod_0034,Giường mẫu 34,SP00034,All / Phòng ngủ / Giường,3360000,4745000
+nhom0.prod_0035,Ghế xoay mẫu 35,SP00035,All / Văn phòng / Ghế xoay,3310000,5944000
+nhom0.prod_0036,Ghế xoay mẫu 36,SP00036,All / Văn phòng / Ghế xoay,2420000,3960000
+nhom0.prod_0037,Giường mẫu 37,SP00037,All / Phòng ngủ / Giường,10640000,14151000
+nhom0.prod_0038,Ghế xoay mẫu 38,SP00038,All / Phòng khách / Sofa,3040000,4170000
+nhom0.prod_0039,Ghế xoay mẫu 39,SP00039,All / Văn phòng / Ghế xoay,3930000,6750000
+nhom0.prod_0040,Bàn trà mẫu 40,SP00040,All / Phòng khách / Bàn trà,3420000,4526000
+nhom0.prod_0041,Bàn trà mẫu 41,SP00041,All / Phòng khách / Bàn trà,3130000,4874000
+nhom0.prod_0042,Ghế xoay mẫu 42,SP00042,,4510000,6723000
+nhom0.prod_0043,Giường mẫu 43,SP00043,All / Phòng ngủ / Giường,14270000,20195000
+nhom0.prod_0044,Sofa mẫu 44,SP00044,All / Phòng khách / Sofa,16260000,19686000
+nhom0.prod_0045,Ghế xoay mẫu 45,SP00045,All / Văn phòng / Ghế xoay,1440000,2137000
+nhom0.prod_0046,Tủ hồ sơ mẫu 46,SP00046,All / Văn phòng / Tủ hồ sơ,2540000,4404000
+nhom0.prod_0047,Ghế xoay mẫu 47,SP00047,All / Văn phòng / Ghế xoay,1900000000,2887000000
+nhom0.prod_0048,Giường mẫu 48,SP00048,All / Phòng ngủ / Giường,8200000,13158000
+nhom0.prod_0049,Sofa mẫu 49,SP00049,All / Phòng khách / Sofa,12480000,21327000
+nhom0.prod_0050,Ghế xoay mẫu 50,SP00050,All / Văn phòng / Ghế xoay,3490000,5314000
+nhom0.prod_0051,Sofa mẫu 51,SP00051,All / Phòng khách / Sofa,11070000,19211000
+nhom0.prod_0051,Sofa mẫu 52,SP00052,All / Phòng khách / Sofa,14690000,17775000
+nhom0.prod_0053,Ghế xoay mẫu 53,SP00053,All / Văn phòng / Ghế xoay,3540000,6245000
+nhom0.prod_0054,Sofa mẫu 54,SP00054,All / Phòng khách / Sofa,21860000,26980000
+nhom0.prod_0055,Giường mẫu 55,SP00055,All / Phòng ngủ / Giường,5260000,6544000
+nhom0.prod_0056,  SOFA MẪU 12,SP00056,All / Phòng khách / Sofa,20110000,29338000
+nhom0.prod_0057,Tủ hồ sơ mẫu 57,SP00057,All / Văn phòng / Tủ hồ sơ,5850000,7367000
+nhom0.prod_0058,Tủ hồ sơ mẫu 58,SP00058,All / Văn phòng / Tủ hồ sơ,2940000,4160000
+nhom0.prod_0059,Bàn trà mẫu 59,SP00059,All / Phòng khách / Bàn trà,2750000,4124000
+nhom0.prod_0060,Sofa mẫu 60,SP00060,All / Phòng khách / Sofa,21020000,32906000

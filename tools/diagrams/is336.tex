@@ -1,0 +1,127 @@
+% IS336: ERP trên Odoo. Lane vẽ bằng \lane, bước AI dùng style ai (ô tô đậm).
+\tikzset{
+  bpstart/.style={circle,draw=ink,fill=surface,line width=1.6pt,minimum size=24pt,inner sep=0pt},
+  bpend/.style={circle,draw=ink,fill=surface,line width=3.6pt,minimum size=24pt,inner sep=0pt},
+  ai/.style={action=#1,fill=primary,text=onprimary},
+  ai/.default=120pt,
+  cond/.style={note,inner sep=4pt},
+}
+% \lane{y trên}{y dưới}{rộng}{tên}
+\newcommand\lane[4]{\draw[draw=edge] (0,#1) rectangle (#3,#2) (30,#1) -- (30,#2);
+  \node[rotate=90,font=\bfseries\sz{12},text=muted,inner sep=0pt] at (15,{(#1+#2)/2}) {#4};}
+
+%% diagram: is336-w1-bon-quy-trinh
+\begin{tikzpicture}
+  \node[action=260pt,minimum height=66pt] (l) at (140,40) {\T{Lead-to-Order}{Lead-to-Order}\\\sub{\T{Cơ hội, báo giá, đơn bán}{Opportunity, quotation, order}}};
+  \node[action=260pt,minimum height=66pt] (o) at (560,40) {\T{Order-to-Cash}{Order-to-Cash}\\\sub{\T{Giao hàng, hóa đơn, thu tiền}{Delivery, invoice, payment}}};
+  \node[action=260pt,minimum height=66pt] (p) at (140,180) {\T{Procure-to-Pay}{Procure-to-Pay}\\\sub{\T{Đặt mua, nhận hàng, trả tiền}{Order, receipt, payment}}};
+  \node[action=260pt,minimum height=66pt] (r) at (560,180) {\T{Record-to-Report}{Record-to-Report}\\\sub{\T{Bút toán, đối soát, báo cáo}{Entries, reconciliation, reports}}};
+  \draw[flow] (l) -- node[note,above] {\T{đơn bán}{sales order}} (o);
+  \draw[flow] (o) -- node[note,right] {\T{doanh thu, phải thu}{revenue, receivables}} (r);
+  \draw[flow] (p) -- node[note,above] {\T{chi phí, phải trả}{costs, payables}} (r);
+  \draw[dep] (500,73) -- (500,110) -- node[note,above] {\T{thiếu hàng thì đặt mua}{out of stock, buy more}} (140,110) -- (p.north);
+\end{tikzpicture}
+
+%% diagram: is336-w1-o2c
+\begin{tikzpicture}
+  \lane{0}{95}{760}{\T{KHÁCH}{CUSTOMER}}
+  \lane{95}{195}{760}{\T{BÁN HÀNG}{SALES}}
+  \lane{195}{285}{760}{\T{KHO}{WAREHOUSE}}
+  \lane{285}{375}{760}{\T{KẾ TOÁN}{ACCOUNTS}}
+  \node[bpstart] (s) at (60,47) {};
+  \node[action=104pt] (a) at (150,47) {\T{Gửi yêu cầu}{Send request}};
+  \node[action=104pt] (c) at (320,47) {\T{Xem báo giá}{Review quote}};
+  \node[choice=44pt] (x) at (460,47) {\bfseries X};
+  \node[bpend] (e1) at (700,47) {};
+  \node[action=104pt] (b) at (150,145) {\T{Lập báo giá}{Create quote}};
+  \node[action=116pt] (d) at (460,145) {\T{Xác nhận đơn}{Confirm order}};
+  \node[action=116pt] (g) at (460,240) {\T{Soạn, giao hàng}{Pick and ship}};
+  \node[action=116pt] (h) at (460,330) {\T{Xuất hóa đơn}{Issue invoice}};
+  \node[action=116pt] (t) at (615,330) {\T{Ghi nhận\\thanh toán}{Record\\payment}};
+  \node[bpend] (e2) at (725,330) {};
+  \draw[flow] (s) -- (a);
+  \draw[flow] (a) -- (b);
+  \draw[flow] (b) -- (320,145) -- (c);
+  \draw[flow] (c) -- (x);
+  \draw[flow] (x) -- node[cond,above] {\T{từ chối}{rejected}} (e1);
+  \draw[flow] (x) -- node[cond,right,pos=.4] {\T{đồng ý}{accepted}} (d);
+  \draw[flow] (d) -- (g);
+  \draw[flow] (g) -- (h);
+  \draw[flow] (h) -- (t);
+  \draw[flow] (t) -- (e2);
+\end{tikzpicture}
+
+%% diagram: is336-w2-du-lieu-goc
+\begin{tikzpicture}
+  \node[table=150pt] (c) at (80,30) {product.category};
+  \node[table=150pt] (t) at (360,30) {product.template};
+  \node[table=150pt] (p) at (640,30) {product.product};
+  \node[table=150pt] (w) at (80,140) {stock.warehouse};
+  \node[table=150pt] (l) at (360,140) {stock.location};
+  \node[table=150pt] (q) at (640,140) {stock.quant};
+  \node[table=150pt] (r) at (80,250) {res.partner};
+  \node[table=150pt] (a) at (360,250) {account.account};
+  \node[table=150pt] (j) at (640,250) {account.journal};
+  \draw[fk] (t) -- node[col,above] {categ\_id} (c);
+  \draw[fk] (p) -- node[col,above] {product\_tmpl\_id} (t);
+  \draw[fk] (q) -- node[col,right] {product\_id} (p);
+  \draw[fk] (l) -- node[col,above] {warehouse\_id} (w);
+  \draw[fk] (q) -- node[col,above] {location\_id} (l);
+  \draw[fk] (r) -- node[col,above] {\T{TK phải thu}{receivable}} (a);
+  \draw[fk] (j) -- node[col,above] {\T{TK mặc định}{default}} (a);
+\end{tikzpicture}
+
+%% diagram: is336-w4-p2p
+\begin{tikzpicture}
+  \lane{0}{115}{760}{\T{MUA HÀNG}{PURCHASE}}
+  \lane{115}{215}{760}{\T{KHO}{WAREHOUSE}}
+  \lane{215}{315}{760}{\T{KẾ TOÁN}{ACCOUNTS}}
+  \node[bpstart] (s) at (60,70) {};
+  \node[action=110pt] (a) at (150,70) {\T{Gửi yêu cầu\\báo giá}{Send RFQ}};
+  \node[choice=44pt] (x) at (270,70) {\bfseries X};
+  \node[action=110pt] (b) at (410,70) {\T{Xác nhận\\đơn mua}{Confirm PO}};
+  \node[action=110pt] (n) at (410,165) {\T{Nhận hàng}{Receive goods}};
+  \node[action=110pt] (k) at (600,165) {\T{Xử lý\\chênh lệch}{Resolve\\mismatch}};
+  \node[action=110pt] (h) at (410,265) {\T{Ghi hóa đơn\\mua}{Record bill}};
+  \node[choice=44pt] (y) at (530,265) {\bfseries X};
+  \node[action=70pt] (t) at (632,265) {\T{Trả tiền}{Pay}};
+  \node[bpend] (e) at (698,265) {};
+  \draw[flow] (s) -- (a);
+  \draw[flow] (a) -- (x);
+  \draw[flow] (x) -- node[cond,above] {\T{giá đạt}{price ok}} (b);
+  \draw[flow] (x) -- (270,18) -- node[cond,above,pos=.5,inner sep=1pt] {} (150,18) -- (a);
+  \node[cond,anchor=west] at (276,22) {\T{chưa đạt, hỏi nơi khác}{not ok, ask another vendor}};
+  \draw[flow] (b) -- (n);
+  \draw[flow] (n) -- (h);
+  \draw[flow] (h) -- (y);
+  \draw[flow] (y) -- node[cond,above,pos=.4] {\T{khớp}{match}} (t);
+  \draw[flow] (t) -- (e);
+  \draw[flow] (y) -- (530,215) -- node[cond,left,pos=0,anchor=south east] {\T{lệch}{mismatch}} (600,215) -- (k);
+  \draw[flow] (k) -- (738,165) -- (738,305) -- (410,305) -- (h);
+\end{tikzpicture}
+
+%% diagram: is336-w5-to-be
+\begin{tikzpicture}
+  \lane{0}{110}{760}{\T{HỆ THỐNG}{SYSTEM}}
+  \lane{110}{300}{760}{\T{KẾ TOÁN CÔNG NỢ}{RECEIVABLES}}
+  \node[bpstart] (s) at (60,55) {};
+  \node[action=110pt] (a) at (155,55) {\T{Ghi sổ\\hóa đơn}{Post invoice}};
+  \node[ai=120pt] (m) at (310,55) {\T{AI chấm điểm\\trả chậm}{AI scores\\late risk}};
+  \node[choice=44pt] (x) at (440,55) {\bfseries X};
+  \node[action=130pt] (g) at (620,55) {\T{Gắn nhãn, tạo\\việc nhắc nợ}{Tag, create\\reminder task}};
+  \node[action=130pt] (n) at (440,245) {\T{Nhắc nợ theo\\lịch thường}{Regular\\reminder}};
+  \node[action=130pt] (d) at (620,155) {\T{Xem lý do,\\quyết định}{Review and\\decide}};
+  \node[action=130pt] (c) at (620,245) {\T{Gọi sớm,\\ghi kết quả}{Call early,\\log result}};
+  \node[bpend] (e1) at (735,245) {};
+  \node[bpend] (e2) at (310,245) {};
+  \draw[flow] (s) -- (a);
+  \draw[flow] (a) -- (m);
+  \draw[flow] (m) -- (x);
+  \draw[flow] (x) -- node[cond,above] {\T{cao}{high}} (g);
+  \draw[flow] (x) -- node[cond,left,pos=.25] {\T{thấp}{low}} (n);
+  \draw[flow] (g) -- (d);
+  \draw[flow] (d) -- node[cond,right] {\T{đồng ý}{agree}} (c);
+  \draw[flow] (d) -- node[cond,above,pos=.45] {\T{bác bỏ}{reject}} (440,155);
+  \draw[flow] (c) -- (e1);
+  \draw[flow] (n) -- (e2);
+\end{tikzpicture}

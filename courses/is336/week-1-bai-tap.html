@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS336 Bài tập Tuần 1 - ERP, quy trình nghiệp vụ và AI.">
+  <title>Bài tập Tuần 1 · ERP, quy trình nghiệp vụ và AI - IS336</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-1-bai-tap.html" class="active">VI</a><a href="../../en/courses/is336/week-1.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-1.html">‹ Quay lại Tuần 1</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS336</a><span>/</span><a href="week-1.html">Tuần 1</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 1 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 1</h1>
+        <div class="week-meta"><span>IS336</span><span>Hướng A và B</span><span>8% điểm thực hành</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Gồm vẽ quy trình đổi trả, khởi tạo Odoo, lập hồ sơ dữ liệu và soi lỗi BPMN do AI vẽ.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Quy trình đầu tiên và hệ thống của nhóm</h2>
+        <p>Mục tiêu của tuần này là có một mô tả quy trình đúng và một môi trường chạy được. Cách chấm năm phần xem ở trang <a href="danh-gia.html#bai-tuan">Đánh giá</a>.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Việc</th><th>Ghi chú</th></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-loi">Bài lõi 1.1</a></td><td>Không dùng AI</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td>Lab <a href="#lab-a">A1</a> hoặc <a href="#lab-b">B1</a></td><td>Theo hướng đã chọn</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td><a href="#ve-nha">Bài 1.2, 1.3</a></td><td>Được dùng AI, kèm nhật ký</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td><a href="do-an.html#moc-nop">Nộp lần 1</a></td><td>Trước Buổi 2</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">BÀI LÕI</p>
+        <h2>Tự vẽ trước khi hỏi AI</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-1" data-no="1.1">Một cửa hàng cho khách đổi trả trong 7 ngày. Khách mang hàng tới, nhân viên kiểm tra tình trạng. Hàng lỗi do nhà sản xuất thì đổi mới nếu còn hàng, hết hàng thì hoàn tiền. Hàng hỏng do khách thì từ chối. Vẽ BPMN bằng tay trong 20 phút, đủ lane, cổng và sự kiện kết thúc.<span class="bai-check"><strong>Tự kiểm tra:</strong> Đếm số đường đi khác nhau từ đầu đến cuối. Mỗi đường phải kết thúc ở một sự kiện.</span><span class="bai-check"><strong>Tự kiểm tra:</strong> Chỉ ra bước nào làm thay đổi tồn kho, bước nào làm thay đổi tiền.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">LAB HƯỚNG A</p>
+        <h2>A1: Khởi tạo doanh nghiệp trên Odoo</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A1-1" data-no="A1.1"><strong>Tạo database.</strong> Bản Online giáo dục hoặc <a href="cong-cu.html#docker">Docker</a>. Bỏ chọn dữ liệu demo.</li>
+          <li id="bai-A1-2" data-no="A1.2"><strong>Cài ứng dụng.</strong> CRM, Sales, Inventory, Purchase, Invoicing (bản giáo dục cài Accounting).</li>
+          <li id="bai-A1-3" data-no="A1.3"><strong>Thông tin công ty.</strong> Địa chỉ tại Việt Nam, mã số thuế giả, tiền tệ VND.</li>
+          <li id="bai-A1-4" data-no="A1.4"><strong>Gói kế toán Việt Nam.</strong> Vào <code>Invoicing &gt; Configuration &gt; Settings</code>, mục Fiscal Localization, chọn Vietnam <strong>trước khi tạo hóa đơn đầu tiên</strong>. Mở Chart of Accounts, kiểm tra có tài khoản 131, 331, 511, 156.<span class="bai-hint"><strong>Gợi ý:</strong> Không cấu hình kết nối hóa đơn điện tử trong database học tập.</span></li>
+          <li id="bai-A1-5" data-no="A1.5"><strong>Tạo 5 người dùng</strong> theo bảng dưới, rồi thử quyền.<span class="bai-check"><strong>Tự kiểm tra:</strong> Đăng nhập bằng nhân viên bán hàng: Không thấy menu cấu hình kế toán, không ghi sổ được hóa đơn.</span></li>
+        </ol>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Người dùng</th><th>Vai trò</th><th>Quyền gợi ý</th></tr>
+          <tr><td>Giám đốc</td><td>Duyệt và xem toàn bộ</td><td>Quản trị mọi ứng dụng</td></tr>
+          <tr><td>Trưởng phòng kinh doanh</td><td>Quản lý pipeline, duyệt báo giá</td><td>Sales: Administrator</td></tr>
+          <tr><td>Nhân viên bán hàng</td><td>Lập cơ hội, báo giá</td><td>Sales: User, chỉ chứng từ của mình</td></tr>
+          <tr><td>Thủ kho, mua hàng</td><td>Đặt mua, nhập xuất</td><td>Purchase: User, Inventory: User</td></tr>
+          <tr><td>Kế toán</td><td>Hóa đơn, thanh toán</td><td>Invoicing: Billing Administrator</td></tr>
+        </table></div>
+        <div class="inline-warning"><strong>Bảng quyền trên có một điểm yếu:</strong> Một người vừa đặt mua vừa nhận hàng. Rủi ro là gì và nhóm sẽ bù bằng kiểm soát nào? Trả lời trong bài nộp.</div>
+        <p>Kịch bản doanh nghiệp được phác bằng <a href="cong-cu.html#prompt">prompt P6</a>, sau đó đối chiếu với một doanh nghiệp thật cùng ngành: Nhóm sản phẩm có tồn tại trên thị trường không, giá có hợp lý không, vì sao cần đúng 3 kho.</p>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">LAB HƯỚNG B</p>
+        <h2>B1: Chọn đề tài và lập hồ sơ dữ liệu</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B1-1" data-no="B1.1"><strong>Chọn 2 đề tài và 2 dataset</strong> từ trang <a href="do-an.html#huong-b">Đồ án</a>. Dataset phải là dữ liệu thật, từ 10.000 dòng, có cột thời gian nếu cần, có chỗ ghi kết quả vào Odoo và giấy phép cho phép học tập.</li>
+          <li id="bai-B1-2" data-no="B1.2"><strong>Lập hồ sơ</strong> cho từng bảng bằng hàm dưới đây. Đặt <code>DATA_DIR</code> là thư mục chứa dữ liệu.</li>
+          <li id="bai-B1-3" data-no="B1.3"><strong>Ra quyết định.</strong> So sánh quy mô, khoảng thời gian, tỉ lệ thiếu ở cột quan trọng, giấy phép, mức khớp với quy trình. Chọn một bộ và viết lý do trong 3 đến 5 câu.<span class="bai-check"><strong>Tự kiểm tra:</strong> Nêu một câu hỏi nghiên cứu mà dataset <strong>không</strong> trả lời được.</span></li>
+        </ol>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># ho_so.py
+import pandas as pd
+
+def ho_so(df, ten="dataset"):
+    """In tổng quan và trả về bảng hồ sơ của từng cột."""
+    print(f"{ten}: {len(df):,} dòng x {df.shape[1]} cột, "
+          f"{df.duplicated().sum():,} dòng trùng hoàn toàn")
+    rows = []
+    for c in df.columns:
+        s = df[c]
+        r = {"cot": c, "kieu": str(s.dtype),
+             "thieu_%": round(s.isna().mean() * 100, 2),
+             "so_gia_tri": s.nunique(dropna=True)}
+        if pd.api.types.is_numeric_dtype(s) or pd.api.types.is_datetime64_any_dtype(s):
+            r.update(min=s.min(), max=s.max())
+        else:
+            r.update(vi_du=", ".join(map(str, s.dropna().unique()[:3])))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+df = pd.read_excel(f"{DATA_DIR}/online_retail_II.xlsx", sheet_name="Year 2010-2011")
+ho_so(df, "Online Retail II 2010-2011")</code></pre></div>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">SOI LỖI</p>
+        <h2>BPMN do AI vẽ cho quy trình mua hàng</h2>
+        <p>AI trả về bảng dưới đây cho mô tả: "Bộ phận mua gửi yêu cầu báo giá cho nhà cung cấp. Giá đạt thì đặt mua. Kho nhận hàng và kiểm đếm, thiếu thì báo lại. Kế toán đối chiếu rồi trả tiền."</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>#</th><th>Lane</th><th>Phần tử</th><th>Loại</th><th>Đi tới</th></tr>
+          <tr><td>1</td><td>Mua hàng</td><td>Bắt đầu</td><td>Sự kiện</td><td>2</td></tr>
+          <tr><td>2</td><td>Mua hàng</td><td>Gửi yêu cầu báo giá</td><td>Hoạt động</td><td>3</td></tr>
+          <tr><td>3</td><td>Mua hàng</td><td>Giá đạt?</td><td>Cổng AND</td><td>4 (đạt), không ghi nhánh còn lại</td></tr>
+          <tr><td>4</td><td>Mua hàng</td><td>Đơn mua</td><td>Hoạt động</td><td>5</td></tr>
+          <tr><td>5</td><td>Kế toán</td><td>Nhận hàng và kiểm đếm</td><td>Hoạt động</td><td>6</td></tr>
+          <tr><td>6</td><td>Kho</td><td>Đủ hàng?</td><td>Cổng XOR</td><td>7 (đủ), 8 (thiếu)</td></tr>
+          <tr><td>7</td><td>Kế toán</td><td>Thanh toán</td><td>Hoạt động</td><td>9</td></tr>
+          <tr><td>8</td><td>Kho</td><td>Báo lại nhà cung cấp</td><td>Hoạt động</td><td>Không ghi</td></tr>
+          <tr><td>9</td><td>Kế toán</td><td>Kết thúc</td><td>Sự kiện</td><td></td></tr>
+        </table></div>
+        <p>Tìm <strong>ít nhất 6 lỗi</strong>. Với mỗi lỗi ghi: Dòng nào, vi phạm quy tắc nào hoặc thiếu ý nào trong mô tả, hậu quả nếu cấu hình hệ thống đúng theo sơ đồ này. Sau đó vẽ lại.</p>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">VỀ NHÀ</p>
+        <h2>Thẻ quy trình và bằng chứng kiểm chứng</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-2" data-no="1.2"><strong>Hướng A:</strong> Lập <a href="cong-cu.html#bieu-mau">thẻ quy trình</a> Order-to-Cash cho doanh nghiệp của nhóm, kèm BPMN có ít nhất 3 lane và 1 cổng XOR. <strong>Hướng B:</strong> Lập thẻ AS-IS cho quy trình mà dataset phản ánh, kèm BPMN và bảng cho biết cột nào chứng tỏ bước nào đã xảy ra, vào lúc nào.<span class="bai-check"><strong>Tự kiểm tra:</strong> Mỗi KPI chỉ được đúng trường dữ liệu dùng để tính.</span></li>
+          <li id="bai-1-3" data-no="1.3">Nhờ AI vẽ lại chính quy trình đó bằng P1. Lập bảng so sánh hai bản: Chỗ AI làm tốt hơn, chỗ AI bịa thêm bước, chỗ AI bỏ sót ngoại lệ của doanh nghiệp.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có ít nhất ba khẳng định của AI được kiểm lại bằng tài liệu Odoo hoặc dataset.</span></li>
+        </ol>
+
+        <h3>Nộp bài</h3>
+        <p>File PDF gồm thẻ quy trình, BPMN, bài soi lỗi; ảnh database đã cấu hình (A) hoặc notebook hồ sơ dữ liệu (B); nhật ký AI.</p>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">ÔN TẬP</p>
+        <h2>Câu hỏi cho phần vấn đáp</h2>
+        <ol class="question-list">
+          <li>Vì sao nói chuỗi chứng từ là xương sống của ERP? Cho ví dụ một chuỗi bị đứt và hậu quả.</li>
+          <li>Doanh nghiệp chỉ bán dịch vụ, không có kho, cần những quy trình lõi nào?</li>
+          <li>Khi nào nên dùng cổng AND thay cho cổng XOR trong Order-to-Cash?</li>
+          <li>Phần nào của môn học không làm được trên Odoo Community?</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+          <a href="week-1.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 1: ERP, quy trình nghiệp vụ và AI</span></a>
+          <a href="week-2.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 2: Dữ liệu gốc và chất lượng dữ liệu</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

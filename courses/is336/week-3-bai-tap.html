@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS336 Bài tập Tuần 3 - Bán hàng: Lead-to-Order và Order-to-Cash.">
+  <title>Bài tập Tuần 3 · Bán hàng: Lead-to-Order và Order-to-Cash - IS336</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-3-bai-tap.html" class="active">VI</a><a href="../../en/courses/is336/week-3.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Quay lại Tuần 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS336</a><span>/</span><a href="week-3.html">Tuần 3</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 3 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 3</h1>
+        <div class="week-meta"><span>IS336</span><span>Hướng A và B</span><span>8% điểm thực hành</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Gồm chạy chuỗi bán hàng có giao thiếu, đo KPI nền và soi event log 30 đơn bán.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Bán được hàng, và đo được quá trình bán</h2>
+        <p>Phần khó của tuần không phải là tạo 100 báo giá mà là làm cho chuỗi chứng từ còn đúng khi khách đổi ý hoặc kho thiếu hàng.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Việc</th><th>Ghi chú</th></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-loi">Bài lõi 3.1, 3.2</a></td><td>Không dùng AI</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td>Lab <a href="#lab-a">A3</a> hoặc <a href="#lab-b">B3</a></td><td>Theo hướng đã chọn</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td><a href="#ve-nha">Bài 3.3 đến 3.5</a></td><td>Được dùng AI, kèm nhật ký</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td>Cập nhật Gantt</td><td>Chuẩn bị trình bày ở Buổi 4</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">BÀI LÕI</p>
+        <h2>Đọc số trước khi bấm nút</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-3-1" data-no="3.1">Một đơn bán 10 ghế, giá 1.200.000 đồng, thuế 10%. Kho còn 6 ghế. Giao 6 ghế, xuất hóa đơn phần đã giao, khách trả 5.000.000 đồng. Viết ra: Số lượng trên backorder, tổng tiền hóa đơn, số còn phải thu, trạng thái hóa đơn. Sau đó làm trên Odoo và so sánh.<span class="bai-check"><strong>Tự kiểm tra:</strong> Nếu dự đoán sai, ghi lại vì sao. Phần giải thích được tính điểm.</span></li>
+          <li id="bai-3-2" data-no="3.2">Từ bảng 5 cơ hội dưới đây, tính tỉ lệ chốt, doanh thu dự kiến có trọng số và trung vị thời gian bán hàng bằng tay. Cơ hội nào làm trung bình và trung vị lệch nhau nhiều nhất?</li>
+        </ol>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Cơ hội</th><th>Trạng thái</th><th>Doanh thu dự kiến</th><th>Xác suất</th><th>Ngày tạo</th><th>Ngày đóng</th></tr>
+          <tr><td>A</td><td>Won</td><td>40 triệu</td><td>100%</td><td>02/03</td><td>12/03</td></tr>
+          <tr><td>B</td><td>Won</td><td>15 triệu</td><td>100%</td><td>03/03</td><td>09/03</td></tr>
+          <tr><td>C</td><td>Lost</td><td>80 triệu</td><td>0%</td><td>05/03</td><td>25/03</td></tr>
+          <tr><td>D</td><td>Proposition</td><td>120 triệu</td><td>60%</td><td>10/03</td><td>Chưa đóng</td></tr>
+          <tr><td>E</td><td>Won</td><td>22 triệu</td><td>100%</td><td>01/02</td><td>28/03</td></tr>
+        </table></div>
+        <p>Số liệu trên lớp có thể được đổi, cách làm giữ nguyên.</p>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">LAB HƯỚNG A</p>
+        <h2>A3: CRM và Sales</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A3-1" data-no="A3.1"><strong>Cấu hình pipeline</strong> theo ngành của nhóm trong <code>CRM &gt; Configuration</code>: Stage, loại activity, kế hoạch 3 activity cho cơ hội mới, lý do mất, đội bán hàng.<span class="bai-check"><strong>Tự kiểm tra:</strong> Mỗi stage có điều kiện vào rõ ràng, viết thành một câu.</span></li>
+          <li id="bai-A3-2" data-no="A3.2"><strong>Chuỗi trơn.</strong> Một cơ hội đi hết từ tạo mới đến thu tiền, làm bằng tay.</li>
+          <li id="bai-A3-3" data-no="A3.3"><strong>Chuỗi lệch.</strong> Một đơn giao làm hai đợt, một khách trả lại một phần hàng sau khi đã thanh toán.<span class="bai-check"><strong>Tự kiểm tra:</strong> Tồn kho, hóa đơn, credit note và công nợ của khách khớp nhau sau khi xử lý.</span></li>
+          <li id="bai-A3-4" data-no="A3.4"><strong>Lead scoring.</strong> Trong <code>CRM &gt; Configuration &gt; Settings</code>, chọn biến dùng để tính, bấm Update Probabilities, so sánh xác suất của 5 cơ hội trước và sau.<span class="bai-check"><strong>Tự kiểm tra:</strong> Giải thích vì sao với dữ liệu sinh ngẫu nhiên, xác suất này không có ý nghĩa dự báo.</span></li>
+          <li id="bai-A3-5" data-no="A3.5"><strong>Tạo hàng loạt</strong> từ 100 cơ hội, mỗi stage ít nhất 10, và từ 100 báo giá bằng <a href="week-3.html#tao-hang-loat">script</a> hoặc import CSV.<span class="bai-check"><strong>Tự kiểm tra:</strong> Chạy script hai lần, số báo giá không tăng. Tính tay tổng tiền của 5 báo giá ngẫu nhiên.</span></li>
+        </ol>
+        <div class="inline-ok"><strong>Tồn đầu kỳ chưa có:</strong> Tồn đầy đủ được nhập ở Tuần 4. Tại lớp, nhập tạm số lượng cho vài sản phẩm trong <code>Inventory &gt; Operations &gt; Adjustments &gt; Physical Inventory</code>.</div>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">LAB HƯỚNG B</p>
+        <h2>B3: KPI nền và khám phá quy trình</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B3-1" data-no="B3.1"><strong>KPI nền.</strong> Ít nhất 3 KPI, ghi công thức, giá trị và cột nguồn.<span class="bai-check"><strong>Tự kiểm tra:</strong> Mỗi KPI tính bằng hai cách, ví dụ pandas và kiểm tay trên 10 dòng.</span></li>
+          <li id="bai-B3-2" data-no="B3.2"><strong>Event log.</strong> Dựng từ dataset, đếm số case, số sự kiện và số sự kiện mất thời gian.</li>
+          <li id="bai-B3-3" data-no="B3.3"><strong>Biến thể và thời gian chờ.</strong> 5 biến thể lớn nhất, trung vị và p90 giữa các bước.<span class="bai-check"><strong>Tự kiểm tra:</strong> Tổng số case trong bảng biến thể bằng số case trong event log.</span></li>
+          <li id="bai-B3-4" data-no="B3.4"><strong>Khám phá bằng PM4Py</strong> với <code>noise_threshold</code> là 0 và 0,2. Hai sơ đồ khác nhau ở đâu, phần bị bỏ đi chiếm bao nhiêu case?</li>
+          <li id="bai-B3-5" data-no="B3.5"><strong>Ba điểm nghẽn.</strong> Mỗi điểm gồm số liệu, ảnh hưởng tới KPI, giả thuyết nguyên nhân và <strong>một phép kiểm có thể bác bỏ giả thuyết đó</strong>.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có ít nhất một giả thuyết bị dữ liệu bác bỏ và được giữ lại trong báo cáo.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">SOI LỖI</p>
+        <h2>Event log 30 đơn bán có 6 case bất thường</h2>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>event-log-loi.csv</strong><span>File CSV · 30 đơn bán, 4 cột case_id, activity, timestamp, resource</span></div>
+          <a class="dark-button" href="../../assets/file/is336/event-log-loi.csv" download>Tải file <span>↓</span></a>
+        </div>
+        <p>Tìm 6 case khác thường. Với mỗi case, xếp vào một trong ba loại và giải thích:</p>
+        <ol class="question-list">
+          <li><strong>Lỗi dữ liệu:</strong> Không thể xảy ra trong thực tế.</li>
+          <li><strong>Vi phạm kiểm soát:</strong> Có thể xảy ra nhưng quy trình không cho phép.</li>
+          <li><strong>Ngoại lệ hợp lệ:</strong> Bất thường nhưng có lý do kinh doanh, phải hỏi thêm mới kết luận.</li>
+        </ol>
+        <div class="inline-warning"><strong>Không phải case nào cũng là lỗi:</strong> Kết luận gian lận khi chỉ mới thấy bất thường là lỗi nặng hơn bỏ sót. Có một case mà chỉ nhìn thứ tự hoạt động sẽ không thấy gì lạ.</div>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">VỀ NHÀ</p>
+        <h2>Số liệu bán hàng và bằng chứng</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-3-3" data-no="3.3"><strong>Hướng A:</strong> Đủ 100 cơ hội, 100 báo giá, 50 đơn bán; ảnh pipeline và báo cáo bán hàng; mã chứng từ của hai chuỗi lệch. <strong>Hướng B:</strong> Bảng KPI nền, sơ đồ khám phá, 5 biến thể, 3 điểm nghẽn.</li>
+          <li id="bai-3-4" data-no="3.4">Xuất event log từ Odoo (A) hoặc dataset (B), nhờ AI đọc 20 case và mô tả quy trình bằng lời. Kiểm lại ba khẳng định của AI bằng code, trong đó ít nhất một khẳng định về <strong>con số</strong>.</li>
+          <li id="bai-3-5" data-no="3.5">Chọn một KPI ở <a href="week-3.html#kpi">bảng KPI</a>. Nêu một cách làm KPI đó đẹp lên mà doanh nghiệp không tốt hơn, và chỉ số thứ hai cần theo dõi kèm để phát hiện.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">ÔN TẬP</p>
+        <h2>Câu hỏi cho phần vấn đáp</h2>
+        <ol class="question-list">
+          <li>Vì sao không nên dùng doanh thu dự kiến có trọng số như một dự báo chính xác?</li>
+          <li>Vì sao trung vị thường tốt hơn trung bình khi đo thời gian?</li>
+          <li>Một đơn bán giao làm 2 lần thì event log có mấy sự kiện "Giao hàng"? Ảnh hưởng gì tới biến thể?</li>
+          <li>Nêu một câu hỏi mà event log trả lời được còn báo cáo pivot thì không.</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+          <a href="week-3.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 3: Bán hàng: Lead-to-Order và Order-to-Cash</span></a>
+          <a href="week-4.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 4: Mua hàng và kho: Procure-to-Pay</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

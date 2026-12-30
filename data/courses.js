@@ -146,11 +146,19 @@ window.COURSES = [
     englishName: 'Enterprise Resource Planning',
     category: 'Chuyên ngành',
     categoryEn: 'Specialization',
-    desc: 'Tổng quan hệ thống ERP và cách các phân hệ nghiệp vụ trong doanh nghiệp kết nối với nhau.',
-    descEn: 'An overview of ERP systems and how business modules in an enterprise connect.',
-    topics: ['Kiến trúc ERP', 'Các phân hệ nghiệp vụ', 'Triển khai thực tế'],
-    topicsEn: ['ERP architecture', 'Business modules', 'Real-world rollout'],
-    icon: '<path d="M4 17V5.5l6-2.5 6 2.5V17"/><path d="M8 17v-4.5h4V17"/><path d="M7.5 7.5h1M11.5 7.5h1M7.5 10.5h1M11.5 10.5h1"/>'
+    desc: 'Bốn quy trình lõi của doanh nghiệp trên Odoo 20: Bán hàng, mua hàng và kho, kế toán, phân tích quy trình cùng AI.',
+    descEn: 'Four core business processes on Odoo 20: sales, purchasing and inventory, accounting, and process analysis with AI.',
+    topics: ['Quy trình & BPMN', 'Odoo 20', 'Kiểm chứng AI'],
+    topicsEn: ['Processes & BPMN', 'Odoo 20', 'Verifying AI'],
+    icon: '<path d="M4 17V5.5l6-2.5 6 2.5V17"/><path d="M8 17v-4.5h4V17"/><path d="M7.5 7.5h1M11.5 7.5h1M7.5 10.5h1M11.5 10.5h1"/>',
+    roadmap: [
+      { vi: 'ERP, quy trình nghiệp vụ và AI', en: 'ERP, Business Processes & AI', topics: 'Bốn quy trình lõi · BPMN · Odoo 20', topicsEn: 'Core processes · BPMN · Odoo 20' },
+      { vi: 'Dữ liệu gốc và chất lượng dữ liệu', en: 'Master Data & Data Quality', topics: 'Import · 6 chiều chất lượng · Làm sạch', topicsEn: 'Import · 6 quality dimensions · Cleaning' },
+      { vi: 'Bán hàng: Lead-to-Order và Order-to-Cash', en: 'Lead-to-Order & Order-to-Cash', topics: 'CRM · KPI · Event log', topicsEn: 'CRM · KPIs · Event log' },
+      { vi: 'Mua hàng và kho: Procure-to-Pay', en: 'Procure-to-Pay & Inventory', topics: 'Đối chiếu 3 bước · Min/max · Baseline', topicsEn: '3-way match · Min/max · Baseline' },
+      { vi: 'Kế toán, công nợ và tiền: Record-to-Report', en: 'Record-to-Report', topics: 'Bút toán · Đối soát · Tích hợp AI', topicsEn: 'Entries · Reconciliation · AI integration' },
+      { vi: 'Kiểm tra tổng thể và bảo vệ đồ án', en: 'Final Checks & Project Defense', topics: 'Gói bất ngờ · Rủi ro AI · Vấn đáp', topicsEn: 'Surprise pack · AI risks · Q&A' }
+    ]
   },
   {
     code: 'IS208',

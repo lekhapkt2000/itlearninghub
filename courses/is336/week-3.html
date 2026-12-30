@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS336 Tuần 3 · Bán hàng: Lead-to-Order và Order-to-Cash: Chạy trọn chuỗi từ cơ hội đến thu tiền, tính KPI và đọc được quy trình thật từ event log.">
+  <title>Tuần 3 · Bán hàng: Lead-to-Order và Order-to-Cash - IS336</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-3.html" class="active">VI</a><a href="../../en/courses/is336/week-3.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">Tổng quan IS336 <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS336</a><span>/</span>Tuần 3</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">BUỔI 03</span>
+        <h1>Bán hàng: Lead-to-Order và Order-to-Cash</h1>
+        <div class="week-meta"><span>5 tiết</span><span>CRM / Sales</span><span>Event log</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Chạy trọn chuỗi từ cơ hội đến thu tiền, tính KPI và đọc được quy trình thật từ event log.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS336">
+      <a href="index.html">Tổng quan</a>
+      <a href="danh-gia.html">Đánh giá</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html" class="active">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Tuần 6</a>
+      <a href="do-an.html">Đồ án</a>
+      <a href="cong-cu.html">Công cụ</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#pipeline" data-toc><b>01</b> Pipeline</a>
+        <a href="#chuoi-o2c" data-toc><b>02</b> Chuỗi chứng từ</a>
+        <a href="#kpi" data-toc><b>03</b> KPI</a>
+        <a href="#event-log" data-toc><b>04</b> Event log</a>
+        <a href="#tao-hang-loat" data-toc><b>05</b> JSON-2</a>
+        <a href="#kham-pha" data-toc><b>06</b> Khám phá</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="pipeline">
+          <p class="eyebrow">01 · PIPELINE</p>
+          <h2>Từ cơ hội đến đơn bán</h2>
+          <p>Mỗi cơ hội (<code>crm.lead</code>) nằm ở một <strong>stage</strong>. Nhân viên lên lịch <strong>activity</strong> như gọi điện, gặp mặt để đẩy cơ hội sang stage sau.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Stage</th><th>Xác suất minh họa</th><th>Điều kiện để chuyển sang</th></tr>
+            <tr><td><strong>New</strong></td><td>10%</td><td>Có thông tin liên hệ</td></tr>
+            <tr><td><strong>Qualified</strong></td><td>30%</td><td>Đã xác nhận nhu cầu và ngân sách</td></tr>
+            <tr><td><strong>Proposition</strong></td><td>60%</td><td>Đã gửi báo giá</td></tr>
+            <tr><td><strong>Won</strong></td><td>100%</td><td>Khách xác nhận đơn</td></tr>
+            <tr><td><strong>Lost</strong></td><td>0%</td><td>Có ghi lý do mất</td></tr>
+          </table></div>
+          <p>Doanh thu dự kiến có trọng số bằng <code>Expected Revenue</code> nhân <code>Probability</code>. Odoo tính xác suất từng cơ hội bằng Predictive Lead Scoring, dựa trên lịch sử thắng thua.</p>
+          <div class="inline-warning"><strong>Cơ hội đứng yên không phải cơ hội tốt:</strong> Một cơ hội nằm ở Proposition 90 ngày vẫn được cộng vào doanh thu dự kiến. Cần xem thêm thời gian ở từng stage.</div>
+        </section>
+
+        <section class="lesson-section" id="chuoi-o2c">
+          <p class="eyebrow">02 · CHUỖI CHỨNG TỪ</p>
+          <h2>Order-to-Cash trong Odoo</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Bước</th><th>Nút bấm</th><th>Model</th><th>Trường thời gian</th></tr>
+            <tr><td>Tạo báo giá</td><td><code>New Quotation</code></td><td><code>sale.order</code></td><td>create_date</td></tr>
+            <tr><td>Xác nhận đơn</td><td><code>Confirm</code></td><td><code>sale.order</code></td><td>date_order</td></tr>
+            <tr><td>Giao hàng</td><td><code>Validate</code></td><td><code>stock.picking</code></td><td>date_done</td></tr>
+            <tr><td>Xuất hóa đơn</td><td><code>Create Invoice</code>, <code>Confirm</code></td><td><code>account.move</code></td><td>create_date, invoice_date</td></tr>
+            <tr><td>Thu tiền</td><td><code>Pay</code></td><td><code>account.payment</code></td><td>date</td></tr>
+          </table></div>
+          <p>Khi kho không đủ hàng, Odoo hỏi có tạo <strong>backorder</strong> không. Backorder là phiếu giao mới cho phần còn thiếu, vẫn nối với đơn bán ban đầu.</p>
+        </section>
+
+        <section class="lesson-section" id="kpi">
+          <p class="eyebrow">03 · KPI</p>
+          <h2>Đo quy trình bán hàng</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>KPI</th><th>Công thức</th><th>Lưu ý khi tính</th></tr>
+            <tr><td><strong>Tỉ lệ chốt</strong></td><td>Số Won / (Won + Lost) trong kỳ</td><td>Không tính cơ hội còn đang mở</td></tr>
+            <tr><td><strong>Thời gian bán hàng</strong></td><td>Trung vị của ngày đóng trừ ngày tạo</td><td>Dùng trung vị vì vài ca kéo dài làm trung bình lệch</td></tr>
+            <tr><td><strong>Chuyển báo giá thành đơn</strong></td><td>Số đơn xác nhận / số báo giá đã gửi</td><td>Báo giá nháp chưa gửi thì không tính</td></tr>
+            <tr><td><strong>Giao đúng hạn (OTD)</strong></td><td>Số phiếu giao xong đúng hạn / số phiếu đã giao</td><td>Phiếu quá hạn <strong>chưa giao</strong> bị bỏ sót, phải báo riêng</td></tr>
+            <tr><td><strong>Số ngày thu tiền (DSO)</strong></td><td>Phải thu cuối kỳ / doanh thu bán chịu × số ngày của kỳ</td><td>Doanh thu tăng mạnh cuối kỳ làm DSO cao dù khách trả đúng hạn</td></tr>
+          </table></div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Tháng này OTD đạt 98%, nhưng có 40 phiếu quá hạn vẫn chưa giao. Kết luận nào đúng?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Giao hàng đang tốt vì 98% rất cao</button>
+              <button class="qc-option" type="button" data-correct="true">OTD chỉ tính phiếu đã giao nên đang che đi 40 phiếu trễ</button>
+              <button class="qc-option" type="button" data-correct="false">Phải tính trung bình thay cho tỉ lệ</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! Chỉ số chỉ nhìn vào việc đã xong thì không bao giờ thấy việc đang kẹt.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="event-log">
+          <p class="eyebrow">04 · EVENT LOG</p>
+          <h2>Từ chứng từ đến event log</h2>
+          <div class="definition"><strong>Event log.</strong> Bảng mà mỗi dòng là một sự kiện, tối thiểu có ba cột: <strong>Case ID</strong> (đối tượng đi qua quy trình), <strong>Activity</strong> (việc đã làm), <strong>Timestamp</strong> (thời điểm).</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>case_id</th><th>activity</th><th>timestamp</th><th>resource</th></tr>
+            <tr><td>S00012</td><td><code>Tạo báo giá</code></td><td><code>2026-03-02 09:14</code></td><td><code>ban.hang1</code></td></tr>
+            <tr><td>S00012</td><td><code>Xác nhận đơn</code></td><td><code>2026-03-04 15:40</code></td><td><code>ban.hang1</code></td></tr>
+            <tr><td>S00012</td><td><code>Giao hàng</code></td><td><code>2026-03-06 10:05</code></td><td><code>thu.kho</code></td></tr>
+            <tr><td>S00012</td><td><code>Xuất hóa đơn</code></td><td><code>2026-03-06 16:22</code></td><td><code>ke.toan</code></td></tr>
+            <tr><td>S00012</td><td><code>Nhận thanh toán</code></td><td><code>2026-03-20 08:30</code></td><td><code>ke.toan</code></td></tr>
+          </table></div>
+          <p>Từ event log, thuật toán dựng lại quy trình <strong>thực tế</strong>, thường khác quy trình trên giấy. Mỗi chuỗi hoạt động khác nhau gọi là một <strong>biến thể</strong>. Vài biến thể chiếm phần lớn số case, còn biến thể hiếm là nơi tìm thấy việc làm lại, ngoại lệ và gian lận.</p>
+
+          <h3>Xuất event log từ Odoo</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># event_log.py
+import pandas as pd
+from odoo_client import search_read
+
+so = search_read("sale.order", [], ["name", "create_date", "date_order", "state"])
+pk = search_read("stock.picking", [["picking_type_code", "=", "outgoing"],
+                                   ["state", "=", "done"]], ["origin", "date_done"])
+hd = search_read("account.move", [["move_type", "=", "out_invoice"], ["state", "=", "posted"]],
+                 ["invoice_origin", "create_date"])
+
+ev = []
+for r in so:
+    ev.append((r["name"], "Tạo báo giá", r["create_date"]))
+    if r["state"] == "sale":
+        ev.append((r["name"], "Xác nhận đơn", r["date_order"]))
+ev += [(r["origin"], "Giao hàng", r["date_done"]) for r in pk if r["origin"]]
+ev += [(r["invoice_origin"], "Xuất hóa đơn", r["create_date"]) for r in hd if r["invoice_origin"]]
+
+log = pd.DataFrame(ev, columns=["case_id", "activity", "timestamp"])
+log["timestamp"] = pd.to_datetime(log["timestamp"], errors="coerce")
+print("Sự kiện mất thời gian:", log.timestamp.isna().sum())     # phải bằng 0
+log["timestamp"] += pd.Timedelta(hours=7)                       # Odoo trả giờ UTC
+log = log.dropna().sort_values(["case_id", "timestamp"])
+log.to_csv("o2c_event_log.csv", index=False)
+print(log.groupby("activity").size())</code></pre></div>
+          <div class="inline-danger"><strong>Trộn hai kiểu thời gian làm mất dữ liệu:</strong> Nếu dùng <code>invoice_date</code> (chỉ có ngày) chung cột với <code>date_done</code> (có giờ), pandas có thể biến toàn bộ ngày hóa đơn thành ô trống rồi <code>dropna()</code> xóa đi, không báo lỗi gì. Vì vậy script dùng <code>create_date</code> và <strong>in số sự kiện mất thời gian</strong>.</div>
+        </section>
+
+        <section class="lesson-section" id="tao-hang-loat">
+          <p class="eyebrow">05 · JSON-2</p>
+          <h2>Tạo báo giá hàng loạt</h2>
+          <p>Cần file <a href="cong-cu.html#json2">odoo_client.py</a> nằm cùng thư mục:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># tao_bao_gia.py
+import random
+from odoo_client import search_read, tim_hoac_tao, call
+
+random.seed(7)
+khach = search_read("res.partner", [["customer_rank", "&gt;", 0]], ["id"], limit=200)
+hang = search_read("product.product", [["sale_ok", "=", True]], ["id", "list_price"], limit=300)
+
+vals = []
+for i in range(20):
+    dong = random.sample(hang, k=random.randint(1, 4))
+    vals.append({
+        "client_order_ref": f"LO1-{i:03d}",          # khóa chống tạo trùng
+        "partner_id": random.choice(khach)["id"],
+        "order_line": [[0, 0, {"product_id": p["id"],
+                               "product_uom_qty": random.randint(1, 5),
+                               "price_unit": p["list_price"]}] for p in dong],
+    })
+ids = list(tim_hoac_tao("sale.order", "client_order_ref", vals).values())
+print("Có", len(ids), "báo giá")
+
+# Dữ liệu thử: Xác nhận một nửa. Kết quả do AI tạo thì phải có người bấm Confirm
+nhap = search_read("sale.order", [["id", "in", ids[:10]], ["state", "=", "draft"]], ["id"])
+if nhap:
+    call("sale.order", "action_confirm", ids=[r["id"] for r in nhap])
+print("Vừa xác nhận", len(nhap), "đơn")</code></pre></div>
+          <div class="inline-warning"><strong>Xác nhận bằng script thì mọi đơn cùng một thời điểm:</strong> Khi xác nhận, Odoo ghi <code>date_order</code> là lúc bấm. 50 đơn xác nhận trong một giây khiến mọi KPI về thời gian vô nghĩa. Hãy chia thành nhiều đợt, nhiều ngày, và nói rõ trong báo cáo phần nào là dữ liệu sinh.</div>
+        </section>
+
+        <section class="lesson-section" id="kham-pha">
+          <p class="eyebrow">06 · KHÁM PHÁ</p>
+          <h2>Tính KPI nền và biến thể trên Olist</h2>
+          <p>Olist không có bảng sự kiện, nhưng mỗi cột thời gian là một hoạt động.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_kpi.py
+import pandas as pd
+
+cot = ["order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date",
+       "order_delivered_customer_date", "order_estimated_delivery_date"]
+o = pd.read_csv(f"{DATA_DIR}/olist_orders_dataset.csv", parse_dates=cot)
+d = o[o.order_status == "delivered"].dropna(subset=["order_delivered_customer_date"]).copy()
+
+gio = lambda a, b: (d[a] - d[b]).dt.total_seconds() / 3600
+d["gio_duyet"] = gio("order_approved_at", "order_purchase_timestamp")
+d["ngay_nhan"] = gio("order_delivered_customer_date", "order_purchase_timestamp") / 24
+d["tre"] = d.order_delivered_customer_date.dt.normalize() &gt; d.order_estimated_delivery_date
+print(pd.Series({
+    "Số đơn đã giao": len(d),
+    "Trung vị giờ duyệt đơn": d.gio_duyet.median(),
+    "Trung vị ngày từ đặt tới nhận": d.ngay_nhan.median(),
+    "Tỷ lệ giao đúng hạn (%)": 100 * (1 - d.tre.mean()),
+}).round(2))</code></pre></div>
+          <p>Chuyển bảng rộng thành event log, đếm biến thể và đo thời gian chờ:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_log.py
+ten = {"order_purchase_timestamp": "Đặt hàng",
+       "order_approved_at": "Duyệt thanh toán",
+       "order_delivered_carrier_date": "Giao cho vận chuyển",
+       "order_delivered_customer_date": "Khách nhận hàng"}
+log = o.melt(id_vars="order_id", value_vars=list(ten), var_name="cot", value_name="timestamp")
+log = log.dropna(subset=["timestamp"]).rename(columns={"order_id": "case_id"})
+log["activity"] = log.cot.map(ten)
+log = log.sort_values(["case_id", "timestamp"])[["case_id", "activity", "timestamp"]]
+
+bien_the = log.groupby("case_id")["activity"].agg(" -&gt; ".join).value_counts().to_frame("so_case")
+bien_the["ty_le_%"] = (100 * bien_the.so_case / bien_the.so_case.sum()).round(2)
+print(bien_the.head(5))
+
+nhom = log.groupby("case_id")
+log["buoc_sau"] = nhom["activity"].shift(-1)
+log["cho_gio"] = (nhom["timestamp"].shift(-1) - log.timestamp).dt.total_seconds() / 3600
+cho = log.dropna(subset=["buoc_sau"]).groupby(["activity", "buoc_sau"])["cho_gio"]
+print(cho.agg(so_lan="count", trung_vi="median", p90=lambda s: s.quantile(0.9)).round(1))</code></pre></div>
+          <p>Vẽ quy trình bằng PM4Py:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code># olist_pm4py.py
+# pip install pm4py, cần thêm Graphviz để vẽ
+import pm4py
+ev = pm4py.format_dataframe(log[["case_id", "activity", "timestamp"]], case_id="case_id",
+                            activity_key="activity", timestamp_key="timestamp")
+dfg, start, end = pm4py.discover_dfg(ev)
+pm4py.save_vis_dfg(dfg, start, end, "dfg.png")
+bpmn = pm4py.discover_bpmn_inductive(ev, noise_threshold=0.2)
+pm4py.save_vis_bpmn(bpmn, "bpmn_kham_pha.png")</code></pre></div>
+          <div class="inline-warning"><strong>Đừng xóa biến thể lạ:</strong> Case có "Giao cho vận chuyển" trước "Duyệt thanh toán" có thể là lỗi ghi giờ, cũng có thể là quy trình thật. Đếm, xem vài case cụ thể rồi mới kết luận.</div>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP TUẦN 3</span>
+              <h3>Bán hàng và khám phá quy trình</h3>
+              <p>Hướng A chạy trọn chuỗi bán hàng có giao thiếu, hướng B đo KPI nền và điểm nghẽn, cả lớp soi event log 30 đơn.</p>
+            </div>
+            <a class="primary-button" href="week-3-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-2.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 2: Dữ liệu gốc và chất lượng dữ liệu</span></a>
+          <a href="week-4.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 4: Mua hàng và kho: Procure-to-Pay</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>3<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:50%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="pipeline"><b>○</b> Pipeline</li>
+            <li data-section="chuoi-o2c"><b>○</b> Chuỗi chứng từ</li>
+            <li data-section="kpi"><b>○</b> KPI</li>
+            <li data-section="event-log"><b>○</b> Event log</li>
+            <li data-section="tao-hang-loat"><b>○</b> JSON-2</li>
+            <li data-section="kham-pha"><b>○</b> Khám phá</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

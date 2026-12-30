@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS336 Bài tập Tuần 5 - Kế toán, công nợ và tiền: Record-to-Report.">
+  <title>Bài tập Tuần 5 · Kế toán, công nợ và tiền: Record-to-Report - IS336</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-5-bai-tap.html" class="active">VI</a><a href="../../en/courses/is336/week-5.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-5.html">‹ Quay lại Tuần 5</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS336</a><span>/</span><a href="week-5.html">Tuần 5</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 5 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 5</h1>
+        <div class="week-meta"><span>IS336</span><span>Hướng A và B</span><span>8% điểm thực hành</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Gồm đối chiếu công nợ, đối soát ngân hàng, kiểm thử quyền và ghi kết quả AI vào Odoo.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Mọi chênh lệch phải chỉ ra được một chứng từ</h2>
+        <p>Kế toán là nơi mọi lỗi ở các tuần trước lộ ra. Câu trả lời "do làm tròn" hay "do hệ thống" không được chấp nhận nếu không chỉ được chứng từ gây lệch.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Việc</th><th>Ghi chú</th></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-loi">Bài lõi 5.1, 5.2</a></td><td>Không dùng AI</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td>Lab <a href="#lab-a">A5</a> hoặc <a href="#lab-b">B5</a></td><td>Theo hướng đã chọn</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td><a href="#ve-nha">Bài 5.3 đến 5.5</a></td><td>Được dùng AI, kèm nhật ký</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td>Hoàn thiện dữ liệu, viết chương 3</td><td>Chuẩn bị Buổi 6</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-loi">
+        <p class="eyebrow">BÀI LÕI</p>
+        <h2>Tính tay rồi đối chiếu với Odoo</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-5-1" data-no="5.1">Khách có số dư đầu kỳ 8 triệu, thêm hóa đơn 22 triệu, trả lại hàng trị giá 3,3 triệu (có credit note), trả 15 triệu, và một debit note phí vận chuyển 0,5 triệu. Tính công nợ cuối kỳ. Lập bút toán nợ, có cho từng nghiệp vụ.<span class="bai-check"><strong>Tự kiểm tra:</strong> Làm trên Odoo rồi so từng dòng. Chỗ nào Odoo ghi khác dự đoán, tìm ra cài đặt gây khác biệt.</span></li>
+          <li id="bai-5-2" data-no="5.2">Hóa đơn mua bị nhập giá 12 triệu thay vì 1,2 triệu, đã ghi sổ và đã trả 12 triệu. Viết các bước sửa theo đúng thứ tự, không xóa chứng từ nào. Sau khi sửa, số dư phải trả và tiền gửi là bao nhiêu?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="lab-a">
+        <p class="eyebrow">LAB HƯỚNG A</p>
+        <h2>A5: Kế toán, công nợ, tiền</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A5-1" data-no="A5.1"><strong>Nhật ký.</strong> Kiểm tra đủ Customer Invoices, Vendor Bills, Cash, Bank, Miscellaneous Operations.</li>
+          <li id="bai-A5-2" data-no="A5.2"><strong>Số dư đầu kỳ</strong> cho tiền mặt, ngân hàng và 50 đối tác, import dòng bút toán bằng CSV.<span class="bai-check"><strong>Tự kiểm tra:</strong> Tổng nợ bằng tổng có. Lọc các dòng công nợ không có Partner: Kết quả phải rỗng.</span></li>
+          <li id="bai-A5-3" data-no="A5.3"><strong>Hóa đơn</strong> đủ 50 bán và 50 mua, phần lớn sinh từ đơn bán và đơn mua. Điều khoản thanh toán khác nhau để có nợ ở nhiều nhóm tuổi.</li>
+          <li id="bai-A5-4" data-no="A5.4"><strong>10 credit note và 10 debit note</strong>, mỗi chứng từ có lý do riêng và nối với hóa đơn gốc.</li>
+          <li id="bai-A5-5" data-no="A5.5"><strong>Thanh toán và đối soát.</strong> Có trả một phần, trả gộp và trả thừa. Bản giáo dục dùng màn hình đối soát, bản Community dùng <a href="week-5.html#doi-soat">script</a>. Kiểm quỹ tiền mặt cho 3 ngày.</li>
+          <li id="bai-A5-6" data-no="A5.6"><strong>Kiểm thử quyền.</strong> Lập ma trận 5 người dùng với ít nhất 8 hành động, đăng nhập từng người và thử thật.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có ít nhất 10 ô cấm đã thử và ghi lại thông báo từ chối của hệ thống.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="lab-b">
+        <p class="eyebrow">LAB HƯỚNG B</p>
+        <h2>B5: TO-BE và tích hợp Odoo</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-B5-1" data-no="B5.1"><strong>BPMN TO-BE</strong> có bước AI tô đậm, người duyệt và nhánh xử lý khi AI sai.</li>
+          <li id="bai-B5-2" data-no="B5.2"><strong>Odoo Community bằng Docker</strong> theo trang <a href="cong-cu.html#docker">Công cụ</a>. Tạo người dùng <code>ai.bot</code> chỉ có quyền cần thiết.<span class="bai-check"><strong>Tự kiểm tra:</strong> Dùng key của <code>ai.bot</code> thử xóa một hóa đơn: Odoo phải từ chối.</span></li>
+          <li id="bai-B5-3" data-no="B5.3"><strong>Nạp từ 200 bản ghi mẫu</strong> vào đúng model.<span class="bai-check"><strong>Tự kiểm tra:</strong> Chạy script hai lần, số bản ghi trên giao diện không đổi.</span></li>
+          <li id="bai-B5-4" data-no="B5.4"><strong>Ghi kết quả AI</strong> ở dạng gợi ý: Nhãn, việc cần làm, hóa đơn nháp hoặc quy tắc min/max. Bản ghi do AI tạo phải nhận ra được, ví dụ có tiền tố "AI".</li>
+          <li id="bai-B5-5" data-no="B5.5"><strong>KPI trước và sau</strong> với giả định ghi rõ, phân tích độ nhạy và <strong>điểm gãy</strong> mà từ đó giải pháp không còn đáng làm.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-loi">
+        <p class="eyebrow">SOI LỖI</p>
+        <h2>Hai bộ đối chiếu</h2>
+
+        <h3>Phần 1: Công nợ 12 khách hàng</h3>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>cong-no-chung-tu.csv</strong><span>File CSV · Số dư đầu kỳ, hóa đơn, credit note, thanh toán</span></div>
+          <a class="dark-button" href="../../assets/file/is336/cong-no-chung-tu.csv" download>Tải file <span>↓</span></a>
+        </div>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>cong-no-odoo.csv</strong><span>File CSV · Công nợ từng khách đọc từ hệ thống</span></div>
+          <a class="dark-button" href="../../assets/file/is336/cong-no-odoo.csv" download>Tải file <span>↓</span></a>
+        </div>
+        <p>Tính lại công nợ từ chứng từ, tìm <strong>3 khách bị lệch</strong>. Với mỗi khách, nêu số chênh lệch, chứng từ gây ra và cách nó bị ghi sai. Có một khách sẽ bị báo nhầm nếu không để ý cột <code>trang_thai</code>.</p>
+
+        <h3>Phần 2: Đối soát ngân hàng</h3>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>thanh-toan.csv</strong><span>File CSV · 25 thanh toán đã ghi trong hệ thống</span></div>
+          <a class="dark-button" href="../../assets/file/is336/thanh-toan.csv" download>Tải file <span>↓</span></a>
+        </div>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>sao-ke.csv</strong><span>File CSV · Sao kê ngân hàng cùng kỳ</span></div>
+          <a class="dark-button" href="../../assets/file/is336/sao-ke.csv" download>Tải file <span>↓</span></a>
+        </div>
+        <p>Khớp hai file. Tìm <strong>5 tình huống</strong> mà ghép theo số tiền và ngày không xử lý đúng, rồi nêu cách ghi nhận cho từng tình huống.</p>
+      </section>
+
+      <section class="lesson-section" id="ve-nha">
+        <p class="eyebrow">VỀ NHÀ</p>
+        <h2>Đối chiếu và tích hợp</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-5-3" data-no="5.3"><strong>Hướng A:</strong> Đủ số liệu Accounting, bảng đối chiếu công nợ 3 khách và 3 nhà cung cấp, bảng tuổi nợ, ma trận quyền đã kiểm thử. <strong>Hướng B:</strong> BPMN TO-BE, bảng KPI trước và sau, ảnh Odoo hiển thị kết quả AI, kết quả chạy script hai lần.</li>
+          <li id="bai-5-4" data-no="5.4">Đưa bộ dữ liệu công nợ ở phần Soi lỗi cho AI bằng <a href="cong-cu.html#prompt">prompt P12</a>, không nói trước có mấy lỗi. AI tìm được mấy, báo nhầm mấy, có bịa nguyên nhân không?<span class="bai-check"><strong>Tự kiểm tra:</strong> Bảng so sánh kết quả của mình và của AI, kèm một câu hỏi bổ sung giúp AI làm tốt hơn.</span></li>
+          <li id="bai-5-5" data-no="5.5">Nhà cung cấp nói đã giao hàng và đòi tiền, hệ thống không có phiếu nhập. Viết quy trình xử lý nửa trang: Ai kiểm tra gì, theo thứ tự nào, khi nào được trả tiền.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="on-tap">
+        <p class="eyebrow">ÔN TẬP</p>
+        <h2>Câu hỏi cho phần vấn đáp</h2>
+        <ol class="question-list">
+          <li>Hóa đơn bán đã ghi sổ bị sai đơn giá. Sửa bằng cách nào và vì sao không nên xóa?</li>
+          <li>Thanh toán đã đối chiếu với hóa đơn khác với đối soát ngân hàng ở điểm nào?</li>
+          <li>Vì sao người tạo hóa đơn mua không nên là người duyệt thanh toán?</li>
+          <li>Ghi kết quả AI ở dạng gợi ý thay vì tự động xác nhận có ưu và nhược điểm gì?</li>
+        </ol>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+          <a href="week-5.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 5: Kế toán, công nợ và tiền: Record-to-Report</span></a>
+          <a href="week-6.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 6: Kiểm tra tổng thể và bảo vệ đồ án</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

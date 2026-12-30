@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Bài tập Tuần 1 - 38 bài truy vấn SQL trên Oracle với dữ liệu bán hàng Summit.">
+  <title>Bài tập Tuần 1 · Truy vấn dữ liệu bán hàng - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-1-bai-tap.html" class="active">VI</a><a href="../../en/courses/is210/week-1.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-1.html">‹ Quay lại Tuần 1</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-1.html">Tuần 1</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 1 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 1</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH1</span><span>38 bài</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Năm bài lõi làm tại lớp, chọn 8 bài làm ở nhà và một bài soi mã.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Truy vấn dữ liệu bán hàng - Bài 1.1 ➜ 1.38</h2>
+        <p>Bài tập dùng dữ liệu Summit của một công ty bán dụng cụ thể thao, làm bằng user <code>banhang</code>. Dòng <strong>Tự kiểm tra</strong> cho biết dấu hiệu của kết quả đúng, dùng để đối chiếu trước khi nộp.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Script dữ liệu bán hàng Summit</strong><span>File SQL · Chạy bằng F5 với user banhang đã tạo ở Tuần 1</span></div>
+          <a class="dark-button" href="../../assets/file/is210-du-lieu-ban-hang.sql" download>Tải file <span>↓</span></a>
+        </div>
+
+        <h3>Lược đồ dữ liệu</h3>
+        <p>Thuộc tính in đậm là khóa chính.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Bảng</th><th>Thuộc tính</th><th>Khóa ngoại</th></tr>
+          <tr><td><code>s_region</code></td><td><strong>id</strong>, name</td><td>Không có</td></tr>
+          <tr><td><code>s_dept</code></td><td><strong>id</strong>, name, region_id</td><td>region_id ➜ <code>s_region</code></td></tr>
+          <tr><td><code>s_title</code></td><td><strong>title</strong></td><td>Không có</td></tr>
+          <tr><td><code>s_emp</code></td><td><strong>id</strong>, last_name, first_name, userid, start_date, comments, manager_id, title, dept_id, salary, commission_pct</td><td>manager_id ➜ <code>s_emp</code>, title ➜ <code>s_title</code>, dept_id ➜ <code>s_dept</code></td></tr>
+          <tr><td><code>s_customer</code></td><td><strong>id</strong>, name, phone, address, city, state, country, zip_code, credit_rating, sales_rep_id, region_id, comments</td><td>sales_rep_id ➜ <code>s_emp</code>, region_id ➜ <code>s_region</code></td></tr>
+          <tr><td><code>s_ord</code></td><td><strong>id</strong>, customer_id, date_ordered, date_shipped, sales_rep_id, total, payment_type, order_filled</td><td>customer_id ➜ <code>s_customer</code>, sales_rep_id ➜ <code>s_emp</code></td></tr>
+          <tr><td><code>s_item</code></td><td><strong>ord_id, item_id</strong>, product_id, price, quantity, quantity_shipped</td><td>ord_id ➜ <code>s_ord</code>, product_id ➜ <code>s_product</code></td></tr>
+          <tr><td><code>s_product</code></td><td><strong>id</strong>, name, short_desc, longtext_id, image_id, suggested_whlsl_price, whlsl_units</td><td>longtext_id ➜ <code>s_longtext</code>, image_id ➜ <code>s_image</code></td></tr>
+          <tr><td><code>s_warehouse</code></td><td><strong>id</strong>, region_id, address, city, state, country, zip_code, phone, manager_id</td><td>region_id ➜ <code>s_region</code>, manager_id ➜ <code>s_emp</code></td></tr>
+          <tr><td><code>s_inventory</code></td><td><strong>product_id, warehouse_id</strong>, amount_in_stock, reorder_point, max_in_stock, out_of_stock_explanation, restock_date</td><td>product_id ➜ <code>s_product</code>, warehouse_id ➜ <code>s_warehouse</code></td></tr>
+          <tr><td><code>s_image</code></td><td><strong>id</strong>, format, use_filename, filename, image</td><td>Không có</td></tr>
+          <tr><td><code>s_longtext</code></td><td><strong>id</strong>, use_filename, filename, text</td><td>Không có</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">KẾ HOẠCH</p>
+        <h2>Làm bài nào, vào lúc nào?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Bài</th><th>Cách làm</th></tr>
+          <tr><td><strong>Trước buổi</strong></td><td><a href="#bai-1-1">1.1</a></td><td>Cài đặt và kết nối thành công trước buổi học 2 ngày</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-1-11">1.11</a>, <a href="#bai-1-15">1.15</a>, <a href="#bai-1-19">1.19</a>, <a href="#bai-1-21">1.21</a>, <a href="#bai-1-30">1.30</a></td><td>Bài lõi, không dùng AI. Đoán số dòng trước khi chạy</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#soi-ma">Soi mã S1.1, S1.2</a></td><td>Tìm chỗ sai, sửa và giải thích</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#hoc-ai">A1.1</a></td><td>Học cùng AI: Hỏi hai cách, đo số câu đúng</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td>Chọn 8 bài trong các bài còn lại</td><td>Được dùng AI, kèm <a href="cach-hoc.html#nhat-ky">nhật ký AI</a></td></tr>
+          <tr><td><strong>Về nhà</strong></td><td>Tối ưu một truy vấn</td><td>Báo cáo một trang theo <a href="week-1.html#ke-hoach">phần kế hoạch thực thi</a></td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">PHẦN CƠ BẢN</p>
+        <h2>Bài 1.1 ➜ 1.20</h2>
+
+        <h3>Phần A: Môi trường và lược đồ</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-1" data-no="1.1">Cài đặt môi trường, tạo user <code>banhang</code>, nạp dữ liệu. Chụp màn hình <code>SHOW USER</code>, <code>SHOW CON_NAME</code> và số bảng.<span class="bai-check"><strong>Tự kiểm tra:</strong> 12 bảng, user <code>BANHANG</code>, container <code>ORCLPDB</code>.</span></li>
+          <li id="bai-1-2" data-no="1.2">Không dùng script, tự viết lệnh <code>CREATE TABLE</code> cho <code>s_region</code>, <code>s_dept</code>, <code>s_customer</code>, <code>s_ord</code> trong một user mới tên <code>banhang2</code>. Có đủ khóa chính, khóa ngoại, <code>NOT NULL</code> và ràng buộc <code>credit_rating</code> chỉ nhận <code>EXCELLENT</code>, <code>GOOD</code>, <code>POOR</code>. Làm xong mới mở script để đối chiếu.<span class="bai-hint"><strong>Gợi ý:</strong> Tạo bảng cha trước, bảng con sau.</span></li>
+          <li id="bai-1-3" data-no="1.3">Lưu câu truy vấn khách hàng của bài 1.4 vào <code>KH.sql</code> bằng <code>SAVE</code>. Mở bằng <code>EDIT</code>, đổi sang truy vấn <code>s_region</code>, lưu và chạy lại bằng <code>@</code>. Ghi lại nội dung vùng đệm trước và sau.</li>
+        </ol>
+
+        <h3>Phần B: Truy vấn một bảng</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-4" data-no="1.4">Hiển thị tên và mã khách hàng, đặt tên cột là "Tên khách hàng" và "Mã khách hàng", sắp giảm dần theo mã.<span class="bai-check"><strong>Tự kiểm tra:</strong> 15 dòng, dòng đầu là Sporta Russia.</span></li>
+          <li id="bai-1-5" data-no="1.5">Hiển thị tên truy cập (<code>userid</code>) của nhân viên 23.<span class="bai-check"><strong>Tự kiểm tra:</strong> <code>rpatel</code>.</span></li>
+          <li id="bai-1-6" data-no="1.6">Hiển thị họ tên và mã phòng của nhân viên phòng 10 và 50, sắp theo tên. Nối họ và tên thành một cột <code>Employees</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 3 dòng.</span></li>
+          <li id="bai-1-7" data-no="1.7">Hiển thị nhân viên có họ hoặc tên chứa chữ "S", không phân biệt hoa thường.<span class="bai-check"><strong>Tự kiểm tra:</strong> 8 dòng.</span></li>
+          <li id="bai-1-8" data-no="1.8">Hiển thị tên truy cập và ngày vào làm của nhân viên vào làm từ 14/5/1990 đến 26/5/1991, sắp theo ngày vào làm.<span class="bai-check"><strong>Tự kiểm tra:</strong> 11 dòng, dòng cuối là <code>amarkari</code>.</span></li>
+          <li id="bai-1-9" data-no="1.9">Hiển thị tên và lương của nhân viên có lương từ 1000 đến 2000.<span class="bai-check"><strong>Tự kiểm tra:</strong> 17 dòng.</span></li>
+          <li id="bai-1-10" data-no="1.10">Lập danh sách tên và lương nhân viên phòng 31, 42, 50 có lương trên 1350. Đặt tên cột là <code>Employee Name</code> và <code>Monthly Salary</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 4 dòng.</span></li>
+          <li id="bai-1-11" data-no="1.11">Hiển thị tên và ngày vào làm của nhân viên được tuyển trong năm 1991.<span class="bai-check"><strong>Tự kiểm tra:</strong> 11 dòng.</span><span class="bai-hint"><strong>Gợi ý:</strong> So sánh khoảng ngày thay vì <code>TO_CHAR(start_date, 'YYYY') = '1991'</code>, để sau này có index thì vẫn dùng được.</span></li>
+        </ol>
+
+        <h3>Phần C: Hàm</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-12" data-no="1.12">Hiển thị mã, tên và mức lương sau khi tăng 15%.</li>
+          <li id="bai-1-13" data-no="1.13">Hiển thị tên, ngày tuyển dụng và ngày xét tăng lương. Ngày xét là ngày thứ Hai đầu tiên sau 6 tháng làm việc, in theo kiểu "Eighth of October 1990".<span class="bai-check"><strong>Tự kiểm tra:</strong> Nhân viên LaDoris có ngày xét "Tenth of September 1990".</span><span class="bai-hint"><strong>Gợi ý:</strong> <code>NEXT_DAY(ADD_MONTHS(start_date, 6), 'MONDAY')</code> và mẫu định dạng <code>'fmDdspth "of" Month YYYY'</code>.</span></li>
+          <li id="bai-1-14" data-no="1.14">Hiển thị sản phẩm có tên chứa "ski", không phân biệt hoa thường.<span class="bai-check"><strong>Tự kiểm tra:</strong> 5 dòng.</span></li>
+          <li id="bai-1-15" data-no="1.15">Tính số tháng thâm niên của từng nhân viên, làm tròn, sắp tăng dần.<span class="bai-check"><strong>Tự kiểm tra:</strong> Không có giá trị âm.</span></li>
+          <li id="bai-1-16" data-no="1.16">Có bao nhiêu người quản lý?<span class="bai-check"><strong>Tự kiểm tra:</strong> 8.</span></li>
+          <li id="bai-1-17" data-no="1.17">Hiển thị giá trị đơn hàng cao nhất và thấp nhất, đặt tên cột <code>Highest</code> và <code>Lowest</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 1020935 và 377.</span></li>
+        </ol>
+
+        <h3>Phần D: Phép kết</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-18" data-no="1.18">Hiển thị tên, mã và số lượng từng sản phẩm trong đơn hàng 101. Cột số lượng tên là <code>ORDERED</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 7 dòng.</span></li>
+          <li id="bai-1-19" data-no="1.19">Hiển thị mã khách và mã đơn của tất cả khách hàng, kể cả khách chưa đặt hàng, sắp theo mã khách.<span class="bai-check"><strong>Tự kiểm tra:</strong> 18 dòng, khách 207 và 215 có mã đơn trống.</span></li>
+          <li id="bai-1-20" data-no="1.20">Hiển thị mã khách, mã sản phẩm và số lượng của các đơn có tổng giá trị trên 100.000.<span class="bai-check"><strong>Tự kiểm tra:</strong> 26 dòng, thuộc 4 đơn.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">PHẦN MỞ RỘNG</p>
+        <h2>Bài 1.21 ➜ 1.38</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-1-21" data-no="1.21">Hiển thị họ tên nhân viên không phải là người quản lý.<span class="bai-check"><strong>Tự kiểm tra:</strong> 17 dòng.</span></li>
+          <li id="bai-1-22" data-no="1.22">Hiển thị theo thứ tự abc các sản phẩm có tên bắt đầu bằng "Pro".<span class="bai-check"><strong>Tự kiểm tra:</strong> 8 dòng.</span></li>
+          <li id="bai-1-23" data-no="1.23">Hiển thị tên và mô tả ngắn của sản phẩm có mô tả chứa "bicycle", không phân biệt hoa thường.<span class="bai-check"><strong>Tự kiểm tra:</strong> 5 dòng.</span></li>
+          <li id="bai-1-24" data-no="1.24">Hiển thị mọi <code>short_desc</code>, sau đó viết lại để bỏ giá trị trùng và so sánh số dòng.</li>
+          <li id="bai-1-25" data-no="1.25">Hiển thị tên nhân viên kèm chức vụ trong ngoặc, ví dụ "Carmen Velasquez (President)".</li>
+          <li id="bai-1-26" data-no="1.26">Với từng người quản lý, cho biết mã và số nhân viên họ quản lý.<span class="bai-check"><strong>Tự kiểm tra:</strong> 8 dòng, không có dòng <code>NULL</code>.</span></li>
+          <li id="bai-1-27" data-no="1.27">Hiển thị người quản lý từ 20 nhân viên trở lên. Nếu kết quả rỗng, giải thích vì sao rồi hạ ngưỡng xuống 5.</li>
+          <li id="bai-1-28" data-no="1.28">Cho biết mã vùng, tên vùng và số phòng ban trong mỗi vùng.<span class="bai-check"><strong>Tự kiểm tra:</strong> 5 vùng, Bắc Mỹ có 4 phòng.</span></li>
+          <li id="bai-1-29" data-no="1.29">Hiển thị tên và số đơn hàng của mỗi khách, kể cả khách có 0 đơn.<span class="bai-check"><strong>Tự kiểm tra:</strong> 15 dòng.</span></li>
+          <li id="bai-1-30" data-no="1.30">Cho biết khách có nhiều đơn nhất.<span class="bai-check"><strong>Tự kiểm tra:</strong> 3 khách đồng hạng.</span></li>
+          <li id="bai-1-31" data-no="1.31">Cho biết khách có tổng tiền mua lớn nhất.<span class="bai-check"><strong>Tự kiểm tra:</strong> Big John's Sports Emporium.</span></li>
+          <li id="bai-1-32" data-no="1.32">Hiển thị họ, tên và ngày tuyển dụng của nhân viên cùng phòng với Colin, không kể Colin. Câu truy vấn phải vẫn chạy đúng khi đổi sang tên khác và có nhiều người trùng tên đó.</li>
+          <li id="bai-1-33" data-no="1.33">Hiển thị mã, họ, tên và tên truy cập của nhân viên có lương trên mức trung bình.<span class="bai-check"><strong>Tự kiểm tra:</strong> 13 dòng.</span></li>
+          <li id="bai-1-34" data-no="1.34">Như bài trên, thêm điều kiện họ hoặc tên chứa ký tự "L".<span class="bai-check"><strong>Tự kiểm tra:</strong> 7 dòng.</span></li>
+          <li id="bai-1-35" data-no="1.35">Hiển thị khách hàng chưa bao giờ đặt hàng. Viết bằng cả ba cách: <code>NOT EXISTS</code>, <code>LEFT JOIN</code> và <code>MINUS</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 2 khách.</span></li>
+        </ol>
+
+        <h3>Bài nâng cao</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-1-36" data-no="1.36">In sơ đồ quản lý của công ty dạng cây, thụt vào theo cấp.<span class="bai-hint"><strong>Gợi ý:</strong> <code>CONNECT BY PRIOR id = manager_id START WITH manager_id IS NULL</code>, dùng <code>LPAD(' ', 2 * (LEVEL - 1))</code>.</span></li>
+          <li id="bai-1-37" data-no="1.37">Với mỗi vùng, tìm khách có tổng tiền mua cao nhất vùng.<span class="bai-hint"><strong>Gợi ý:</strong> <code>RANK() OVER (PARTITION BY region_id ORDER BY tong DESC)</code>.</span></li>
+          <li id="bai-1-38" data-no="1.38">Tìm sản phẩm chưa từng xuất hiện trong đơn hàng nào nhưng còn tồn kho ở ít nhất hai kho.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">SOI MÃ</p>
+        <h2>Hai câu truy vấn chạy được nhưng sai</h2>
+        <p>Hai câu dưới đây không báo lỗi. Với mỗi câu, chỉ ra kết quả sai ở đâu, vì sao, rồi sửa lại. Cách trình bày xem ở <a href="cach-hoc.html#soi-ma">Cách học</a>.</p>
+
+        <h3>S1.1: Số đơn trả bằng thẻ của từng khách</h3>
+        <p>Yêu cầu: Hiển thị tên và số đơn có <code>payment_type</code> là <code>CREDIT</code> của <strong>mọi</strong> khách hàng, khách không có đơn nào thì ghi 0.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT c.name, COUNT(*) AS so_don
+FROM s_customer c
+LEFT JOIN s_ord o ON o.customer_id = c.id
+WHERE o.payment_type = 'CREDIT'
+GROUP BY c.name
+ORDER BY so_don DESC;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S1-1" data-no="S1.1">Công ty có 15 khách hàng. Câu trên trả về bao nhiêu dòng? Sửa để đủ 15 dòng và số đơn đúng.<span class="bai-hint"><strong>Gợi ý:</strong> Có hai chỗ phải sửa. Sửa một chỗ thì đủ dòng nhưng vẫn còn số sai.</span></li>
+        </ol>
+
+        <h3>S1.2: Tổng tiền mua và số mặt hàng</h3>
+        <p>Yêu cầu: Với mỗi khách, tính tổng tiền các đơn và tổng số mặt hàng đã mua.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT o.customer_id, SUM(o.total) AS tong_mua, COUNT(*) AS so_mat_hang
+FROM s_ord o
+JOIN s_item i ON i.ord_id = o.id
+GROUP BY o.customer_id
+ORDER BY tong_mua DESC;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S1-2" data-no="S1.2">Khách 213 chỉ có một đơn. Đối chiếu <code>tong_mua</code> của khách này với cột <code>total</code> trong <code>s_ord</code>, giải thích con số lệch và sửa lại.<span class="bai-hint"><strong>Gợi ý:</strong> Xem kết quả của phép kết trước khi gom nhóm: Mỗi đơn xuất hiện mấy lần?</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">HỌC CÙNG AI</p>
+        <h2>Đo xem AI viết SQL đúng bao nhiêu</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A1-1" data-no="A1.1">Dùng năm yêu cầu của bài 1.26, 1.28, 1.29, 1.32, 1.35.<ol><li>Hỏi AI lần một: Chỉ dán câu yêu cầu, không kèm lược đồ.</li><li>Hỏi AI lần hai trong cuộc trò chuyện mới: Kèm lược đồ, ghi rõ Oracle và đặc điểm dữ liệu.</li><li>Chạy cả 10 câu, đối chiếu với dòng "Tự kiểm tra" hoặc với câu mình tự viết. Lập bảng: Chạy được không, kết quả đúng không, sai loại gì.</li><li>Xếp lỗi vào các nhóm: Sai cú pháp Oracle, bịa tên cột, sai <code>NULL</code>, sai phép kết, hiểu nhầm yêu cầu.</li></ol><span class="bai-hint"><strong>Gợi ý:</strong> Kết quả hai lần giống nhau vẫn là kết quả hợp lệ, miễn là có bảng số liệu.</span></li>
+          <li id="bai-A1-2" data-no="A1.2">Chọn một câu AI viết đúng. Tạo dữ liệu hoặc đổi yêu cầu để câu đó thành sai, rồi viết lại câu hỏi sao cho AI xử lý được trường hợp mới.</li>
+        </ol>
+        <p>Cách hỏi và cách kiểm xem ở <a href="week-1.html#hoc-ai">Tuần 1</a>.</p>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">NỘP BÀI</p>
+        <h2>Yêu cầu nộp bài</h2>
+        <ul>
+          <li>Bảng số liệu của bài A1.1, kèm các câu đã hỏi AI.</li>
+          <li>Bài soi mã: Ca làm hỏng, nguyên nhân, bản sửa, hạn chế.</li>
+          <li>Báo cáo một trang về truy vấn đã tối ưu: Kế hoạch thực thi trước và sau, nhận xét.</li>
+          <li>Nhật ký AI cho các bài về nhà có dùng AI.</li>
+          <li>Một file <code>tuan1_MSSV.sql</code>, mỗi câu có chú thích số bài, chạy được từ đầu đến cuối bằng F5.</li>
+          <li>File kết quả tạo bằng <code>SPOOL</code>.</li>
+          <li>Ảnh chụp kết nối thành công trong SQL Developer.</li>
+          <li>Nhóm trưởng nộp trên Moodle đúng hạn. Nộp trễ hoặc nộp qua email xem như không nộp.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+        <a href="week-1.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 1: Cài đặt Oracle và truy vấn SQL</span></a>
+        <a href="week-2.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 2: User, role và phân quyền</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

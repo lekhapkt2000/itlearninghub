@@ -108,8 +108,8 @@ window.COURSES = [
     lucide: 'server',
     field: 'Cơ sở dữ liệu',
     fieldEn: 'Databases',
-    term: '',
-    status: 'coming-soon',
+    term: '2026-1',
+    status: 'active',
     hue: 'sky',
     weeks: 6,
     path: 'courses/is210/index.html',
@@ -117,11 +117,19 @@ window.COURSES = [
     englishName: 'Database Management Systems',
     category: 'Chuyên ngành',
     categoryEn: 'Specialization',
-    desc: 'Kiến trúc, cài đặt và vận hành các hệ quản trị cơ sở dữ liệu phổ biến trong doanh nghiệp.',
-    descEn: 'Architecture, installation and operation of the database systems used in industry.',
-    topics: ['Kiến trúc & lưu trữ', 'Sao lưu, phục hồi, bảo mật', 'Tối ưu truy vấn'],
-    topicsEn: ['Architecture & storage', 'Backup, recovery, security', 'Query tuning'],
-    icon: '<rect x="3" y="4" width="14" height="4.5" rx="1"/><rect x="3" y="11.5" width="14" height="4.5" rx="1"/><circle cx="6.2" cy="6.25" r=".7" fill="currentColor" stroke="none"/><circle cx="6.2" cy="13.75" r=".7" fill="currentColor" stroke="none"/>'
+    desc: 'Quản trị và lập trình trên Oracle: Phân quyền, PL/SQL, trigger, giao tác và điều khiển đồng thời.',
+    descEn: 'Administering and programming Oracle: privileges, PL/SQL, triggers, transactions and concurrency control.',
+    topics: ['User, role, phân quyền', 'PL/SQL & trigger', 'Giao tác & deadlock'],
+    topicsEn: ['Users, roles, privileges', 'PL/SQL & triggers', 'Transactions & deadlocks'],
+    icon: '<rect x="3" y="4" width="14" height="4.5" rx="1"/><rect x="3" y="11.5" width="14" height="4.5" rx="1"/><circle cx="6.2" cy="6.25" r=".7" fill="currentColor" stroke="none"/><circle cx="6.2" cy="13.75" r=".7" fill="currentColor" stroke="none"/>',
+    roadmap: [
+      { vi: 'Cài đặt Oracle và truy vấn SQL', en: 'Oracle Setup & SQL Queries', topics: 'Oracle 21c · SQL Developer · Truy vấn', topicsEn: 'Oracle 21c · SQL Developer · Queries' },
+      { vi: 'User, role và phân quyền', en: 'Users, Roles & Privileges', topics: 'PDB · Tablespace · GRANT · REVOKE', topicsEn: 'PDB · Tablespace · GRANT · REVOKE' },
+      { vi: 'Lập trình PL/SQL cơ bản', en: 'PL/SQL Basics', topics: 'Block · Biến · LOOP · Exception', topicsEn: 'Blocks · Variables · LOOP · Exceptions' },
+      { vi: 'Procedure, Package, Cursor và Trigger', en: 'Procedures, Packages, Cursors & Triggers', topics: 'IN/OUT · Cursor · Trigger · Package', topicsEn: 'IN/OUT · Cursor · Trigger · Package' },
+      { vi: 'Giao tác và điều khiển đồng thời', en: 'Transactions & Concurrency Control', topics: 'COMMIT · Lock · Isolation · Deadlock', topicsEn: 'COMMIT · Lock · Isolation · Deadlock' },
+      { vi: 'Báo cáo đồ án', en: 'Project Presentation', topics: 'Demo · Báo cáo · Vấn đáp', topicsEn: 'Demo · Report · Q&A' }
+    ]
   },
   {
     code: 'IS336',

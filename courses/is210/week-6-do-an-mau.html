@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Đồ án mẫu - Xem trọn một đồ án nhỏ: Phân tích, package, tình huống đồng thời, phục hồi, đo hiệu năng và nối ứng dụng.">
+  <title>Đồ án mẫu: Đặt vé sự kiện - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-6-do-an-mau.html" class="active">VI</a><a href="../../en/courses/is210/week-6.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-6.html">‹ Quay lại Tuần 6</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-6.html">Tuần 6</a><span>/</span>Đồ án mẫu</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 6 · ĐỒ ÁN MẪU</span>
+        <h1>Đồ án mẫu: Đặt vé sự kiện</h1>
+        <div class="week-meta"><span>Đồ án nhóm</span><span>Package</span><span>Đồng thời</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Xem trọn một đồ án nhỏ: Phân tích, package, tình huống đồng thời, phục hồi, đo hiệu năng và nối ứng dụng.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS210">
+      <a href="index.html">Tổng quan</a>
+      <a href="cach-hoc.html">Cách học</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html" class="active">Đồ án</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TRANG NÀY</span>
+        <a href="#bai-toan" data-toc><b>01</b> Bài toán</a>
+        <a href="#luoc-do" data-toc><b>02</b> Lược đồ</a>
+        <a href="#package" data-toc><b>03</b> Package</a>
+        <a href="#dong-thoi" data-toc><b>04</b> Đồng thời</a>
+        <a href="#su-co" data-toc><b>05</b> Sự cố</a>
+        <a href="#hieu-nang" data-toc><b>06</b> Hiệu năng</a>
+        <a href="#ung-dung" data-toc><b>07</b> Nối ứng dụng</a>
+        <a href="#bai-tap" data-toc><b>08</b> Bài tập</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="bai-toan">
+          <p class="eyebrow">01 · BÀI TOÁN</p>
+          <h2>Khách chọn ghế, có 5 phút để thanh toán</h2>
+          <p>Khách xem sơ đồ ghế, chọn ghế, có 5 phút để thanh toán. Hết 5 phút, ghế tự trả lại. Bốn quy tắc phải giữ được khi nhiều người cùng thao tác:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Quy tắc</th><th>Nội dung</th><th>Được giữ bằng</th></tr>
+            <tr><td><strong>Q1</strong></td><td>Một ghế chỉ bán cho một khách</td><td><code>UNIQUE (maghe)</code> trên <code>ctdh</code>, khóa dòng ghế</td></tr>
+            <tr><td><strong>Q2</strong></td><td>Ghế đang được giữ thì người khác không giữ được, cho đến khi hết hạn</td><td><code>pkg_ve.giu_ghe</code></td></tr>
+            <tr><td><strong>Q3</strong></td><td>Đơn hàng nhiều ghế: Được tất cả hoặc không ghế nào</td><td><code>SAVEPOINT</code> trong package</td></tr>
+            <tr><td><strong>Q4</strong></td><td>Tổng tiền của đơn bằng tổng giá vé trong đơn</td><td><code>pkg_ve.thanh_toan</code></td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Đồ án mẫu nhỏ hơn yêu cầu của môn:</strong> Bài này có 5 bảng và 4 quy tắc để dễ theo dõi. Đồ án của nhóm phải đạt <a href="week-6.html#yeu-cau">mức tối thiểu ở Tuần 6</a>, gồm cả trợ lý AI và phần nâng cao.</div>
+          <div class="inline-danger"><strong>Đây là bài minh họa cách làm:</strong> Nhóm học phương pháp và chọn bài toán khác. Nộp lại bài mẫu bị tính là sao chép, cả nhóm nhận 0 điểm đồ án.</div>
+        </section>
+
+        <section class="lesson-section" id="luoc-do">
+          <p class="eyebrow">02 · LƯỢC ĐỒ</p>
+          <h2>Tạo user, bảng và dữ liệu mẫu</h2>
+          <p>Tạo user bằng SYS trong <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER datve IDENTIFIED BY datve123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, SELECT_CATALOG_ROLE TO datve;
+GRANT EXECUTE ON DBMS_LOCK TO datve;</code></pre></div>
+          <p>Sau đó kết nối bằng <code>datve</code> và chạy script, gồm lược đồ, dữ liệu, package và trigger:</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Script đồ án mẫu đặt vé</strong><span>File SQL · 5 bảng, package pkg_ve và trigger trg_ghe_da_ban</span></div>
+            <a class="dark-button" href="../../assets/file/is210-dat-ve.sql" download>Tải file <span>↓</span></a>
+          </div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Bảng</th><th>Thuộc tính</th><th>Khóa ngoại</th></tr>
+            <tr><td><code>khachhang</code></td><td><strong>makh</strong>, hoten, email</td><td>Không có</td></tr>
+            <tr><td><code>sukien</code></td><td><strong>mask</strong>, ten, batdau, giave</td><td>Không có</td></tr>
+            <tr><td><code>ghe</code></td><td><strong>maghe</strong>, mask, sohieu, trangthai, makh_giu, giu_den</td><td>mask ➜ <code>sukien</code>, makh_giu ➜ <code>khachhang</code></td></tr>
+            <tr><td><code>donhang</code></td><td><strong>madh</strong>, makh, ngaydat, tongtien</td><td>makh ➜ <code>khachhang</code></td></tr>
+            <tr><td><code>ctdh</code></td><td><strong>madh, maghe</strong>, gia</td><td>madh ➜ <code>donhang</code>, maghe ➜ <code>ghe</code></td></tr>
+          </table></div>
+          <p>Hai bảng quan trọng nhất:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ghe (
+  maghe     NUMBER PRIMARY KEY,
+  mask      NUMBER NOT NULL REFERENCES sukien,
+  sohieu    VARCHAR2(6) NOT NULL,
+  trangthai VARCHAR2(5) DEFAULT 'TRONG' NOT NULL
+            CHECK (trangthai IN ('TRONG', 'GIU', 'BAN')),
+  makh_giu  NUMBER REFERENCES khachhang,
+  giu_den   DATE,
+  CONSTRAINT uq_ghe UNIQUE (mask, sohieu),
+  CONSTRAINT ck_giu CHECK (trangthai &lt;&gt; 'GIU'
+                           OR (makh_giu IS NOT NULL AND giu_den IS NOT NULL))
+);
+
+CREATE TABLE ctdh (
+  madh  NUMBER NOT NULL REFERENCES donhang,
+  maghe NUMBER NOT NULL REFERENCES ghe,
+  gia   NUMBER NOT NULL,
+  CONSTRAINT pk_ctdh PRIMARY KEY (madh, maghe),
+  CONSTRAINT uq_ctdh_ghe UNIQUE (maghe)
+);</code></pre></div>
+          <div class="inline-ok"><strong>Quy tắc nào ràng buộc làm được thì phải có ràng buộc:</strong> <code>UNIQUE (maghe)</code> trên <code>ctdh</code> là lớp bảo vệ cuối cùng. Dù chương trình viết sai, database vẫn không cho bán một ghế hai lần.</div>
+          <p>Dữ liệu mẫu có 3 khách, 1 sự kiện và 20 ghế từ A1 đến D5, tất cả đang trống.</p>
+        </section>
+
+        <section class="lesson-section" id="package">
+          <p class="eyebrow">03 · PACKAGE</p>
+          <h2>Nghiệp vụ nằm trong pkg_ve</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thành phần</th><th>Việc làm</th></tr>
+            <tr><td><code>giu_ghe(p_kh, p_ds, p_phut)</code></td><td>Giữ một hoặc nhiều ghế trong một số phút</td></tr>
+            <tr><td><code>thanh_toan(p_kh, p_sk, p_madh)</code></td><td>Chuyển mọi ghế khách đang giữ thành đơn hàng</td></tr>
+            <tr><td><code>don_het_han</code></td><td>Trả các ghế đã hết hạn giữ, trả về số ghế</td></tr>
+            <tr><td><code>so_do(p_sk)</code></td><td>Trả sơ đồ ghế cho giao diện</td></tr>
+          </table></div>
+          <p>Phần giữ ghế trong body của package:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">  PROCEDURE giu_ghe (p_kh NUMBER, p_ds sys.odcinumberlist, p_phut NUMBER DEFAULT 5) IS
+    v_so PLS_INTEGER := 0;
+  BEGIN
+    SAVEPOINT bat_dau;
+    -- Khóa theo thứ tự mã ghế để không deadlock, chờ tối đa 3 giây
+    FOR g IN (SELECT maghe, sohieu, trangthai, makh_giu, giu_den
+              FROM ghe
+              WHERE maghe IN (SELECT COLUMN_VALUE FROM TABLE(p_ds))
+              ORDER BY maghe
+              FOR UPDATE WAIT 3) LOOP
+      IF g.trangthai = 'BAN'
+         OR (g.trangthai = 'GIU' AND g.makh_giu &lt;&gt; p_kh AND g.giu_den &gt;= SYSDATE) THEN
+        RAISE_APPLICATION_ERROR(-20101, 'Ghế ' || g.sohieu || ' không còn trống');
+      END IF;
+      UPDATE ghe
+      SET trangthai = 'GIU', makh_giu = p_kh, giu_den = SYSDATE + p_phut / 1440
+      WHERE maghe = g.maghe;
+      v_so := v_so + 1;
+    END LOOP;
+    IF v_so = 0 OR v_so &lt;&gt; p_ds.COUNT THEN
+      RAISE_APPLICATION_ERROR(-20102, 'Danh sách ghế không hợp lệ');
+    END IF;
+  EXCEPTION
+    WHEN OTHERS THEN
+      ROLLBACK TO bat_dau;
+      RAISE;
+  END giu_ghe;</code></pre></div>
+          <p>Bốn quyết định thiết kế cần nêu trong báo cáo:</p>
+          <ol class="question-list">
+            <li>Khóa theo thứ tự mã ghế để không có vòng chờ.</li>
+            <li>Chờ có giới hạn bằng <code>WAIT 3</code> thay vì chờ mãi.</li>
+            <li>Dùng <code>SAVEPOINT</code> để giữ quy tắc "tất cả hoặc không".</li>
+            <li>Package không tự <code>COMMIT</code>, để ứng dụng quyết định.</li>
+          </ol>
+
+          <h3>Trigger bảo vệ ghế đã bán</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_ghe_da_ban
+BEFORE UPDATE OF trangthai ON ghe
+FOR EACH ROW
+WHEN (OLD.trangthai = 'BAN' AND NEW.trangthai &lt;&gt; 'BAN')
+DECLARE
+  v_so PLS_INTEGER;
+BEGIN
+  SELECT COUNT(*) INTO v_so FROM ctdh WHERE maghe = :OLD.maghe;
+  IF v_so &gt; 0 THEN
+    RAISE_APPLICATION_ERROR(-20104, 'Ghế ' || :OLD.sohieu || ' đã nằm trong đơn hàng');
+  END IF;
+END;
+/</code></pre></div>
+
+          <h3>Chạy thử luồng chính</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
+DECLARE
+  v_madh NUMBER;
+BEGIN
+  pkg_ve.giu_ghe(1, sys.odcinumberlist(1, 2));
+  pkg_ve.thanh_toan(1, 1, v_madh);
+  COMMIT;
+  DBMS_OUTPUT.PUT_LINE('Đơn hàng ' || v_madh);
+END;
+/
+
+SELECT d.madh, k.hoten, d.tongtien,
+       LISTAGG(g.sohieu, ', ') WITHIN GROUP (ORDER BY g.maghe) AS ghe
+FROM donhang d
+JOIN khachhang k ON k.makh = d.makh
+JOIN ctdh c ON c.madh = d.madh
+JOIN ghe g  ON g.maghe = c.maghe
+GROUP BY d.madh, k.hoten, d.tongtien;</code></pre></div>
+          <p>Kết quả: Đơn hàng 1 của Nguyễn An, 600000, ghế A1 và A2. Tiếp theo thử quy tắc Q3, ghế 3 còn trống nhưng ghế 2 đã bán:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(3, 2))
+-- ORA-20101: Ghế A2 không còn trống
+
+SELECT maghe, trangthai FROM ghe WHERE maghe IN (2, 3) ORDER BY 1;
+-- Ghế 2 vẫn BAN, ghế 3 vẫn TRONG</code></pre></div>
+        </section>
+
+        <section class="lesson-section" id="dong-thoi">
+          <p class="eyebrow">04 · ĐỒNG THỜI</p>
+          <h2>Phân tích và chứng minh</h2>
+
+          <h3>Bảng tình huống</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Tình huống</th><th>Loại</th><th>Hậu quả nếu không xử lý</th><th>Cách xử lý</th></tr>
+            <tr><td>1</td><td>Hai khách giữ cùng một ghế</td><td>Lost update</td><td>Người sau ghi đè người trước, hai người cùng tưởng có ghế</td><td><code>FOR UPDATE</code> rồi mới kiểm tra</td></tr>
+            <tr><td>2</td><td>Hai khách chọn nhóm ghế giao nhau, ngược thứ tự</td><td>Deadlock</td><td>Một người nhận ORA-00060</td><td>Khóa theo mã ghế tăng dần</td></tr>
+            <tr><td>3</td><td>Thanh toán đúng lúc hết hạn giữ</td><td>Lost update</td><td>Ghế vừa bán vừa bị trả lại</td><td>Khóa và kiểm tra lại <code>giu_den</code> trong <code>thanh_toan</code></td></tr>
+            <tr><td>4</td><td>Báo cáo doanh thu khi đang bán</td><td>Non-repeatable read, phantom</td><td>Tổng theo sự kiện không khớp tổng chung</td><td>Giao tác <code>READ ONLY</code></td></tr>
+            <tr><td>5</td><td>Tiến trình dọn ghế và khách cùng thao tác</td><td>Chờ khóa</td><td>Khách phải chờ tiến trình nền</td><td><code>SKIP LOCKED</code></td></tr>
+          </table></div>
+
+          <h3>Tái hiện lỗi với bản viết ngây thơ</h3>
+          <p>Để chứng minh vấn đề có thật, chạy trước một bản không khóa: Đọc trạng thái, thấy trống thì ghi.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>SELECT trangthai FROM ghe<br>WHERE maghe = 5;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT trangthai FROM ghe<br>WHERE maghe = 5;</code></td></tr>
+            <tr><td></td><td>Thấy <strong>TRONG</strong></td><td>Thấy <strong>TRONG</strong></td></tr>
+            <tr><td>3</td><td><code>UPDATE ghe SET trangthai = 'GIU', makh_giu = 1,<br>giu_den = SYSDATE + 5/1440 WHERE maghe = 5;</code></td><td></td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>5</td><td></td><td><code>UPDATE ghe SET trangthai = 'GIU', makh_giu = 2,<br>giu_den = SYSDATE + 5/1440 WHERE maghe = 5;</code></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>Khách 1 đã được báo giữ ghế thành công, nhưng ghế thuộc về khách 2.</p>
+
+          <h3>Thử lại với package</h3>
+          <p>Trả ghế 5 về trống rồi chạy lại:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>EXEC pkg_ve.giu_ghe(1, sys.odcinumberlist(5))</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(5))</code></td></tr>
+            <tr><td></td><td></td><td>Phải chờ phiên A</td></tr>
+            <tr><td>3</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td></td><td></td><td><strong>ORA-20101:</strong> Ghế A5 không còn trống</td></tr>
+          </table></div>
+          <p>Phiên A phải <code>COMMIT</code> trong vòng 3 giây. Quá thời gian này, B nhận <strong>ORA-30006</strong> do <code>WAIT 3</code>.</p>
+
+          <h3>Hai nhóm ghế ngược thứ tự</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>EXEC pkg_ve.giu_ghe(1, sys.odcinumberlist(8, 9))</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(9, 8))</code></td></tr>
+            <tr><td></td><td></td><td>Phải chờ phiên A</td></tr>
+            <tr><td>3</td><td><code>ROLLBACK;</code></td><td></td></tr>
+            <tr><td></td><td></td><td>Chạy tiếp, giữ được cả hai ghế</td></tr>
+            <tr><td>4</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>B chỉ chờ chứ không deadlock, vì cả hai phiên đều khóa ghế 8 trước ghế 9.</p>
+        </section>
+
+        <section class="lesson-section" id="su-co">
+          <p class="eyebrow">05 · SỰ CỐ</p>
+          <h2>Mô phỏng sự cố và phục hồi</h2>
+          <div class="inline-danger"><strong>Chỉ làm trên máy cá nhân:</strong> <code>SHUTDOWN ABORT</code> dừng ngay database, tương đương rút điện. Không bao giờ chạy trên máy dùng chung hoặc máy đang có dữ liệu quan trọng.</div>
+
+          <h3>Bước 1: Tạo hai thay đổi, một đã COMMIT và một chưa</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Phiên B (user datve): Sửa giá vé, KHÔNG COMMIT, giữ nguyên cửa sổ
+UPDATE sukien SET giave = 1 WHERE mask = 1;
+
+-- Cửa sổ SYS: Ép ghi mọi khối đã sửa xuống datafile
+ALTER SYSTEM CHECKPOINT;
+
+-- Phiên A (user datve): Khách 2 mua ghế 15, có COMMIT
+VARIABLE madh NUMBER
+EXEC pkg_ve.giu_ghe(2, sys.odcinumberlist(15))
+EXEC pkg_ve.thanh_toan(2, 1, :madh)
+COMMIT;</code></pre></div>
+          <p>Nhờ checkpoint, thay đổi chưa <code>COMMIT</code> của B cũng đã nằm trong datafile, đây là trường hợp khó mà undo phải xử lý. Đơn của A được <code>COMMIT</code> sau checkpoint, nên chỉ chắc chắn có trong redo log.</p>
+
+          <h3>Bước 2: Tắt đột ngột rồi mở lại</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Cửa sổ SYS, kết nối vào CDB bằng sqlplus / as sysdba
+SHUTDOWN ABORT
+STARTUP
+ALTER PLUGGABLE DATABASE orclpdb OPEN;</code></pre></div>
+          <p>Câu cuối báo ORA-65019 nghĩa là PDB đã tự mở, không phải lỗi.</p>
+
+          <h3>Bước 3: Xem Oracle đã làm gì</h3>
+          <p>Lấy thư mục nhật ký bằng <code>SELECT value FROM v$diag_info WHERE name = 'Diag Trace';</code>, mở file <code>alert_orcl.log</code> và tìm đoạn ghi lúc <code>STARTUP</code>. Nội dung có dạng:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Beginning crash recovery of 1 threads
+Completed redo scan
+ read 25 KB redo, 20 data blocks need recovery
+Started redo application at ...
+Completed crash recovery at ...</code></pre></div>
+          <p>Dòng <code>redo application</code> là bước roll forward.</p>
+
+          <h3>Bước 4: Kiểm tra dữ liệu</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thay đổi</th><th>Trước sự cố</th><th>Sau khi mở lại</th><th>Nhờ</th></tr>
+            <tr><td>A bán ghế 15</td><td>Đã <code>COMMIT</code></td><td>Còn nguyên, trạng thái <code>BAN</code></td><td>Redo</td></tr>
+            <tr><td>B sửa giá vé thành 1</td><td>Chưa <code>COMMIT</code></td><td>Bị hủy, giá vé vẫn là 300000</td><td>Undo</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Mã đơn hàng nhảy cách quãng là bình thường:</strong> Oracle cấp sẵn 20 số của sequence vào bộ nhớ, tắt đột ngột thì các số chưa dùng bị bỏ. Đây không phải mất dữ liệu, và cũng là lý do không nên đòi hỏi mã đơn phải liên tục.</div>
+        </section>
+
+        <section class="lesson-section" id="hieu-nang">
+          <p class="eyebrow">06 · HIỆU NĂNG</p>
+          <h2>Đo và cải thiện</h2>
+
+          <h3>Tạo dữ liệu đủ lớn</h3>
+          <p>Với 20 ghế, mọi truy vấn đều nhanh và không kết luận được gì. Tạo thêm 200 sự kiện, mỗi sự kiện 500 ghế:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">INSERT INTO sukien
+SELECT 1 + LEVEL, 'Sự kiện ' || LEVEL, SYSDATE + LEVEL, 100000
+FROM dual CONNECT BY LEVEL &lt;= 200;
+
+INSERT INTO ghe (maghe, mask, sohieu)
+SELECT 1000 + (s.mask - 2) * 500 + n.i, s.mask, 'S' || n.i
+FROM sukien s
+CROSS JOIN (SELECT LEVEL AS i FROM dual CONNECT BY LEVEL &lt;= 500) n
+WHERE s.mask &gt; 1;
+
+UPDATE ghe SET trangthai = 'GIU', makh_giu = 3, giu_den = SYSDATE - 1
+WHERE maghe &gt; 1000 AND MOD(maghe, 1000) = 0;
+COMMIT;
+
+EXEC DBMS_STATS.GATHER_SCHEMA_STATS(USER)</code></pre></div>
+
+          <h3>Tìm truy vấn chậm và thêm chỉ mục</h3>
+          <p>Tiến trình dọn ghế chạy mỗi phút với truy vấn dưới đây. Xem kế hoạch thực thi trước và sau khi có chỉ mục:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">EXPLAIN PLAN FOR
+SELECT maghe FROM ghe WHERE trangthai = 'GIU' AND giu_den &lt; SYSDATE;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));
+
+CREATE INDEX ix_ghe_giuden ON ghe (giu_den);
+
+EXPLAIN PLAN FOR
+SELECT maghe FROM ghe WHERE trangthai = 'GIU' AND giu_den &lt; SYSDATE;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Trước</th><th>Sau</th></tr>
+            <tr><td><strong>Cách đọc</strong></td><td><code>TABLE ACCESS FULL</code>, đọc cả bảng 100.020 dòng</td><td><code>INDEX RANGE SCAN</code> trên <code>ix_ghe_giuden</code></td></tr>
+            <tr><td><strong>Số khối phải đọc</strong></td><td>379</td><td>9</td></tr>
+          </table></div>
+          <p>Chỉ mục này rất nhỏ, vì <code>giu_den</code> chỉ có giá trị ở ghế đang giữ và Oracle không đưa dòng có khóa toàn <code>NULL</code> vào chỉ mục B-tree. Số khối lấy từ cột <code>buffer_gets</code> của <code>v$sql</code>. Chỉ số này ổn định hơn thời gian vì không phụ thuộc máy đang bận hay rảnh, nên báo cáo cả hai.</p>
+
+          <h3>Đo thông lượng khi nhiều phiên cùng đặt vé</h3>
+          <p>Nhiều phiên cùng xin một ghế trống bất kỳ rồi <code>COMMIT</code>. Mỗi giao tác nghỉ 10 mili giây khi đang giữ khóa để mô phỏng phần xử lý:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_lay_ghe_khoa (p_sk NUMBER) IS
+  v_sk  NUMBER;
+  v_ghe NUMBER;
+BEGIN
+  -- Cả sự kiện xếp một hàng tại đây
+  SELECT mask INTO v_sk FROM sukien WHERE mask = p_sk FOR UPDATE;
+  SELECT MIN(maghe) INTO v_ghe FROM ghe WHERE mask = p_sk AND trangthai = 'TRONG';
+  UPDATE ghe SET trangthai = 'BAN' WHERE maghe = v_ghe;
+  DBMS_LOCK.SLEEP(0.01);
+END;
+/
+
+CREATE OR REPLACE PROCEDURE p_lay_ghe_skip (p_sk NUMBER) IS
+  -- Bỏ qua ghế người khác đang giữ
+  CURSOR c IS
+    SELECT maghe FROM ghe
+    WHERE mask = p_sk AND trangthai = 'TRONG'
+    FOR UPDATE SKIP LOCKED;
+  v_ghe NUMBER;
+BEGIN
+  OPEN c;
+  FETCH c INTO v_ghe;
+  CLOSE c;
+  UPDATE ghe SET trangthai = 'BAN' WHERE maghe = v_ghe;
+  DBMS_LOCK.SLEEP(0.01);
+END;
+/</code></pre></div>
+          <p>Chương trình đo bằng Python, cài thư viện bằng <code>pip install oracledb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import oracledb, threading, time, statistics
+
+def phien(thu_tuc, sukien, so_lan, ket_qua, san_sang):
+    with oracledb.connect(user="datve", password="datve123",
+                          dsn="localhost:1521/orclpdb") as cn:
+        cur = cn.cursor()
+        san_sang.wait()                    # Mọi phiên cùng xuất phát
+        for _ in range(so_lan):
+            t = time.perf_counter()
+            cur.callproc(thu_tuc, [sukien])
+            cn.commit()
+            ket_qua.append((time.perf_counter() - t) * 1000)
+
+sukien = 2
+print("Cách          Phiên  Giao tác/giây  Trung bình (ms)  p95 (ms)")
+for ten, thu_tuc in (("Khóa sự kiện", "p_lay_ghe_khoa"),
+                     ("SKIP LOCKED", "p_lay_ghe_skip")):
+    for n in (1, 4, 8, 16):
+        kq, san_sang = [], threading.Barrier(n + 1)
+        ds = [threading.Thread(target=phien,
+                               args=(thu_tuc, sukien, 400 // n, kq, san_sang))
+              for _ in range(n)]
+        for t in ds: t.start()
+        san_sang.wait(); bat_dau = time.perf_counter()
+        for t in ds: t.join()
+        tong = time.perf_counter() - bat_dau
+        kq.sort()
+        print(f"{ten:&lt;13} {n:&gt;5} {len(kq) / tong:&gt;13.0f} "
+              f"{statistics.mean(kq):&gt;15.1f} {kq[int(len(kq) * .95)]:&gt;9.1f}")
+        sukien += 1                        # Mỗi lần đo dùng sự kiện còn đủ 500 ghế</code></pre></div>
+          <p>Kết quả đo tham khảo trên máy 4 nhân với Oracle 26ai Free. Số của máy khác sẽ khác, nhưng hình dạng giống nhau:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Số phiên</th><th>Khóa sự kiện: Giao tác/giây</th><th>Khóa sự kiện: Trung bình (ms)</th><th>SKIP LOCKED: Giao tác/giây</th><th>SKIP LOCKED: Trung bình (ms)</th></tr>
+            <tr><td>1</td><td>73</td><td>13,7</td><td>78</td><td>12,7</td></tr>
+            <tr><td>4</td><td>78</td><td>51,1</td><td>322</td><td>12,3</td></tr>
+            <tr><td>8</td><td>79</td><td>99,6</td><td>650</td><td>12,0</td></tr>
+            <tr><td>16</td><td>77</td><td>185,4</td><td>1147</td><td>13,0</td></tr>
+          </table></div>
+          <ul>
+            <li><strong>Khóa sự kiện:</strong> Thêm phiên không tăng thông lượng, chỉ tăng thời gian chờ, vì mọi người xếp một hàng.</li>
+            <li><strong>SKIP LOCKED:</strong> Thông lượng tăng gần tỉ lệ với số phiên, thời gian đáp ứng gần như không đổi.</li>
+          </ul>
+          <div class="inline-warning"><strong>SKIP LOCKED chỉ hợp khi khách chấp nhận ghế bất kỳ:</strong> Khi khách chọn đúng ghế A5 thì vẫn phải khóa đúng dòng đó như <code>giu_ghe</code>. Bài học chung: Khóa càng ít dòng càng tốt, giữ khóa càng ngắn càng tốt.</div>
+        </section>
+
+        <section class="lesson-section" id="ung-dung">
+          <p class="eyebrow">07 · NỐI ỨNG DỤNG</p>
+          <h2>Gọi package từ Java, C#, Python, PHP</h2>
+          <p>Mọi ngôn ngữ đi qua cùng năm bước:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">Mở kết nối</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Tắt tự động COMMIT</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Truyền tham số</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Gọi package</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Xử lý lỗi rồi COMMIT hoặc ROLLBACK</span>
+          </div>
+          <p>Các ví dụ dưới đây xem ghế trống, giữ và mua ghế số 7, rồi thử giữ lại ghế đó bằng khách khác. Trước mỗi lần chạy, trả ghế 7 về trống:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DELETE FROM ctdh WHERE maghe = 7;
+UPDATE ghe SET trangthai = 'TRONG', makh_giu = NULL, giu_den = NULL WHERE maghe = 7;
+COMMIT;</code></pre></div>
+
+          <h3>Python</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import oracledb                 # pip install oracledb
+
+with oracledb.connect(user="datve", password="datve123",
+                      dsn="localhost:1521/orclpdb") as cn:
+    with cn.cursor() as cur:
+        cur.execute("""SELECT maghe, sohieu FROM ghe
+                       WHERE mask = :mask AND trangthai = 'TRONG'
+                       ORDER BY maghe FETCH FIRST 3 ROWS ONLY""", mask=1)
+        for maghe, sohieu in cur:
+            print(maghe, sohieu)
+        try:
+            cur.execute("BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;",
+                        kh=1, ghe=7)
+            cn.commit()
+            madh = cur.var(int)
+            cur.callproc("pkg_ve.thanh_toan", [1, 1, madh])
+            cn.commit()
+            print("Đơn hàng số", madh.getvalue())
+            cur.execute("BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;",
+                        kh=2, ghe=7)
+        except oracledb.DatabaseError as e:
+            cn.rollback()
+            loi, = e.args
+            print("Mã", loi.code, loi.message.split("\n")[0])</code></pre></div>
+          <p>Lần giữ ghế thứ hai in ra <code>Mã 20101 ORA-20101: Ghế B2 không còn trống</code>.</p>
+
+          <h3>Java</h3>
+          <p>Tải <code>ojdbc11.jar</code> (cho JDK 11 trở lên), đặt cùng thư mục, chạy bằng <code>java -cp ".;ojdbc11.jar" DatVe</code>.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>import java.sql.*;
+
+public class DatVe {
+  static final String URL = "jdbc:oracle:thin:@//localhost:1521/orclpdb";
+
+  public static void main(String[] args) throws SQLException {
+    try (Connection cn = DriverManager.getConnection(URL, "datve", "datve123")) {
+      cn.setAutoCommit(false);        // JDBC mặc định tự COMMIT từng câu
+
+      try (CallableStatement giu = cn.prepareCall(
+               "{call pkg_ve.giu_ghe(?, sys.odcinumberlist(?), ?)}");
+           CallableStatement tt = cn.prepareCall("{call pkg_ve.thanh_toan(?, ?, ?)}")) {
+        giu.setInt(1, 1); giu.setInt(2, 7); giu.setInt(3, 5);
+        giu.execute();
+        cn.commit();                  // Giữ ghế có hiệu lực với mọi người
+
+        tt.setInt(1, 1); tt.setInt(2, 1);
+        tt.registerOutParameter(3, Types.INTEGER);
+        tt.execute();
+        cn.commit();
+        System.out.println("Đơn hàng số " + tt.getInt(3));
+
+        giu.setInt(1, 2);
+        giu.execute();                // Ghế 7 đã bán
+      } catch (SQLException e) {
+        cn.rollback();
+        System.out.println("Mã " + e.getErrorCode() + ": " + e.getMessage().split("\n")[0]);
+      }
+    }
+  }
+}</code></pre></div>
+
+          <h3>C#</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>// dotnet add package Oracle.ManagedDataAccess.Core
+using System.Data;
+using Oracle.ManagedDataAccess.Client;
+
+var cs = "User Id=datve;Password=datve123;Data Source=localhost:1521/orclpdb";
+using var cn = new OracleConnection(cs);
+cn.Open();
+
+void GiuGhe(int kh, int ghe)
+{
+    using var tx = cn.BeginTransaction(IsolationLevel.ReadCommitted);
+    using var cmd = new OracleCommand(
+        "BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;", cn);
+    cmd.BindByName = true;            // Mặc định của ODP.NET là theo vị trí
+    cmd.Parameters.Add("kh", kh);
+    cmd.Parameters.Add("ghe", ghe);
+    cmd.ExecuteNonQuery();
+    tx.Commit();
+}
+
+try
+{
+    GiuGhe(1, 7);
+    using (var tx = cn.BeginTransaction())
+    using (var cmd = new OracleCommand("pkg_ve.thanh_toan", cn))
+    {
+        cmd.CommandType = CommandType.StoredProcedure;
+        cmd.Parameters.Add("p_kh", 1);
+        cmd.Parameters.Add("p_sk", 1);
+        var madh = cmd.Parameters.Add("p_madh", OracleDbType.Int32, ParameterDirection.Output);
+        cmd.ExecuteNonQuery();
+        tx.Commit();
+        Console.WriteLine($"Đơn hàng số {madh.Value}");
+    }
+    GiuGhe(2, 7);
+}
+catch (OracleException e)
+{
+    Console.WriteLine($"Mã {e.Number}: {e.Message.Split('\n')[0]}");
+}</code></pre></div>
+
+          <h3>PHP</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>&lt;?php
+// Cần extension oci8 và Oracle Instant Client
+$cn = oci_connect('datve', 'datve123', 'localhost:1521/orclpdb', 'AL32UTF8');
+if (!$cn) { $e = oci_error(); exit($e['message']); }
+
+$st = oci_parse($cn, 'BEGIN pkg_ve.giu_ghe(:kh, sys.odcinumberlist(:ghe), 5); END;');
+$kh = 1; $ghe = 7;
+oci_bind_by_name($st, ':kh', $kh);
+oci_bind_by_name($st, ':ghe', $ghe);
+if (@oci_execute($st, OCI_NO_AUTO_COMMIT)) {
+    oci_commit($cn);
+} else {
+    echo oci_error($st)['message'];
+    oci_rollback($cn);
+}</code></pre></div>
+          <div class="inline-warning"><strong>Mẫu PHP chưa được chạy thử:</strong> Đoạn mã viết theo tài liệu của extension <code>oci8</code>. Nhóm dùng PHP cần tự kiểm tra trên máy của mình.</div>
+
+          <h3>Video tham khảo</h3>
+          <ul>
+            <li><strong>Java:</strong> <a href="https://www.youtube.com/watch?v=zvVzOcv2bhw" target="_blank" rel="noopener">Video 1</a>, <a href="https://www.youtube.com/watch?v=f_eDZMuP5gc" target="_blank" rel="noopener">Video 2</a></li>
+            <li><strong>C#:</strong> <a href="https://www.youtube.com/watch?v=mErxVrHxSGw" target="_blank" rel="noopener">Video</a></li>
+            <li><strong>PHP:</strong> <a href="https://youtube.com/playlist?list=PLLewx89u9RDat0C3EONPQmdA5jDfBVVu_" target="_blank" rel="noopener">Danh sách phát</a></li>
+          </ul>
+
+          <h3>Lỗi khi nối ứng dụng</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th></tr>
+            <tr><td><code>ORA-12541</code>, Connection refused</td><td>Listener chưa chạy, kiểm tra bằng <code>lsnrctl status</code></td></tr>
+            <tr><td><code>ORA-12514</code></td><td>Sai tên dịch vụ hoặc PDB chưa mở. Dùng <code>orclpdb</code>, không phải <code>orcl</code></td></tr>
+            <tr><td><code>ORA-01017</code></td><td>Sai mật khẩu, hoặc nối nhầm vào CDB trong khi user nằm ở PDB</td></tr>
+            <tr><td>Dữ liệu ghi rồi mà không thấy</td><td>Quên <code>commit()</code>, hoặc hai bên nối vào hai PDB khác nhau</td></tr>
+            <tr><td>Giao diện treo khi bấm nút</td><td>Đang chờ khóa của một cửa sổ SQL Developer chưa <code>COMMIT</code></td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">08 · BÀI TẬP</p>
+          <h2>Thực hành trên đồ án</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP CHÍNH THỨC · BTTH6</span>
+              <h3>Thực hành trên đồ án - Bài 6.1 ➜ 6.12</h3>
+              <p>Bài 6.1 đến 6.5 làm trên đồ án mẫu, bài 6.6 đến 6.12 làm cho đồ án của nhóm.</p>
+            </div>
+            <a class="primary-button" href="week-6-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-6.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 6: Báo cáo đồ án</span></a>
+          <a href="week-6-bai-tap.html" class="next"><span class="nav-dir">BÀI TẬP ›</span><span class="nav-title">Bài tập Tuần 6</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>6<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:100%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="bai-toan"><b>○</b> Bài toán</li>
+            <li data-section="luoc-do"><b>○</b> Lược đồ</li>
+            <li data-section="package"><b>○</b> Package</li>
+            <li data-section="dong-thoi"><b>○</b> Đồng thời</li>
+            <li data-section="su-co"><b>○</b> Sự cố</li>
+            <li data-section="hieu-nang"><b>○</b> Hiệu năng</li>
+            <li data-section="ung-dung"><b>○</b> Nối ứng dụng</li>
+            <li data-section="bai-tap"><b>○</b> Bài tập</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Tuần 4 - Procedure, Package, Cursor và Trigger: Đóng gói xử lý nghiệp vụ thành chương trình con và tự động hóa bằng trigger.">
+  <title>Tuần 4 · Procedure, Package, Cursor và Trigger - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-4.html" class="active">VI</a><a href="../../en/courses/is210/week-4.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">Tổng quan IS210 <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span>Tuần 4</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">THỰC HÀNH 04 · BTTH4</span>
+        <h1>Procedure, Package, Cursor và Trigger</h1>
+        <div class="week-meta"><span>5 tiết</span><span>Cursor</span><span>Trigger</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Đóng gói xử lý nghiệp vụ thành chương trình con và tự động hóa bằng trigger.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS210">
+      <a href="index.html">Tổng quan</a>
+      <a href="cach-hoc.html">Cách học</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html" class="active">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Đồ án</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#tong-quan" data-toc><b>01</b> Tổng quan</a>
+        <a href="#tham-so" data-toc><b>02</b> Tham số</a>
+        <a href="#cursor" data-toc><b>03</b> Cursor</a>
+        <a href="#package" data-toc><b>04</b> Package</a>
+        <a href="#trigger" data-toc><b>05</b> Trigger</a>
+        <a href="#quan-ly" data-toc><b>06</b> Quản lý</a>
+        <a href="#loi" data-toc><b>07</b> Lỗi thường gặp</a>
+        <a href="#hoc-ai" data-toc><b>08</b> Học cùng AI</a>
+        <a href="#bai-tap" data-toc><b>09</b> Bài tập</a>
+        <a href="#checklist" data-toc><b>10</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="tong-quan">
+          <p class="eyebrow">01 · TỔNG QUAN</p>
+          <h2>Bốn công cụ để đưa nghiệp vụ vào database</h2>
+          <p>Tuần 3 đã viết được procedure và function đơn lẻ. Tuần này bổ sung bốn phần: Trả nhiều giá trị ra ngoài, duyệt nhiều dòng, gom các chương trình liên quan lại, và tự chạy khi dữ liệu thay đổi.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cần làm gì?</th><th>Dùng</th></tr>
+            <tr><td>Trả về nhiều hơn một giá trị</td><td>Tham số <code>OUT</code> hoặc <code>IN OUT</code></td></tr>
+            <tr><td>Xử lý lần lượt từng dòng của một truy vấn</td><td>Cursor</td></tr>
+            <tr><td>Gom các procedure và function cùng chủ đề</td><td>Package</td></tr>
+            <tr><td>Tự chạy khi có <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Trigger</td></tr>
+          </table></div>
+          <p>Bài thực hành dùng tiếp user <code>qlsv</code> và dữ liệu Quản lý sinh viên của Tuần 3, thêm hai bảng <code>employee</code> (4 nhân viên) và <code>employee_change</code>:</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Script bảng nhân viên</strong><span>File SQL · Chạy bằng F5 sau khi đã nạp dữ liệu Tuần 3</span></div>
+            <a class="dark-button" href="../../assets/file/is210-nhan-vien.sql" download>Tải file <span>↓</span></a>
+          </div>
+          <div class="inline-warning"><strong>Tên tiếng Việt hiện sai dấu:</strong> File lưu bằng mã UTF-8. Trong SQL Developer, đặt mục Encoding ở Tools, Preferences, Environment là <code>UTF-8</code> rồi mở lại file trước khi chạy.</div>
+          <div class="inline-warning"><strong>Các ví dụ có thay đổi dữ liệu:</strong> Chạy <code>ROLLBACK;</code> sau khi thử xong để trả dữ liệu về như cũ, trừ khi thật sự muốn lưu.</div>
+        </section>
+
+        <section class="lesson-section" id="tham-so">
+          <p class="eyebrow">02 · THAM SỐ</p>
+          <h2>IN, OUT và IN OUT</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Kiểu</th><th>Chiều dữ liệu</th><th>Trong chương trình con</th><th>Khi gọi phải truyền</th></tr>
+            <tr><td><code>IN</code> (mặc định)</td><td>Đi vào</td><td>Chỉ đọc</td><td>Hằng, biến hoặc biểu thức</td></tr>
+            <tr><td><code>OUT</code></td><td>Đi ra</td><td>Bắt đầu bằng <code>NULL</code>, phải gán giá trị</td><td>Biến</td></tr>
+            <tr><td><code>IN OUT</code></td><td>Đi vào rồi đi ra</td><td>Đọc và gán được</td><td>Biến đã có giá trị</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
+
+CREATE OR REPLACE PROCEDURE thong_tin_khoa_hoc (
+  p_course_no IN  course.course_no%TYPE,
+  p_mo_ta     OUT course.description%TYPE,
+  p_so_lop    OUT NUMBER
+) AS
+BEGIN
+  SELECT description INTO p_mo_ta FROM course WHERE course_no = p_course_no;
+  SELECT COUNT(*) INTO p_so_lop FROM section WHERE course_no = p_course_no;
+END thong_tin_khoa_hoc;
+/
+
+CREATE OR REPLACE PROCEDURE nhan_doi (p_so IN OUT NUMBER) AS
+BEGIN
+  p_so := p_so * 2;
+END nhan_doi;
+/
+
+DECLARE
+  v_mo_ta  course.description%TYPE;
+  v_so_lop NUMBER;
+  v_so     NUMBER := 10;
+BEGIN
+  thong_tin_khoa_hoc(25, v_mo_ta, v_so_lop);
+  DBMS_OUTPUT.PUT_LINE(v_mo_ta || ': ' || v_so_lop || ' lớp');
+
+  nhan_doi(v_so);
+  DBMS_OUTPUT.PUT_LINE('Sau khi nhân đôi: ' || v_so);
+END;
+/</code></pre></div>
+          <p>Truyền hằng số vào tham số <code>OUT</code> sẽ báo <strong>PLS-00363</strong>, vì không có chỗ để ghi kết quả. Nếu procedure kết thúc bằng ngoại lệ, giá trị đã gán cho tham số <code>OUT</code> không được chép về biến của người gọi.</p>
+
+          <h3>Giá trị mặc định và gọi theo tên</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE in_hoc_phi (
+  p_course_no IN course.course_no%TYPE,
+  p_giam      IN NUMBER DEFAULT 0,
+  p_phu_phi   IN NUMBER DEFAULT 0
+) AS
+  v_hoc_phi course.cost%TYPE;
+BEGIN
+  SELECT cost INTO v_hoc_phi FROM course WHERE course_no = p_course_no;
+  DBMS_OUTPUT.PUT_LINE('Phải đóng: ' || (v_hoc_phi - p_giam + p_phu_phi));
+END in_hoc_phi;
+/
+
+BEGIN
+  in_hoc_phi(10);                                        -- Dùng hết mặc định
+  in_hoc_phi(10, 100);                                   -- Giảm 100
+  in_hoc_phi(p_course_no =&gt; 10, p_phu_phi =&gt; 50);        -- Bỏ qua p_giam
+END;
+/</code></pre></div>
+          <div class="inline-ok"><strong>Gọi theo tên khi có nhiều tham số:</strong> <code>p_phu_phi =&gt; 50</code> cho phép bỏ qua tham số ở giữa và giúp người đọc hiểu ngay con số 50 là gì.</div>
+        </section>
+
+        <section class="lesson-section" id="cursor">
+          <p class="eyebrow">03 · CURSOR</p>
+          <h2>Duyệt nhiều dòng dữ liệu</h2>
+          <p><code>SELECT INTO</code> chỉ nhận đúng một dòng. Khi truy vấn trả về nhiều dòng, dùng cursor để lấy từng dòng một.</p>
+
+          <h3>Cursor FOR: Cách nên dùng mặc định</h3>
+          <p>Oracle tự mở, lấy từng dòng, dừng khi hết và đóng cursor:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  FOR r IN (SELECT course_no, description, cost
+            FROM course
+            WHERE cost &gt; 1195
+            ORDER BY course_no) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.course_no || ' ' || r.description || ' ' || r.cost);
+  END LOOP;
+END;
+/</code></pre></div>
+
+          <h3>Cursor tường minh</h3>
+          <p>Dùng khi cần kiểm soát từng bước, ví dụ chỉ lấy vài dòng đầu rồi dừng:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">OPEN: Chạy truy vấn</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">FETCH: Lấy một dòng</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">EXIT WHEN %NOTFOUND: Kiểm tra còn dòng không</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Xử lý dòng vừa lấy, quay lại FETCH</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">CLOSE: Giải phóng cursor</span>
+          </div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_nv IS SELECT name, salary FROM employee ORDER BY salary DESC;
+  r_nv c_nv%ROWTYPE;
+BEGIN
+  OPEN c_nv;
+  LOOP
+    FETCH c_nv INTO r_nv;
+    EXIT WHEN c_nv%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(c_nv%ROWCOUNT || '. ' || r_nv.name || ': ' || r_nv.salary);
+  END LOOP;
+  CLOSE c_nv;
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thuộc tính</th><th>Ý nghĩa</th></tr>
+            <tr><td><code>%FOUND</code>, <code>%NOTFOUND</code></td><td>Lần <code>FETCH</code> gần nhất có hoặc không lấy được dòng</td></tr>
+            <tr><td><code>%ROWCOUNT</code></td><td>Số dòng đã lấy đến lúc này. Với cursor ngầm định: Số dòng câu DML vừa tác động</td></tr>
+            <tr><td><code>%ISOPEN</code></td><td>Cursor đang mở hay không</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>EXIT WHEN phải nằm ngay sau FETCH:</strong> Đặt sau phần xử lý thì dòng cuối cùng bị xử lý hai lần, vì <code>FETCH</code> thất bại vẫn giữ nguyên giá trị cũ trong biến.</div>
+
+          <h3>Cursor có tham số và hai vòng lặp lồng nhau</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_lop (p_course_no NUMBER) IS
+    SELECT section_id, location FROM section
+    WHERE course_no = p_course_no
+    ORDER BY section_id;
+BEGIN
+  FOR k IN (SELECT course_no, description FROM course WHERE course_no &lt;= 25) LOOP
+    DBMS_OUTPUT.PUT_LINE(k.course_no || ' - ' || k.description);
+    FOR l IN c_lop(k.course_no) LOOP
+      DBMS_OUTPUT.PUT_LINE('   Lớp ' || l.section_id || ', phòng ' || l.location);
+    END LOOP;
+  END LOOP;
+END;
+/</code></pre></div>
+          <div class="inline-warning"><strong>Vòng lặp lồng nhau tốn nhiều truy vấn:</strong> Cách này chạy thêm một truy vấn cho mỗi dòng ở vòng ngoài. Với 25 khóa học không sao, với 50.000 sinh viên là 50.001 truy vấn. Khi dữ liệu lớn, dùng một câu <code>JOIN</code> có <code>ORDER BY</code> rồi in tiêu đề mỗi khi mã ở vòng ngoài thay đổi.</div>
+
+          <h3>Vừa duyệt vừa cập nhật</h3>
+          <p><code>FOR UPDATE</code> khóa các dòng ngay khi mở cursor, <code>WHERE CURRENT OF</code> cập nhật đúng dòng đang đứng:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_nv IS SELECT salary FROM employee WHERE salary &lt; 1000 FOR UPDATE;
+BEGIN
+  FOR r IN c_nv LOOP
+    UPDATE employee SET salary = r.salary * 1.1 WHERE CURRENT OF c_nv;
+  END LOOP;
+END;
+/
+ROLLBACK;</code></pre></div>
+
+          <h3>Cursor ngầm định</h3>
+          <p>Mỗi câu <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> tự có một cursor tên <code>SQL</code>. Dùng để biết câu lệnh vừa rồi tác động bao nhiêu dòng:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  UPDATE employee SET salary = salary + 100 WHERE employee_id = 999;
+  IF SQL%ROWCOUNT = 0 THEN
+    DBMS_OUTPUT.PUT_LINE('Không có nhân viên 999');
+  END IF;
+END;
+/</code></pre></div>
+          <p><code>UPDATE</code> không tìm thấy dòng nào thì <strong>không</strong> gây <code>NO_DATA_FOUND</code>. Phải tự kiểm tra bằng <code>SQL%ROWCOUNT</code> hoặc <code>SQL%NOTFOUND</code>.</p>
+          <div class="inline-ok"><strong>Khi nào không cần cursor?:</strong> Nếu một câu <code>UPDATE</code> làm được thì dùng một câu <code>UPDATE</code>, chương trình ngắn hơn và nhanh hơn nhiều. Cursor dành cho trường hợp mỗi dòng cần xử lý khác nhau hoặc cần in ra.</div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Câu UPDATE trong PL/SQL không khớp dòng nào. Điều gì xảy ra?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Ngoại lệ NO_DATA_FOUND</button>
+              <button class="qc-option" type="button" data-correct="false">Ngoại lệ TOO_MANY_ROWS</button>
+              <button class="qc-option" type="button" data-correct="true">Không có ngoại lệ, SQL%ROWCOUNT bằng 0</button>
+              <button class="qc-option" type="button" data-correct="false">Chương trình không biên dịch được</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! <code>NO_DATA_FOUND</code> chỉ đến từ <code>SELECT INTO</code>. Với <code>UPDATE</code> và <code>DELETE</code>, kiểm tra <code>SQL%ROWCOUNT</code>.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="package">
+          <p class="eyebrow">04 · PACKAGE</p>
+          <h2>Gom chương trình con thành package</h2>
+          <p>Package gồm hai phần tạo riêng:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phần</th><th>Chứa gì</th><th>Bên ngoài thấy không</th></tr>
+            <tr><td><strong>Specification</strong></td><td>Khai báo tên, tham số của procedure và function công khai</td><td>Có</td></tr>
+            <tr><td><strong>Body</strong></td><td>Mã lệnh chi tiết và các thành phần dùng nội bộ</td><td>Không</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PACKAGE pkg_khoa_hoc AS
+  FUNCTION  so_lop   (p_course_no IN NUMBER) RETURN NUMBER;
+  PROCEDURE in_tom_tat (p_course_no IN NUMBER);
+END pkg_khoa_hoc;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_khoa_hoc AS
+
+  -- Chỉ dùng trong package, bên ngoài không gọi được
+  FUNCTION ten_khoa_hoc (p_course_no IN NUMBER) RETURN VARCHAR2 IS
+    v_ten course.description%TYPE;
+  BEGIN
+    SELECT description INTO v_ten FROM course WHERE course_no = p_course_no;
+    RETURN v_ten;
+  END ten_khoa_hoc;
+
+  FUNCTION so_lop (p_course_no IN NUMBER) RETURN NUMBER IS
+    v_so NUMBER;
+  BEGIN
+    SELECT COUNT(*) INTO v_so FROM section WHERE course_no = p_course_no;
+    RETURN v_so;
+  END so_lop;
+
+  PROCEDURE in_tom_tat (p_course_no IN NUMBER) IS
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE(ten_khoa_hoc(p_course_no) || ': ' || so_lop(p_course_no) || ' lớp');
+  END in_tom_tat;
+
+END pkg_khoa_hoc;
+/
+
+BEGIN
+  pkg_khoa_hoc.in_tom_tat(25);
+END;
+/</code></pre></div>
+          <p>Khai báo trong body phải khớp hoàn toàn với specification: Tên, thứ tự, kiểu tham số. Lệch một chỗ sẽ báo lỗi biên dịch ở body.</p>
+          <div class="inline-ok"><strong>Lợi ích khi bảo trì:</strong> Sửa body mà không đổi specification thì các chương trình đang gọi package không bị ảnh hưởng.</div>
+
+          <h3>Trùng tên khác tham số và biến theo phiên</h3>
+          <p>Hai chương trình trong cùng package được trùng tên nếu khác tham số (overloading), Oracle chọn bản phù hợp theo đối số. Biến khai báo trong package sống suốt phiên và riêng cho từng phiên:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PACKAGE pkg_nhan_vien AS
+  PROCEDURE tang_luong (p_id NUMBER, p_tien NUMBER);
+  PROCEDURE tang_luong (p_chuc_danh VARCHAR2, p_phan_tram NUMBER);
+  FUNCTION so_lan_tang RETURN NUMBER;
+END pkg_nhan_vien;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_nhan_vien AS
+  g_dem NUMBER := 0;
+
+  PROCEDURE ghi_nhan (p_so NUMBER) IS
+  BEGIN
+    g_dem := g_dem + p_so;
+  END ghi_nhan;
+
+  PROCEDURE tang_luong (p_id NUMBER, p_tien NUMBER) IS
+  BEGIN
+    UPDATE employee SET salary = salary + p_tien WHERE employee_id = p_id;
+    ghi_nhan(SQL%ROWCOUNT);
+  END tang_luong;
+
+  PROCEDURE tang_luong (p_chuc_danh VARCHAR2, p_phan_tram NUMBER) IS
+  BEGIN
+    UPDATE employee SET salary = salary * (1 + p_phan_tram / 100) WHERE title = p_chuc_danh;
+    ghi_nhan(SQL%ROWCOUNT);
+  END tang_luong;
+
+  FUNCTION so_lan_tang RETURN NUMBER IS
+  BEGIN
+    RETURN g_dem;
+  END so_lan_tang;
+END pkg_nhan_vien;
+/
+
+BEGIN
+  pkg_nhan_vien.tang_luong(1, 100);
+  pkg_nhan_vien.tang_luong('Nhân viên', 5);
+END;
+/
+ROLLBACK;
+SELECT pkg_nhan_vien.so_lan_tang FROM dual;</code></pre></div>
+          <p>Bộ đếm vẫn là 3 sau <code>ROLLBACK</code>, vì biến package không thuộc giao tác. Gọi <code>pkg_nhan_vien.ghi_nhan(1)</code> từ bên ngoài báo <strong>PLS-00302</strong>, vì procedure này chỉ có trong body.</p>
+
+          <h3>Function trả về danh sách</h3>
+          <p>Function chỉ trả về một giá trị, nhưng giá trị đó có thể là một cursor đang mở kiểu <code>SYS_REFCURSOR</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION ds_lop (p_course_no IN NUMBER) RETURN SYS_REFCURSOR AS
+  c SYS_REFCURSOR;
+BEGIN
+  OPEN c FOR SELECT section_id, location FROM section WHERE course_no = p_course_no;
+  RETURN c;
+END ds_lop;
+/
+
+DECLARE
+  c       SYS_REFCURSOR;
+  v_id    section.section_id%TYPE;
+  v_phong section.location%TYPE;
+BEGIN
+  c := ds_lop(10);
+  LOOP
+    FETCH c INTO v_id, v_phong;
+    EXIT WHEN c%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_id || ' ' || v_phong);
+  END LOOP;
+  CLOSE c;
+END;
+/</code></pre></div>
+          <p>Ứng dụng Java, C#, Python cũng nhận danh sách từ Oracle bằng cách này, dùng lại ở Tuần 6.</p>
+
+          <h3>Lấy cả tập dòng bằng BULK COLLECT</h3>
+          <p>Thay vì <code>FETCH</code> từng dòng, lấy cả tập kết quả vào bộ nhớ trong một lần:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  CURSOR c_diem IS
+    SELECT st.first_name || ' ' || st.last_name AS ten,
+           ROUND(AVG(g.numeric_grade), 1) AS tb
+    FROM enrollment e
+    JOIN student st ON st.student_id = e.student_id
+    LEFT JOIN grade g ON g.student_id = e.student_id AND g.section_id = e.section_id
+    WHERE e.section_id = 89
+    GROUP BY st.student_id, st.first_name, st.last_name
+    ORDER BY tb DESC NULLS LAST, ten;
+  TYPE t_diem IS TABLE OF c_diem%ROWTYPE;
+  ds t_diem;
+BEGIN
+  OPEN c_diem;
+  FETCH c_diem BULK COLLECT INTO ds LIMIT 5;
+  CLOSE c_diem;
+  FOR i IN 1 .. ds.COUNT LOOP
+    DBMS_OUTPUT.PUT_LINE(i || '. ' || ds(i).ten || ': ' || ds(i).tb);
+  END LOOP;
+END;
+/</code></pre></div>
+          <p><code>BULK COLLECT</code> không gây <code>NO_DATA_FOUND</code> khi rỗng, phải tự kiểm tra <code>ds.COUNT</code>. Với bảng lớn luôn dùng <code>LIMIT</code> để không nạp cả triệu dòng vào bộ nhớ.</p>
+        </section>
+
+        <section class="lesson-section" id="trigger">
+          <p class="eyebrow">05 · TRIGGER</p>
+          <h2>Tự động chạy khi dữ liệu thay đổi</h2>
+          <div class="definition"><strong>Trigger.</strong> Block PL/SQL gắn với một bảng, tự chạy khi có <code>INSERT</code>, <code>UPDATE</code> hoặc <code>DELETE</code>. Không ai gọi trigger trực tiếp.</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lựa chọn</th><th>Ý nghĩa</th><th>Dùng để</th></tr>
+            <tr><td><code>BEFORE</code></td><td>Chạy trước khi ghi dữ liệu</td><td>Kiểm tra, sửa giá trị sắp ghi</td></tr>
+            <tr><td><code>AFTER</code></td><td>Chạy sau khi ghi dữ liệu</td><td>Ghi lịch sử, cập nhật bảng khác</td></tr>
+            <tr><td><code>FOR EACH ROW</code></td><td>Chạy một lần cho mỗi dòng</td><td>Cần đọc giá trị cũ và mới của từng dòng</td></tr>
+            <tr><td>Không có <code>FOR EACH ROW</code></td><td>Chạy một lần cho cả câu lệnh</td><td>Kiểm tra chung, ví dụ giờ làm việc</td></tr>
+          </table></div>
+
+          <h3>Thứ tự kích hoạt</h3>
+          <p>Một câu <code>UPDATE</code> sửa 2 dòng sẽ kích hoạt theo thứ tự:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">BEFORE mức câu lệnh, 1 lần</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">BEFORE EACH ROW, ghi dòng, AFTER EACH ROW: Lặp lại cho từng dòng</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">AFTER mức câu lệnh, 1 lần</span>
+          </div>
+          <p>Câu lệnh không khớp dòng nào thì trigger mức câu lệnh vẫn chạy một lần, trigger mức dòng thì không.</p>
+
+          <h3>:NEW và :OLD</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Câu lệnh</th><th><code>:OLD</code></th><th><code>:NEW</code></th></tr>
+            <tr><td><code>INSERT</code></td><td><code>NULL</code></td><td>Giá trị sắp thêm</td></tr>
+            <tr><td><code>UPDATE</code></td><td>Giá trị trước khi sửa</td><td>Giá trị sau khi sửa</td></tr>
+            <tr><td><code>DELETE</code></td><td>Giá trị sắp xóa</td><td><code>NULL</code></td></tr>
+          </table></div>
+          <p>Ví dụ kiểm tra học phí mới của khóa học. Mỗi lần đổi, học phí không được giảm quá một nửa:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_course_cost
+BEFORE UPDATE OF cost ON course
+FOR EACH ROW
+BEGIN
+  IF :NEW.cost &lt; :OLD.cost * 0.5 THEN
+    RAISE_APPLICATION_ERROR(-20010, 'Không được giảm học phí quá 50%');
+  END IF;
+  :NEW.modified_date := SYSDATE;
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE course SET cost = 100 WHERE course_no = 10;
+-- ORA-20010: Không được giảm học phí quá 50%</code></pre></div>
+          <p>Lỗi trong trigger làm cả câu lệnh bị hủy, nên dữ liệu sai không vào được bảng. Chỉ gán được cho <code>:NEW</code> trong trigger <code>BEFORE ... FOR EACH ROW</code>.</p>
+
+          <h3>Một trigger cho nhiều sự kiện</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_grade_type_log
+AFTER INSERT OR UPDATE OR DELETE ON grade_type
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    DBMS_OUTPUT.PUT_LINE('Thêm ' || :NEW.grade_type_code);
+  ELSIF UPDATING THEN
+    DBMS_OUTPUT.PUT_LINE('Sửa ' || :OLD.description || ' thành ' || :NEW.description);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Xóa ' || :OLD.grade_type_code);
+  END IF;
+END;
+/
+
+UPDATE grade_type SET description = 'Bài kiểm tra' WHERE grade_type_code = 'QZ';
+ROLLBACK;</code></pre></div>
+
+          <h3>Tự điền ngày và ghi nhật ký</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_employee_biu
+BEFORE INSERT OR UPDATE ON employee
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    :NEW.created_date := SYSDATE;
+  ELSE
+    :NEW.modified_date := SYSDATE;
+    :NEW.created_date := :OLD.created_date;
+  END IF;
+END;
+/
+
+CREATE TABLE nhat_ky (
+  luc      TIMESTAMP DEFAULT SYSTIMESTAMP,
+  ai       VARCHAR2(128) DEFAULT USER,
+  viec     VARCHAR2(10),
+  noi_dung VARCHAR2(200)
+);
+
+CREATE OR REPLACE TRIGGER trg_employee_log
+AFTER INSERT OR DELETE OR UPDATE OF salary ON employee
+FOR EACH ROW
+WHEN (NVL(OLD.salary, -1) &lt;&gt; NVL(NEW.salary, -1))
+DECLARE
+  v_viec nhat_ky.viec%TYPE;
+BEGIN
+  v_viec := CASE WHEN INSERTING THEN 'THEM' WHEN DELETING THEN 'XOA' ELSE 'SUA' END;
+  INSERT INTO nhat_ky (viec, noi_dung)
+  VALUES (v_viec, 'NV ' || NVL(:NEW.employee_id, :OLD.employee_id)
+          || ', lương ' || :OLD.salary || ' -&gt; ' || :NEW.salary);
+END;
+/
+
+UPDATE employee SET salary = 1600 WHERE employee_id = 1;
+UPDATE employee SET salary = salary WHERE employee_id = 2;
+SELECT ai, viec, noi_dung FROM nhat_ky ORDER BY luc;
+ROLLBACK;</code></pre></div>
+          <p>Chỉ có một dòng nhật ký, vì câu <code>UPDATE</code> thứ hai không đổi giá trị nên bị mệnh đề <code>WHEN</code> bỏ qua. Trong <code>WHEN</code> viết <code>OLD</code>, <code>NEW</code> không có dấu hai chấm, trong thân trigger thì phải có.</p>
+          <div class="inline-warning"><strong>Nhật ký mất theo ROLLBACK:</strong> Trigger chạy trong cùng giao tác với câu lệnh gây ra nó. Giao tác bị hủy thì dòng nhật ký cũng mất. Bài 4.24 xử lý trường hợp cần giữ lại.</div>
+
+          <h3>Lỗi mutating table</h3>
+          <p>Trigger <code>FOR EACH ROW</code> không được đọc hay sửa chính bảng đang bị thay đổi. Ví dụ muốn tổng lương không vượt 20000:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_tong_luong
+AFTER INSERT OR UPDATE OF salary ON employee
+FOR EACH ROW
+DECLARE
+  v_tong NUMBER;
+BEGIN
+  SELECT SUM(salary) INTO v_tong FROM employee;   -- Đọc đúng bảng đang đổi
+  IF v_tong &gt; 20000 THEN
+    RAISE_APPLICATION_ERROR(-20011, 'Tổng lương vượt quá 20000');
+  END IF;
+END;
+/</code></pre></div>
+          <p>Trigger này biên dịch được, nhưng khi chạy <code>UPDATE employee SET salary = salary + 1;</code> thì báo <strong>ORA-04091</strong>: Bảng đang thay đổi dở dang nên Oracle không cho đọc. Với quy tắc cần nhìn cả bảng, bỏ <code>FOR EACH ROW</code> để kiểm tra một lần sau khi câu lệnh xong:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_tong_luong
+AFTER INSERT OR UPDATE OF salary ON employee
+DECLARE
+  v_tong NUMBER;
+BEGIN
+  SELECT SUM(salary) INTO v_tong FROM employee;
+  IF v_tong &gt; 20000 THEN
+    RAISE_APPLICATION_ERROR(-20011, 'Tổng lương vượt quá 20000');
+  END IF;
+END;
+/
+
+UPDATE employee SET salary = salary + 1;
+ROLLBACK;</code></pre></div>
+          <p>Khi cần cả thông tin từng dòng lẫn kiểm tra toàn bảng, dùng <strong>compound trigger</strong>: Phần <code>AFTER EACH ROW</code> ghi nhớ các dòng đã đổi, phần <code>AFTER STATEMENT</code> xử lý chúng.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_nv_tong_hop
+FOR UPDATE OF salary ON employee
+COMPOUND TRIGGER
+  v_so_nguoi NUMBER := 0;
+
+  AFTER EACH ROW IS
+  BEGIN
+    IF :NEW.salary &gt; :OLD.salary THEN
+      v_so_nguoi := v_so_nguoi + 1;
+    END IF;
+  END AFTER EACH ROW;
+
+  AFTER STATEMENT IS
+    v_tb NUMBER;
+  BEGIN
+    SELECT AVG(salary) INTO v_tb FROM employee;
+    DBMS_OUTPUT.PUT_LINE(v_so_nguoi || ' người được tăng, lương trung bình ' || v_tb);
+  END AFTER STATEMENT;
+END trg_nv_tong_hop;
+/
+
+UPDATE employee SET salary = salary + 100;
+ROLLBACK;</code></pre></div>
+
+          <h3>Ví dụ: Không cho đăng ký quá sức chứa</h3>
+          <p>Cách viết <code>BEFORE INSERT ... FOR EACH ROW</code> rồi đếm trên <code>enrollment</code> có vẻ đúng khi thử bằng <code>INSERT ... VALUES</code> một dòng, nhưng báo ORA-04091 khi thêm nhiều dòng bằng <code>INSERT ... SELECT</code>. Vì vậy luôn thử trigger bằng cả câu lệnh tác động nhiều dòng. Bản đúng ghi nhớ các lớp bị động đến rồi mới đếm:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_suc_chua
+FOR INSERT OR UPDATE OF section_id ON enrollment
+COMPOUND TRIGGER
+  TYPE t_lop IS TABLE OF BOOLEAN INDEX BY PLS_INTEGER;
+  ds t_lop;
+
+  AFTER EACH ROW IS
+  BEGIN
+    ds(:NEW.section_id) := TRUE;
+  END AFTER EACH ROW;
+
+  AFTER STATEMENT IS
+    v_lop PLS_INTEGER := ds.FIRST;
+    v_cho section.capacity%TYPE;
+    v_co  PLS_INTEGER;
+  BEGIN
+    WHILE v_lop IS NOT NULL LOOP
+      SELECT capacity INTO v_cho FROM section WHERE section_id = v_lop;
+      SELECT COUNT(*) INTO v_co FROM enrollment WHERE section_id = v_lop;
+      IF v_co &gt; v_cho THEN
+        RAISE_APPLICATION_ERROR(-20043, 'Lớp ' || v_lop || ' chỉ có ' || v_cho || ' chỗ');
+      END IF;
+      v_lop := ds.NEXT(v_lop);
+    END LOOP;
+  END AFTER STATEMENT;
+END trg_suc_chua;
+/
+
+-- Lớp 112 còn chỗ: Thêm được 3 dòng
+INSERT INTO enrollment (student_id, section_id, enroll_date,
+                        created_by, created_date, modified_by, modified_date)
+SELECT student_id, 112, SYSDATE, USER, SYSDATE, USER, SYSDATE
+FROM student WHERE student_id IN (103, 104, 105);
+ROLLBACK;</code></pre></div>
+          <p>Đăng ký thêm vào lớp 99, đang có 12 trên 12, sẽ báo <code>ORA-20043: Lớp 99 chỉ có 12 chỗ</code>.</p>
+          <div class="inline-danger"><strong>Không đặt COMMIT hay ROLLBACK trong trigger:</strong> Trigger là một phần của giao tác đang chạy. Viết <code>COMMIT</code> bên trong sẽ gây ORA-04092 khi trigger chạy.</div>
+          <div class="inline-warning"><strong>Tổng hợp trên cả bảng vẫn có khe hở khi nhiều người cùng ghi:</strong> Mỗi phiên không thấy dữ liệu chưa <code>COMMIT</code> của phiên khác, nên hai phiên cùng thêm có thể đều hợp lệ khi kiểm tra riêng nhưng vượt giới hạn khi cộng lại. Cách xử lý nằm ở Tuần 5.</div>
+
+          <h3>Trigger trên view</h3>
+          <p>View nối nhiều bảng thường không cập nhật trực tiếp được. Trigger <code>INSTEAD OF</code> chạy <strong>thay cho</strong> câu lệnh gốc, bên trong tự viết lệnh cập nhật vào đúng bảng:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER ten_trigger
+INSTEAD OF UPDATE ON ten_view
+FOR EACH ROW
+BEGIN
+  UPDATE bang_goc SET cot = :NEW.cot WHERE khoa = :OLD.khoa;
+END;
+/</code></pre></div>
+
+          <h3>Đặt quy tắc nghiệp vụ ở đâu?</h3>
+          <p>Cùng một quy tắc có thể đặt ở ràng buộc, trigger, procedure hoặc mã ứng dụng. Xét từ trên xuống và dừng ở dòng đầu tiên diễn đạt được quy tắc:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nơi đặt</th><th>Ưu điểm</th><th>Hạn chế</th></tr>
+            <tr><td><strong>Ràng buộc</strong></td><td>Đúng với mọi chương trình, kể cả khi nhiều phiên cùng ghi</td><td>Chỉ diễn đạt được quy tắc đơn giản</td></tr>
+            <tr><td><strong>Procedure, package</strong></td><td>Dễ đọc, dễ kiểm thử, khóa được dòng chung trước khi kiểm tra</td><td>Ai ghi thẳng vào bảng thì đi vòng qua được, nên phải thu quyền ghi trên bảng</td></tr>
+            <tr><td><strong>Trigger</strong></td><td>Bắt được cả câu lệnh ghi thẳng vào bảng</td><td>Chạy ngầm nên khó dò lỗi, vẫn hở khi nhiều phiên cùng ghi nếu không khóa</td></tr>
+            <tr><td><strong>Mã ứng dụng</strong></td><td>Báo lỗi thân thiện ngay trên giao diện</td><td>Ứng dụng khác hoặc người dùng SQL không đi qua. Chỉ dùng làm lớp kiểm tra thêm</td></tr>
+          </table></div>
+          <p>Áp dụng cho vài quy tắc:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Quy tắc</th><th>Nên dùng</th></tr>
+            <tr><td>Lương phải từ 0 trở lên</td><td><code>CHECK</code></td></tr>
+            <tr><td>Email không trùng</td><td><code>UNIQUE</code></td></tr>
+            <tr><td>Đơn hàng phải thuộc khách hàng có thật</td><td><code>FOREIGN KEY</code></td></tr>
+            <tr><td>Lương mới không thấp hơn lương cũ</td><td>Trigger, vì cần so sánh <code>:OLD</code> và <code>:NEW</code></td></tr>
+            <tr><td>Lưu lịch sử thay đổi</td><td>Trigger</td></tr>
+            <tr><td>Lớp không vượt sức chứa</td><td>Procedure khóa dòng của lớp rồi mới đếm, xem <a href="week-5.html#write-skew">Tuần 5</a></td></tr>
+          </table></div>
+          <p>Ràng buộc luôn đơn giản và chắc chắn hơn. Chỉ viết trigger khi ràng buộc không diễn đạt được quy tắc.</p>
+
+          <h3>Package là cổng vào của dữ liệu</h3>
+          <p>Ứng dụng chỉ được cấp <code>EXECUTE</code> trên package, không được cấp quyền ghi trên bảng. Khi đó mọi thao tác đều đi qua chỗ có kiểm tra, dù giao diện viết bằng ngôn ngữ nào. Xem cách gọi package từ Python, Java, C# trong <a href="week-6-do-an-mau.html#ung-dung">đồ án mẫu</a>.</p>
+        </section>
+
+        <section class="lesson-section" id="quan-ly">
+          <p class="eyebrow">06 · QUẢN LÝ</p>
+          <h2>Xem, tắt và xóa đối tượng</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Việc cần làm</th><th>Lệnh</th></tr>
+            <tr><td>Liệt kê đối tượng và trạng thái</td><td><code>SELECT object_name, object_type, status FROM user_objects;</code></td></tr>
+            <tr><td>Xem lỗi biên dịch</td><td><code>SELECT name, line, text FROM user_errors;</code></td></tr>
+            <tr><td>Xem lại mã lệnh</td><td><code>SELECT text FROM user_source WHERE name = 'DS_LOP' ORDER BY line;</code></td></tr>
+            <tr><td>Tắt một trigger</td><td><code>ALTER TRIGGER trg_course_cost DISABLE;</code></td></tr>
+            <tr><td>Bật lại</td><td><code>ALTER TRIGGER trg_course_cost ENABLE;</code></td></tr>
+            <tr><td>Xóa</td><td><code>DROP TRIGGER trg_tong_luong;</code></td></tr>
+          </table></div>
+          <p>Trước khi làm bài tập, xóa các trigger ví dụ để chúng không ảnh hưởng kết quả:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DROP TRIGGER trg_course_cost;
+DROP TRIGGER trg_grade_type_log;
+DROP TRIGGER trg_tong_luong;
+DROP TRIGGER trg_nv_tong_hop;
+DROP TRIGGER trg_employee_biu;
+DROP TRIGGER trg_employee_log;
+DROP TRIGGER trg_suc_chua;</code></pre></div>
+          <div class="inline-warning"><strong>Trigger lỗi biên dịch vẫn chặn bảng:</strong> Khi trigger ở trạng thái <code>INVALID</code> và không biên dịch lại được, mọi lệnh ghi vào bảng đó báo ORA-04098. Sửa lỗi hoặc xóa trigger thì bảng dùng lại được.</div>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">07 · LỖI THƯỜNG GẶP</p>
+          <h2>Đọc mã lỗi của chương trình con</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thông báo</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+            <tr><td><code>PLS-00306</code></td><td>Sai số lượng, kiểu hoặc tên tham số</td><td>Dùng <code>DESC ten_procedure</code> để xem lại</td></tr>
+            <tr><td><code>PLS-00323</code></td><td>Tham số ở specification và ở body không khớp</td><td>Chép nguyên dòng khai báo sang body</td></tr>
+            <tr><td><code>ORA-01001</code></td><td><code>FETCH</code> hoặc <code>CLOSE</code> khi cursor chưa mở</td><td>Kiểm tra <code>%ISOPEN</code>, hoặc đổi sang cursor <code>FOR</code></td></tr>
+            <tr><td><code>ORA-04068</code></td><td>Package vừa được biên dịch lại, biến phiên cũ bị mất</td><td>Chạy lại lần nữa</td></tr>
+            <tr><td><code>ORA-04084</code></td><td>Gán <code>:NEW</code> trong trigger <code>AFTER</code></td><td>Chuyển sang <code>BEFORE</code></td></tr>
+            <tr><td><code>ORA-04091</code></td><td>Trigger mức dòng đọc bảng đang thay đổi</td><td>Dùng compound trigger</td></tr>
+            <tr><td><code>ORA-04092</code></td><td>Có <code>COMMIT</code> trong trigger</td><td>Bỏ đi, để người gọi quyết định</td></tr>
+            <tr><td><code>ORA-04098</code></td><td>Trigger lỗi biên dịch, mọi lệnh ghi vào bảng bị chặn</td><td><code>SHOW ERRORS TRIGGER ten_trigger</code>, sửa hoặc tắt trigger</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">08 · HỌC CÙNG AI</p>
+          <h2>Dùng AI để phản biện thiết kế</h2>
+          <p>Ở tuần này, câu hỏi khó không còn là "viết thế nào" mà là "đặt ở đâu". Tự quyết định trước, sau đó để AI tranh luận:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Quy tắc: Một người dạy phụ trách tối đa 10 lớp.
+Tôi chọn đặt quy tắc này ở [ràng buộc / trigger / package] vì [lý do].
+Hãy nêu ba tình huống làm lựa chọn này hỏng trong Oracle 19c,
+mỗi tình huống kèm câu lệnh cụ thể để tôi chạy thử.
+Sau đó so sánh với hai cách còn lại.</code></pre></div>
+          <p>Chạy thử từng tình huống rồi xếp vào bảng:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tình huống AI nêu</th><th>Chạy thử ra gì</th><th>Kết luận</th></tr>
+            <tr><td>Thêm nhiều dòng bằng một câu lệnh</td><td>Ghi kết quả thật</td><td>Đúng, đã sửa</td></tr>
+            <tr><td>Hai phiên cùng thêm</td><td>Ghi kết quả thật</td><td>Đúng, để lại Tuần 5</td></tr>
+            <tr><td>Tình huống không tái hiện được</td><td>Ghi lệnh đã thử</td><td>AI báo nhầm</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Trigger do AI viết phải qua đủ ba phép thử:</strong> Một dòng hợp lệ, một dòng vi phạm, và một câu lệnh tác động nhiều dòng. Phép thử thứ ba làm lộ lỗi ORA-04091.</div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">09 · BÀI TẬP</p>
+          <h2>Thực hành Procedure, Package, Cursor và Trigger</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP CHÍNH THỨC · BTTH4</span>
+              <h3>Procedure, Package, Cursor và Trigger - Bài 4.1 ➜ 4.24</h3>
+              <p>Hai bài lõi làm tại lớp, bài về nhà và một bài soi mã.</p>
+            </div>
+            <a class="primary-button" href="week-4-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">10 · CHECKLIST</p>
+          <h2>Tự kiểm tra trước khi sang Tuần 5</h2>
+          <ul>
+            <li>Chọn đúng <code>IN</code>, <code>OUT</code>, <code>IN OUT</code> cho từng tham số.</li>
+            <li>Viết được cursor <code>FOR</code>, cursor tường minh và biết khi nào không cần cursor.</li>
+            <li>Tạo được package có phần công khai và phần nội bộ.</li>
+            <li>Phân biệt được <code>BEFORE</code> với <code>AFTER</code>, trigger theo dòng với trigger theo câu lệnh.</li>
+            <li>Giải thích và sửa được lỗi ORA-04091.</li>
+            <li>Chọn được nơi đặt cho từng quy tắc nghiệp vụ và nói được lý do.</li>
+            <li>Dùng AI phản biện thiết kế và phân biệt được góp ý đúng với báo nhầm.</li>
+          </ul>
+
+          <h3>Câu hỏi ngắn</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">Biến x đang bằng 5, truyền vào tham số <code>OUT</code>. Trong procedure đọc ra được bao nhiêu?<details class="tl-details"><summary>Xem đáp án</summary><p><code>NULL</code>.</p></details></li>
+            <li data-no="2">Cursor <code>FOR</code> có cần <code>CLOSE</code> không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không, tự đóng.</p></details></li>
+            <li data-no="3"><code>UPDATE</code> sửa 100 dòng. Trigger <code>AFTER UPDATE</code> không có <code>FOR EACH ROW</code> chạy mấy lần?<details class="tl-details"><summary>Xem đáp án</summary><p>Một lần.</p></details></li>
+            <li data-no="4">Muốn tự điền giá trị cho cột, dùng <code>BEFORE</code> hay <code>AFTER</code>?<details class="tl-details"><summary>Xem đáp án</summary><p><code>BEFORE ... FOR EACH ROW</code>.</p></details></li>
+            <li data-no="5">Biến khai báo trong body của package có mất khi <code>ROLLBACK</code> không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không. Biến mất khi hết phiên hoặc khi package được biên dịch lại.</p></details></li>
+            <li data-no="6">Vì sao thử trigger bằng <code>INSERT ... VALUES</code> một dòng là chưa đủ?<details class="tl-details"><summary>Xem đáp án</summary><p>Vì lỗi mutating table chỉ hiện khi thêm nhiều dòng bằng một câu.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-3.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 3: Lập trình PL/SQL cơ bản</span></a>
+          <a href="week-5.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 5: Giao tác và điều khiển đồng thời</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>4<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:66%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="tong-quan"><b>○</b> Tổng quan</li>
+            <li data-section="tham-so"><b>○</b> Tham số</li>
+            <li data-section="cursor"><b>○</b> Cursor</li>
+            <li data-section="package"><b>○</b> Package</li>
+            <li data-section="trigger"><b>○</b> Trigger</li>
+            <li data-section="quan-ly"><b>○</b> Quản lý</li>
+            <li data-section="loi"><b>○</b> Lỗi thường gặp</li>
+            <li data-section="hoc-ai"><b>○</b> Học cùng AI</li>
+            <li data-section="bai-tap"><b>○</b> Bài tập</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

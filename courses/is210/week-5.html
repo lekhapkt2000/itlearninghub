@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Tuần 5 - Giao tác và điều khiển đồng thời: Kiểm soát giao tác, tái hiện các lỗi khi nhiều người cùng truy cập và chọn được cách xử lý phù hợp.">
+  <title>Tuần 5 · Giao tác và điều khiển đồng thời - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-5.html" class="active">VI</a><a href="../../en/courses/is210/week-5.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">Tổng quan IS210 <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span>Tuần 5</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">THỰC HÀNH 05 · BTTH5</span>
+        <h1>Giao tác và điều khiển đồng thời</h1>
+        <div class="week-meta"><span>5 tiết</span><span>Transaction</span><span>Deadlock</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Kiểm soát giao tác, tái hiện các lỗi khi nhiều người cùng truy cập và chọn được cách xử lý phù hợp.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS210">
+      <a href="index.html">Tổng quan</a>
+      <a href="cach-hoc.html">Cách học</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html" class="active">Tuần 5</a>
+      <a href="week-6.html">Đồ án</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#giao-tac" data-toc><b>01</b> Giao tác</a>
+        <a href="#chuan-bi" data-toc><b>02</b> Chuẩn bị</a>
+        <a href="#loi-dong-thoi" data-toc><b>03</b> Lỗi đồng thời</a>
+        <a href="#khoa" data-toc><b>04</b> Khóa</a>
+        <a href="#muc-co-lap" data-toc><b>05</b> Mức cô lập</a>
+        <a href="#lost-update" data-toc><b>06</b> Lost update</a>
+        <a href="#write-skew" data-toc><b>07</b> Write skew</a>
+        <a href="#deadlock" data-toc><b>08</b> Deadlock</a>
+        <a href="#theo-doi" data-toc><b>09</b> Theo dõi</a>
+        <a href="#thu-tai" data-toc><b>10</b> Kiểm thử tải</a>
+        <a href="#loi" data-toc><b>11</b> Lỗi thường gặp</a>
+        <a href="#hoc-ai" data-toc><b>12</b> Học cùng AI</a>
+        <a href="#bai-tap" data-toc><b>13</b> Bài tập</a>
+        <a href="#checklist" data-toc><b>14</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="giao-tac">
+          <p class="eyebrow">01 · GIAO TÁC</p>
+          <h2>Giao tác bắt đầu và kết thúc khi nào?</h2>
+          <p>Chuyển tiền gồm hai lệnh: Trừ tài khoản này, cộng tài khoản kia. Nếu máy tắt giữa hai lệnh, tiền biến mất. Giao tác gom các lệnh thành một khối: Hoặc tất cả có hiệu lực, hoặc không lệnh nào có hiệu lực.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tính chất</th><th>Ý nghĩa trong ví dụ chuyển tiền</th><th>Oracle bảo đảm bằng</th></tr>
+            <tr><td><strong>Atomicity</strong> (nguyên tử)</td><td>Không có chuyện đã trừ mà chưa cộng</td><td>Dữ liệu undo</td></tr>
+            <tr><td><strong>Consistency</strong> (nhất quán)</td><td>Số dư không âm, mọi ràng buộc vẫn đúng sau giao tác</td><td>Ràng buộc, trigger và logic chương trình</td></tr>
+            <tr><td><strong>Isolation</strong> (cô lập)</td><td>Người khác không thấy trạng thái đang chuyển dở</td><td>Khóa dòng và đa phiên bản (MVCC)</td></tr>
+            <tr><td><strong>Durability</strong> (bền vững)</td><td>Đã <code>COMMIT</code> thì mất điện vẫn còn</td><td>Redo log ghi xuống đĩa trước khi báo thành công</td></tr>
+          </table></div>
+          <p>Oracle không cần lệnh mở giao tác. Lệnh <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> đầu tiên tự bắt đầu một giao tác, và giao tác kết thúc khi:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Sự kiện</th><th>Kết quả</th></tr>
+            <tr><td><code>COMMIT</code></td><td>Lưu vĩnh viễn, phiên khác bắt đầu nhìn thấy</td></tr>
+            <tr><td><code>ROLLBACK</code></td><td>Hủy mọi thay đổi của giao tác</td></tr>
+            <tr><td>Lệnh DDL như <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td><td>Tự <code>COMMIT</code> trước khi chạy</td></tr>
+            <tr><td>Gõ <code>exit</code> trong SQL*Plus</td><td>Mặc định <code>COMMIT</code></td></tr>
+            <tr><td>Mất kết nối, đóng cửa sổ đột ngột</td><td>Tự <code>ROLLBACK</code></td></tr>
+          </table></div>
+          <p>Từ khóa <code>BEGIN</code> của PL/SQL chỉ mở khối lệnh, không liên quan đến việc bắt đầu giao tác.</p>
+          <div class="inline-danger"><strong>Lệnh DDL lưu luôn phần việc dang dở:</strong> Sau một <code>UPDATE</code> chưa lưu, chạy <code>CREATE TABLE</code> là thay đổi đó đã được <code>COMMIT</code>, không <code>ROLLBACK</code> được nữa. Kể cả khi <code>CREATE TABLE</code> thất bại vì bảng đã tồn tại, phần <code>UPDATE</code> vẫn đã được lưu.</div>
+
+          <h3>SAVEPOINT: Quay lại một phần</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE project SET cost = 400000 WHERE pname = 'jupiter';
+SAVEPOINT sau_jupiter;
+
+UPDATE project SET cost = 170 WHERE pname = 'mercury';
+-- Chỉ hủy phần của mercury
+ROLLBACK TO SAVEPOINT sau_jupiter;
+
+-- Giá trị của jupiter vẫn là 400000
+SELECT pname, cost FROM project;
+
+-- Hủy cả giao tác
+ROLLBACK;</code></pre></div>
+          <p><code>ROLLBACK TO SAVEPOINT</code> không kết thúc giao tác. Vẫn cần <code>COMMIT</code> hoặc <code>ROLLBACK</code> sau đó.</p>
+
+          <h3>Lỗi giữa chừng trong PL/SQL</h3>
+          <p>Khi block gặp lỗi và lỗi thoát ra ngoài, Oracle hủy toàn bộ thay đổi của block đó. Nhưng nếu <code>EXCEPTION</code> bắt lỗi rồi bỏ qua, các lệnh đã chạy <strong>vẫn còn</strong> trong giao tác, chờ người dùng <code>COMMIT</code>.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách viết</th><th>Khi lệnh trừ tiền bị lỗi, lệnh cộng tiền chạy trước đó</th></tr>
+            <tr><td>Không có <code>EXCEPTION</code></td><td>Bị hủy</td></tr>
+            <tr><td><code>WHEN OTHERS THEN</code> chỉ in thông báo</td><td>Còn nguyên, dễ bị <code>COMMIT</code> nhầm</td></tr>
+            <tr><td><code>WHEN OTHERS THEN ROLLBACK; RAISE;</code></td><td>Bị hủy và báo lỗi ra ngoài</td></tr>
+            <tr><td>Có <code>COMMIT</code> nằm giữa hai lệnh</td><td>Đã lưu vĩnh viễn, tiền sinh ra từ hư không</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Mẫu nên dùng cho nghiệp vụ nhiều bước:</strong> Đặt <code>SAVEPOINT</code> ở đầu, lỗi thì <code>ROLLBACK TO</code> rồi <code>RAISE</code>. Procedure không tự <code>COMMIT</code>, vì chuyển tiền có thể là một phần của giao tác lớn hơn, người gọi mới là bên quyết định.</div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_chuyen (p_tu NUMBER, p_den NUMBER, p_tien NUMBER) IS
+BEGIN
+  SAVEPOINT truoc_chuyen;
+  IF p_tien IS NULL OR p_tien &lt;= 0 THEN
+    RAISE_APPLICATION_ERROR(-20060, 'Số tiền phải lớn hơn 0');
+  END IF;
+
+  UPDATE accounts SET balance = balance + p_tien WHERE accid = p_den;
+  IF SQL%ROWCOUNT = 0 THEN
+    RAISE_APPLICATION_ERROR(-20061, 'Không có tài khoản nhận ' || p_den);
+  END IF;
+
+  UPDATE accounts SET balance = balance - p_tien WHERE accid = p_tu;
+  IF SQL%ROWCOUNT = 0 THEN
+    RAISE_APPLICATION_ERROR(-20062, 'Không có tài khoản gửi ' || p_tu);
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    ROLLBACK TO truoc_chuyen;
+    RAISE;
+END p_chuyen;
+/</code></pre></div>
+          <p>Chuyển 500 từ tài khoản 7730 chỉ có 90: Tiền đã được cộng cho bên nhận, nhưng ràng buộc <code>CHECK</code> chặn câu trừ (ORA-02290) và <code>ROLLBACK TO</code> trả lại cả hai.</p>
+          <div class="inline-warning"><strong>SAVEPOINT phải là lệnh đầu tiên của procedure:</strong> Nếu đặt sau phần kiểm tra, lỗi xảy ra trước đó sẽ khiến <code>ROLLBACK TO</code> báo ORA-01086 và che mất thông báo gốc.</div>
+        </section>
+
+        <section class="lesson-section" id="chuan-bi">
+          <p class="eyebrow">02 · CHUẨN BỊ</p>
+          <h2>Mở hai phiên làm việc</h2>
+          <p>Từ đây trở đi cần hai phiên độc lập, gọi là <strong>phiên A</strong> và <strong>phiên B</strong>, cùng đăng nhập bằng user <code>giaotac</code>.</p>
+          <p>Tạo user này bằng SYS trong <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER giaotac IDENTIFIED BY giaotac123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, SELECT_CATALOG_ROLE TO giaotac;
+GRANT EXECUTE ON DBMS_LOCK TO giaotac;</code></pre></div>
+          <p><code>SELECT_CATALOG_ROLE</code> để xem được <code>v$transaction</code>, <code>v$session</code>, <code>v$lock</code>. Đây là quyền rộng, chỉ cấp cho user thực hành.</p>
+          <ul>
+            <li><strong>SQL Developer:</strong> Nhấn Ctrl + Shift + N để mở worksheet có phiên riêng. Worksheet mở theo cách thông thường dùng chung một phiên nên không thấy được hiện tượng khóa.</li>
+            <li><strong>SQL*Plus:</strong> Mở hai cửa sổ Command Prompt.</li>
+          </ul>
+          <p>Kiểm tra bằng <code>SELECT SYS_CONTEXT('USERENV', 'SID') FROM dual;</code> ở mỗi bên. Hai số khác nhau là đúng.</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Script dữ liệu giao tác</strong><span>File SQL · 6 bảng nhỏ, chạy lại để về dữ liệu ban đầu</span></div>
+            <a class="dark-button" href="../../assets/file/is210-giao-tac.sql" download>Tải file <span>↓</span></a>
+          </div>
+          <p>Mỗi ví dụ bắt đầu bằng giao tác mới ở cả hai phiên, nên gõ <code>ROLLBACK;</code> trước khi làm. Các lệnh chạy theo đúng thứ tự mốc từ trên xuống.</p>
+          <div class="inline-warning"><strong>Tắt tự động lưu:</strong> Trong SQL*Plus chạy <code>SET AUTOCOMMIT OFF</code>. Trong SQL Developer, kiểm tra mục Autocommit ở Tools, Preferences, Database, Advanced đang tắt.</div>
+        </section>
+
+        <section class="lesson-section" id="loi-dong-thoi">
+          <p class="eyebrow">03 · LỖI ĐỒNG THỜI</p>
+          <h2>Điều gì có thể sai khi hai người cùng làm?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Hiện tượng</th><th>Mô tả</th><th>Ví dụ</th></tr>
+            <tr><td><strong>Dirty read</strong></td><td>Đọc dữ liệu người khác chưa <code>COMMIT</code></td><td>Thấy lương mới, sau đó người kia <code>ROLLBACK</code></td></tr>
+            <tr><td><strong>Non-repeatable read</strong></td><td>Đọc lại một dòng, giá trị đã khác</td><td>Đầu báo cáo số dư 7000, cuối báo cáo 5000</td></tr>
+            <tr><td><strong>Phantom read</strong></td><td>Chạy lại truy vấn, số dòng đã khác</td><td>Đếm 2 tài khoản, lần sau thành 3</td></tr>
+            <tr><td><strong>Lost update</strong></td><td>Hai người đọc cùng giá trị rồi ghi đè lên nhau</td><td>Bán 7 và bán 5 nhưng kho chỉ giảm 5</td></tr>
+            <tr><td><strong>Write skew</strong></td><td>Đọc cùng một tập dòng rồi ghi vào các dòng khác nhau, gộp lại thì vi phạm quy tắc</td><td>Lớp còn 1 chỗ, hai người cùng đăng ký được</td></tr>
+          </table></div>
+
+          <h3>Oracle cho đọc bản cũ thay vì bắt chờ</h3>
+          <p>Khi phiên A sửa một dòng chưa <code>COMMIT</code>, phiên B vẫn đọc được ngay và nhận giá trị <strong>trước khi sửa</strong>. Oracle dựng lại giá trị cũ từ vùng undo.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>UPDATE accounts SET balance = 0<br>WHERE accid = 7715;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT balance FROM accounts<br>WHERE accid = 7715;</code></td></tr>
+            <tr><td></td><td></td><td><strong>5000</strong>, không phải chờ</td></tr>
+            <tr><td>3</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>SELECT balance FROM accounts<br>WHERE accid = 7715;</code></td></tr>
+            <tr><td></td><td></td><td><strong>0</strong></td></tr>
+          </table></div>
+          <div class="definition"><strong>Hai câu cần nhớ về Oracle.</strong> Đọc không chặn ghi, ghi không chặn đọc. Chỉ hai phiên cùng <strong>ghi</strong> vào một dòng mới phải chờ nhau.</div>
+          <div class="inline-warning"><strong>Khác với tài liệu viết cho SQL Server:</strong> Nhiều giáo trình mô tả việc đọc dữ liệu sẽ đặt khóa chia sẻ (shared lock) trên dòng. Oracle không làm vậy với câu <code>SELECT</code> thông thường, nên một số kịch bản deadlock trong các tài liệu đó không xảy ra trên Oracle.</div>
+        </section>
+
+        <section class="lesson-section" id="khoa">
+          <p class="eyebrow">04 · KHÓA</p>
+          <h2>Khóa dòng và khóa bảng</h2>
+          <p>Mỗi lệnh <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> tự đặt hai loại khóa và giữ đến khi giao tác kết thúc. Oracle không bao giờ nâng nhiều khóa dòng thành khóa bảng.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Khóa</th><th>Phạm vi</th><th>Chặn việc gì</th></tr>
+            <tr><td><strong>TX</strong></td><td>Các dòng đã sửa</td><td>Phiên khác sửa hoặc xóa đúng các dòng đó</td></tr>
+            <tr><td><strong>TM</strong></td><td>Cả bảng, ở mức nhẹ</td><td>Phiên khác <code>ALTER</code> hoặc <code>DROP</code> bảng. Không chặn sửa các dòng khác</td></tr>
+            <tr><td><code>LOCK TABLE ... IN EXCLUSIVE MODE</code></td><td>Cả bảng, do người dùng chủ động</td><td>Mọi lệnh ghi của phiên khác. Vẫn cho đọc</td></tr>
+          </table></div>
+
+          <h3>Khi phiên B đang chờ, kết quả tùy vào phiên A</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phiên A đã làm, chưa lưu</th><th>Phiên B làm và phải chờ</th><th>A <code>COMMIT</code></th><th>A <code>ROLLBACK</code></th></tr>
+            <tr><td>Thêm dòng có khóa chính 1</td><td>Thêm dòng cũng có khóa chính 1</td><td>B lỗi ORA-00001</td><td>B thêm thành công</td></tr>
+            <tr><td>Sửa dòng 3</td><td>Sửa dòng 3</td><td>B sửa đè lên</td><td>B sửa thành công</td></tr>
+            <tr><td>Xóa dòng 5</td><td>Sửa dòng 5</td><td>B báo 0 dòng được sửa</td><td>B sửa thành công</td></tr>
+          </table></div>
+
+          <h3>Chủ động khóa bằng SELECT FOR UPDATE</h3>
+          <p>Dùng khi cần đọc, tính toán rồi mới ghi, và không muốn ai chen vào giữa:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách viết</th><th>Khi dòng đang bị khóa</th></tr>
+            <tr><td><code>FOR UPDATE</code></td><td>Chờ đến khi được giải phóng</td></tr>
+            <tr><td><code>FOR UPDATE NOWAIT</code></td><td>Báo ORA-00054 ngay</td></tr>
+            <tr><td><code>FOR UPDATE WAIT 5</code></td><td>Chờ tối đa 5 giây rồi báo ORA-30006 (bản 26ai báo ORA-00054)</td></tr>
+            <tr><td><code>FOR UPDATE SKIP LOCKED</code></td><td>Bỏ qua dòng bị khóa, lấy các dòng còn lại. Hợp làm hàng đợi công việc</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Đừng khóa trong lúc chờ người dùng:</strong> Mở form sửa rồi giữ <code>FOR UPDATE</code> đến khi bấm Lưu nghĩa là người dùng đi ăn trưa thì cả phòng phải chờ. Trường hợp này nên dùng khóa lạc quan ở mục 06.</div>
+
+          <h3>Khóa ngoại không có index</h3>
+          <p>Xóa một dòng ở bảng cha trong khi phiên khác đang thêm dữ liệu ở bảng con sẽ phải chờ, <strong>dù hai dòng không liên quan</strong>, nếu cột khóa ngoại chưa có index. Oracle tự tạo index cho khóa chính nhưng không tự tạo cho khóa ngoại.</p>
+          <div class="inline-ok"><strong>Tạo index cho cột khóa ngoại:</strong> Nên làm khi bảng cha có thao tác xóa hoặc đổi khóa chính. Index này cũng giúp phép kết chạy nhanh hơn.</div>
+        </section>
+
+        <section class="lesson-section" id="muc-co-lap">
+          <p class="eyebrow">05 · MỨC CÔ LẬP</p>
+          <h2>READ COMMITTED và SERIALIZABLE</h2>
+          <p>Chuẩn SQL có bốn mức cô lập. Oracle hỗ trợ hai mức, cộng với chế độ <code>READ ONLY</code>. Khai báo <code>READ UNCOMMITTED</code> hoặc <code>REPEATABLE READ</code> sẽ báo <strong>ORA-02179</strong>.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th><code>READ COMMITTED</code> (mặc định)</th><th><code>SERIALIZABLE</code></th></tr>
+            <tr><td><strong>Mỗi câu truy vấn thấy</strong></td><td>Dữ liệu đã lưu tại lúc <strong>câu lệnh</strong> bắt đầu</td><td>Dữ liệu đã lưu tại lúc <strong>giao tác</strong> bắt đầu</td></tr>
+            <tr><td><strong>Dirty read</strong></td><td>Không xảy ra</td><td>Không xảy ra</td></tr>
+            <tr><td><strong>Non-repeatable read</strong></td><td>Có thể xảy ra</td><td>Không xảy ra</td></tr>
+            <tr><td><strong>Phantom read</strong></td><td>Có thể xảy ra</td><td>Không xảy ra</td></tr>
+            <tr><td><strong>Lost update</strong></td><td>Có thể xảy ra</td><td>Bị chặn bằng lỗi ORA-08177</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Chỉ cho giao tác sắp tới
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- Cho mọi giao tác của phiên
+ALTER SESSION SET ISOLATION_LEVEL = SERIALIZABLE;
+
+-- Chỉ đọc, dùng cho báo cáo
+SET TRANSACTION READ ONLY;</code></pre></div>
+          <p><code>SET TRANSACTION</code> phải là lệnh đầu tiên của giao tác. Đang có thay đổi chưa lưu mà chạy lệnh này sẽ báo ORA-01453, nên cần <code>COMMIT</code> hoặc <code>ROLLBACK</code> trước.</p>
+
+          <h3>Báo cáo bằng giao tác chỉ đọc</h3>
+          <p>Ở mức mặc định, phiên A chạy cùng một câu tổng hợp hai lần có thể ra hai con số khác nhau. Với <code>READ ONLY</code>, A luôn thấy dữ liệu lúc giao tác bắt đầu, còn B không bị cản trở:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>SET TRANSACTION READ ONLY;</code></td><td></td></tr>
+            <tr><td>2</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td><strong>4 dòng, 12169</strong></td><td></td></tr>
+            <tr><td>3</td><td></td><td><code>UPDATE accounts SET balance = balance - 100<br>WHERE accid = 7720;</code></td></tr>
+            <tr><td>4</td><td></td><td><code>INSERT INTO accounts<br>VALUES (7135, 'Sarah', 90);</code></td></tr>
+            <tr><td>5</td><td></td><td><code>COMMIT;</code></td></tr>
+            <tr><td>6</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td>Vẫn là <strong>4 dòng, 12169</strong></td><td></td></tr>
+            <tr><td>7</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>8</td><td><code>SELECT COUNT(*), SUM(balance)<br>FROM accounts;</code></td><td></td></tr>
+            <tr><td></td><td><strong>5 dòng, 12159</strong></td><td></td></tr>
+          </table></div>
+          <p>Bỏ mốc 1 thì mốc 6 đã ra 12159: Số dư của Tiger đổi là non-repeatable read, dòng của Sarah là phantom. Báo cáo chạy quá lâu có thể gặp <strong>ORA-01555</strong> vì dữ liệu undo cần thiết đã bị ghi đè.</p>
+
+          <h3>SERIALIZABLE không bắt chờ, nó báo lỗi</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code></td><td><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code></td></tr>
+            <tr><td>2</td><td><code>UPDATE account SET acctbal = acctbal + 10<br>WHERE acctname = 'John';</code></td><td></td></tr>
+            <tr><td>3</td><td></td><td><code>UPDATE account SET acctbal = acctbal + 20<br>WHERE acctname = 'John';</code></td></tr>
+            <tr><td></td><td></td><td>Phải chờ phiên A</td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td></td><td></td><td><strong>ORA-08177:</strong> Can't serialize access for this transaction</td></tr>
+            <tr><td>5</td><td></td><td><code>ROLLBACK;</code></td></tr>
+          </table></div>
+          <p>Ứng dụng dùng <code>SERIALIZABLE</code> phải bắt ORA-08177, <code>ROLLBACK</code> rồi chạy lại giao tác từ đầu.</p>
+          <div class="inline-warning"><strong>SERIALIZABLE của Oracle vẫn có khe hở:</strong> Quy tắc "luôn có ít nhất một bác sĩ trực": Hai phiên cùng thấy có 2 người trực, mỗi phiên cho một người khác nhau nghỉ. Hai dòng khác nhau nên không có lỗi, và kết quả là không còn ai trực. Đây là <strong>write skew</strong>, cách sửa nằm ở mục 07.</div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Báo cáo gồm ba câu SELECT cần cùng nhìn thấy một thời điểm dữ liệu. Cách nào phù hợp nhất?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Để mặc định READ COMMITTED</button>
+              <button class="qc-option" type="button" data-correct="true">SET TRANSACTION READ ONLY trước câu đầu tiên</button>
+              <button class="qc-option" type="button" data-correct="false">READ UNCOMMITTED để đọc nhanh hơn</button>
+              <button class="qc-option" type="button" data-correct="false">LOCK TABLE để không ai sửa được</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! Cả ba câu cùng thấy dữ liệu tại lúc giao tác bắt đầu, và không ai bị chặn.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="lost-update">
+          <p class="eyebrow">06 · LOST UPDATE</p>
+          <h2>Bốn cách tránh ghi đè lên nhau</h2>
+          <p>Kho có 20 sản phẩm. Hai nhân viên cùng xem số lượng, A bán 7 nên ghi 13, B bán 5 nên ghi 15. Đã bán 12, kho phải còn 8 nhưng kết quả thật là 15, và không có lỗi nào được báo:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>SELECT quantity FROM product<br>WHERE id = 1;</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT quantity FROM product<br>WHERE id = 1;</code></td></tr>
+            <tr><td></td><td>Thấy <strong>20</strong></td><td>Thấy <strong>20</strong></td></tr>
+            <tr><td>3</td><td><code>UPDATE product SET quantity = 13<br>WHERE id = 1;</code></td><td></td></tr>
+            <tr><td>4</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>5</td><td></td><td><code>UPDATE product SET quantity = 15<br>WHERE id = 1;</code></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+
+          <h3>Cách 1: Tính ngay trong câu UPDATE</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE product SET quantity = quantity - 5
+WHERE id = 1 AND quantity &gt;= 5;
+ROLLBACK;</code></pre></div>
+          <p>Phiên B chờ A xong rồi tính trên giá trị mới nhất, kết quả đúng là 8. Điều kiện <code>quantity &gt;= 5</code> ngăn bán quá số lượng, <code>SQL%ROWCOUNT</code> bằng 0 nghĩa là không đủ hàng. Đây là cách đơn giản nhất, nên nghĩ đến đầu tiên.</p>
+
+          <h3>Cách 2: Khóa bi quan</h3>
+          <p>Đọc bằng <code>FOR UPDATE</code> để phiên khác phải chờ ngay từ lúc đọc, dành cho khi phải tính toán phức tạp ở giữa:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_con product.quantity%TYPE;
+BEGIN
+  SELECT quantity INTO v_con
+  FROM product WHERE id = 1
+  FOR UPDATE;
+
+  -- Kiểm tra, tính toán nhiều bước ở đây
+  UPDATE product SET quantity = v_con - 5 WHERE id = 1;
+  COMMIT;
+END;
+/</code></pre></div>
+
+          <h3>Cách 3: Khóa lạc quan</h3>
+          <p>Không khóa khi đọc. Lúc ghi, kiểm tra dòng có bị ai sửa từ lúc đọc đến giờ không, nhờ một cột phiên bản:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">ALTER TABLE product ADD (version NUMBER DEFAULT 1 NOT NULL);
+
+DECLARE
+  v_con     product.quantity%TYPE;
+  v_version product.version%TYPE;
+BEGIN
+  SELECT quantity, version INTO v_con, v_version
+  FROM product WHERE id = 1;
+
+  UPDATE product
+  SET quantity = v_con - 5, version = version + 1
+  WHERE id = 1 AND version = v_version;
+
+  IF SQL%ROWCOUNT = 0 THEN
+    ROLLBACK;
+    RAISE_APPLICATION_ERROR(-20003, 'Dữ liệu vừa được người khác sửa, hãy tải lại');
+  END IF;
+  COMMIT;
+END;
+/</code></pre></div>
+          <p>Hợp với ứng dụng web: Người dùng mở form 10 phút, không thể giữ khóa suốt thời gian đó.</p>
+
+          <h3>Cách 4: SERIALIZABLE</h3>
+          <p>Cả hai phiên đặt <code>SERIALIZABLE</code> trước khi đọc. Phiên ghi sau nhận <strong>ORA-08177</strong> thay vì ghi đè. Chương trình phải <code>ROLLBACK</code> rồi chạy lại cả giao tác.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách</th><th>Nên dùng khi</th><th>Cái giá phải trả</th></tr>
+            <tr><td>Tính trong <code>UPDATE</code></td><td>Phép tính viết được bằng SQL</td><td>Gần như không có</td></tr>
+            <tr><td>Khóa bi quan</td><td>Tranh chấp thường xuyên, xử lý ngắn</td><td>Phiên khác phải chờ, có thể deadlock</td></tr>
+            <tr><td>Khóa lạc quan</td><td>Tranh chấp hiếm, người dùng suy nghĩ lâu</td><td>Phải xử lý trường hợp ghi thất bại</td></tr>
+            <tr><td><code>SERIALIZABLE</code></td><td>Giao tác đọc nhiều bảng rồi ghi</td><td>Phải viết phần chạy lại</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="write-skew">
+          <p class="eyebrow">07 · WRITE SKEW</p>
+          <h2>Chỗ cuối cùng: Hai người cùng đăng ký được</h2>
+          <p>Trigger sức chứa ở Tuần 4 vẫn hở khi có nhiều phiên. Lớp L01 có 2 chỗ, đã có 1 sinh viên:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE lop (malop VARCHAR2(5) PRIMARY KEY, succhua NUMBER);
+CREATE TABLE dangky (
+  malop VARCHAR2(5) REFERENCES lop,
+  masv  NUMBER,
+  PRIMARY KEY (malop, masv)
+);
+INSERT INTO lop VALUES ('L01', 2);
+INSERT INTO dangky VALUES ('L01', 100);
+COMMIT;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>SELECT COUNT(*) FROM dangky<br>WHERE malop = 'L01';</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>SELECT COUNT(*) FROM dangky<br>WHERE malop = 'L01';</code></td></tr>
+            <tr><td></td><td>Thấy <strong>1</strong> trên 2, còn chỗ</td><td>Thấy <strong>1</strong> trên 2, còn chỗ</td></tr>
+            <tr><td>3</td><td><code>INSERT INTO dangky VALUES ('L01', 101);</code></td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>INSERT INTO dangky VALUES ('L01', 102);</code></td></tr>
+            <tr><td>5</td><td><code>COMMIT;</code></td><td></td></tr>
+            <tr><td>6</td><td></td><td><code>COMMIT;</code></td></tr>
+          </table></div>
+          <p>Kết quả là 3 sinh viên trong lớp 2 chỗ. Hai phiên ghi hai dòng khác nhau nên không ai chặn ai.</p>
+
+          <h3>Sửa: Khóa dòng chung trước khi đếm</h3>
+          <p>Mọi giao tác đăng ký lớp L01 phải qua một cửa là dòng của lớp đó trong bảng <code>lop</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_dang_ky (p_lop VARCHAR2, p_sv NUMBER) IS
+  v_cho NUMBER;
+  v_co  NUMBER;
+BEGIN
+  -- Các phiên xếp hàng tại đây
+  SELECT succhua INTO v_cho FROM lop WHERE malop = p_lop FOR UPDATE;
+  SELECT COUNT(*) INTO v_co FROM dangky WHERE malop = p_lop;
+  IF v_co &gt;= v_cho THEN
+    RAISE_APPLICATION_ERROR(-20063, 'Lớp ' || p_lop || ' đã hết chỗ');
+  END IF;
+  INSERT INTO dangky VALUES (p_lop, p_sv);
+END;
+/</code></pre></div>
+          <p>Phiên B phải chờ, đến lượt thì đếm lại và nhận <code>ORA-20063</code>. Đăng ký hai lớp khác nhau không chờ nhau. Đây là mẫu nên dùng cho đặt vé, đặt phòng, đăng ký môn trong đồ án.</p>
+          <div class="inline-warning"><strong>Đừng dựa vào SERIALIZABLE để giữ quy tắc này:</strong> Với quy tắc phụ thuộc nhiều dòng, <code>SERIALIZABLE</code> của Oracle không bảo đảm chặn được. Phải có một dòng chung để khóa, ở bất kỳ mức cô lập nào.</div>
+        </section>
+
+        <section class="lesson-section" id="deadlock">
+          <p class="eyebrow">08 · DEADLOCK</p>
+          <h2>Hai phiên chờ nhau vòng tròn</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mốc</th><th>Phiên A</th><th>Phiên B</th></tr>
+            <tr><td>1</td><td><code>UPDATE dollparts SET cnt = 100<br>WHERE name = 'HEAD';</code></td><td></td></tr>
+            <tr><td>2</td><td></td><td><code>UPDATE dolls SET cnt = 20<br>WHERE name = 'Barbie';</code></td></tr>
+            <tr><td>3</td><td><code>UPDATE dolls SET cnt = 10<br>WHERE name = 'Barbie';</code></td><td></td></tr>
+            <tr><td></td><td>Chờ B</td><td></td></tr>
+            <tr><td>4</td><td></td><td><code>UPDATE dollparts SET cnt = 200<br>WHERE name = 'HEAD';</code></td></tr>
+            <tr><td></td><td></td><td>Chờ A, tạo thành vòng tròn</td></tr>
+          </table></div>
+          <p>Vài giây sau, Oracle tự phát hiện và báo <strong>ORA-00060</strong> cho một trong hai phiên. Ba điều hay bị hiểu sai:</p>
+          <ul>
+            <li>Oracle chỉ hủy <strong>câu lệnh</strong> gây lỗi, không hủy cả giao tác. Các thay đổi trước đó của phiên nhận lỗi vẫn còn và vẫn giữ khóa.</li>
+            <li>Vì vậy phiên còn lại <strong>vẫn phải chờ</strong> cho đến khi phiên nhận lỗi chạy <code>ROLLBACK</code> hoặc <code>COMMIT</code>.</li>
+            <li>Phiên nhận lỗi không bị ngắt kết nối. Chương trình cần bắt lỗi, <code>ROLLBACK</code> rồi thử lại.</li>
+          </ul>
+          <div class="inline-danger"><strong>Không được nuốt ORA-00060:</strong> Nếu chương trình bắt lỗi này rồi đi tiếp và <code>COMMIT</code>, chỉ một nửa việc chuyển tiền được ghi. Tiền biến mất.</div>
+          <div class="inline-warning"><strong>Chờ khóa khác với deadlock:</strong> Phiên B đứng yên vì A chưa <code>COMMIT</code> chỉ là chờ khóa bình thường và có thể chờ mãi. Deadlock là khi hai bên chờ lẫn nhau, và Oracle luôn tự phá vòng này.</div>
+
+          <h3>Phòng tránh</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách</th><th>Ví dụ</th></tr>
+            <tr><td>Luôn sửa dữ liệu theo cùng một thứ tự</td><td>Chuyển tiền luôn khóa tài khoản có mã nhỏ trước, bất kể chiều chuyển</td></tr>
+            <tr><td>Khóa đủ các dòng cần dùng ngay từ đầu</td><td><code>SELECT ... FROM accounts WHERE accid IN (...) ORDER BY accid FOR UPDATE</code></td></tr>
+            <tr><td>Giữ giao tác ngắn</td><td>Tính toán trước, mở giao tác sau, <code>COMMIT</code> sớm</td></tr>
+            <tr><td>Tạo index cho khóa ngoại</td><td>Tránh khóa lan sang cả bảng con</td></tr>
+          </table></div>
+
+          <h3>Sửa chuyển tiền: Khóa theo mã tăng dần</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_chuyen_at (p_tu NUMBER, p_den NUMBER, p_tien NUMBER) IS
+BEGIN
+  -- Vòng lặp chỉ để lấy khóa theo thứ tự mã
+  FOR r IN (SELECT accid FROM accounts
+            WHERE accid IN (p_tu, p_den)
+            ORDER BY accid FOR UPDATE) LOOP
+    NULL;
+  END LOOP;
+  p_chuyen(p_tu, p_den, p_tien);
+END;
+/</code></pre></div>
+          <p>Dù A chuyển 7715 sang 7720 và B chuyển ngược lại, cả hai đều khóa 7715 trước. B chờ ngay từ đầu, khi chưa giữ khóa nào, nên không thể tạo vòng.</p>
+        </section>
+
+        <section class="lesson-section" id="theo-doi">
+          <p class="eyebrow">09 · THEO DÕI</p>
+          <h2>Ai đang chặn ai?</h2>
+          <p>User cần quyền đọc các view hệ thống. Nếu chưa cấp ở mục 02, chạy bằng SYS trong <code>orclpdb</code> rồi đăng nhập lại:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT SELECT_CATALOG_ROLE TO giaotac;</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Phiên nào đang chờ, và chờ phiên nào
+SELECT sid, serial#, username, blocking_session, event, seconds_in_wait
+FROM v$session
+WHERE blocking_session IS NOT NULL;
+
+-- Giao tác đang mở và tên giao tác
+SELECT xid, name, status, start_time FROM v$transaction;
+
+-- Khóa TX và TM đang được giữ hoặc đang chờ
+SELECT s.sid, l.type, l.lmode, l.request
+FROM v$lock l JOIN v$session s ON s.sid = l.sid
+WHERE l.type IN ('TX', 'TM') AND s.username = USER;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cột</th><th>Cách đọc</th></tr>
+            <tr><td><code>blocking_session</code></td><td><code>SID</code> của phiên đang giữ khóa</td></tr>
+            <tr><td><code>lmode</code> lớn hơn 0</td><td>Đang giữ khóa. <code>TX</code> thường là 6, <code>TM</code> thường là 3</td></tr>
+            <tr><td><code>request</code> lớn hơn 0</td><td>Đang chờ khóa</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Ngắt phiên là biện pháp cuối cùng:</strong> <code>ALTER SYSTEM KILL SESSION 'sid,serial#';</code> hủy toàn bộ thay đổi chưa lưu của phiên đó. Hỏi người đang dùng phiên trước khi chạy.</div>
+        </section>
+
+        <section class="lesson-section" id="thu-tai">
+          <p class="eyebrow">10 · KIỂM THỬ TẢI</p>
+          <h2>Cho 8 phiên chạy cùng lúc</h2>
+          <p>Gõ tay ở hai cửa sổ giúp hiểu nguyên nhân, nhưng khó lặp lại. Muốn chứng minh mã đúng thì để database tự mở nhiều phiên và đếm kết quả. Cấp quyền tạo job bằng SYS trong <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT CREATE JOB TO giaotac;</code></pre></div>
+          <p>Khung đo gồm ba procedure. Chỉ cần thay thân của <code>p_thu</code> bằng nghiệp vụ muốn thử:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ket_qua_thu (phien NUMBER, ket_qua VARCHAR2(200));
+
+-- Bán 1 sản phẩm, bản chưa khóa
+CREATE OR REPLACE PROCEDURE p_thu (p_phien NUMBER) IS
+  v_con NUMBER;
+BEGIN
+  SELECT quantity INTO v_con FROM product WHERE id = 1;
+  DBMS_LOCK.SLEEP(0.05);              -- Thời gian xử lý giữa đọc và ghi
+  UPDATE product SET quantity = v_con - 1 WHERE id = 1;
+END p_thu;
+/
+
+CREATE OR REPLACE PROCEDURE p_mot_phien (p_phien NUMBER, p_luc VARCHAR2) IS
+  v_loi VARCHAR2(200);
+BEGIN
+  -- Mọi phiên cùng xuất phát ở một thời điểm
+  WHILE TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') &lt; p_luc LOOP
+    DBMS_LOCK.SLEEP(0.01);
+  END LOOP;
+  p_thu(p_phien);
+  INSERT INTO ket_qua_thu VALUES (p_phien, 'Thành công');
+  COMMIT;
+EXCEPTION
+  WHEN OTHERS THEN
+    v_loi := SUBSTR(SQLERRM, 1, 200);
+    ROLLBACK;
+    INSERT INTO ket_qua_thu VALUES (p_phien, v_loi);
+    COMMIT;
+END p_mot_phien;
+/
+
+CREATE OR REPLACE PROCEDURE p_thu_tai (p_so_phien NUMBER DEFAULT 8) IS
+  v_luc  VARCHAR2(14) := TO_CHAR(SYSDATE + 5 / 86400, 'YYYYMMDDHH24MISS');
+  v_xong NUMBER := 0;
+BEGIN
+  DELETE FROM ket_qua_thu;
+  COMMIT;
+  FOR i IN 1 .. p_so_phien LOOP
+    DBMS_SCHEDULER.CREATE_JOB(
+      job_name   =&gt; 'THU_TAI_' || i,
+      job_type   =&gt; 'PLSQL_BLOCK',
+      job_action =&gt; 'BEGIN p_mot_phien(' || i || ', ''' || v_luc || '''); END;',
+      enabled    =&gt; TRUE);
+  END LOOP;
+  FOR giay IN 1 .. 60 LOOP
+    SELECT COUNT(*) INTO v_xong FROM ket_qua_thu;
+    EXIT WHEN v_xong = p_so_phien;
+    DBMS_LOCK.SLEEP(1);
+  END LOOP;
+  FOR r IN (SELECT ket_qua, COUNT(*) AS so FROM ket_qua_thu GROUP BY ket_qua) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.so || ' phiên: ' || r.ket_qua);
+  END LOOP;
+END p_thu_tai;
+/</code></pre></div>
+          <p>Đặt kho về 20, cho 8 phiên cùng bán mỗi phiên 1 sản phẩm:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">UPDATE product SET quantity = 20 WHERE id = 1;
+COMMIT;
+EXEC p_thu_tai(8)
+SELECT quantity FROM product WHERE id = 1;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Bản của <code>p_thu</code></th><th>Số phiên báo thành công</th><th>Kho còn lại</th></tr>
+            <tr><td>Chưa khóa</td><td>8</td><td>19, trong khi đã bán 8</td></tr>
+            <tr><td>Thêm <code>FOR UPDATE</code> vào câu <code>SELECT</code></td><td>8</td><td>12, đúng</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Đếm theo quy tắc, không đếm theo lỗi:</strong> Cả hai bản đều báo 8 phiên thành công. Chỉ khi đối chiếu số tồn kho với số đã bán mới thấy bản thứ nhất sai. Mỗi quy tắc nghiệp vụ cần một câu truy vấn kiểm tra như vậy sau khi chạy.</div>
+          <p><code>DBMS_LOCK.SLEEP</code> kéo dài khoảng giữa đọc và ghi để lỗi dễ hiện. Khi đo hiệu năng thật thì bỏ đi.</p>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">11 · LỖI THƯỜNG GẶP</p>
+          <h2>Đọc mã lỗi khi làm việc đồng thời</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+            <tr><td>B thấy ngay thay đổi A chưa <code>COMMIT</code></td><td>Hai worksheet dùng chung một phiên, hoặc A bật tự động <code>COMMIT</code></td><td>Mở bằng Ctrl + Shift + N, chạy <code>SET AUTOCOMMIT OFF</code></td></tr>
+            <tr><td>Phiên đứng yên mãi</td><td>Chờ khóa của phiên khác, thường là cửa sổ cũ quên <code>COMMIT</code></td><td>Xem <code>blocking_session</code> rồi kết thúc giao tác kia</td></tr>
+            <tr><td><code>ORA-01453</code></td><td><code>SET TRANSACTION</code> khi giao tác đã mở</td><td><code>COMMIT</code> hoặc <code>ROLLBACK</code> trước</td></tr>
+            <tr><td><code>ORA-01086</code></td><td>Sai tên savepoint, hoặc savepoint đã mất do <code>COMMIT</code> hay DDL</td><td>Kiểm tra có DDL xen vào không</td></tr>
+            <tr><td><code>ORA-00054</code></td><td>Dòng hoặc bảng đang có người giữ khóa</td><td>Đợi, hoặc tìm phiên đang giữ</td></tr>
+            <tr><td><code>ORA-08177</code></td><td>Dòng đã bị giao tác khác sửa sau khi mình bắt đầu</td><td><code>ROLLBACK</code>, chạy lại từ đầu</td></tr>
+            <tr><td><code>ORA-00060</code></td><td>Hai phiên khóa ngược thứ tự</td><td><code>ROLLBACK</code>, sửa thứ tự khóa</td></tr>
+            <tr><td><code>PLS-00201: DBMS_LOCK</code></td><td>Chưa được cấp quyền</td><td><code>GRANT EXECUTE ON DBMS_LOCK</code>, hoặc dùng <code>DBMS_SESSION.SLEEP</code> từ bản 18c</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">12 · HỌC CÙNG AI</p>
+          <h2>Mã qua kiểm thử một người, còn tám người thì sao?</h2>
+          <p>Mã giao tác là loại mã khó kiểm nhất: Đọc thấy hợp lý, chạy một mình thì đúng, chỉ sai khi có nhiều phiên. Vì vậy không kết luận bằng cách đọc, mà đưa mã của AI vào <a href="week-5.html#thu-tai">khung thử 8 phiên</a>.</p>
+
+          <h3>Hỏi ba lần, mỗi lần thêm một thông tin</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lần</th><th>Câu hỏi</th></tr>
+            <tr><td>1</td><td>"Viết procedure Oracle đặt ghế: Ghế trống thì gán cho khách"</td></tr>
+            <tr><td>2</td><td>Thêm: "Nhiều người có thể đặt cùng một ghế cùng lúc, chỉ một người được thành công"</td></tr>
+            <tr><td>3</td><td>Thêm: Kết quả đo của lần 2 và câu truy vấn kiểm tra quy tắc</td></tr>
+          </table></div>
+          <p>Với mỗi bản, chạy 8 phiên trong 5 lần và ghi số người được báo thành công. Bảng số liệu này cho biết cách hỏi ảnh hưởng thế nào đến tính đúng đắn.</p>
+
+          <h3>Dùng AI để đoán, dùng Oracle để kiểm chứng</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Oracle 19c, mức READ COMMITTED. Hai phiên chạy theo đúng thứ tự sau:
+[dán bảng mốc của phiên A và phiên B].
+Cho biết sau mỗi mốc: Phiên nào phải chờ, mỗi phiên thấy giá trị nào,
+kết quả cuối cùng là gì. Giải thích ngắn.</code></pre></div>
+          <p>Ghi dự đoán của mình, dự đoán của AI và kết quả chạy thật vào ba cột. Khi hỏi, luôn nêu tên hệ quản trị: <code>SERIALIZABLE</code> của Oracle và PostgreSQL có cùng tên nhưng bảo đảm khác nhau.</p>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">13 · BÀI TẬP</p>
+          <h2>Thực hành giao tác và đồng thời</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP CHÍNH THỨC · BTTH5</span>
+              <h3>Giao tác và đồng thời - Bài 5.1 ➜ 5.22</h3>
+              <p>Bài lõi làm với hai phiên tại lớp, phần phân tích áp dụng vào đồ án và một bài soi mã.</p>
+            </div>
+            <a class="primary-button" href="week-5-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">14 · CHECKLIST</p>
+          <h2>Tự kiểm tra trước buổi báo cáo đồ án</h2>
+          <ul>
+            <li>Giải thích được vì sao lệnh DDL và <code>COMMIT</code> ở giữa có thể làm hỏng nghiệp vụ.</li>
+            <li>Tái hiện được lost update, non-repeatable read, phantom read bằng hai phiên.</li>
+            <li>Biết Oracle hỗ trợ những mức cô lập nào và mỗi mức chặn được gì.</li>
+            <li>Chọn được cách xử lý lost update phù hợp với từng tình huống.</li>
+            <li>Chạy được kiểm thử 8 phiên và đối chiếu kết quả với quy tắc nghiệp vụ.</li>
+            <li>Tạo ra deadlock, đọc được ORA-00060 và xử lý đúng sau khi nhận lỗi.</li>
+            <li>Chứng minh được mã giao tác do AI viết là đúng hay sai bằng số liệu.</li>
+          </ul>
+
+          <h3>Câu hỏi ngắn</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">A sửa một dòng chưa <code>COMMIT</code>. B đọc dòng đó có phải chờ không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không.</p></details></li>
+            <li data-no="2">Đang có giao tác mở mà gõ <code>DROP TABLE x</code>. Các thay đổi trước đó ra sao?<details class="tl-details"><summary>Xem đáp án</summary><p>Đã được <code>COMMIT</code>, không hoàn tác được.</p></details></li>
+            <li data-no="3">Hai phiên cùng chạy <code>UPDATE t SET n = n + 1 WHERE id = 1</code>. Có mất cập nhật không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không. Phiên sau chờ rồi cộng trên giá trị mới.</p></details></li>
+            <li data-no="4">Sau ORA-00060, khóa của các câu lệnh trước đó trong giao tác còn không?<details class="tl-details"><summary>Xem đáp án</summary><p>Còn, phải tự <code>ROLLBACK</code>.</p></details></li>
+            <li data-no="5"><code>SERIALIZABLE</code> của Oracle có bảo đảm quy tắc "luôn còn ít nhất một người trực" không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không, cần khóa một dòng chung trước khi kiểm tra.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-4.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 4: Procedure, Package, Cursor và Trigger</span></a>
+          <a href="week-6.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 6: Báo cáo đồ án</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>5<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:83%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="giao-tac"><b>○</b> Giao tác</li>
+            <li data-section="chuan-bi"><b>○</b> Chuẩn bị</li>
+            <li data-section="loi-dong-thoi"><b>○</b> Lỗi đồng thời</li>
+            <li data-section="khoa"><b>○</b> Khóa</li>
+            <li data-section="muc-co-lap"><b>○</b> Mức cô lập</li>
+            <li data-section="lost-update"><b>○</b> Lost update</li>
+            <li data-section="write-skew"><b>○</b> Write skew</li>
+            <li data-section="deadlock"><b>○</b> Deadlock</li>
+            <li data-section="theo-doi"><b>○</b> Theo dõi</li>
+            <li data-section="thu-tai"><b>○</b> Kiểm thử tải</li>
+            <li data-section="loi"><b>○</b> Lỗi thường gặp</li>
+            <li data-section="hoc-ai"><b>○</b> Học cùng AI</li>
+            <li data-section="bai-tap"><b>○</b> Bài tập</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

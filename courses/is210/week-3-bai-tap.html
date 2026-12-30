@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Bài tập Tuần 3 - 30 bài PL/SQL trên cơ sở dữ liệu Quản lý sinh viên.">
+  <title>Bài tập Tuần 3 · Lập trình PL/SQL - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-3-bai-tap.html" class="active">VI</a><a href="../../en/courses/is210/week-3.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Quay lại Tuần 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-3.html">Tuần 3</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 3 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 3</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH3</span><span>30 bài</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Bốn bài lõi làm tại lớp, một bài chính ở nhà và hai đoạn soi mã.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Lập trình PL/SQL - Bài 3.1 ➜ 3.30</h2>
+        <p>Phần A và B luyện biến, điều kiện, vòng lặp. Các phần sau dùng cơ sở dữ liệu Quản lý sinh viên để viết procedure và function có xử lý ngoại lệ, làm bằng user <code>qlsv</code>.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Script Quản lý sinh viên</strong><span>File SQL · 10 bảng, chạy bằng F5 với user qlsv</span></div>
+          <a class="dark-button" href="../../assets/file/is210-du-lieu-sinh-vien.sql" download>Tải file <span>↓</span></a>
+        </div>
+
+        <h3>Lược đồ dữ liệu</h3>
+        <p>Thuộc tính in đậm là khóa chính. Mọi bảng còn có bốn cột ghi vết <code>created_by</code>, <code>created_date</code>, <code>modified_by</code>, <code>modified_date</code> và đều bắt buộc nhập.</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Bảng</th><th>Thuộc tính</th><th>Khóa ngoại</th></tr>
+          <tr><td><code>student</code></td><td><strong>student_id</strong>, salutation, first_name, last_name, street_address, zip, phone, employer, registration_date</td><td>zip ➜ <code>zipcode</code></td></tr>
+          <tr><td><code>course</code></td><td><strong>course_no</strong>, description, cost, prerequisite</td><td>prerequisite ➜ <code>course</code></td></tr>
+          <tr><td><code>section</code></td><td><strong>section_id</strong>, course_no, section_no, start_date_time, location, instructor_id, capacity</td><td>course_no ➜ <code>course</code>, instructor_id ➜ <code>instructor</code></td></tr>
+          <tr><td><code>enrollment</code></td><td><strong>student_id, section_id</strong>, enroll_date, final_grade</td><td>student_id ➜ <code>student</code>, section_id ➜ <code>section</code></td></tr>
+          <tr><td><code>instructor</code></td><td><strong>instructor_id</strong>, salutation, first_name, last_name, street_address, zip, phone</td><td>zip ➜ <code>zipcode</code></td></tr>
+          <tr><td><code>grade</code></td><td><strong>student_id, section_id, grade_type_code, grade_code_occurrence</strong>, numeric_grade, comments</td><td>(student_id, section_id) ➜ <code>enrollment</code></td></tr>
+          <tr><td><code>grade_type</code></td><td><strong>grade_type_code</strong>, description</td><td>Không có</td></tr>
+          <tr><td><code>grade_type_weight</code></td><td><strong>section_id, grade_type_code</strong>, number_per_section, percent_of_final_grade, drop_lowest</td><td>section_id ➜ <code>section</code>, grade_type_code ➜ <code>grade_type</code></td></tr>
+          <tr><td><code>grade_conversion</code></td><td><strong>letter_grade</strong>, grade_point, max_grade, min_grade</td><td>Không có</td></tr>
+          <tr><td><code>zipcode</code></td><td><strong>zip</strong>, city, state</td><td>Không có</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">KẾ HOẠCH</p>
+        <h2>Làm bài nào, vào lúc nào?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Bài</th><th>Cách làm</th></tr>
+          <tr><td><strong>Trước buổi</strong></td><td>3.1 đến 3.9</td><td>Luyện cú pháp, được hỏi AI khi vướng</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-3-14">3.14</a>, <a href="#bai-3-17">3.17</a>, <a href="#bai-3-22">3.22</a>, <a href="#bai-3-23">3.23</a></td><td>Bài lõi, không dùng AI. Với bài 3.22, <a href="week-3.html#kiem-thu">viết kiểm thử</a> trước rồi mới viết procedure</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#soi-ma">Soi mã S3.1, S3.2</a></td><td>Tìm ca làm hỏng, ghi thành kiểm thử</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#hoc-ai">A3.1</a></td><td>Học cùng AI: Kiểm thử của mình, mã của AI</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td><a href="#bai-3-29">3.29</a></td><td>Bài chính. Được dùng AI, kèm <a href="cach-hoc.html#nhat-ky">nhật ký AI</a></td></tr>
+          <tr><td><strong>Tự chọn</strong></td><td>Các bài còn lại</td><td>Luyện thêm phần còn yếu</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td>Lược đồ và ba procedure quan trọng nhất</td><td>Mỗi procedure có danh sách ca kiểm thử</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">PHẦN CƠ BẢN</p>
+        <h2>Bài 3.1 ➜ 3.14</h2>
+
+        <h3>Phần A: Thuật toán cơ bản</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-1" data-no="3.1">Nhập n, kiểm tra n có phải số nguyên tố hay không. Viết lại thành function trả về 1 hoặc 0 để dùng cho bài sau.<span class="bai-check"><strong>Tự kiểm tra:</strong> 1 không phải, 2 phải, 91 không phải, 97 phải.</span></li>
+          <li id="bai-3-2" data-no="3.2">Nhập n, in ra n số nguyên tố đầu tiên.<span class="bai-check"><strong>Tự kiểm tra:</strong> Với n = 10, số cuối là 29.</span><span class="bai-hint"><strong>Gợi ý:</strong> Dùng <code>WHILE</code> vì chưa biết phải xét đến số nào.</span></li>
+          <li id="bai-3-3" data-no="3.3">Giải và biện luận phương trình ax² + bx + c = 0. Xét đủ trường hợp a = 0, rồi b = 0, rồi c = 0.<span class="bai-check"><strong>Tự kiểm tra:</strong> (1, -3, 2) có nghiệm 1 và 2; (0, 0, 0) vô số nghiệm; (0, 0, 5) vô nghiệm; (1, 2, 5) vô nghiệm thực.</span></li>
+          <li id="bai-3-4" data-no="3.4">Nhập ba cạnh, kiểm tra tam giác hợp lệ và cho biết loại: Đều, vuông cân, cân, vuông, thường. Thứ tự kiểm tra có quan trọng không?<span class="bai-hint"><strong>Gợi ý:</strong> Cạnh có thể là √2 nên so sánh vuông bằng <code>ABS(a*a + b*b - c*c) &lt; 0.0001</code>, không dùng dấu bằng.</span></li>
+        </ol>
+
+        <h3>Phần B: Khối lệnh</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-5" data-no="3.5">Gán giá trị cho một biến và in ra màn hình.</li>
+          <li id="bai-3-6" data-no="3.6">Kiểm tra một số là chẵn hay lẻ.</li>
+          <li id="bai-3-7" data-no="3.7">Kiểm tra một số lớn hơn, nhỏ hơn hay bằng 0. Nhập <code>NULL</code> thì chương trình in gì? Sửa để in "chưa nhập".</li>
+          <li id="bai-3-8" data-no="3.8">Kiểm tra lớp có <code>section_id</code> = 85 đã đầy chưa, đầy khi có từ 15 sinh viên.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có 5 sinh viên, chưa đầy.</span></li>
+          <li id="bai-3-9" data-no="3.9">Tính 10! bằng vòng lặp <code>FOR</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 3628800.</span></li>
+        </ol>
+
+        <h3>Phần C: Procedure và function</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-10" data-no="3.10">Làm lại bài 3.8 bằng procedure có hai tham số: Mã môn (<code>course_no</code>) và số thứ tự lớp trong môn (<code>section_no</code>). Từ hai giá trị này tìm ra <code>section_id</code> rồi mới đếm. Gọi với môn 25, lớp số 1.<span class="bai-check"><strong>Tự kiểm tra:</strong> Môn 25, lớp số 1 chính là lớp có <code>section_id</code> 85.</span></li>
+          <li id="bai-3-11" data-no="3.11">Viết procedure tính giai thừa của một số và khối lệnh gọi procedure đó.</li>
+          <li id="bai-3-12" data-no="3.12">Viết function tính giai thừa. Gọi trong khối lệnh và trong câu <code>SELECT</code>.</li>
+          <li id="bai-3-13" data-no="3.13">Viết procedure tính và in kết quả phép chia. Bắt ngoại lệ <code>ZERO_DIVIDE</code> để in "Không thể chia một số cho 0". Không dùng <code>IF</code> để tránh lỗi.</li>
+          <li id="bai-3-14" data-no="3.14">Viết function trả về kết quả phép chia. Khi mẫu bằng 0, chọn một trong hai: Trả về <code>NULL</code>, hoặc báo lỗi bằng <code>RAISE_APPLICATION_ERROR</code>. Nêu lý do chọn.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">PHẦN MỞ RỘNG</p>
+        <h2>Bài 3.15 ➜ 3.30</h2>
+
+        <h3>Phần D: Làm việc với CSDL sinh viên</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-15" data-no="3.15">Viết procedure in tên và địa chỉ sinh viên theo mã. Không tìm thấy thì xử lý <code>NO_DATA_FOUND</code>. Gọi với 25 và 105.<span class="bai-check"><strong>Tự kiểm tra:</strong> 25 không tồn tại, 105 là Angel Moskowitz.</span></li>
+          <li id="bai-3-16" data-no="3.16">Làm lại bài trên bằng function trả về <code>student%ROWTYPE</code>. Khối gọi in tên, địa chỉ, điện thoại. Function nên xử lý <code>NO_DATA_FOUND</code> hay để người gọi xử lý?</li>
+          <li id="bai-3-17" data-no="3.17">Viết procedure kiểm tra sinh viên có đăng ký lớp nào không. Không có dòng nào thì vào nhánh <code>NO_DATA_FOUND</code>, nhiều hơn một thì vào nhánh <code>TOO_MANY_ROWS</code>. Gọi với 102, 103, 319.<span class="bai-check"><strong>Tự kiểm tra:</strong> 102 nhiều lớp, 103 đúng một lớp, 319 không đăng ký.</span><span class="bai-hint"><strong>Gợi ý:</strong> Để <code>SELECT section_id INTO</code> tự phát sinh ngoại lệ, không cần đếm rồi <code>RAISE</code>.</span></li>
+          <li id="bai-3-18" data-no="3.18">Viết procedure in họ tên người dạy theo mã, bảng <code>instructor</code>. Gọi với 107 và 120.<span class="bai-check"><strong>Tự kiểm tra:</strong> 107 là Marilyn Frantzen, 120 không tồn tại.</span></li>
+          <li id="bai-3-19" data-no="3.19">Viết function trả về họ tên người dạy theo mã, và khối lệnh gọi function.</li>
+          <li id="bai-3-20" data-no="3.20">Viết procedure in tên sinh viên và số môn học đã đăng ký.<span class="bai-hint"><strong>Gợi ý:</strong> Đếm <code>DISTINCT course_no</code> qua bảng <code>section</code>, vì một sinh viên có thể đăng ký hai lớp của cùng một môn.</span></li>
+          <li id="bai-3-21" data-no="3.21">Viết function đếm số môn sinh viên đã đăng ký, và procedure in tên sinh viên kèm số môn, gọi lại function đó. Gọi với 109 và 530.<span class="bai-check"><strong>Tự kiểm tra:</strong> 109 là Larry Walter, 2 môn; 530 không tồn tại.</span></li>
+          <li id="bai-3-22" data-no="3.22">Viết procedure đếm số sinh viên của một lớp, nhận <code>course_no</code> và <code>section_id</code>. Lớp phải thuộc đúng môn đó. Quá 10 sinh viên thì báo lỗi bằng <code>RAISE_APPLICATION_ERROR</code>.</li>
+          <li id="bai-3-23" data-no="3.23">Gọi procedure của bài 3.22 với lớp 89 (môn 25) và lớp 155 (môn 122). Khối gọi phải bắt lỗi để lời gọi thứ hai vẫn chạy.<span class="bai-check"><strong>Tự kiểm tra:</strong> Lớp 89 có 12 người, báo lỗi; lớp 155 có 5 người.</span></li>
+        </ol>
+
+        <h3>Phần E: Bài nộp thêm</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-24" data-no="3.24">Viết procedure đếm số sinh viên đăng ký trong tháng 2/2007 của một lớp. Quá 9 thì báo lỗi. Gọi với lớp 101 và 112.<span class="bai-check"><strong>Tự kiểm tra:</strong> 10 và 2.</span></li>
+          <li id="bai-3-25" data-no="3.25">Viết function đếm số môn của sinh viên và procedure in tên sinh viên. Gọi với 106 và 25.<span class="bai-check"><strong>Tự kiểm tra:</strong> 106 là Judith Olvsade, 2 môn; 25 không tồn tại.</span></li>
+          <li id="bai-3-26" data-no="3.26">Viết function trả về thông tin môn học (<code>course%ROWTYPE</code>) theo mã môn. Khối gọi in mô tả, học phí, người tạo với môn 10 và 440. Môn nào không tồn tại thì xử lý.</li>
+          <li id="bai-3-27" data-no="3.27">Viết procedure nhận giá trị từ người dùng và thêm một dòng vào <code>course</code>. Bắt <code>DUP_VAL_ON_INDEX</code> khi trùng mã, và lỗi khóa ngoại khi môn tiên quyết không tồn tại.<span class="bai-hint"><strong>Gợi ý:</strong> Lỗi khóa ngoại ORA-02291 chưa có tên. Khai báo <code>e_fk EXCEPTION;</code> và <code>PRAGMA EXCEPTION_INIT(e_fk, -2291);</code> rồi bắt <code>WHEN e_fk</code>.</span></li>
+        </ol>
+
+        <h3>Bài nâng cao</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-3-28" data-no="3.28">In bảng cửu chương từ 2 đến 9, mỗi hàng bốn bảng cạnh nhau, cột thẳng hàng bằng <code>RPAD</code>.</li>
+          <li id="bai-3-29" data-no="3.29">Tính điểm tổng kết có trọng số: Với mỗi loại điểm, lấy trung bình nhân với <code>percent_of_final_grade</code>. Nếu <code>drop_lowest</code> = 'Y' thì bỏ điểm thấp nhất của loại đó.</li>
+          <li id="bai-3-30" data-no="3.30">Viết function đọc số có ba chữ số thành chữ tiếng Việt, chú ý các trường hợp "mười", "mốt", "lăm", "linh".<span class="bai-check"><strong>Tự kiểm tra:</strong> 105 đọc là "một trăm linh năm", 121 đọc là "một trăm hai mươi mốt".</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">SOI MÃ</p>
+        <h2>Hai function trả lời sai mà không báo lỗi</h2>
+        <p>Với mỗi function, viết kiểm thử làm lộ chỗ sai trước, sau đó sửa cho đến khi mọi ca đều đạt. Cách trình bày xem ở <a href="cach-hoc.html#soi-ma">Cách học</a>.</p>
+
+        <h3>S3.1: Lấy một cột điểm</h3>
+        <p>Yêu cầu: Trả về điểm của sinh viên trong một lớp theo loại điểm. Gọi <code>f_diem(102, 86, 'FI')</code> cho kết quả đúng là 85.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_diem (
+  p_sv   grade.student_id%TYPE,
+  p_lop  grade.section_id%TYPE,
+  p_loai grade.grade_type_code%TYPE
+) RETURN NUMBER IS
+  v NUMBER;
+BEGIN
+  SELECT numeric_grade INTO v
+  FROM grade
+  WHERE student_id = p_sv AND section_id = p_lop AND grade_type_code = p_loai;
+  RETURN v;
+EXCEPTION
+  WHEN OTHERS THEN RETURN 0;
+END f_diem;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S3-1" data-no="S3.1">Gọi hàm với loại điểm <code>HM</code> của cùng sinh viên, rồi với mã sinh viên 25. Người đọc hiểu con số nhận được là gì, và thực tế là gì? Mỗi trường hợp nên trả về gì, ai chịu trách nhiệm xử lý?<span class="bai-hint"><strong>Gợi ý:</strong> Xem trực tiếp các dòng trong bảng <code>grade</code> trước khi kết luận.</span></li>
+        </ol>
+
+        <h3>S3.2: Lớp còn chỗ không?</h3>
+        <p>Yêu cầu: Trả về "Hết chỗ" khi lớp không nhận thêm được sinh viên. Lớp 99 trả về "Hết chỗ", lớp 85 trả về "Còn chỗ", cả hai đều đúng.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_tinh_trang (p_lop section.section_id%TYPE) RETURN VARCHAR2 IS
+  v_cho NUMBER;
+  v_co  NUMBER;
+BEGIN
+  SELECT capacity INTO v_cho FROM section WHERE section_id = p_lop;
+  SELECT COUNT(*) INTO v_co FROM enrollment WHERE section_id = p_lop;
+  IF v_co = v_cho THEN
+    RETURN 'Hết chỗ';
+  END IF;
+  RETURN 'Còn chỗ';
+END f_tinh_trang;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S3-2" data-no="S3.2">Dữ liệu mẫu có sẵn một lớp làm hàm này trả lời sai. Viết câu truy vấn tìm lớp đó, giải thích và sửa hàm.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">HỌC CÙNG AI</p>
+        <h2>Kiểm thử của mình, mã của AI</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A3-1" data-no="A3.1">Dùng yêu cầu của bài 3.24.<ol><li>Tự viết ít nhất năm ca kiểm thử trước.</li><li>Nhờ AI viết procedure, chỉ đưa yêu cầu và lược đồ, không đưa ca kiểm thử.</li><li>Chạy kiểm thử. Ghi số ca đạt ở bản đầu tiên và số lần phải hỏi lại cho đến khi đạt hết.</li><li>Cố ý làm hỏng mã ở ba chỗ khác nhau, mỗi lần một chỗ. Bộ kiểm thử phát hiện được mấy chỗ? Bổ sung ca còn thiếu.</li></ol></li>
+          <li id="bai-A3-2" data-no="A3.2">Đưa danh sách ca kiểm thử của mình cho AI và hỏi còn thiếu gì. Trong các ca AI thêm, ca nào thật sự phát hiện được lỗi, ca nào trùng hoặc vô lý?</li>
+        </ol>
+        <p>Quy trình tách mã và kiểm thử xem ở <a href="week-3.html#hoc-ai">Tuần 3</a>.</p>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">NỘP BÀI</p>
+        <h2>Yêu cầu nộp bài</h2>
+        <ul>
+          <li>Bảng số liệu của bài A3.1, kèm các câu đã hỏi AI.</li>
+          <li><code>tuan3_MSSV.sql</code>: Mỗi bài gồm mã nguồn, khối gọi và kết quả chép vào chú thích.</li>
+          <li>Mọi đối tượng ở trạng thái <code>VALID</code>. Kiểm tra bằng <code>SELECT object_name, status FROM user_objects;</code></li>
+          <li>File kiểm thử chạy bằng một lệnh, dùng cho bài 3.22 và hai bài soi mã.</li>
+          <li>Nhật ký AI cho các bài về nhà có dùng AI.</li>
+          <li>Mỗi procedure được thử ít nhất một trường hợp đúng và một trường hợp lỗi.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+        <a href="week-3.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 3: Lập trình PL/SQL cơ bản</span></a>
+        <a href="week-4.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 4: Procedure, Package, Cursor và Trigger</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

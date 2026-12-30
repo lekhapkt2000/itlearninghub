@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Tuần 3 - Lập trình PL/SQL cơ bản: Viết được block PL/SQL có biến, điều kiện, vòng lặp và xử lý ngoại lệ.">
+  <title>Tuần 3 · Lập trình PL/SQL cơ bản - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-3.html" class="active">VI</a><a href="../../en/courses/is210/week-3.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">Tổng quan IS210 <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span>Tuần 3</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">THỰC HÀNH 03 · BTTH3</span>
+        <h1>Lập trình PL/SQL cơ bản</h1>
+        <div class="week-meta"><span>5 tiết</span><span>PL/SQL</span><span>Exception</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Viết được block PL/SQL có biến, điều kiện, vòng lặp và xử lý ngoại lệ.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS210">
+      <a href="index.html">Tổng quan</a>
+      <a href="cach-hoc.html">Cách học</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html" class="active">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Đồ án</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#tong-quan" data-toc><b>01</b> Tổng quan</a>
+        <a href="#du-lieu" data-toc><b>02</b> Dữ liệu</a>
+        <a href="#bien" data-toc><b>03</b> Biến</a>
+        <a href="#dieu-khien" data-toc><b>04</b> Điều khiển</a>
+        <a href="#ngoai-le" data-toc><b>05</b> Ngoại lệ</a>
+        <a href="#chuong-trinh-con" data-toc><b>06</b> Chương trình con</a>
+        <a href="#kiem-thu" data-toc><b>07</b> Kiểm thử</a>
+        <a href="#vong-lap-sql" data-toc><b>08</b> Vòng lặp hay SQL</a>
+        <a href="#loi" data-toc><b>09</b> Lỗi thường gặp</a>
+        <a href="#hoc-ai" data-toc><b>10</b> Học cùng AI</a>
+        <a href="#bai-tap" data-toc><b>11</b> Bài tập</a>
+        <a href="#checklist" data-toc><b>12</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="tong-quan">
+          <p class="eyebrow">01 · TỔNG QUAN</p>
+          <h2>PL/SQL là gì?</h2>
+          <p>SQL mô tả dữ liệu cần lấy hoặc cần sửa, nhưng không có biến, điều kiện hay vòng lặp. <strong>PL/SQL</strong> bổ sung những phần đó và chạy ngay trong Oracle, gần dữ liệu.</p>
+          <p>Gửi một khối lệnh thay cho mười câu SQL rời giúp bớt số lượt đi về qua mạng, và quy tắc nghiệp vụ nằm một chỗ cho mọi ứng dụng.</p>
+          <div class="definition"><strong>Block PL/SQL.</strong> Đơn vị cơ bản của chương trình, gồm phần khai báo (<code>DECLARE</code>), phần xử lý (<code>BEGIN</code>), phần bắt lỗi (<code>EXCEPTION</code>) và kết thúc bằng <code>END;</code>. Chỉ <code>BEGIN</code> và <code>END</code> là bắt buộc.</div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SET SERVEROUTPUT ON
+
+DECLARE
+  v_ten VARCHAR2(30) := 'IS210';
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Xin chào ' || v_ten);
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE(SQLERRM);
+    RAISE;
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thành phần</th><th>Ý nghĩa</th></tr>
+            <tr><td><code>SET SERVEROUTPUT ON</code></td><td>Bật hiển thị kết quả của <code>DBMS_OUTPUT</code>, chạy một lần cho mỗi phiên</td></tr>
+            <tr><td><code>:=</code></td><td>Phép gán. Dấu <code>=</code> chỉ dùng để so sánh</td></tr>
+            <tr><td><code>||</code></td><td>Nối chuỗi</td></tr>
+            <tr><td><code>/</code></td><td>Báo hết block và chạy, đặt riêng một dòng, không có khoảng trắng phía trước</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Việc nào một câu SQL làm được thì đừng viết vòng lặp:</strong> Mỗi lần block gọi SQL, Oracle phải chuyển qua lại giữa bộ máy PL/SQL và bộ máy SQL (context switch). Vòng lặp chạy 10.000 câu <code>UPDATE</code> luôn chậm hơn một câu <code>UPDATE</code> sửa 10.000 dòng.</div>
+          <div class="inline-warning"><strong>Chạy xong mà không thấy gì:</strong> Dòng "PL/SQL procedure successfully completed" xuất hiện nhưng không có kết quả nghĩa là chưa chạy <code>SET SERVEROUTPUT ON</code>.</div>
+        </section>
+
+        <section class="lesson-section" id="du-lieu">
+          <p class="eyebrow">02 · DỮ LIỆU</p>
+          <h2>Nạp cơ sở dữ liệu Quản lý sinh viên</h2>
+          <p>Tuần 3 và Tuần 4 dùng chung bộ dữ liệu 10 bảng về sinh viên, khóa học, lớp học và điểm. Tạo user riêng <code>qlsv</code>, chạy bằng SYS trong <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER qlsv IDENTIFIED BY qlsv123
+  DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+GRANT CONNECT, RESOURCE, CREATE VIEW TO qlsv;</code></pre></div>
+          <p>Kết nối bằng user <code>qlsv</code>, mở file rồi bấm F5.</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Script Quản lý sinh viên</strong><span>File SQL · 10 bảng, sequence và dữ liệu mẫu</span></div>
+            <a class="dark-button" href="../../assets/file/is210-du-lieu-sinh-vien.sql" download>Tải file <span>↓</span></a>
+          </div>
+          <figure class="bai-figure"><img src="../../assets/img/courses/is210/luoc-do-sinh-vien.png" alt="Lược đồ quan hệ giữa các bảng course, section, instructor, student, enrollment, grade, grade_type, grade_type_weight, zipcode" loading="lazy"><figcaption>Lược đồ Quản lý sinh viên. Thuộc tính gạch chân là khóa chính, mũi tên đi từ khóa ngoại đến bảng được tham chiếu</figcaption></figure>
+          <div class="inline-warning"><strong>Không nạp chung với dữ liệu của bài 2.5:</strong> Hai script trùng tên nhiều bảng nhưng khác tên cột (<code>STUDENT_ID</code> và <code>StudentID</code>), nên phải dùng hai user khác nhau.</div>
+          <p>User cần thêm quyền tạo procedure và trigger. Chạy bằng SYS trong <code>orclpdb</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">GRANT CREATE PROCEDURE, CREATE TRIGGER TO is210;</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Bảng</th><th>Mỗi dòng là</th><th>Số dòng</th></tr>
+            <tr><td><code>student</code></td><td>Một sinh viên</td><td>268</td></tr>
+            <tr><td><code>course</code></td><td>Một khóa học</td><td>30</td></tr>
+            <tr><td><code>section</code></td><td>Một lớp mở cho khóa học</td><td>78</td></tr>
+            <tr><td><code>enrollment</code></td><td>Một lượt sinh viên ghi danh vào lớp</td><td>226</td></tr>
+            <tr><td><code>instructor</code></td><td>Một người dạy</td><td>10</td></tr>
+            <tr><td><code>grade</code></td><td>Một đầu điểm</td><td>2004</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Course khác section:</strong> Một khóa học (<code>course_no</code>) mở nhiều lớp. <code>section_no</code> là số thứ tự lớp trong khóa học, còn <code>section_id</code> là mã duy nhất toàn trường. Ví dụ lớp có <code>section_id</code> 85 là lớp số 1 của khóa học 25.</div>
+        </section>
+
+        <section class="lesson-section" id="bien">
+          <p class="eyebrow">03 · BIẾN</p>
+          <h2>Khai báo biến và lấy dữ liệu từ bảng</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách khai báo</th><th>Dùng khi</th></tr>
+            <tr><td><code>v_tong NUMBER := 0;</code></td><td>Biết rõ kiểu và giá trị đầu</td></tr>
+            <tr><td><code>c_thue CONSTANT NUMBER := 0.1;</code></td><td>Giá trị không đổi</td></tr>
+            <tr><td><code>v_ten student.last_name%TYPE;</code></td><td>Lấy đúng kiểu của một cột</td></tr>
+            <tr><td><code>v_sv student%ROWTYPE;</code></td><td>Giữ trọn một dòng của bảng</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Ưu tiên %TYPE:</strong> Khi cột đổi từ <code>VARCHAR2(25)</code> lên <code>VARCHAR2(50)</code>, biến khai báo bằng <code>%TYPE</code> tự đổi theo. Biến ghi cứng độ dài sẽ báo ORA-06502 khi gặp chuỗi dài hơn.</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Kiểu hay dùng</th><th>Dùng cho</th></tr>
+            <tr><td><code>NUMBER(p, s)</code></td><td>Số có tối đa p chữ số, s chữ số thập phân</td></tr>
+            <tr><td><code>PLS_INTEGER</code></td><td>Số nguyên, tính nhanh, hợp làm biến đếm</td></tr>
+            <tr><td><code>VARCHAR2(n CHAR)</code></td><td>Chuỗi n ký tự. Không ghi <code>CHAR</code> thì n tính theo byte, mà chữ có dấu tốn 2 đến 3 byte</td></tr>
+            <tr><td><code>DATE</code></td><td>Ngày, có cả giờ, phút, giây</td></tr>
+            <tr><td><code>BOOLEAN</code></td><td><code>TRUE</code>, <code>FALSE</code>, <code>NULL</code>. Trước bản 23ai không dùng được làm kiểu cột</td></tr>
+          </table></div>
+
+          <h3>SELECT INTO</h3>
+          <p>Câu <code>SELECT</code> trong PL/SQL phải đưa kết quả vào biến:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ho  student.last_name%TYPE;
+  v_ten student.first_name%TYPE;
+  r_kh  course%ROWTYPE;
+BEGIN
+  SELECT last_name, first_name INTO v_ho, v_ten
+  FROM student
+  WHERE student_id = 105;
+  DBMS_OUTPUT.PUT_LINE(v_ten || ' ' || v_ho);
+
+  SELECT * INTO r_kh FROM course WHERE course_no = 10;
+  DBMS_OUTPUT.PUT_LINE(r_kh.description || ': ' || r_kh.cost);
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>SELECT INTO trả về</th><th>Kết quả</th></tr>
+            <tr><td>Đúng một dòng</td><td>Gán vào biến</td></tr>
+            <tr><td>Không có dòng nào</td><td>Ngoại lệ <code>NO_DATA_FOUND</code></td></tr>
+            <tr><td>Từ hai dòng trở lên</td><td>Ngoại lệ <code>TOO_MANY_ROWS</code></td></tr>
+            <tr><td><code>COUNT(*)</code> không có dòng khớp</td><td>Vẫn trả về một dòng có giá trị 0, không có ngoại lệ</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Đừng đặt tên biến trùng tên cột:</strong> Trong <code>WHERE student_id = student_id</code>, Oracle hiểu cả hai vế là cột, nên điều kiện đúng với mọi dòng. Với <code>DELETE</code> hay <code>UPDATE</code>, lỗi này ảnh hưởng toàn bộ bảng. Thêm tiền tố <code>v_</code> cho biến và <code>p_</code> cho tham số.</div>
+          <p>Thử với một câu <code>UPDATE</code> rồi hoàn tác để thấy hậu quả:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  student_id NUMBER := 105;
+BEGIN
+  UPDATE student SET employer = 'UIT' WHERE student_id = student_id;
+  -- In ra 268, tức là cả bảng
+  DBMS_OUTPUT.PUT_LINE('Số dòng bị sửa: ' || SQL%ROWCOUNT);
+  ROLLBACK;
+END;
+/</code></pre></div>
+          <div class="inline-ok"><strong>Thử câu SQL một mình trước:</strong> Chạy đúng rồi mới đưa vào PL/SQL và thêm <code>INTO</code>. Làm cả hai cùng lúc thì khi sai không biết lỗi nằm ở đâu.</div>
+
+          <h3>Nhập giá trị từ bàn phím</h3>
+          <p>Dùng biến thay thế <code>&amp;</code>. Công cụ hỏi giá trị trước, thay vào chỗ có <code>&amp;</code>, rồi mới gửi block cho Oracle:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_n NUMBER := &amp;nhap_n;
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Bình phương: ' || v_n * v_n);
+END;
+/</code></pre></div>
+          <p>Giá trị kiểu chuỗi cần đặt trong nháy đơn: <code>v_ten VARCHAR2(30) := '&amp;nhap_ten';</code></p>
+          <p><code>&amp;</code> là phép thay chữ của công cụ, không phải lệnh đọc của PL/SQL, nên đặt trong vòng lặp vẫn chỉ bị hỏi một lần.</p>
+
+          <h3>INSERT, UPDATE, DELETE và DDL</h3>
+          <p><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> viết trực tiếp trong block. Sau đó <code>SQL%ROWCOUNT</code> cho biết số dòng bị ảnh hưởng. <code>UPDATE</code> không khớp dòng nào không phải là lỗi. Lệnh DDL phải đặt trong chuỗi và chạy bằng <code>EXECUTE IMMEDIATE 'CREATE TABLE ...'</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="dieu-khien">
+          <p class="eyebrow">04 · ĐIỀU KHIỂN</p>
+          <h2>Rẽ nhánh và vòng lặp</h2>
+
+          <h3>IF và CASE</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_diem NUMBER := 7.5;
+  v_loai VARCHAR2(20);
+BEGIN
+  IF v_diem &gt;= 8 THEN
+    v_loai := 'Giỏi';
+  ELSIF v_diem &gt;= 6.5 THEN
+    v_loai := 'Khá';
+  ELSE
+    v_loai := 'Trung bình trở xuống';
+  END IF;
+  DBMS_OUTPUT.PUT_LINE(v_loai);
+
+  v_loai := CASE MOD(4, 2) WHEN 0 THEN 'Số chẵn' ELSE 'Số lẻ' END;
+  DBMS_OUTPUT.PUT_LINE(v_loai);
+END;
+/</code></pre></div>
+          <p>Chú ý chính tả: <code>ELSIF</code> viết liền và không có chữ E thứ hai.</p>
+          <div class="inline-warning"><strong>CASE dạng lệnh cần có ELSE:</strong> Với <code>CASE ... END CASE;</code>, không nhánh nào khớp mà thiếu <code>ELSE</code> thì phát sinh ngoại lệ <code>CASE_NOT_FOUND</code>. <code>CASE</code> dạng biểu thức như ở trên thì trả về <code>NULL</code>.</div>
+
+          <h3>Ba kiểu vòng lặp</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Vòng lặp</th><th>Dùng khi</th><th>Dừng khi</th></tr>
+            <tr><td><code>FOR i IN 1 .. 10 LOOP</code></td><td>Biết trước số lần lặp</td><td>Hết dãy số</td></tr>
+            <tr><td><code>WHILE dieu_kien LOOP</code></td><td>Kiểm tra trước khi chạy</td><td>Điều kiện không còn đúng</td></tr>
+            <tr><td><code>LOOP ... EXIT WHEN</code></td><td>Cần chạy ít nhất một lần</td><td>Gặp <code>EXIT WHEN</code> đúng</td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_tong NUMBER := 0;
+  v_n    NUMBER := 1;
+BEGIN
+  FOR i IN 1 .. 5 LOOP
+    v_tong := v_tong + i;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('FOR: ' || v_tong);
+
+  WHILE v_n &lt; 100 LOOP
+    v_n := v_n * 2;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('WHILE: ' || v_n);
+
+  LOOP
+    v_n := v_n - 50;
+    EXIT WHEN v_n &lt; 0;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('LOOP: ' || v_n);
+END;
+/</code></pre></div>
+          <p>Biến <code>i</code> của <code>FOR</code> được khai báo tự động, chỉ đọc và chỉ tồn tại trong vòng lặp. Muốn đếm ngược, viết <code>FOR i IN REVERSE 1 .. 10</code>, vẫn để số nhỏ trước.</p>
+          <p><code>EXIT</code> thoát hẳn vòng lặp, <code>CONTINUE</code> bỏ qua phần còn lại của lượt hiện tại.</p>
+
+          <h3>Ví dụ: Kiểm tra số nguyên tố</h3>
+          <p>Số n từ 2 trở lên là nguyên tố nếu không chia hết cho số nào từ 2 đến √n:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  n     PLS_INTEGER := 91;
+  v_nt  BOOLEAN := (n &gt;= 2);
+  v_uoc PLS_INTEGER;
+BEGIN
+  FOR i IN 2 .. FLOOR(SQRT(GREATEST(n, 0))) LOOP
+    IF MOD(n, i) = 0 THEN
+      v_nt := FALSE;
+      v_uoc := i;
+      EXIT;
+    END IF;
+  END LOOP;
+
+  IF v_nt THEN
+    DBMS_OUTPUT.PUT_LINE(n || ' là số nguyên tố');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE(n || ' không phải số nguyên tố'
+      || CASE WHEN v_uoc IS NOT NULL THEN ', chia hết cho ' || v_uoc END);
+  END IF;
+END;
+/</code></pre></div>
+          <p>Kết quả: <code>91 không phải số nguyên tố, chia hết cho 7</code>. Thử thêm các giá trị ở biên: 1, 2, 4, 9, 97 và một số âm.</p>
+          <div class="inline-warning"><strong>So sánh với NULL:</strong> <code>NULL &gt; 0</code> và <code>NULL &lt;= 0</code> đều không đúng, nên <code>IF</code> sẽ rơi vào nhánh <code>ELSE</code>. Kiểm tra bằng <code>IS NULL</code> hoặc thay giá trị bằng <code>NVL</code> trước khi so sánh.</div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Biến <code>v_n</code> đang là NULL. Đoạn <code>IF v_n &gt; 0 THEN ... ELSE ... END IF;</code> chạy nhánh nào?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Nhánh THEN</button>
+              <button class="qc-option" type="button" data-correct="true">Nhánh ELSE</button>
+              <button class="qc-option" type="button" data-correct="false">Báo lỗi NO_DATA_FOUND</button>
+              <button class="qc-option" type="button" data-correct="false">Không chạy nhánh nào</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! So sánh với NULL cho kết quả NULL, không phải TRUE, nên chương trình đi vào <code>ELSE</code>.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="ngoai-le">
+          <p class="eyebrow">05 · NGOẠI LỆ</p>
+          <h2>Xử lý lỗi bằng EXCEPTION</h2>
+          <p>Khi có lỗi, Oracle bỏ qua phần còn lại của <code>BEGIN</code> và chuyển xuống <code>EXCEPTION</code>. Không có nhánh phù hợp thì lỗi được đẩy ra nơi gọi.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ten student.last_name%TYPE;
+BEGIN
+  SELECT last_name INTO v_ten FROM student WHERE student_id = 25;
+  DBMS_OUTPUT.PUT_LINE(v_ten);
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('Không có sinh viên mã 25');
+  WHEN TOO_MANY_ROWS THEN
+    DBMS_OUTPUT.PUT_LINE('Có nhiều hơn một sinh viên');
+END;
+/</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Ngoại lệ có sẵn</th><th>Mã lỗi</th><th>Xảy ra khi</th></tr>
+            <tr><td><code>NO_DATA_FOUND</code></td><td>ORA-01403</td><td><code>SELECT INTO</code> không có dòng nào</td></tr>
+            <tr><td><code>TOO_MANY_ROWS</code></td><td>ORA-01422</td><td><code>SELECT INTO</code> có nhiều dòng</td></tr>
+            <tr><td><code>ZERO_DIVIDE</code></td><td>ORA-01476</td><td>Chia cho 0</td></tr>
+            <tr><td><code>DUP_VAL_ON_INDEX</code></td><td>ORA-00001</td><td>Trùng khóa chính hoặc cột <code>UNIQUE</code></td></tr>
+            <tr><td><code>VALUE_ERROR</code></td><td>ORA-06502</td><td>Sai kiểu hoặc chuỗi dài hơn biến</td></tr>
+            <tr><td><code>INVALID_NUMBER</code></td><td>ORA-01722</td><td>Đổi chuỗi thành số không được trong câu SQL</td></tr>
+            <tr><td><code>CASE_NOT_FOUND</code></td><td>ORA-06592</td><td><code>CASE</code> không khớp nhánh nào và không có <code>ELSE</code></td></tr>
+            <tr><td><code>OTHERS</code></td><td>Mọi lỗi còn lại</td><td>Luôn đặt cuối cùng</td></tr>
+          </table></div>
+
+          <h3>Lỗi lan ra ngoài như thế nào?</h3>
+          <p>Không có nhánh phù hợp thì lỗi lan ra khối bên ngoài, đến tận chương trình gọi. Xử lý xong, chương trình đi tiếp <strong>sau khối đã bắt lỗi</strong>, không quay lại câu lệnh bị lỗi. Vì vậy, muốn một phần tử lỗi không làm dừng cả vòng lặp, đặt khối con bên trong vòng lặp:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  v_ten student.last_name%TYPE;
+BEGIN
+  FOR i IN 101 .. 105 LOOP
+    BEGIN
+      SELECT last_name INTO v_ten FROM student WHERE student_id = i;
+      DBMS_OUTPUT.PUT_LINE(i || ': ' || v_ten);
+    EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE(i || ': Không có');
+    END;
+  END LOOP;
+END;
+/</code></pre></div>
+          <p>Kết quả: 101 không có, bốn sinh viên còn lại vẫn được in.</p>
+          <div class="inline-warning"><strong>Lỗi trong phần DECLARE:</strong> Phần <code>EXCEPTION</code> của chính khối đó không bắt được, chỉ khối bên ngoài mới bắt được.</div>
+
+          <h3>Tự báo lỗi nghiệp vụ</h3>
+          <p><code>RAISE_APPLICATION_ERROR</code> dừng chương trình với mã và thông báo tự đặt. Mã phải nằm trong khoảng từ -20999 đến -20000.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">BEGIN
+  RAISE_APPLICATION_ERROR(-20001, 'Lớp đã có quá nhiều sinh viên');
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>ORA-20001: Lớp đã có quá nhiều sinh viên</code></pre></div>
+          <p>Khi chỉ cần điều khiển luồng bên trong khối, khai báo ngoại lệ riêng rồi <code>RAISE</code>:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">DECLARE
+  e_het_cho  EXCEPTION;
+  v_suc_chua section.capacity%TYPE;
+  v_da_dk    PLS_INTEGER;
+BEGIN
+  SELECT capacity INTO v_suc_chua FROM section WHERE section_id = 101;
+  SELECT COUNT(*) INTO v_da_dk FROM enrollment WHERE section_id = 101;
+  IF v_da_dk &gt;= v_suc_chua THEN
+    RAISE e_het_cho;
+  END IF;
+  DBMS_OUTPUT.PUT_LINE('Còn chỗ, cho đăng ký');
+EXCEPTION
+  WHEN e_het_cho THEN
+    DBMS_OUTPUT.PUT_LINE('Hết chỗ: Đã có ' || v_da_dk || ', sức chứa ' || v_suc_chua);
+END;
+/</code></pre></div>
+          <p>Kết quả: <code>Hết chỗ: Đã có 12, sức chứa 10</code>. Dữ liệu mẫu đã vượt sức chứa vì quy tắc này chưa từng được kiểm tra khi nhập, Tuần 4 sẽ chặn bằng trigger.</p>
+          <div class="inline-danger"><strong>Không viết WHEN OTHERS THEN NULL:</strong> Mọi lỗi biến mất không dấu vết, dữ liệu sai mà không ai biết. Nếu cần bắt mọi lỗi để ghi lại, kết thúc nhánh bằng <code>RAISE;</code> để lỗi vẫn được báo ra ngoài.</div>
+        </section>
+
+        <section class="lesson-section" id="chuong-trinh-con">
+          <p class="eyebrow">06 · CHƯƠNG TRÌNH CON</p>
+          <h2>Procedure và function</h2>
+          <p>Block ở trên là block vô danh, chạy xong là hết. Đặt tên và lưu vào database thì thành chương trình con, gọi lại được nhiều lần.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th></th><th>Procedure</th><th>Function</th></tr>
+            <tr><td><strong>Mục đích</strong></td><td>Thực hiện một công việc</td><td>Tính và trả về một giá trị</td></tr>
+            <tr><td><strong>Trả kết quả</strong></td><td>Qua tham số <code>OUT</code> (Tuần 4)</td><td>Bằng <code>RETURN</code></td></tr>
+            <tr><td><strong>Cách gọi</strong></td><td>Một câu lệnh riêng</td><td>Nằm trong biểu thức hoặc câu <code>SELECT</code></td></tr>
+          </table></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE in_khoa_hoc (p_course_no IN course.course_no%TYPE)
+AS
+  v_mo_ta course.description%TYPE;
+BEGIN
+  SELECT description INTO v_mo_ta FROM course WHERE course_no = p_course_no;
+  DBMS_OUTPUT.PUT_LINE(p_course_no || ': ' || v_mo_ta);
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('Không có khóa học ' || p_course_no);
+END in_khoa_hoc;
+/
+
+CREATE OR REPLACE FUNCTION dem_lop (p_course_no IN course.course_no%TYPE)
+  RETURN NUMBER
+AS
+  v_so NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_so FROM section WHERE course_no = p_course_no;
+  RETURN v_so;
+END dem_lop;
+/
+
+BEGIN
+  in_khoa_hoc(10);
+  in_khoa_hoc(999);
+  DBMS_OUTPUT.PUT_LINE('Số lớp: ' || dem_lop(25));
+END;
+/
+
+SELECT course_no, dem_lop(course_no) AS so_lop
+FROM course
+WHERE course_no &lt;= 25;</code></pre></div>
+          <p>Kiểu của tham số và kiểu trả về không ghi độ dài: Viết <code>VARCHAR2</code>, không viết <code>VARCHAR2(50)</code>.</p>
+
+          <h3>Biên dịch có lỗi</h3>
+          <p>Khi thấy "created with compilation errors", chương trình đã được lưu nhưng chưa dùng được. Xem chi tiết ngay sau đó:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SHOW ERRORS
+-- Hoặc
+SELECT line, position, text FROM user_errors WHERE name = 'DEM_LOP' ORDER BY sequence;</code></pre></div>
+          <p>Sửa từ lỗi đầu tiên. Các lỗi phía sau thường biến mất theo.</p>
+          <p>Cột <code>line</code> tính từ dòng <code>CREATE</code>. Đối tượng còn lỗi có trạng thái <code>INVALID</code>, kiểm tra bằng <code>SELECT object_name, status FROM user_objects;</code></p>
+
+          <h3>Ví dụ tổng hợp: Phiếu điểm của một sinh viên</h3>
+          <p>Nhập mã sinh viên và mã lớp, in điểm trung bình các cột điểm và xếp loại chữ theo bảng <code>grade_conversion</code>. Function xếp loại được procedure gọi lại:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_xep_loai (p_diem NUMBER) RETURN VARCHAR2 IS
+  v_chu grade_conversion.letter_grade%TYPE;
+BEGIN
+  SELECT letter_grade INTO v_chu
+  FROM grade_conversion
+  WHERE ROUND(p_diem) BETWEEN min_grade AND max_grade;
+  RETURN v_chu;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN RETURN NULL;
+END f_xep_loai;
+/
+
+CREATE OR REPLACE PROCEDURE p_phieu_diem (
+  p_sv  student.student_id%TYPE,
+  p_lop section.section_id%TYPE
+) IS
+  v_ten VARCHAR2(60);
+  v_mon course.description%TYPE;
+  v_tb  NUMBER;
+BEGIN
+  SELECT s.first_name || ' ' || s.last_name, c.description
+  INTO v_ten, v_mon
+  FROM enrollment e
+  JOIN student s  ON s.student_id = e.student_id
+  JOIN section se ON se.section_id = e.section_id
+  JOIN course c   ON c.course_no = se.course_no
+  WHERE e.student_id = p_sv AND e.section_id = p_lop;
+
+  SELECT AVG(numeric_grade) INTO v_tb
+  FROM grade
+  WHERE student_id = p_sv AND section_id = p_lop;
+
+  DBMS_OUTPUT.PUT_LINE(v_ten || ' - ' || v_mon);
+  IF v_tb IS NULL THEN
+    DBMS_OUTPUT.PUT_LINE('Chưa có điểm');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Trung bình: ' || ROUND(v_tb, 1) || ', xếp loại ' || f_xep_loai(v_tb));
+  END IF;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('Sinh viên ' || p_sv || ' không đăng ký lớp ' || p_lop);
+END p_phieu_diem;
+/
+
+BEGIN
+  p_phieu_diem(102, 86);
+  p_phieu_diem(102, 85);
+END;
+/</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Fred Crocitto - Intro to Programming
+Trung bình: 89.2, xếp loại B+
+Sinh viên 102 không đăng ký lớp 85</code></pre></div>
+          <p>Hai câu <code>SELECT INTO</code> ở đây khác nhau: Câu đầu có thể gây <code>NO_DATA_FOUND</code>, câu sau có <code>AVG</code> nên luôn trả một dòng, không có điểm thì giá trị là <code>NULL</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="kiem-thu">
+          <p class="eyebrow">07 · KIỂM THỬ</p>
+          <h2>Viết kiểm thử trước khi viết mã</h2>
+          <p>Kiểm thử là đoạn mã gọi chương trình với giá trị đã biết trước kết quả, rồi tự so sánh. Mỗi lần sửa chỉ cần chạy lại một lệnh là biết có làm hỏng gì không. Bắt đầu bằng một procedure so sánh dùng chung:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p_kiem_tra (
+  p_ten      VARCHAR2,
+  p_mong_doi VARCHAR2,
+  p_thuc_te  VARCHAR2
+) IS
+BEGIN
+  IF p_mong_doi = p_thuc_te OR (p_mong_doi IS NULL AND p_thuc_te IS NULL) THEN
+    DBMS_OUTPUT.PUT_LINE('Đạt: ' || p_ten);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('KHÔNG ĐẠT: ' || p_ten || '. Mong đợi '
+      || NVL(p_mong_doi, 'NULL') || ', nhận ' || NVL(p_thuc_te, 'NULL'));
+  END IF;
+END p_kiem_tra;
+/</code></pre></div>
+
+          <h3>Bước 1: Viết các ca kiểm thử</h3>
+          <p>Function <code>f_ten_sv</code> trả về họ tên theo mã, không có sinh viên thì để <code>NO_DATA_FOUND</code> ra ngoài cho người gọi xử lý. Lúc này function mới chỉ có vỏ:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_ten_sv (p_sv student.student_id%TYPE) RETURN VARCHAR2 IS
+BEGIN
+  RETURN 'Chưa viết';
+END f_ten_sv;
+/
+
+CREATE OR REPLACE PROCEDURE test_ten_sv IS
+  v VARCHAR2(60);
+BEGIN
+  p_kiem_tra('Mã có thật', 'Fred Crocitto', f_ten_sv(102));
+
+  BEGIN
+    v := f_ten_sv(25);
+    p_kiem_tra('Mã không tồn tại', 'NO_DATA_FOUND', v);
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      p_kiem_tra('Mã không tồn tại', 'NO_DATA_FOUND', 'NO_DATA_FOUND');
+  END;
+END test_ten_sv;
+/
+
+EXEC test_ten_sv</code></pre></div>
+          <p>Cả hai ca đều <code>KHÔNG ĐẠT</code>. Bước này không thừa: Nó chứng minh kiểm thử phát hiện được mã sai.</p>
+
+          <h3>Bước 2: Viết mã cho đến khi mọi ca đều đạt</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f_ten_sv (p_sv student.student_id%TYPE) RETURN VARCHAR2 IS
+  v_ten VARCHAR2(60);
+BEGIN
+  SELECT first_name || ' ' || last_name INTO v_ten
+  FROM student WHERE student_id = p_sv;
+  RETURN v_ten;
+END f_ten_sv;
+/
+
+EXEC test_ten_sv</code></pre></div>
+          <p>Mỗi chương trình cần ít nhất ba loại ca: Trường hợp đúng, giá trị ở biên, và trường hợp lỗi.</p>
+        </section>
+
+        <section class="lesson-section" id="vong-lap-sql">
+          <p class="eyebrow">08 · VÒNG LẶP HAY SQL</p>
+          <h2>Khi nào không cần vòng lặp?</h2>
+          <p>Tính điểm trung bình cho mọi sinh viên theo hai cách, mỗi cách chạy 50 lần để đo được thời gian:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE diem_tb (student_id NUMBER, diem NUMBER);
+
+DECLARE
+  t0   NUMBER;
+  v_tb NUMBER;
+BEGIN
+  t0 := DBMS_UTILITY.GET_TIME;
+  FOR lan IN 1 .. 50 LOOP
+    DELETE FROM diem_tb;
+    FOR r IN (SELECT student_id FROM student) LOOP
+      SELECT AVG(numeric_grade) INTO v_tb FROM grade WHERE student_id = r.student_id;
+      INSERT INTO diem_tb VALUES (r.student_id, v_tb);
+    END LOOP;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Vòng lặp: ' || (DBMS_UTILITY.GET_TIME - t0) * 10 || ' ms');
+
+  t0 := DBMS_UTILITY.GET_TIME;
+  FOR lan IN 1 .. 50 LOOP
+    DELETE FROM diem_tb;
+    INSERT INTO diem_tb
+    SELECT s.student_id, AVG(g.numeric_grade)
+    FROM student s LEFT JOIN grade g ON g.student_id = s.student_id
+    GROUP BY s.student_id;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Một câu SQL: ' || (DBMS_UTILITY.GET_TIME - t0) * 10 || ' ms');
+  ROLLBACK;
+END;
+/</code></pre></div>
+          <p>Trên một máy Oracle 19c, vòng lặp mất hơn 1.100 ms, một câu SQL mất khoảng 100 ms. Vòng lặp phải chạy hai câu lệnh cho từng sinh viên, còn câu SQL xử lý cả tập trong một lần.</p>
+          <div class="inline-ok"><strong>Chọn cách nào:</strong> Viết được bằng một câu SQL thì dùng SQL. Dùng vòng lặp khi mỗi dòng cần một xử lý riêng mà SQL không diễn đạt được, hoặc cần bắt lỗi từng dòng.</div>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">09 · LỖI THƯỜNG GẶP</p>
+          <h2>Đọc thông báo lỗi PL/SQL</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thông báo</th><th>Nguyên nhân thường gặp</th></tr>
+            <tr><td><code>PLS-00103</code></td><td>Thiếu <code>;</code>, thiếu <code>END IF</code>, <code>END LOOP</code>, hoặc viết sai <code>ELSIF</code></td></tr>
+            <tr><td><code>PLS-00201</code></td><td>Chưa khai báo biến, gõ sai tên, hoặc thiếu quyền trên đối tượng</td></tr>
+            <tr><td><code>PLS-00428</code></td><td>Câu <code>SELECT</code> trong PL/SQL thiếu <code>INTO</code></td></tr>
+            <tr><td><code>ORA-06502</code></td><td>Giá trị không vừa biến</td></tr>
+            <tr><td><code>ORA-01403</code></td><td><code>SELECT INTO</code> không có dữ liệu và không được bắt</td></tr>
+            <tr><td><code>ORA-06550</code></td><td>Block không biên dịch được, đọc dòng <code>PLS-</code> hoặc <code>ORA-</code> đi kèm</td></tr>
+            <tr><td><code>ORA-06503</code></td><td>Function có nhánh không chạy đến <code>RETURN</code>, kể cả nhánh <code>EXCEPTION</code></td></tr>
+            <tr><td>Chạy xong nhưng số dòng 5, 6, 7 cứ hiện tiếp</td><td>Thiếu dấu <code>/</code> ở dòng riêng</td></tr>
+          </table></div>
+          <p><code>ORA-06512: at line 5</code> cho biết dòng gây lỗi. Đọc các dòng này từ trên xuống: Dòng đầu là nơi lỗi xảy ra, các dòng sau là nơi đã gọi nó.</p>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">10 · HỌC CÙNG AI</p>
+          <h2>Tách người viết mã và người viết kiểm thử</h2>
+          <p>Nhờ AI viết cả mã lẫn kiểm thử trong một câu thì kiểm thử dễ mắc đúng chỗ hiểu sai của mã. Vì vậy hãy tách làm hai:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">Mình viết yêu cầu và các ca kiểm thử</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">AI viết mã từ yêu cầu</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Chạy kiểm thử của mình</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Cố ý làm hỏng một dòng mã</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">Kiểm thử phải báo KHÔNG ĐẠT</span>
+          </div>
+          <p>Hai bước cuối dùng để kiểm chính bộ kiểm thử. Ví dụ đổi <code>&gt;</code> thành <code>&gt;=</code>, bỏ một nhánh <code>EXCEPTION</code>, hoặc bỏ một điều kiện <code>WHERE</code>. Nếu mọi ca vẫn đạt thì bộ kiểm thử còn thiếu.</p>
+
+          <h3>Nhờ AI tìm thêm ca kiểm thử</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Đây là yêu cầu của một procedure PL/SQL: [dán yêu cầu].
+Đây là các ca kiểm thử tôi đã có: [liệt kê].
+Chỉ nêu những ca còn thiếu: Giá trị biên, NULL, không có dữ liệu, nhiều dòng.
+Không viết mã của procedure.</code></pre></div>
+
+          <h3>Đọc PL/SQL do AI viết, tìm gì trước?</h3>
+          <ul>
+            <li><code>WHEN OTHERS THEN NULL</code> hoặc trả về 0: Lỗi bị giấu đi.</li>
+            <li><code>COMMIT</code> nằm trong procedure: Người gọi không còn quyền hủy giao tác.</li>
+            <li>Tham số trùng tên cột: Điều kiện <code>WHERE</code> luôn đúng.</li>
+            <li>Kiểu dữ liệu ghi cứng thay cho <code>%TYPE</code>.</li>
+            <li>Vòng lặp làm việc mà một câu SQL làm được.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">11 · BÀI TẬP</p>
+          <h2>Thực hành PL/SQL</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP CHÍNH THỨC · BTTH3</span>
+              <h3>Lập trình PL/SQL - Bài 3.1 ➜ 3.30</h3>
+              <p>Bốn bài lõi làm tại lớp, bài về nhà và hai đoạn soi mã.</p>
+            </div>
+            <a class="primary-button" href="week-3-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">12 · CHECKLIST</p>
+          <h2>Tự kiểm tra trước khi sang Tuần 4</h2>
+          <ul>
+            <li>Viết được block có khai báo, xử lý và bắt lỗi.</li>
+            <li>Biết khi nào <code>SELECT INTO</code> gây <code>NO_DATA_FOUND</code> và khi nào không.</li>
+            <li>Dùng <code>%TYPE</code>, <code>%ROWTYPE</code> thay cho kiểu ghi cứng.</li>
+            <li>Tạo và gọi được procedure, function; xem được lỗi biên dịch.</li>
+            <li>Viết được kiểm thử trước khi viết mã, có ca đúng, ca biên và ca lỗi.</li>
+            <li>Báo lỗi nghiệp vụ bằng <code>RAISE_APPLICATION_ERROR</code>.</li>
+            <li>Dùng kiểm thử của mình để đánh giá mã do AI viết.</li>
+          </ul>
+
+          <h3>Câu hỏi ngắn</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1"><code>SELECT COUNT(*) INTO n FROM student WHERE student_id = 999</code> có phát sinh <code>NO_DATA_FOUND</code> không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không, n bằng 0.</p></details></li>
+            <li data-no="2"><code>SELECT last_name INTO v FROM student WHERE student_id = 999</code> thì sao?<details class="tl-details"><summary>Xem đáp án</summary><p>Có, vì không có dòng nào.</p></details></li>
+            <li data-no="3">Trong <code>FOR i IN 5 .. 1 LOOP</code>, thân vòng lặp chạy mấy lần?<details class="tl-details"><summary>Xem đáp án</summary><p>Không lần nào. Muốn đếm ngược phải dùng <code>REVERSE</code>.</p></details></li>
+            <li data-no="4"><code>UPDATE</code> không khớp dòng nào. Làm sao biết?<details class="tl-details"><summary>Xem đáp án</summary><p><code>SQL%ROWCOUNT</code> bằng 0.</p></details></li>
+            <li data-no="5">Vì sao <code>WHERE student_id = student_id</code> sửa cả bảng?<details class="tl-details"><summary>Xem đáp án</summary><p>Tên cột được ưu tiên hơn tên biến nên cột so với chính nó.</p></details></li>
+            <li data-no="6">Ngoại lệ xảy ra trong phần <code>DECLARE</code> được khối nào bắt?<details class="tl-details"><summary>Xem đáp án</summary><p>Khối bên ngoài. Phần <code>EXCEPTION</code> của chính khối đó không bắt được.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-2.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 2: User, role và phân quyền</span></a>
+          <a href="week-4.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 4: Procedure, Package, Cursor và Trigger</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>3<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:50%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="tong-quan"><b>○</b> Tổng quan</li>
+            <li data-section="du-lieu"><b>○</b> Dữ liệu</li>
+            <li data-section="bien"><b>○</b> Biến</li>
+            <li data-section="dieu-khien"><b>○</b> Điều khiển</li>
+            <li data-section="ngoai-le"><b>○</b> Ngoại lệ</li>
+            <li data-section="chuong-trinh-con"><b>○</b> Chương trình con</li>
+            <li data-section="kiem-thu"><b>○</b> Kiểm thử</li>
+            <li data-section="vong-lap-sql"><b>○</b> Vòng lặp hay SQL</li>
+            <li data-section="loi"><b>○</b> Lỗi thường gặp</li>
+            <li data-section="hoc-ai"><b>○</b> Học cùng AI</li>
+            <li data-section="bai-tap"><b>○</b> Bài tập</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

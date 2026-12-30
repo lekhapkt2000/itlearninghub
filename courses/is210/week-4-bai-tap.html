@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Bài tập Tuần 4 - 24 bài về procedure, package, cursor và trigger.">
+  <title>Bài tập Tuần 4 · Chương trình con, cursor và trigger - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-4-bai-tap.html" class="active">VI</a><a href="../../en/courses/is210/week-4.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-4.html">‹ Quay lại Tuần 4</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-4.html">Tuần 4</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 4 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 4</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH4</span><span>24 bài</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Hai bài lõi làm tại lớp, ba bài ở nhà và một bài soi mã.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Procedure, Package, Cursor và Trigger - Bài 4.1 ➜ 4.24</h2>
+        <p>Các bài dùng dữ liệu Quản lý sinh viên của Tuần 3 và hai bảng <code>employee</code>, <code>employee_change</code>, làm bằng user <code>qlsv</code>. Mỗi bài cần khối gọi thử với một trường hợp đúng và một trường hợp lỗi nếu có.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Script Quản lý sinh viên</strong><span>File SQL · Bỏ qua nếu đã nạp ở Tuần 3</span></div>
+          <a class="dark-button" href="../../assets/file/is210-du-lieu-sinh-vien.sql" download>Tải file <span>↓</span></a>
+        </div>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Script bảng nhân viên</strong><span>File SQL · Bảng employee và employee_change, 4 nhân viên mẫu</span></div>
+          <a class="dark-button" href="../../assets/file/is210-nhan-vien.sql" download>Tải file <span>↓</span></a>
+        </div>
+
+        <h3>Bảng nhân viên</h3>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Bảng</th><th>Thuộc tính</th></tr>
+          <tr><td><code>employee</code></td><td><strong>employee_id</strong>, name, salary, title, created_date, modified_date</td></tr>
+          <tr><td><code>employee_change</code></td><td><strong>change_id</strong> (tự tăng), employee_id, name, salary, title, changed_by, changed_date</td></tr>
+        </table></div>
+        <p>Lược đồ 10 bảng còn lại nằm ở <a href="week-3-bai-tap.html#de-bai">Bài tập Tuần 3</a>.</p>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">KẾ HOẠCH</p>
+        <h2>Làm bài nào, vào lúc nào?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Bài</th><th>Cách làm</th></tr>
+          <tr><td><strong>Trước buổi</strong></td><td>4.1 đến 4.4</td><td>Luyện tham số, được hỏi AI khi vướng</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-4-9">4.9</a>, <a href="#bai-4-15">4.15</a></td><td>Bài lõi, không dùng AI. Bài 4.9 làm hai cách: Cursor và một câu SQL</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#soi-ma">Soi mã S4.1</a></td><td>Tìm ra hai lỗi khác nhau</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#hoc-ai">A4.1</a></td><td>Học cùng AI: Bảo vệ thiết kế trước người phản biện</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td><a href="#bai-4-6">4.6</a>, <a href="#bai-4-12">4.12</a>, <a href="#bai-4-20">4.20</a></td><td>Được dùng AI, kèm <a href="cach-hoc.html#nhat-ky">nhật ký AI</a></td></tr>
+          <tr><td><strong>Tự chọn</strong></td><td>Các bài còn lại</td><td>Luyện thêm phần còn yếu</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td>Bản thiết kế</td><td>Lược đồ, danh sách quy tắc và <a href="week-4.html#trigger">nơi đặt</a> từng quy tắc</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">PHẦN CƠ BẢN</p>
+        <h2>Bài 4.1 ➜ 4.16</h2>
+
+        <h3>Phần A: Procedure</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-1" data-no="4.1">Viết thủ tục tính giai thừa theo hai cách: <code>factorial(val IN, result OUT)</code> và <code>factorial2(val IN OUT)</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 5 cho 120.</span></li>
+          <li id="bai-4-2" data-no="4.2">Viết thủ tục tìm tên và địa chỉ sinh viên, trả về bằng hai tham số <code>OUT</code>. Viết khối gọi với mã 114 và in kết quả.<span class="bai-check"><strong>Tự kiểm tra:</strong> Winsome Laporte, 268 E. 3rd St.</span></li>
+          <li id="bai-4-3" data-no="4.3">Viết thủ tục in tên, địa chỉ và số môn học đã đăng ký, dùng lại thủ tục bài 4.2. Gọi với mã 106.<span class="bai-check"><strong>Tự kiểm tra:</strong> Judith Olvsade, 2 môn.</span></li>
+          <li id="bai-4-4" data-no="4.4">Viết thủ tục cập nhật lương với ba tham số: <code>emp_id</code>, <code>amount</code> mặc định 100, <code>extra</code> mặc định 50. Lương mới bằng lương cũ cộng <code>amount</code> cộng <code>extra</code>.<ul><li>Gọi cho nhân viên 2 với giá trị mặc định.</li><li>Gọi cho nhân viên 3 với <code>amount</code> là 250.</li><li>Gọi thêm một lần chỉ đổi <code>extra</code> thành 0, giữ <code>amount</code> mặc định.</li></ul><span class="bai-check"><strong>Tự kiểm tra:</strong> Nhân viên 2 từ 800 thành 950, nhân viên 3 từ 900 thành 1200.</span></li>
+        </ol>
+
+        <h3>Phần B: Package</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-5" data-no="4.5">Tạo package có ba function: Cộng ba số nguyên, trừ hai số nguyên, nhân ba số nguyên.</li>
+          <li id="bai-4-6" data-no="4.6">Tạo package quản lý đăng ký gồm:<ol><li>Function đăng ký lớp cho sinh viên, nhận <code>student_id</code> và <code>section_id</code>. Trả về 1 nếu thành công, 0 nếu sinh viên đã đăng ký môn này, kể cả ở lớp khác của cùng môn.</li><li>Procedure phân công người dạy cho lớp, nhận <code>section_id</code> và <code>instructor_id</code>. Người dạy phải tồn tại và đang dạy không quá 10 lớp.</li><li>Function tính điểm trung bình của sinh viên theo <code>student_id</code>.</li></ol><span class="bai-check"><strong>Tự kiểm tra:</strong> Sinh viên 102 đăng ký lớp 85 trả về 0, sinh viên 103 đăng ký lớp 85 trả về 1.</span><span class="bai-hint"><strong>Gợi ý:</strong> Các cột ghi vết của <code>enrollment</code> bắt buộc nhập, dùng <code>USER</code> và <code>SYSDATE</code>. <code>ROLLBACK</code> sau khi thử.</span></li>
+        </ol>
+
+        <h3>Phần C: Cursor</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-4-7" data-no="4.7">In <code>instructor_id</code>, <code>salutation</code>, <code>first_name</code>, <code>last_name</code> của mọi người dạy. Làm hai lần: Cursor bốn bước và cursor <code>FOR</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 10 dòng.</span></li>
+          <li id="bai-4-8" data-no="4.8">Viết thủ tục hiển thị nhân viên có lương lớn hơn giá trị cho trước. Gọi với 900.<span class="bai-check"><strong>Tự kiểm tra:</strong> Với dữ liệu ban đầu: An và Dung. Cường đúng bằng 900 nên không có.</span></li>
+          <li id="bai-4-9" data-no="4.9">Giảm 5% học phí các môn có từ 8 sinh viên đăng ký trở lên. Dùng cursor <code>FOR</code>. In số môn đã giảm rồi <code>ROLLBACK</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> 12 môn.</span><span class="bai-hint"><strong>Gợi ý:</strong> Đếm qua <code>section</code>, gom theo <code>course_no</code>.</span></li>
+          <li id="bai-4-10" data-no="4.10">Viết hai vòng lặp cursor <code>FOR</code> lồng nhau: Vòng ngoài in sinh viên có <code>student_id</code> &lt; 110, vòng trong in <code>course_no</code> và <code>description</code> các môn đã đăng ký.</li>
+          <li id="bai-4-11" data-no="4.11">Viết function trả 1 nếu môn học tồn tại, so theo <code>description</code>, ngược lại trả 0. Viết thủ tục thêm môn học, gọi function đó trước khi thêm. So sánh không phân biệt hoa thường và khoảng trắng thừa.</li>
+          <li id="bai-4-12" data-no="4.12">Viết function trả về danh sách người dạy bằng <code>SYS_REFCURSOR</code>, và khối lệnh in mã, họ tên, địa chỉ.</li>
+        </ol>
+
+        <h3>Phần D: Trigger</h3>
+        <div class="inline-warning"><strong>Xóa trigger của phần ví dụ trước khi làm:</strong> Trigger cũ trên bảng <code>employee</code> có thể làm sai kết quả. Xem danh sách bằng <code>SELECT trigger_name, table_name FROM user_triggers;</code></div>
+        <ol class="question-list bai-list">
+          <li id="bai-4-13" data-no="4.13">Thêm vào <code>employee</code> thì <code>created_date</code> là ngày giờ hiện tại; cập nhật thì <code>modified_date</code> là ngày giờ hiện tại.</li>
+          <li id="bai-4-14" data-no="4.14">Khi cập nhật <code>name</code>, <code>salary</code>, <code>title</code>, chép dữ liệu cũ sang <code>employee_change</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> Cập nhật một câu cho 4 người phải sinh 4 dòng.</span></li>
+          <li id="bai-4-15" data-no="4.15">Lương nhân viên thêm mới không được nhỏ hơn 100. Viết trigger, sau đó viết lại bằng ràng buộc <code>CHECK</code> và so sánh hai cách.</li>
+          <li id="bai-4-16" data-no="4.16">Khi thêm nhân viên, tự viết hoa chữ cái đầu của tên bằng <code>INITCAP</code>.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">PHẦN MỞ RỘNG</p>
+        <h2>Bài 4.17 ➜ 4.24</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-4-17" data-no="4.17">Viết procedure nhận <code>student_id</code>, trả <code>OUT</code> số tín hiệu: 0 không tồn tại, 1 tồn tại nhưng chưa đăng ký, 2 đã đăng ký. Người gọi dùng <code>CASE</code> để in thông báo.</li>
+          <li id="bai-4-18" data-no="4.18">Viết trigger không cho xóa môn học đang có lớp, báo rõ số lớp. Vì sao khóa ngoại đã chặn được mà vẫn có người viết trigger này?</li>
+          <li id="bai-4-19" data-no="4.19">Viết trigger ngăn sửa điểm (<code>grade.numeric_grade</code>) giảm quá 10 điểm trong một lần, và ghi mọi lần sửa điểm vào bảng <code>nhat_ky</code>.</li>
+          <li id="bai-4-20" data-no="4.20">Mỗi sinh viên đăng ký tối đa 3 lớp. Viết trigger đúng cả khi thêm nhiều dòng. Dữ liệu mẫu đã có người đăng ký 4 lớp: Trigger có ảnh hưởng đến họ không?</li>
+          <li id="bai-4-21" data-no="4.21">Tạo view <code>v_sv_diachi</code> nối <code>student</code> với <code>zipcode</code> (tên, địa chỉ, thành phố). Viết trigger <code>INSTEAD OF UPDATE</code> để sửa được <code>street_address</code> qua view.</li>
+          <li id="bai-4-22" data-no="4.22">Viết package <code>pkg_thong_ke</code> có: Function trả tỉ lệ lấp đầy của lớp; procedure in 5 lớp đầy nhất; hằng <code>c_nguong</code> dùng chung. Tỉ lệ có thể vượt 100% không?</li>
+          <li id="bai-4-23" data-no="4.23">Viết procedure nhận <code>course_no</code> và in cây môn tiên quyết đi ngược lên đến môn không có tiên quyết. Làm bằng vòng lặp, rồi làm lại bằng <code>CONNECT BY</code>.<span class="bai-hint"><strong>Gợi ý:</strong> Cột <code>prerequisite</code> của <code>course</code>.</span></li>
+          <li id="bai-4-24" data-no="4.24">Sửa nhật ký ở <a href="week-4.html#trigger">Tuần 4</a> để dòng nhật ký không mất khi giao tác bị <code>ROLLBACK</code>. Cách này có hại gì khi nhật ký ghi một thay đổi chưa từng xảy ra?<span class="bai-hint"><strong>Gợi ý:</strong> Tách phần <code>INSERT</code> ra procedure có <code>PRAGMA AUTONOMOUS_TRANSACTION</code>.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">SOI MÃ</p>
+        <h2>Trigger giới hạn 3 lớp</h2>
+        <p>Yêu cầu: Mỗi sinh viên đăng ký tối đa 3 lớp. Thêm từng dòng cho sinh viên 319 thì ba lớp đầu được nhận, lớp thứ tư bị từ chối, đúng như mong đợi:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_toi_da_3
+BEFORE INSERT ON enrollment
+FOR EACH ROW
+DECLARE
+  n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM enrollment WHERE student_id = :NEW.student_id;
+  IF n &gt;= 3 THEN
+    RAISE_APPLICATION_ERROR(-20044, 'Mỗi sinh viên đăng ký tối đa 3 lớp');
+  END IF;
+END;
+/</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S4-1" data-no="S4.1">Có hai cách khác nhau làm trigger này hỏng:<ol><li>Tìm một câu <code>INSERT</code> hợp lệ mà trigger làm nó báo lỗi.</li><li>Tìm một trình tự khiến sinh viên có 4 lớp mà không ai bị báo lỗi.</li><li>Sửa lỗi thứ nhất. Bản sửa có chặn được lỗi thứ hai không? Vì sao?</li></ol><span class="bai-hint"><strong>Gợi ý:</strong> Câu a: Thêm nhiều dòng một lúc. Câu b: Mở hai phiên. Lời giải đầy đủ của câu b nằm ở Tuần 5, tuần này chỉ cần nêu nguyên nhân.</span></li>
+        </ol>
+        <p>Xong bài thì <code>DROP TRIGGER trg_toi_da_3;</code> để không ảnh hưởng các bài khác.</p>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">HỌC CÙNG AI</p>
+        <h2>Bảo vệ thiết kế trước người phản biện</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A4-1" data-no="A4.1">Chọn ba quy tắc trong đồ án, trong đó có ít nhất một quy tắc phụ thuộc nhiều dòng.<ol><li>Tự chọn nơi đặt và ghi lý do.</li><li>Dùng <a href="week-4.html#hoc-ai">câu hỏi phản biện của Tuần 4</a>, chạy thử mọi tình huống AI nêu.</li><li>Lập bảng: Tình huống đúng, tình huống báo nhầm, thiết kế thay đổi gì sau khi phản biện.</li></ol></li>
+          <li id="bai-A4-2" data-no="A4.2">Nhờ AI viết trigger cho quy tắc "người dạy phụ trách tối đa 10 lớp" trên bảng <code>section</code>. Thử bằng một dòng hợp lệ, một dòng vi phạm và một câu lệnh sửa nhiều dòng. Trigger qua được mấy phép thử?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">NỘP BÀI</p>
+        <h2>Yêu cầu nộp bài</h2>
+        <ul>
+          <li>Bảng số liệu của bài A4.1, kèm các câu đã hỏi AI.</li>
+          <li><code>tuan4_MSSV.sql</code> chạy được từ đầu đến cuối trên một user vừa nạp hai script ở trên.</li>
+          <li>Bài soi mã và nhật ký AI.</li>
+          <li>Mỗi trigger có ít nhất ba phép thử: Hợp lệ, vi phạm, và một câu lệnh tác động nhiều dòng.</li>
+          <li>Không còn đối tượng <code>INVALID</code>: <code>SELECT object_name FROM user_objects WHERE status = 'INVALID';</code></li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+        <a href="week-4.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 4: Procedure, Package, Cursor và Trigger</span></a>
+        <a href="week-5.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 5: Giao tác và điều khiển đồng thời</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

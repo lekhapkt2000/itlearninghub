@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Tuần 1 - Cài đặt Oracle và truy vấn SQL: Cài đặt Oracle, tạo user riêng, kết nối bằng SQL Developer và viết truy vấn SQL theo cú pháp của Oracle.">
+  <title>Tuần 1 · Cài đặt Oracle và truy vấn SQL - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-1.html" class="active">VI</a><a href="../../en/courses/is210/week-1.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="index.html">Tổng quan IS210 <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span>Tuần 1</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">THỰC HÀNH 01 · BTTH1</span>
+        <h1>Cài đặt Oracle và truy vấn SQL</h1>
+        <div class="week-meta"><span>5 tiết</span><span>Oracle 21c</span><span>SQL Developer</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Cài đặt Oracle, tạo user riêng, kết nối bằng SQL Developer và viết truy vấn SQL theo cú pháp của Oracle.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS210">
+      <a href="index.html">Tổng quan</a>
+      <a href="cach-hoc.html">Cách học</a>
+      <a href="week-1.html" class="active">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Đồ án</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#tong-quan" data-toc><b>01</b> Tổng quan</a>
+        <a href="#cai-dat" data-toc><b>02</b> Cài đặt Oracle</a>
+        <a href="#tao-user" data-toc><b>03</b> Tạo user</a>
+        <a href="#ket-noi" data-toc><b>04</b> SQL Developer</a>
+        <a href="#nap-du-lieu" data-toc><b>05</b> Nạp dữ liệu</a>
+        <a href="#sql-oracle" data-toc><b>06</b> SQL trong Oracle</a>
+        <a href="#truy-van" data-toc><b>07</b> Viết truy vấn</a>
+        <a href="#ke-hoach" data-toc><b>08</b> Kế hoạch thực thi</a>
+        <a href="#sqlplus" data-toc><b>09</b> SQL*Plus</a>
+        <a href="#loi" data-toc><b>10</b> Lỗi thường gặp</a>
+        <a href="#hoc-ai" data-toc><b>11</b> Học cùng AI</a>
+        <a href="#bai-tap" data-toc><b>12</b> Bài tập</a>
+        <a href="#checklist" data-toc><b>13</b> Checklist</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="tong-quan">
+          <p class="eyebrow">01 · TỔNG QUAN</p>
+          <h2>Oracle Database gồm những gì?</h2>
+          <div class="definition"><strong>Hệ quản trị cơ sở dữ liệu Oracle</strong> gồm hai phần: <strong>Database</strong> là các file lưu trên đĩa, <strong>Instance</strong> là vùng nhớ và các tiến trình đang chạy để đọc, ghi những file đó. Tắt máy thì instance mất, database vẫn còn.</div>
+          <p>Các thuật ngữ sau xuất hiện ngay khi cài đặt và kết nối:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Thuật ngữ</th><th>Ý nghĩa</th><th>Giá trị dùng trong bài</th></tr>
+            <tr><td>CDB</td><td>Container database, database gốc chứa các PDB</td><td><code>orcl</code></td></tr>
+            <tr><td>PDB</td><td>Pluggable database, nơi tạo user và bảng để làm bài</td><td><code>orclpdb</code></td></tr>
+            <tr><td>SID</td><td>Tên của instance, dùng khi kết nối vào CDB</td><td><code>orcl</code></td></tr>
+            <tr><td>Service name</td><td>Tên dịch vụ, dùng khi kết nối vào PDB</td><td><code>orclpdb</code></td></tr>
+            <tr><td>Listener</td><td>Tiến trình nhận yêu cầu kết nối từ công cụ bên ngoài</td><td>Cổng <code>1521</code></td></tr>
+            <tr><td>Schema</td><td>Tập hợp bảng, view, sequence... thuộc về một user</td><td><code>BANHANG</code></td></tr>
+            <tr><td>Tablespace</td><td>Kho chứa logic, gồm một hay nhiều file. Bảng thuộc schema nào và nằm ở tablespace nào là hai chuyện khác nhau</td><td><code>USERS</code></td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Khác với SQL Server và MySQL:</strong> Trong Oracle, mỗi user có một schema cùng tên. Muốn có chỗ riêng để làm bài, sinh viên tạo user mới trong PDB, không cần tạo database mới.</div>
+
+          <h3>Một câu lệnh đi qua những đâu?</h3>
+          <figure class="bai-figure"><img src="../../assets/img/courses/is210/kien-truc-oracle.png" alt="Sơ đồ ứng dụng kết nối qua Listener vào Instance, Instance đọc ghi các file của Database" loading="lazy"><figcaption>Đường đi từ ứng dụng đến file dữ liệu trong Oracle</figcaption></figure>
+          <ol class="question-list">
+            <li><strong>Kết nối:</strong> Ứng dụng gọi đến Listener ở cổng 1521. Mở đường xong, Listener không tham gia nữa.</li>
+            <li><strong>Phân tích:</strong> Câu lệnh được phân tích, lập kế hoạch thực thi và lưu trong <strong>shared pool</strong> để lần sau dùng lại.</li>
+            <li><strong>Đọc và sửa:</strong> Dữ liệu được đọc từ data file lên <strong>buffer cache</strong>. Mọi sửa đổi đều làm trên bộ nhớ trước.</li>
+            <li><strong>Ghi nhật ký:</strong> Mỗi thay đổi sinh ra một bản ghi redo. Khi <code>COMMIT</code>, tiến trình <strong>LGWR</strong> ghi redo xuống đĩa, nên dữ liệu đã <code>COMMIT</code> không mất khi mất điện.</li>
+            <li><strong>Ghi dữ liệu:</strong> Tiến trình <strong>DBWn</strong> ghi các khối đã sửa xuống data file vào lúc thuận tiện, không cần chờ <code>COMMIT</code>.</li>
+          </ol>
+          <p>Tuần 6 sẽ thử nghiệm đúng tình huống mất điện này.</p>
+        </section>
+
+        <section class="lesson-section" id="cai-dat">
+          <p class="eyebrow">02 · CÀI ĐẶT</p>
+          <h2>Cài Oracle Database 21c trên Windows</h2>
+
+          <h3>Chọn phiên bản</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Bản</th><th>Hỗ trợ chính đến</th><th>Ghi chú</th></tr>
+            <tr><td>19c</td><td>12/2029</td><td>Bản hỗ trợ dài hạn, doanh nghiệp dùng nhiều. Có bộ cài cho Windows</td></tr>
+            <tr><td>21c</td><td>07/2027</td><td>Bản dùng trong hướng dẫn này. Có bộ cài cho Windows</td></tr>
+            <tr><td>26ai Free</td><td>Đang hỗ trợ</td><td>Miễn phí, bộ cài nhỏ. CDB tên <code>FREE</code>, PDB tên <code>FREEPDB1</code>. Không cài được trên Windows Home</td></tr>
+            <tr><td>11g</td><td>Đã hết từ 01/2015</td><td>Có trong tài liệu cũ, không có PDB, không nên cài mới</td></tr>
+          </table></div>
+          <p>Dùng bản Free thì thay <code>orcl</code> bằng <code>FREE</code> và <code>orclpdb</code> bằng <code>FREEPDB1</code> trong mọi lệnh. Thời hạn hỗ trợ có thể thay đổi, xem tại <a href="https://endoflife.date/oracle-database" target="_blank" rel="noopener">endoflife.date</a>.</p>
+
+          <h3>Các bước cài</h3>
+          <p>Tải bộ cài tại <a href="https://www.oracle.com/database/technologies/oracle-database-software-downloads.html" target="_blank" rel="noopener">trang tải Oracle Database</a> (cần tài khoản Oracle miễn phí). Giải nén vào thư mục có đường dẫn ngắn, không dấu, không khoảng trắng, ví dụ <code>D:\Oracle</code>.</p>
+          <ol class="question-list">
+            <li>Chạy <code>setup.exe</code> bằng quyền Administrator.</li>
+            <li>Chọn <strong>Create and configure a single instance database</strong>.</li>
+            <li>Chọn <strong>Desktop class</strong>.</li>
+            <li>Chọn <strong>Use Virtual Account</strong>.</li>
+            <li>Đặt Global database name là <code>orcl</code>, Pluggable database name là <code>orclpdb</code>, Character set là <code>AL32UTF8</code> để lưu được tiếng Việt, rồi đặt mật khẩu quản trị.</li>
+            <li>Kiểm tra lại thông tin và chọn <strong>Install</strong>. Nếu Windows Firewall hỏi, chọn <strong>Allow access</strong>.</li>
+            <li>Chọn <strong>Close</strong> khi cài xong.</li>
+          </ol>
+          <div class="inline-warning"><strong>Ghi lại mật khẩu:</strong> Đây là mật khẩu của <code>SYS</code> và <code>SYSTEM</code>. Quên mật khẩu này là lỗi khiến nhiều bạn phải cài lại. Cảnh báo <strong>INS-30011</strong> chỉ nói mật khẩu chưa đủ mạnh, với máy học tập có thể bấm <strong>Yes</strong> để đi tiếp.</div>
+          <div class="inline-ok"><strong>Không cần làm thêm:</strong> Bộ cài ở trên đã tạo sẵn database và Listener. Chỉ dùng <strong>Net Configuration Assistant</strong> khi máy chưa có Listener, và <strong>Database Configuration Assistant</strong> khi muốn tạo thêm database. Nếu máy báo cổng 1521 đã có Listener thì dùng luôn Listener đó.</div>
+
+          <h3>Cài nhanh bằng Docker</h3>
+          <p>Máy đã có Docker, kể cả macOS, có thể chạy Oracle Free bằng một lệnh thay cho toàn bộ phần trên:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>docker run -d --name oracle -p 1521:1521 -e ORACLE_PASSWORD=matkhau gvenzl/oracle-free:slim
+docker logs oracle</code></pre></div>
+          <p>Chờ đến khi nhật ký hiện dòng <code>DATABASE IS READY TO USE!</code>. Đây là image do cộng đồng đóng gói, tên PDB là <code>FREEPDB1</code>.</p>
+
+          <h3>Kiểm tra sau khi cài</h3>
+          <p>Mở Command Prompt và chạy:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>lsnrctl status
+sqlplus / as sysdba</code></pre></div>
+          <p>Lệnh đầu phải liệt kê được dịch vụ <code>orclpdb</code>. Lệnh sau phải đưa về dấu nhắc <code>SQL&gt;</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="tao-user">
+          <p class="eyebrow">03 · TẠO USER</p>
+          <h2>Mở PDB và tạo user làm bài</h2>
+          <p>Trong cửa sổ <code>sqlplus / as sysdba</code>, chuyển từ CDB sang PDB trước khi tạo user:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SHOW PDBS
+
+-- Nếu cột OPEN MODE của ORCLPDB là MOUNTED thì mở lên
+ALTER PLUGGABLE DATABASE orclpdb OPEN;
+ALTER PLUGGABLE DATABASE orclpdb SAVE STATE;
+
+ALTER SESSION SET CONTAINER = orclpdb;
+SHOW CON_NAME</code></pre></div>
+          <p>Nếu PDB đã mở sẵn, lệnh <code>OPEN</code> báo ORA-65019. Bỏ qua lỗi này và chạy tiếp. <code>SAVE STATE</code> giúp PDB tự mở sau mỗi lần khởi động lại máy.</p>
+          <p>User cần một tablespace để chứa bảng. Kiểm tra PDB đã có tablespace <code>USERS</code> chưa:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT tablespace_name FROM dba_tablespaces;
+SELECT file_name FROM dba_data_files;</code></pre></div>
+          <p>Nếu danh sách không có <code>USERS</code>, tạo tablespace này trước. Thay phần thư mục bằng đường dẫn thấy ở câu truy vấn thứ hai:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLESPACE users
+  DATAFILE 'C:\ORACLE\ORADATA\ORCL\ORCLPDB\users01.dbf' SIZE 50M
+  AUTOEXTEND ON NEXT 10M;</code></pre></div>
+          <p>Sau đó tạo user và cấp quyền:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE USER banhang IDENTIFIED BY banhang123
+  DEFAULT TABLESPACE users
+  QUOTA UNLIMITED ON users;
+
+GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO banhang;
+
+CONNECT banhang/banhang123@localhost:1521/orclpdb
+SHOW USER</code></pre></div>
+          <p>Thiếu <code>QUOTA</code> thì vẫn tạo được bảng nhưng báo lỗi khi thêm dòng đầu tiên. Ý nghĩa của từng quyền trong câu <code>GRANT</code> là nội dung chính của Tuần 2.</p>
+          <div class="inline-warning"><strong>Lỗi ORA-65096:</strong> Xuất hiện khi chạy <code>CREATE USER banhang</code> trong lúc vẫn ở <code>CDB$ROOT</code>. Chạy lại <code>ALTER SESSION SET CONTAINER = orclpdb</code> rồi tạo user.</div>
+        </section>
+
+        <section class="lesson-section" id="ket-noi">
+          <p class="eyebrow">04 · SQL DEVELOPER</p>
+          <h2>Kết nối bằng SQL Developer</h2>
+          <p>Tải <a href="https://www.oracle.com/database/sqldeveloper/technologies/download/" target="_blank" rel="noopener">Oracle SQL Developer</a>, chọn bản <strong>Windows 64-bit with JDK included</strong> để không phải cài thêm Java, giải nén và chạy <code>sqldeveloper.exe</code>. Ở khung Connections, bấm dấu cộng màu xanh rồi điền:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Ô nhập</th><th>Kết nối làm bài</th><th>Kết nối quản trị</th></tr>
+            <tr><td>Name</td><td><code>tuan1_banhang</code></td><td><code>sys_cdb</code></td></tr>
+            <tr><td>Username</td><td><code>banhang</code></td><td><code>sys</code></td></tr>
+            <tr><td>Role</td><td><code>default</code></td><td><code>SYSDBA</code></td></tr>
+            <tr><td>Hostname / Port</td><td><code>localhost</code> / <code>1521</code></td><td><code>localhost</code> / <code>1521</code></td></tr>
+            <tr><td>SID hay Service name</td><td>Service name: <code>orclpdb</code></td><td>SID: <code>orcl</code></td></tr>
+          </table></div>
+          <p>Bấm <strong>Test</strong>. Khi dòng trạng thái báo Success, bấm <strong>Save</strong> rồi <strong>Connect</strong>, sau đó chạy thử:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT USER, SYSDATE FROM dual;</code></pre></div>
+          <p><code>DUAL</code> là bảng một dòng một cột có sẵn, dùng khi cần tính toán mà không đọc bảng nào.</p>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Để kết nối vào PDB <code>orclpdb</code>, cần điền tên này vào ô nào?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">SID</button>
+              <button class="qc-option" type="button" data-correct="true">Service name</button>
+              <button class="qc-option" type="button" data-correct="false">Hostname</button>
+              <button class="qc-option" type="button" data-correct="false">Role</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! PDB được kết nối qua <strong>Service name</strong>, còn SID là tên của instance.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="nap-du-lieu">
+          <p class="eyebrow">05 · NẠP DỮ LIỆU</p>
+          <h2>Nạp dữ liệu bán hàng Summit</h2>
+          <p>Bài tập dùng dữ liệu của một công ty bán dụng cụ thể thao, gồm 12 bảng có tên bắt đầu bằng <code>s_</code>. Kết nối bằng user <code>banhang</code>, mở file script rồi bấm <strong>Run Script (F5)</strong>. Trong SQL*Plus, gõ <code>@</code> kèm đường dẫn đến file.</p>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>Script dữ liệu bán hàng Summit</strong><span>File SQL · 12 bảng, sequence và dữ liệu mẫu</span></div>
+            <a class="dark-button" href="../../assets/file/is210-du-lieu-ban-hang.sql" download>Tải file <span>↓</span></a>
+          </div>
+          <p>Kiểm tra kết quả:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT table_name FROM user_tables ORDER BY table_name;
+
+-- Kết quả đúng là 25 nhân viên, 15 khách hàng, 16 đơn hàng
+SELECT (SELECT COUNT(*) FROM s_emp)      AS nhan_vien,
+       (SELECT COUNT(*) FROM s_customer) AS khach_hang,
+       (SELECT COUNT(*) FROM s_ord)      AS don_hang
+FROM dual;</code></pre></div>
+          <div class="inline-warning"><strong>Run Script khác Run Statement:</strong> F5 chạy cả file, còn Ctrl+Enter chỉ chạy câu lệnh tại vị trí con trỏ.</div>
+          <figure class="bai-figure"><img src="../../assets/img/courses/is210/luoc-do-summit.png" alt="Lược đồ quan hệ giữa các bảng s_region, s_dept, s_emp, s_customer, s_ord, s_item, s_product, s_warehouse, s_inventory" loading="lazy"><figcaption>Lược đồ Summit. Mũi tên đi từ khóa ngoại đến bảng được tham chiếu</figcaption></figure>
+        </section>
+
+        <section class="lesson-section" id="sql-oracle">
+          <p class="eyebrow">06 · SQL TRONG ORACLE</p>
+          <h2>Những điểm khác SQL Server</h2>
+          <p>Phần lớn cú pháp <code>SELECT</code> đã học ở môn Cơ sở dữ liệu vẫn dùng được. Bảng dưới là các chỗ cần đổi:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Việc cần làm</th><th>SQL Server</th><th>Oracle</th></tr>
+            <tr><td>Nối chuỗi</td><td><code>a + b</code></td><td><code>a || b</code></td></tr>
+            <tr><td>Ngày giờ hiện tại</td><td><code>GETDATE()</code></td><td><code>SYSDATE</code></td></tr>
+            <tr><td>Thay giá trị NULL</td><td><code>ISNULL(x, 0)</code></td><td><code>NVL(x, 0)</code></td></tr>
+            <tr><td>Độ dài chuỗi</td><td><code>LEN(x)</code></td><td><code>LENGTH(x)</code></td></tr>
+            <tr><td>Lấy n dòng đầu</td><td><code>SELECT TOP 5 ...</code></td><td><code>... FETCH FIRST 5 ROWS ONLY</code></td></tr>
+            <tr><td>Lấy cả dòng đồng hạng</td><td><code>SELECT TOP 1 WITH TIES ...</code></td><td><code>... FETCH FIRST 1 ROW WITH TIES</code></td></tr>
+            <tr><td>Đặt tên tắt cho bảng</td><td><code>FROM s_emp AS e</code></td><td><code>FROM s_emp e</code></td></tr>
+            <tr><td>Hiệu hai tập kết quả</td><td><code>EXCEPT</code></td><td><code>MINUS</code></td></tr>
+            <tr><td>Tính không cần bảng</td><td><code>SELECT 1 + 1</code></td><td><code>SELECT 1 + 1 FROM dual</code></td></tr>
+          </table></div>
+
+          <h3>Lệnh nào tự COMMIT?</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nhóm</th><th>Lệnh</th><th>Tác động đến giao tác</th></tr>
+            <tr><td><strong>DDL</strong>, định nghĩa</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>Tự <code>COMMIT</code> trước và sau khi chạy</td></tr>
+            <tr><td><strong>DML</strong>, thao tác</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code></td><td>Chờ <code>COMMIT</code> hoặc <code>ROLLBACK</code></td></tr>
+            <tr><td><strong>Truy vấn</strong></td><td><code>SELECT</code></td><td>Không thay đổi dữ liệu</td></tr>
+            <tr><td><strong>DCL</strong>, quyền</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Tự <code>COMMIT</code></td></tr>
+            <tr><td><strong>TCL</strong>, giao tác</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>Kết thúc hoặc đánh dấu giao tác</td></tr>
+          </table></div>
+
+          <h3>Chuỗi phân biệt chữ hoa, chữ thường</h3>
+          <p>Mặc định Oracle coi <code>'Ski'</code> và <code>'ski'</code> là hai giá trị khác nhau. Khi không chắc dữ liệu viết thế nào, đưa về cùng một dạng rồi so sánh:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT name
+FROM s_product
+WHERE LOWER(name) LIKE '%boot%';</code></pre></div>
+
+          <h3>Tên cột có dấu hoặc khoảng trắng</h3>
+          <p>Đặt trong dấu nháy kép. Dấu nháy đơn chỉ dùng cho giá trị chuỗi.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT name AS "Tên phòng", region_id AS "Mã vùng"
+FROM s_dept;</code></pre></div>
+
+          <h3>Làm việc với ngày</h3>
+          <p>Dùng <code>TO_DATE</code> để đổi chuỗi thành ngày và <code>TO_CHAR</code> để hiển thị ngày theo dạng mong muốn. Không so sánh trực tiếp cột ngày với một chuỗi.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT id, TO_CHAR(date_ordered, 'DD/MM/YYYY') AS ngay_dat
+FROM s_ord
+WHERE date_ordered &gt;= TO_DATE('01/09/1992', 'DD/MM/YYYY');</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Hàm</th><th>Công dụng</th></tr>
+            <tr><td><code>ADD_MONTHS(d, n)</code></td><td>Cộng n tháng vào ngày d</td></tr>
+            <tr><td><code>MONTHS_BETWEEN(d1, d2)</code></td><td>Số tháng giữa hai ngày</td></tr>
+            <tr><td><code>NEXT_DAY(d, 'MONDAY')</code></td><td>Ngày thứ Hai gần nhất sau ngày d (tên thứ phụ thuộc ngôn ngữ của phiên)</td></tr>
+            <tr><td><code>EXTRACT(YEAR FROM d)</code></td><td>Lấy năm của ngày d</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>YY khác RR:</strong> <code>TO_DATE('90', 'YY')</code> lấy thế kỷ hiện tại nên ra năm 2090. <code>RR</code> hiểu 50 đến 99 là thế kỷ trước nên ra 1990. Nên viết đủ bốn chữ số năm, hoặc dùng <code>DATE '1990-03-03'</code>. Kết quả vô lý, ví dụ thâm niên âm, thì xem lại dữ liệu trước khi sửa công thức.</div>
+
+          <h3>Hàm chuỗi, số và chuyển đổi</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nhóm</th><th>Hàm</th><th>Ví dụ và kết quả</th></tr>
+            <tr><td>Chuỗi</td><td><code>UPPER</code>, <code>LOWER</code>, <code>INITCAP</code>, <code>SUBSTR</code>, <code>INSTR</code>, <code>TRIM</code>, <code>REPLACE</code>, <code>LPAD</code></td><td><code>SUBSTR('ORACLE', 1, 3)</code> cho <code>ORA</code>; <code>LPAD('7', 3, '0')</code> cho <code>007</code></td></tr>
+            <tr><td>Số</td><td><code>ROUND</code>, <code>TRUNC</code>, <code>MOD</code></td><td><code>ROUND(12.567, 1)</code> cho <code>12.6</code>; <code>MOD(7, 3)</code> cho <code>1</code></td></tr>
+            <tr><td>Chuyển đổi</td><td><code>TO_CHAR</code>, <code>TO_DATE</code>, <code>TO_NUMBER</code></td><td><code>TO_CHAR(1234.5, '9,999.00')</code> cho <code>1,234.50</code></td></tr>
+            <tr><td>Điều kiện</td><td><code>NVL</code>, <code>NVL2</code>, <code>CASE</code>, <code>DECODE</code></td><td><code>NVL(commission_pct, 0)</code></td></tr>
+            <tr><td>Gom nhóm</td><td><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td><td>Bỏ qua <code>NULL</code>, trừ <code>COUNT(*)</code></td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="truy-van">
+          <p class="eyebrow">07 · VIẾT TRUY VẤN</p>
+          <h2>Thứ tự xử lý, phép kết và NULL</h2>
+
+          <h3>Câu SELECT được xử lý theo thứ tự nào?</h3>
+          <p>Thứ tự viết và thứ tự xử lý không giống nhau. Nhớ thứ tự xử lý thì giải thích được phần lớn lỗi khi viết truy vấn:</p>
+          <div class="flow-diagram">
+            <span class="flow-box">FROM, JOIN</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">WHERE</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">GROUP BY</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">HAVING</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">SELECT</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">ORDER BY</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-box">FETCH FIRST</span>
+          </div>
+          <ul>
+            <li>Bí danh đặt ở <code>SELECT</code> dùng được trong <code>ORDER BY</code> nhưng không dùng được trong <code>WHERE</code>, vì <code>WHERE</code> chạy trước. Vi phạm sẽ báo ORA-00904.</li>
+            <li><code>WHERE</code> không dùng được hàm gom nhóm. Điều kiện trên <code>COUNT(*)</code> phải đặt ở <code>HAVING</code>.</li>
+            <li>Cột nằm trong <code>SELECT</code> mà không nằm trong hàm gom nhóm thì phải có ở <code>GROUP BY</code>, nếu không sẽ báo ORA-00979.</li>
+          </ul>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT first_name || ' ' || last_name AS "Họ tên", salary * 12 AS luong_nam
+FROM s_emp
+WHERE salary * 12 &gt; 18000
+ORDER BY luong_nam DESC;</code></pre></div>
+
+          <h3>Kết nhiều bảng</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Loại</th><th>Dòng được giữ lại</th></tr>
+            <tr><td><code>INNER JOIN</code></td><td>Chỉ các dòng khớp ở cả hai bảng</td></tr>
+            <tr><td><code>LEFT JOIN</code></td><td>Mọi dòng bảng trái, không khớp thì cột bên phải là <code>NULL</code></td></tr>
+            <tr><td><code>RIGHT JOIN</code></td><td>Mọi dòng bảng phải</td></tr>
+            <tr><td><code>FULL JOIN</code></td><td>Mọi dòng của cả hai bảng</td></tr>
+            <tr><td>Tự kết</td><td>Một bảng xuất hiện hai lần với hai bí danh, ví dụ nhân viên và quản lý</td></tr>
+          </table></div>
+          <p>Bốn bảng cần ba điều kiện kết. Ví dụ in chi tiết đơn hàng 100:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT c.name AS khach, p.name AS san_pham, i.quantity,
+       i.price * i.quantity AS thanh_tien
+FROM s_ord o
+JOIN s_customer c ON c.id = o.customer_id
+JOIN s_item i     ON i.ord_id = o.id
+JOIN s_product p  ON p.id = i.product_id
+WHERE o.id = 100
+ORDER BY i.item_id;</code></pre></div>
+          <div class="inline-ok"><strong>Đối chiếu tổng tiền:</strong> Kết quả có 7 dòng, tổng <code>thanh_tien</code> là 601100, đúng bằng cột <code>total</code> của đơn 100. Hai con số khớp nghĩa là phép kết không làm thừa hay thiếu dòng.</div>
+          <p>Tài liệu cũ hay viết <code>WHERE a.id = b.id(+)</code>, tương đương <code>LEFT JOIN</code>. Đọc hiểu được là đủ, viết mới nên dùng <code>JOIN ... ON</code>.</p>
+
+          <h3>NULL và bẫy NOT IN</h3>
+          <ul>
+            <li>So sánh bất kỳ với <code>NULL</code> đều không đúng, nên phải viết <code>IS NULL</code>, không viết <code>= NULL</code>.</li>
+            <li>Phép tính có <code>NULL</code> cho ra <code>NULL</code>. Dùng <code>NVL(x, 0)</code> để thay thế.</li>
+            <li>Oracle lưu chuỗi rỗng <code>''</code> thành <code>NULL</code>, nên <code>comments = ''</code> không bao giờ đúng.</li>
+            <li><code>NOT IN</code> với tập con có chứa <code>NULL</code> không trả về dòng nào.</li>
+          </ul>
+          <p>Ví dụ tìm nhân viên không quản lý ai:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">-- Không có dòng nào, vì chủ tịch công ty có manager_id là NULL
+SELECT id, last_name FROM s_emp
+WHERE id NOT IN (SELECT manager_id FROM s_emp);
+
+-- Đúng: 17 dòng
+SELECT e.id, e.last_name FROM s_emp e
+WHERE NOT EXISTS (SELECT 1 FROM s_emp x WHERE x.manager_id = e.id);</code></pre></div>
+
+          <h3>Gom nhóm và truy vấn con</h3>
+          <p>Tìm phòng ban có lương trung bình cao hơn lương trung bình toàn công ty (1255.08), kết quả có 6 phòng:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT d.id, d.name, ROUND(AVG(e.salary), 2) AS luong_tb
+FROM s_emp e JOIN s_dept d ON d.id = e.dept_id
+GROUP BY d.id, d.name
+HAVING AVG(e.salary) &gt; (SELECT AVG(salary) FROM s_emp)
+ORDER BY luong_tb DESC;</code></pre></div>
+          <p>Khi lấy nhóm đứng đầu, dùng <code>FETCH FIRST 1 ROW WITH TIES</code> để giữ mọi dòng đồng hạng. <code>ONLY</code> chỉ trả một dòng và người đọc sẽ hiểu nhầm là không có ai ngang hàng.</p>
+        </section>
+
+        <section class="lesson-section" id="ke-hoach">
+          <p class="eyebrow">08 · KẾ HOẠCH THỰC THI</p>
+          <h2>Câu truy vấn đúng nhưng có nhanh không?</h2>
+          <p>Với 25 nhân viên, câu nào cũng chạy tức thì. Khác biệt chỉ hiện ra khi bảng lớn, nên tạo một bảng thử có 300.000 đơn hàng của 30.000 khách:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE don_lon AS
+SELECT LEVEL AS madon, MOD(LEVEL, 30000) AS makh,
+       DATE '2024-01-01' + MOD(LEVEL, 700) AS ngay,
+       MOD(LEVEL, 97) * 1000 AS tien
+FROM dual CONNECT BY LEVEL &lt;= 300000;
+
+EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'DON_LON')</code></pre></div>
+          <p><code>EXPLAIN PLAN</code> cho biết Oracle định lấy dữ liệu bằng cách nào mà không cần chạy câu lệnh. So sánh trước và sau khi có chỉ mục:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">EXPLAIN PLAN FOR SELECT * FROM don_lon WHERE makh = 123;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));
+
+CREATE INDEX ix_don_makh ON don_lon (makh);
+
+EXPLAIN PLAN FOR SELECT * FROM don_lon WHERE makh = 123;
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));</code></pre></div>
+          <p>Chi phí đo trên một máy Oracle 19c, số trên máy khác sẽ khác:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Điều kiện</th><th>Cách Oracle đọc</th><th>Chi phí</th></tr>
+            <tr><td><code>makh = 123</code>, chưa có chỉ mục</td><td><code>TABLE ACCESS FULL</code>: Đọc cả bảng</td><td>312</td></tr>
+            <tr><td><code>makh = 123</code>, có chỉ mục</td><td><code>INDEX RANGE SCAN</code>: Chỉ đọc 10 dòng cần</td><td>13</td></tr>
+            <tr><td><code>TO_CHAR(makh) = '123'</code>, có chỉ mục</td><td><code>TABLE ACCESS FULL</code></td><td>314</td></tr>
+          </table></div>
+          <p>Dòng cuối cho cùng kết quả nhưng mất tác dụng của chỉ mục, vì chỉ mục lưu giá trị <code>makh</code>, không lưu <code>TO_CHAR(makh)</code>. Để cột đứng một mình ở một vế của điều kiện.</p>
+          <div class="inline-warning"><strong>Có chỉ mục chưa chắc Oracle dùng:</strong> Khi điều kiện lấy phần lớn bảng, đọc cả bảng rẻ hơn nhảy qua lại giữa chỉ mục và bảng. Mỗi chỉ mục cũng làm <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> chậm đi, nên chỉ tạo khi đã đo thấy cần.</div>
+          <p>Làm xong thì xóa bảng thử bằng <code>DROP TABLE don_lon PURGE;</code></p>
+        </section>
+
+        <section class="lesson-section" id="sqlplus">
+          <p class="eyebrow">09 · SQL*PLUS</p>
+          <h2>Lưu và chạy lại script</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lệnh SQL*Plus</th><th>Tác dụng</th></tr>
+            <tr><td><code>LIST</code> hoặc <code>L</code></td><td>Xem câu lệnh vừa chạy, đang nằm trong vùng đệm</td></tr>
+            <tr><td><code>EDIT</code></td><td>Mở vùng đệm bằng Notepad. Lưu, đóng rồi gõ <code>/</code> để chạy lại</td></tr>
+            <tr><td><code>SAVE KH.sql</code></td><td>Ghi vùng đệm ra file. Thêm <code>REPLACE</code> để ghi đè</td></tr>
+            <tr><td><code>GET KH.sql</code></td><td>Đọc file vào vùng đệm, chưa chạy</td></tr>
+            <tr><td><code>@KH.sql</code></td><td>Chạy file</td></tr>
+            <tr><td><code>SPOOL ketqua.txt</code> ... <code>SPOOL OFF</code></td><td>Ghi cả lệnh lẫn kết quả ra file để nộp bài</td></tr>
+            <tr><td><code>SET LINESIZE 150 PAGESIZE 100</code></td><td>Tăng bề ngang và số dòng mỗi trang để bảng không vỡ</td></tr>
+            <tr><td><code>COLUMN name FORMAT A25</code></td><td>Đặt độ rộng cột chữ là 25 ký tự</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Không viết chú thích ngay sau dấu chấm phẩy:</strong> SQL*Plus chỉ chạy câu lệnh khi <code>;</code> nằm cuối dòng. Nếu viết <code>--</code> ngay sau <code>;</code> thì câu lệnh chưa được chạy và bị nối với dòng tiếp theo. Đặt chú thích ở dòng riêng phía trên.</div>
+        </section>
+
+        <section class="lesson-section" id="loi">
+          <p class="eyebrow">10 · LỖI THƯỜNG GẶP</p>
+          <h2>Đọc mã lỗi ORA-</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mã lỗi</th><th>Nguyên nhân thường gặp</th><th>Cách xử lý</th></tr>
+            <tr><td><code>ORA-12541</code></td><td>Listener chưa chạy</td><td>Mở Services, khởi động dịch vụ có tên chứa <code>TNSListener</code></td></tr>
+            <tr><td><code>ORA-12514</code></td><td>Listener chưa biết dịch vụ này</td><td>Mở PDB, chờ khoảng một phút rồi thử lại</td></tr>
+            <tr><td><code>ORA-12505</code></td><td>Điền tên PDB vào ô SID</td><td>Chuyển sang ô Service name</td></tr>
+            <tr><td><code>ORA-01017</code></td><td>Sai user hoặc mật khẩu, hoặc đang kết nối nhầm vào CDB</td><td>Mật khẩu phân biệt hoa thường; kiểm tra Service name</td></tr>
+            <tr><td><code>ORA-01045</code></td><td>User thiếu quyền <code>CREATE SESSION</code></td><td>Cấp quyền ở bước 03</td></tr>
+            <tr><td><code>ORA-01109</code></td><td>PDB chưa mở</td><td><code>ALTER PLUGGABLE DATABASE orclpdb OPEN;</code></td></tr>
+            <tr><td><code>ORA-65096</code></td><td>Tạo user thường khi đang ở <code>CDB$ROOT</code></td><td>Chuyển vào PDB rồi tạo lại</td></tr>
+            <tr><td><code>ORA-00959</code></td><td>PDB chưa có tablespace <code>USERS</code></td><td>Tạo tablespace ở bước 03</td></tr>
+            <tr><td><code>ORA-01950</code></td><td>User chưa có quota trên tablespace</td><td><code>ALTER USER banhang QUOTA UNLIMITED ON users;</code></td></tr>
+            <tr><td><code>ORA-00942</code></td><td>Bảng không tồn tại hoặc không có quyền xem</td><td>Kiểm tra <code>SHOW USER</code>; bảng ở schema khác thì viết <code>ten_schema.ten_bang</code></td></tr>
+            <tr><td><code>ORA-00904</code></td><td>Sai tên cột, hoặc dùng bí danh trong <code>WHERE</code></td><td><code>DESC ten_bang</code> để xem tên cột</td></tr>
+            <tr><td><code>ORA-00979</code></td><td>Cột trong <code>SELECT</code> không có trong <code>GROUP BY</code></td><td>Thêm cột vào <code>GROUP BY</code> hoặc đưa vào hàm gom nhóm</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="hoc-ai">
+          <p class="eyebrow">11 · HỌC CÙNG AI</p>
+          <h2>Để AI viết SQL, mình kiểm chứng</h2>
+          <p>AI không nhìn thấy database của bạn. Nó chỉ biết những gì có trong câu hỏi, phần còn lại nó đoán. Thử giao cùng một yêu cầu theo hai cách:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách hỏi</th><th>AI phải tự đoán</th></tr>
+            <tr><td>"Viết SQL đếm số đơn hàng của mỗi khách"</td><td>Tên bảng, tên cột, hệ quản trị, có tính khách chưa mua hay không</td></tr>
+            <tr><td>Kèm lược đồ, ghi rõ Oracle, nói khách chưa mua phải hiện số 0</td><td>Gần như không còn gì</td></tr>
+          </table></div>
+          <p>Lấy lược đồ để dán vào câu hỏi:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">SELECT table_name, column_name, data_type, nullable
+FROM user_tab_columns
+WHERE table_name IN ('S_CUSTOMER', 'S_ORD')
+ORDER BY table_name, column_id;</code></pre></div>
+
+          <h3>Kiểm một câu SQL do AI viết</h3>
+          <ol class="question-list">
+            <li><strong>Cú pháp:</strong> Có <code>LIMIT</code>, <code>TOP</code>, <code>ISNULL</code> hay hàm của hệ quản trị khác không? Tên cột có thật không?</li>
+            <li><strong>Số dòng:</strong> Đoán trước số dòng rồi đếm riêng bằng một câu đơn giản hơn.</li>
+            <li><strong>NULL và đồng hạng:</strong> Có <code>NOT IN</code>, <code>FETCH FIRST ... ONLY</code>, <code>COUNT(*)</code> sau <code>LEFT JOIN</code> không?</li>
+            <li><strong>Phép kết:</strong> Tổng tiền có khớp khi tính trên riêng bảng gốc không?</li>
+            <li><strong>Tốc độ:</strong> Xem <a href="week-1.html#ke-hoach">kế hoạch thực thi</a>, có cột nào bị bọc trong hàm không?</li>
+          </ol>
+          <div class="inline-ok"><strong>Mang đi làm:</strong> Trong công việc, người dùng AI tốt là người viết được yêu cầu rõ và phát hiện được câu trả lời sai. Năm bước trên áp dụng cho mọi hệ quản trị.</div>
+        </section>
+
+        <section class="lesson-section" id="bai-tap">
+          <p class="eyebrow">12 · BÀI TẬP</p>
+          <h2>Thực hành truy vấn trên Oracle</h2>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h4"/><path d="M8.5 2.5v6.3L4 15.5a1.6 1.6 0 0 0 1.4 2.4h9.2a1.6 1.6 0 0 0 1.4-2.4l-4.5-6.7V2.5"/><path d="M6.3 12h7.4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP CHÍNH THỨC · BTTH1</span>
+              <h3>Truy vấn dữ liệu bán hàng - Bài 1.1 ➜ 1.38</h3>
+              <p>Năm bài lõi làm tại lớp, bài về nhà và một bài soi mã.</p>
+            </div>
+            <a class="primary-button" href="week-1-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="checklist">
+          <p class="eyebrow">13 · CHECKLIST</p>
+          <h2>Tự kiểm tra trước khi sang Tuần 2</h2>
+          <ul>
+            <li>Phân biệt được CDB, PDB, SID và Service name.</li>
+            <li>Tạo được user trong <code>orclpdb</code> và kết nối bằng SQL Developer.</li>
+            <li>Nạp được 12 bảng <code>s_*</code>, bảng <code>s_emp</code> có 25 dòng.</li>
+            <li>Viết được truy vấn có ngày tháng, phép kết, gom nhóm và truy vấn con trên Oracle.</li>
+            <li>Đọc được kế hoạch thực thi và giải thích được vì sao một câu không dùng chỉ mục.</li>
+            <li>Đọc được mã lỗi <code>ORA-</code> và biết kiểm tra từ đâu.</li>
+            <li>Viết được câu hỏi đủ ngữ cảnh cho AI và kiểm được câu SQL nhận về.</li>
+          </ul>
+
+          <h3>Câu hỏi ngắn</h3>
+          <ol class="question-list bai-list qa-list">
+            <li data-no="1">Tắt máy đột ngột thì thứ gì mất: Instance hay database?<details class="tl-details"><summary>Xem đáp án</summary><p>Instance. Database là các file trên đĩa nên vẫn còn.</p></details></li>
+            <li data-no="2">Vì sao không kết nối được vào PDB khi chọn ô SID?<details class="tl-details"><summary>Xem đáp án</summary><p>SID chỉ định danh CDB, PDB dùng Service name.</p></details></li>
+            <li data-no="3"><code>COUNT(commission_pct)</code> và <code>COUNT(*)</code> trên <code>s_emp</code> khác nhau thế nào?<details class="tl-details"><summary>Xem đáp án</summary><p><code>COUNT(cot)</code> bỏ qua <code>NULL</code> nên chỉ đếm 5 nhân viên bán hàng, <code>COUNT(*)</code> đếm đủ 25.</p></details></li>
+            <li data-no="4">Vì sao <code>WHERE COUNT(*) &gt; 2</code> báo lỗi?<details class="tl-details"><summary>Xem đáp án</summary><p><code>WHERE</code> chạy trước khi gom nhóm. Điều kiện này phải đặt ở <code>HAVING</code>.</p></details></li>
+            <li data-no="5">Khi nào <code>NOT IN</code> trả về kết quả rỗng ngoài ý muốn?<details class="tl-details"><summary>Xem đáp án</summary><p>Khi tập con có chứa <code>NULL</code>.</p></details></li>
+            <li data-no="6">Sau khi chạy <code>CREATE TABLE</code>, còn <code>ROLLBACK</code> được câu <code>INSERT</code> trước đó không?<details class="tl-details"><summary>Xem đáp án</summary><p>Không, lệnh DDL đã tự <code>COMMIT</code>.</p></details></li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="index.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tổng quan môn học</span></a>
+          <a href="week-2.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 2: User, role và phân quyền</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>1<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:16%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="tong-quan"><b>○</b> Tổng quan</li>
+            <li data-section="cai-dat"><b>○</b> Cài đặt Oracle</li>
+            <li data-section="tao-user"><b>○</b> Tạo user</li>
+            <li data-section="ket-noi"><b>○</b> SQL Developer</li>
+            <li data-section="nap-du-lieu"><b>○</b> Nạp dữ liệu</li>
+            <li data-section="sql-oracle"><b>○</b> SQL trong Oracle</li>
+            <li data-section="truy-van"><b>○</b> Viết truy vấn</li>
+            <li data-section="ke-hoach"><b>○</b> Kế hoạch thực thi</li>
+            <li data-section="sqlplus"><b>○</b> SQL*Plus</li>
+            <li data-section="loi"><b>○</b> Lỗi thường gặp</li>
+            <li data-section="hoc-ai"><b>○</b> Học cùng AI</li>
+            <li data-section="bai-tap"><b>○</b> Bài tập</li>
+            <li data-section="checklist"><b>○</b> Checklist</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

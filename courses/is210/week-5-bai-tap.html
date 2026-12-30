@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS210 Bài tập Tuần 5 - 22 bài về giao tác, khóa, mức cô lập và deadlock trên Oracle.">
+  <title>Bài tập Tuần 5 · Giao tác và đồng thời - IS210</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=68">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-5-bai-tap.html" class="active">VI</a><a href="../../en/courses/is210/week-5.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-5.html">‹ Quay lại Tuần 5</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS210</a><span>/</span><a href="week-5.html">Tuần 5</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 5 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 5</h1>
+        <div class="week-meta"><span>IS210</span><span>BTTH5</span><span>22 bài</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Ba bài lõi với hai phiên, phần phân tích cho đồ án và một bài soi mã.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+      <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+        <p class="eyebrow">ĐỀ BÀI</p>
+        <h2>Giao tác và đồng thời - Bài 5.1 ➜ 5.22</h2>
+        <p>Với mỗi bài, kẻ bảng ghi kết quả ở từng thời điểm: Đoán trước, ghi lại, rồi mới chạy. Chỗ đoán sai là chỗ cần học. Phiên A và phiên B cùng đăng nhập bằng user <code>giaotac</code>.</p>
+        <div class="download-card">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+          <div class="download-card-body"><strong>Script dữ liệu giao tác</strong><span>File SQL · Chạy lại trước mỗi bài để về dữ liệu ban đầu</span></div>
+          <a class="dark-button" href="../../assets/file/is210-giao-tac.sql" download>Tải file <span>↓</span></a>
+        </div>
+        <div class="inline-warning"><strong>Chạy lại script khi còn giao tác mở:</strong> Script sẽ báo ORA-00054 nếu một phiên khác chưa <code>COMMIT</code> hoặc <code>ROLLBACK</code>. Đóng giao tác ở cả hai phiên trước. Nếu gặp ORA-01466 ngay sau khi chạy script, <code>ROLLBACK</code>, chờ một lát rồi bắt đầu lại giao tác.</div>
+      </section>
+
+      <section class="lesson-section" id="ke-hoach">
+        <p class="eyebrow">KẾ HOẠCH</p>
+        <h2>Làm bài nào, vào lúc nào?</h2>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Thời điểm</th><th>Bài</th><th>Cách làm</th></tr>
+          <tr><td><strong>Trước buổi</strong></td><td>5.1 đến 5.4</td><td>Làm một mình với một phiên</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#bai-5-8">5.8</a>, <a href="#bai-5-11">5.11</a>, <a href="#bai-5-13">5.13</a></td><td>Bài lõi, không dùng AI. Điền cột dự đoán trước khi chạy</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#soi-ma">Soi mã S5.1</a></td><td>Chạy <a href="week-5.html#thu-tai">kiểm thử 8 phiên</a> trước và sau khi sửa</td></tr>
+          <tr><td><strong>Tại lớp</strong></td><td><a href="#hoc-ai">A5.1</a></td><td>Học cùng AI: Đưa mã của AI vào thử 8 phiên</td></tr>
+          <tr><td><strong>Về nhà</strong></td><td>5.18 đến 5.22</td><td>Được dùng AI, kèm <a href="cach-hoc.html#nhat-ky">nhật ký AI</a></td></tr>
+          <tr><td><strong>Tự chọn</strong></td><td>Các bài còn lại</td><td>Luyện thêm. Nhóm khá làm lại ví dụ bác sĩ trực trên PostgreSQL rồi giải thích vì sao kết quả khác Oracle</td></tr>
+          <tr><td><strong>Mốc đồ án</strong></td><td>Bảng tình huống đồng thời</td><td>Ba tình huống đầu tiên đã tái hiện, giao diện và trợ lý AI chạy được. Báo cáo cuối cần đủ năm tình huống</td></tr>
+        </table></div>
+      </section>
+
+      <section class="lesson-section" id="bai-1">
+        <p class="eyebrow">PHẦN CƠ BẢN</p>
+        <h2>Bài 5.1 ➜ 5.12</h2>
+
+        <h3>Phần A: Một phiên, bảng PROJECT</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-1" data-no="5.1"><strong>Rollback.</strong> Chạy lần lượt các bước dưới đây và ghi kết quả từng bước. Giao tác có tên xuất hiện từ bước nào?<ul><li><code>COMMIT;</code></li><li><code>SET TRANSACTION NAME 'cost_update';</code> rồi xem <code>v$transaction</code>.</li><li>Đổi <code>cost</code> của <code>id</code> = 1 thành 8000, xem <code>v$transaction</code>, xem bảng.</li><li><code>ROLLBACK;</code> rồi xem bảng, xem <code>v$transaction</code>.</li></ul></li>
+          <li id="bai-5-2" data-no="5.2"><strong>Commit.</strong> Đổi <code>cost</code> của <code>id</code> = 2 thành 6000, thêm dòng <code>(4, 'neptune', 19000)</code>, xem <code>v$transaction</code> sau mỗi câu, rồi <code>COMMIT</code>. Hai câu DML thuộc mấy giao tác?</li>
+          <li id="bai-5-3" data-no="5.3"><strong>Savepoint.</strong> Chạy lần lượt rồi trả lời: Sau khi quay về savepoint thứ nhất, còn dùng được savepoint thứ hai không?<ul><li>Đổi jupiter thành 400000, đặt savepoint thứ nhất.</li><li>Đổi jupiter thành 130, đặt savepoint thứ hai.</li><li><code>ROLLBACK TO</code> savepoint thứ nhất, xem bảng.</li><li>Đổi mercury thành 170, <code>ROLLBACK</code>, xem bảng.</li></ul></li>
+          <li id="bai-5-4" data-no="5.4"><strong>DDL.</strong> Đổi jupiter thành 12300; <code>CREATE TABLE test (id NUMBER)</code>; thêm 26 vào <code>test</code>; <code>ROLLBACK</code>; xem cả hai bảng. Giải thích, sau đó xóa bảng <code>test</code>.</li>
+        </ol>
+
+        <h3>Phần B: Hai phiên, bảng PROJECT</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-5" data-no="5.5">Phiên A đổi jupiter thành 467. Hai phiên xem bảng. Phiên A <code>ROLLBACK</code>. Hai phiên xem lại. Lặp lại với giá trị 1900 và <code>COMMIT</code>. So sánh hai lần.</li>
+          <li id="bai-5-6" data-no="5.6">Phiên A đổi mercury thành 3456, phiên B thêm <code>(5, 'mars', 14500)</code>. Xem bảng ở cả hai phiên sau mỗi bước. Phiên A <code>ROLLBACK</code>, phiên B <code>COMMIT</code>, xem lại.</li>
+          <li id="bai-5-7" data-no="5.7">Phiên A đổi mercury thành 3490, phiên B đổi saturn thành 298. Phiên A chạy <code>CREATE TABLE test1 (id NUMBER)</code> rồi <code>ROLLBACK</code>. Phiên B <code>COMMIT</code>. Giá trị cuối của hai dòng là bao nhiêu? Vì sao <code>ROLLBACK</code> không có tác dụng?</li>
+        </ol>
+
+        <h3>Phần C: Khóa</h3>
+        <p>Tạo bảng dùng cho phần này:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE test (
+  id   NUMBER PRIMARY KEY,
+  name VARCHAR2(50),
+  note VARCHAR2(1000)
+);</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-8" data-no="5.8">Hai phiên cùng thêm <code>id</code> = 1. Phiên A <code>COMMIT</code>. Làm lại với <code>id</code> = 2, phiên A <code>ROLLBACK</code>. Phiên B nhận gì trong mỗi trường hợp?</li>
+          <li id="bai-5-9" data-no="5.9">Thử ba cặp trên cùng một dòng, phiên A làm trước. Với mỗi cặp, thử cả khi A <code>COMMIT</code> và khi A <code>ROLLBACK</code>. Lập bảng sáu trường hợp.<ul><li><code>UPDATE</code> rồi <code>UPDATE</code>.</li><li><code>UPDATE</code> rồi <code>DELETE</code>.</li><li><code>DELETE</code> rồi <code>UPDATE</code>.</li></ul></li>
+          <li id="bai-5-10" data-no="5.10">Phiên A <code>UPDATE</code> chưa <code>COMMIT</code>. Phiên B thử <code>FOR UPDATE</code>, <code>FOR UPDATE NOWAIT</code>, và <code>ALTER TABLE test MODIFY note VARCHAR2(2000)</code>. Dùng <code>v$lock</code> chỉ ra khóa TX và TM.</li>
+        </ol>
+
+        <h3>Phần D: Deadlock</h3>
+        <ol class="question-list bai-list">
+          <li id="bai-5-11" data-no="5.11">Dùng <code>dollparts</code> (HEAD, BODY, ARM, LEG mỗi loại 17) và <code>dolls</code> (Barbie, Ken bằng 0). Chạy theo thứ tự: A sửa HEAD; B sửa Barbie; A sửa Barbie; B sửa HEAD. Có gì xảy ra, Oracle xử lý thế nào? Sửa lại để không còn deadlock.</li>
+          <li id="bai-5-12" data-no="5.12">Làm lại bài trên bằng hai khối PL/SQL chạy đồng thời, dùng <code>SELECT ... FOR UPDATE</code> và <code>DBMS_LOCK.SLEEP(5)</code> ở giữa. Vì sao cần <code>SLEEP</code>?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="bai-2">
+        <p class="eyebrow">PHẦN MỞ RỘNG</p>
+        <h2>Bài 5.13 ➜ 5.22</h2>
+
+        <h3>Phần E: Mức cô lập, bảng ACCOUNT</h3>
+        <p>Bảng <code>account (acctname, acctbal)</code> có John 100, David 200, Mary 300, Cathy 100. Trước mỗi kịch bản, trả John về 100. Hai giao tác <strong>TOP</strong> và <strong>BOT</strong> gồm các bước:</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Bước của TOP</th><th>Bước của BOT</th><th>Việc làm</th></tr>
+          <tr><td>1, 2</td><td>1', 2'</td><td>Đọc số dư John vào biến x</td></tr>
+          <tr><td>3</td><td>3'</td><td>TOP: <code>x := x + 10</code>. BOT: <code>x := x + 20</code></td></tr>
+          <tr><td>4</td><td>4'</td><td>Ghi x vào số dư John</td></tr>
+          <tr><td>5c hoặc 5r</td><td>5'c hoặc 5'r</td><td><code>COMMIT</code> (c) hoặc <code>ROLLBACK</code> (r)</td></tr>
+        </table></div>
+        <p>Khung lệnh cho một giao tác trong SQL*Plus:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">VARIABLE x NUMBER
+BEGIN SELECT acctbal INTO :x FROM account WHERE acctname = 'John'; END;
+/
+BEGIN :x := :x + 10; END;
+/
+UPDATE account SET acctbal = :x WHERE acctname = 'John';
+COMMIT;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-13" data-no="5.13">Chạy thứ tự 1, 2, 1', 2', 3, 4, 5c, 3', 4', 5'c ở <code>READ COMMITTED</code> rồi ở <code>SERIALIZABLE</code>.<span class="bai-check"><strong>Tự kiểm tra:</strong> Ở mức đầu John có 120 thay vì 130.</span></li>
+          <li id="bai-5-14" data-no="5.14">Chạy thứ tự 1, 2, 3, 4, 1', 2', 5r, 3', 4', 5'c. Kết quả 120 lần này đúng hay sai?</li>
+          <li id="bai-5-15" data-no="5.15">Sửa BOT thành: Đọc số dư John hai lần, giữa hai lần TOP cập nhật và <code>COMMIT</code>. So sánh hai mức cô lập.</li>
+          <li id="bai-5-16" data-no="5.16">Sửa BOT thành: Tính <code>AVG(acctbal)</code> của các tài khoản trên 100 hai lần, giữa hai lần TOP đổi John thành 110 và <code>COMMIT</code>. Đây là bất thường gì?<span class="bai-check"><strong>Tự kiểm tra:</strong> Ở <code>READ COMMITTED</code>, trung bình từ 250 thành khoảng 203,33.</span></li>
+          <li id="bai-5-17" data-no="5.17">Thử đặt <code>READ UNCOMMITTED</code> và <code>REPEATABLE READ</code>. Oracle báo gì? Điền bảng tổng kết: Mỗi kịch bản 5.13 đến 5.16, ở hai mức Oracle hỗ trợ, kết quả có như mong đợi không.</li>
+        </ol>
+
+        <h3>Phần F: Phân tích hệ thống</h3>
+        <p>Cơ sở dữ liệu Quản lý thư viện:</p>
+        <div class="table-wrap"><table class="ref-table">
+          <tr><th>Bảng</th><th>Thuộc tính</th></tr>
+          <tr><td><code>SACH</code></td><td><strong>MaSach</strong>, TenSach, SoLuong</td></tr>
+          <tr><td><code>DOCGIA</code></td><td><strong>MaDG</strong>, HoTen, SoSachDangMuon</td></tr>
+          <tr><td><code>PHIEUMUON</code></td><td><strong>MaPM</strong>, MaDG, NgayMuon</td></tr>
+          <tr><td><code>CTPM</code></td><td><strong>MaPM, MaSach</strong>, TinhTrang</td></tr>
+        </table></div>
+        <ol class="question-list bai-list">
+          <li id="bai-5-18" data-no="5.18">Tìm ít nhất bốn tình huống đồng thời có thể gây sai trên CSDL thư viện. Mỗi tình huống thuộc loại bất thường nào, xảy ra theo trình tự nào, và sửa ra sao?</li>
+          <li id="bai-5-19" data-no="5.19">Với cùng CSDL trên, tìm hai tình huống có thể deadlock và đề nghị thứ tự khóa.</li>
+          <li id="bai-5-20" data-no="5.20">Viết procedure mượn sách nhận mã độc giả và danh sách mã sách. Quy tắc: Mỗi người mượn tối đa 5 cuốn, sách phải còn. Procedure phải đúng khi hai thủ thư thao tác cùng lúc.</li>
+          <li id="bai-5-21" data-no="5.21">Làm hai bài 5.18 và 5.19 cho đồ án của nhóm. Đây cũng là một phần bắt buộc của báo cáo <a href="week-6.html#dong-thoi">Tuần 6</a>.</li>
+          <li id="bai-5-22" data-no="5.22"><strong>Nâng cao.</strong> Viết <code>p_chuyen_thu_lai</code>: Gặp ORA-00060 hoặc ORA-08177 thì <code>ROLLBACK</code>, nghỉ ngẫu nhiên dưới một giây, thử lại tối đa ba lần rồi mới báo lỗi. Procedure này buộc phải tự <code>ROLLBACK</code> và <code>COMMIT</code>. Vì sao không dùng được savepoint?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="soi-ma">
+        <p class="eyebrow">SOI MÃ</p>
+        <h2>Một ghế, tám người đặt</h2>
+        <p>Yêu cầu: Mỗi ghế chỉ một khách đặt được, người đến sau phải nhận thông báo. Gọi lần lượt hai lần thì lần thứ hai bị từ chối đúng như mong đợi. Đoạn này dùng khung đo ở <a href="week-5.html#thu-tai">Tuần 5</a>:</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE ghe_thu (maghe NUMBER PRIMARY KEY, khach NUMBER);
+INSERT INTO ghe_thu VALUES (1, NULL);
+COMMIT;
+
+CREATE OR REPLACE PROCEDURE p_thu (p_phien NUMBER) IS
+  v_khach NUMBER;
+BEGIN
+  SELECT khach INTO v_khach FROM ghe_thu WHERE maghe = 1;
+  IF v_khach IS NOT NULL THEN
+    RAISE_APPLICATION_ERROR(-20070, 'Ghế đã có người đặt');
+  END IF;
+  DBMS_LOCK.SLEEP(0.05);
+  UPDATE ghe_thu SET khach = p_phien WHERE maghe = 1;
+END p_thu;
+/
+
+EXEC p_thu_tai(8)
+SELECT * FROM ghe_thu;</code></pre></div>
+        <ol class="question-list bai-list">
+          <li id="bai-S5-1" data-no="S5.1">Trước mỗi lần chạy, đưa <code>khach</code> về <code>NULL</code> và <code>COMMIT</code>.<ol><li>Có bao nhiêu người được báo thành công? Ghế thật sự thuộc về ai?</li><li>Vẽ trình tự của hai phiên dẫn đến kết quả đó.</li><li>Sửa <code>p_thu</code> rồi chạy lại 5 lần, lập bảng trước và sau khi sửa.</li><li>Nêu một cách sửa khác và so sánh cái giá phải trả của hai cách.</li></ol><span class="bai-check"><strong>Tự kiểm tra:</strong> Bản đúng: 1 phiên thành công, 7 phiên nhận ORA-20070 ở cả 5 lần.</span></li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="hoc-ai">
+        <p class="eyebrow">HỌC CÙNG AI</p>
+        <h2>Đưa mã của AI vào thử 8 phiên</h2>
+        <ol class="question-list bai-list">
+          <li id="bai-A5-1" data-no="A5.1">Làm đủ ba lần hỏi theo <a href="week-5.html#hoc-ai">hướng dẫn của Tuần 5</a> với bài toán đặt ghế.<ol><li>Chép mỗi bản AI viết vào <code>p_thu</code>, chạy <code>p_thu_tai(8)</code> năm lần.</li><li>Lập bảng: Lần hỏi, cách khóa AI dùng, số phiên thành công của từng lần chạy, đúng quy tắc hay không.</li><li>Bản nào chạy một mình thì đúng nhưng 8 phiên thì sai? Nếu không có, tự bỏ câu khóa để thấy khác biệt.</li></ol></li>
+          <li id="bai-A5-2" data-no="A5.2">Lấy kịch bản của bài 5.13 và 5.16. Ghi dự đoán của mình, dự đoán của AI và kết quả chạy thật vào ba cột. Chỗ nào AI sai, sai vì thiếu thông tin hay vì hiểu nhầm cơ chế của Oracle?</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="nop-bai">
+        <p class="eyebrow">NỘP BÀI</p>
+        <h2>Yêu cầu nộp bài</h2>
+        <ul>
+          <li>Bảng số liệu của bài A5.1, kèm các câu đã hỏi AI.</li>
+          <li><code>tuan5_MSSV.pdf</code>: Bảng thời gian của từng bài, có cột "dự đoán" và "thực tế".</li>
+          <li><code>tuan5_MSSV.sql</code>: Script tái hiện bài 5.8, 5.11, 5.13, ghi rõ phiên và thứ tự chạy, thay cho ảnh chụp từng bước.</li>
+          <li>Bài soi mã: Bảng số liệu 5 lần chạy trước và sau khi sửa, kèm giải thích.</li>
+          <li>Nhật ký AI cho các bài về nhà có dùng AI.</li>
+          <li>Phần F viết thành bảng: Tình huống, loại bất thường, trình tự, cách sửa.</li>
+        </ul>
+      </section>
+      <nav class="week-nav-links" aria-label="Điều hướng">
+        <a href="week-5.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 5: Giao tác và điều khiển đồng thời</span></a>
+        <a href="week-6.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 6: Báo cáo đồ án</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><picture><source srcset="../../assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="../../assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/course.js?v=16"></script>
+</body>
+</html>

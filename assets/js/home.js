@@ -14,12 +14,14 @@
 
   var T = EN ? {
     week: 'Week', openWeek: 'Open week', openCourse: 'Course page', soon: 'Coming soon', all: 'All', pickWeek: 'Pick a week', portal: 'Open portal',
+    open: 'Open', details: 'View details', weeks: 'weeks', hasProject: 'Has project',
     steps: [
       ['project', 'file-text', 'Requirements'], ['dang-ky-de-tai.html', 'user-plus', 'Register topic'], ['danh-sach-de-tai.html', 'list-checks', 'Topic list'],
       ['tim-nhom.html', 'users', 'Find a group'], ['tien-do.html', 'upload', 'Submit progress'], ['lich-bao-ve.html', 'presentation', 'Final report']
     ]
   } : {
     week: 'Tuần', openWeek: 'Mở tuần', openCourse: 'Trang môn học', soon: 'Sắp mở', all: 'Tất cả', pickWeek: 'Chọn tuần', portal: 'Vào cổng đồ án',
+    open: 'Đang mở', details: 'Xem chi tiết', weeks: 'tuần', hasProject: 'Có đồ án',
     steps: [
       ['project', 'file-text', 'Yêu cầu'], ['dang-ky-de-tai.html', 'user-plus', 'Đăng ký đề tài'], ['danh-sach-de-tai.html', 'list-checks', 'Danh sách đề tài'],
       ['tim-nhom.html', 'users', 'Tìm nhóm'], ['tien-do.html', 'upload', 'Nộp tiến độ'], ['lich-bao-ve.html', 'presentation', 'Báo cáo cuối kỳ']
@@ -185,9 +187,17 @@
   var filterEl = document.getElementById('course-filter');
   if (gridEl) {
     gridEl.innerHTML = COURSES.slice().sort(function (a, b) { return (isOpen(a) ? 0 : 1) - (isOpen(b) ? 0 : 1); }).map(function (c) {
-      return '<a class="course-card' + (isOpen(c) ? '' : ' is-soon') + '" href="' + esc(c.path) + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '">' +
-        '<span class="course-art">' + art(c) + '</span>' +
-        '<span class="course-text"><b>' + esc(code(c)) + (isOpen(c) ? '' : '<i>' + T.soon + '</i>') + '</b><strong>' + esc(name(c)) + '</strong></span>' + I('arrow-right', 'course-arrow') + '</a>';
+      var t = TERMS.filter(function (x) { return x.id === c.term; })[0], path = esc(c.path);
+      return '<article class="course-card' + (isOpen(c) ? '' : ' is-soon') + '"' + hue(c) + ' data-term="' + esc(c.term || 'soon') + '">' +
+        '<a class="course-cover" href="' + path + '" tabindex="-1" aria-hidden="true"><img src="' + (EN ? '../' : '') + esc(EN && c.coverEn || c.cover) + '" alt="" loading="lazy" width="640" height="360">' +
+        '<span class="cover-status">' + (isOpen(c) ? T.open : T.soon) + '</span></a>' +
+        '<div class="course-body"><div class="course-tags"><span class="tag">' + I(c.lucide) + esc(EN ? c.fieldEn : c.field) + '</span></div>' +
+        '<h3><a href="' + path + '">' + esc(name(c)) + '</a></h3>' +
+        '<p class="course-alt">' + esc(code(c)) + ' · ' + esc(EN ? c.name : c.englishName) + '</p>' +
+        '<p class="course-desc">' + esc(EN ? c.descEn : c.desc) + '</p>' +
+        '<ul class="course-meta"><li>' + I('calendar') + esc(t ? termName(t) : T.soon) + '</li><li>' + I('book-open') + esc(c.weeks) + ' ' + T.weeks + '</li>' +
+        (c.project ? '<li>' + I('clipboard-list') + T.hasProject + '</li>' : '') + '</ul>' +
+        '<a class="outline-button course-cta" href="' + path + '">' + T.details + I('arrow-right') + '</a></div></article>';
     }).join('');
 
     var filters = [['all', T.all]].concat(TERMS.filter(function (t) { return COURSES.some(function (c) { return c.term === t.id; }); }).map(function (t) { return [t.id, termName(t)]; }));

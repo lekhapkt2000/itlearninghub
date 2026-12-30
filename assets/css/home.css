@@ -113,21 +113,38 @@
 .segmented button{flex-shrink:0;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--body);font-size:14px;font-weight:500;cursor:pointer;transition:background .25s,color .25s}
 .segmented button:hover{color:var(--primary)}
 .segmented [aria-pressed="true"],.segmented [aria-pressed="true"]:hover{background:var(--ink);color:var(--bg)}
-.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
-.course-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;align-content:start;gap:18px 16px}
-.course-art{position:relative;grid-column:1/-1;display:block;padding:11% 14%;border-radius:24px;background:color-mix(in srgb,var(--c) 11%,var(--surface));color:var(--c);overflow:hidden;transition:background .45s var(--ease-out),color .45s var(--ease-out)}
-.course-art .art{transition:scale .6s var(--ease-out)}
-.course-card:not(:hover,:focus-visible) .art *{animation-play-state:paused}
-.course-card:is(:hover,:focus-visible) .course-art{background:var(--c);color:var(--surface)}
-.course-card:is(:hover,:focus-visible) .art{scale:1.06}
-.course-text b{display:block;margin-bottom:2px;color:var(--c);font:600 13px var(--font-mono)}
-.course-text strong{display:block;color:var(--ink);font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
-.course-arrow{width:22px!important;height:22px!important;margin-top:20px;color:var(--faint);transition:translate .35s var(--ease-out),color .3s}
-.course-card:hover .course-arrow{color:var(--c);translate:5px 0}
-.course-card:focus-visible{border-radius:24px}
-.is-soon .course-art{padding:6% 24%}
-.is-soon:not(:hover,:focus-visible) .art{opacity:.6}
-.course-text i{margin-left:10px;color:var(--muted);font:500 13px var(--font-sans)}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.course-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;transition:border-color .3s var(--ease-out),box-shadow .3s var(--ease-out),transform .3s var(--ease-out)}
+.course-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 35%,var(--line));box-shadow:0 16px 32px -16px color-mix(in srgb,var(--c) 35%,transparent)}
+.course-cover{position:relative;display:block;aspect-ratio:16/9;border-bottom:1px solid var(--line);background:var(--surface-2);overflow:hidden}
+.course-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease-out)}
+.course-card:hover .course-cover img{scale:1.04}
+.cover-status{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgb(255 255 255 / .92);color:#166534;font-size:12px;font-weight:600;box-shadow:0 1px 2px rgb(16 24 40 / .08);backdrop-filter:blur(6px)}
+.cover-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a}
+.is-soon .cover-status{color:#475569}
+.is-soon .cover-status::before{background:#94a3b8}
+.course-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--primary)) 10%,var(--surface));color:var(--c,var(--primary));font-size:12px;font-weight:600}
+.tag svg{width:13px;height:13px}
+.course-card h3{margin:0 0 4px;font-size:18px;line-height:1.4}
+.course-card h3 a{transition:color .2s}
+.course-card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.course-card h3 a:hover{color:var(--c)}
+.course-alt{margin:0 0 10px;color:var(--muted);font-size:13px}
+.course-desc{display:-webkit-box;margin:0 0 16px;overflow:hidden;color:var(--body);font-size:14px;line-height:1.65;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.course-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 18px;padding:14px 0 0;border-top:1px dashed var(--line);list-style:none;color:var(--muted);font-size:13px}
+.course-meta li{display:inline-flex;align-items:center;gap:6px}
+.course-meta svg{width:15px;height:15px}
+.course-cta{position:relative;z-index:1;margin-top:auto;width:100%;transition:background .25s var(--ease-out),border-color .25s,color .25s}
+.course-cta svg{transition:translate .25s var(--ease-out)}
+.course-card:hover .course-cta{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--c)}
+.course-card:hover .course-cta svg{translate:3px 0}
+.course-card.is-soon .course-cover img{filter:grayscale(.6);opacity:.85}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-cover img{filter:invert(.9) hue-rotate(180deg) saturate(1.3) brightness(1.05)}}
+:root[data-theme="dark"] .course-cover img{filter:invert(.9) hue-rotate(180deg) saturate(1.3) brightness(1.05)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.is-soon .course-cover img{filter:invert(.9) hue-rotate(180deg) grayscale(.6)}}
+:root[data-theme="dark"] .course-card.is-soon .course-cover img{filter:invert(.9) hue-rotate(180deg) grayscale(.6)}
 
 /* ---------- Cổng đồ án ---------- */
 .project+.project{margin-top:56px}
@@ -220,11 +237,7 @@
   .tile-free{min-height:0}
 }
 @media(max-width:560px){
-  .course-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-  /* Môn sắp mở thu thành hàng ngang cho trang bớt dài */
-  .is-soon{grid-template-columns:104px minmax(0,1fr) auto;align-items:center}
-  .is-soon .course-art{grid-column:auto;padding:14px 10px;border-radius:18px}
-  .is-soon .course-arrow{margin-top:0}
+  .course-grid{grid-template-columns:minmax(0,1fr)}
   .route-icon{width:66px;height:66px;border-radius:22px}
   .route a{font-size:13.5px}
   .project .primary-button{width:100%}

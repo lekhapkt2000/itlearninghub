@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="ACCT5123 · ERP">
+  <defs><pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#0f766e" opacity=".16"/></pattern></defs>
+  <rect width="640" height="360" fill="#ecf8f6"/>
+  <rect width="640" height="360" fill="url(#d)"/>
+  <circle cx="560" cy="40" r="120" fill="none" stroke="#0f766e" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="560" cy="40" r="72" fill="none" stroke="#0f766e" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="40" y="252" width="180" height="10" rx="5" fill="#0f766e" opacity=".18"/>
+  <rect x="40" y="274" width="120" height="10" rx="5" fill="#0f766e" opacity=".12"/>
+  <rect x="250" y="110" width="140" height="140" rx="28" fill="#fff" stroke="#0f766e" stroke-opacity=".22" stroke-width="2"/>
+  <g transform="translate(284 144) scale(3)" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></g>
+  <text x="40" y="70" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" font-weight="700" fill="#0f766e">ACCT5123</text>
+</svg>

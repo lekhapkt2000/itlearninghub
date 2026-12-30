@@ -135,6 +135,7 @@ window.COURSES = [
     code: 'IS336',
     codeEn: 'ACCT5123',
     cover: 'assets/img/courses/IS336.svg',
+    coverEn: 'assets/img/courses/ACCT5123.svg',
     lucide: 'building-2',
     field: 'Hệ thống doanh nghiệp',
     fieldEn: 'Enterprise Systems',

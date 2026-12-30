@@ -5,6 +5,12 @@
 :root[data-theme="dark"]{--bg:#0b0f19;--surface:#131a2a;--surface-2:#182134;--ink:#eef1f6;--muted:#97a1b3;--line:#253047;--line-strong:#33405a;--primary:#5b8def;--primary-ink:#93b4f7;--primary-rgb:91 141 239;--tint:rgb(91 141 239 / .14);--indigo:#818cf8;--accent:#93b4f7;--body:#c3cad7;--faint:#5b667a;--topbar-bg:#0b0f19eb;--shadow-sm:0 1px 2px rgb(0 0 0 / .3);--shadow:0 4px 12px -2px rgb(0 0 0 / .4);--chip-blue-bg:rgb(79 140 247 / .22);--warn-bg:#2b2008;--warn-border:#6b4a0e;--warn-accent:#f2a413;--warn-text:#f0cd8a;--warn-text-strong:#fbbf24;--ok-bg:#0d2818;--ok-border:#1f6b3f;--ok-accent:#34d399;--ok-text:#8be3ae;--danger-bg:#2c1010;--danger-border:#7a2323;--danger-accent:#f87171;--danger-text:#f3a9a9;--danger-text-strong:#fca5a5;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
+/* Thanh cuộn mảnh, nhạt, không nút mũi tên - dùng chung mọi trang */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:99px;background:var(--line-strong) padding-box}
+::-webkit-scrollbar-thumb:hover{border-width:2px;background-color:var(--faint)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--line-strong) transparent}*{scrollbar-width:thin}}
 .skip-link{position:absolute;top:-100px;left:16px;z-index:200;padding:10px 16px;background:var(--primary);color:#fff;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;transition:top .2s}
 .skip-link:focus{top:0}
 main:focus{outline:0}

@@ -147,7 +147,7 @@
 
 /* 3-column lesson layout: TOC | content | learning panel */
 .lesson-layout{display:grid;grid-template-columns:220px minmax(0,760px) 220px;gap:28px;align-items:start;padding-top:24px}
-.lesson-toc{position:sticky;top:136px;display:flex;flex-direction:column;gap:0;max-height:calc(100vh - 230px);overflow-y:auto;scrollbar-width:thin}
+.lesson-toc{position:sticky;top:136px;display:flex;flex-direction:column;gap:0;max-height:calc(100vh - 230px);overflow-y:auto;scrollbar-width:none}
 .lesson-toc .side-label{margin-bottom:10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em}
 .lesson-toc a{display:flex;gap:8px;padding:7px 8px;border-left:3px solid transparent;border-radius:0 6px 6px 0;color:var(--body);font-size:14px;font-weight:600;line-height:1.45;transition:background .2s,color .2s,border-color .2s}
 .lesson-toc a b{flex:none;width:18px;color:var(--muted);font:600 12px/1.7 var(--font-mono)}
@@ -163,6 +163,7 @@
    top-level link is currently active. Underlined rather than filled
    blue on its own active item, so it stays visually one step below
    the solid-fill H2-level active state above it. */
+.lesson-toc>*{flex-shrink:0}
 .toc-sub{list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;transition:max-height .3s ease}
 .toc-sub.is-open{max-height:600px}
 .toc-sub li{margin:0}

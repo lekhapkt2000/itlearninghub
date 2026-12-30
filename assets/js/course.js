@@ -288,7 +288,22 @@ safeRun(function () {
   });
   if (!sections.length) return;
 
+  // Mục lục không hiện thanh cuộn, nên tự cuộn theo để mục đang đọc luôn nằm trong khung nhìn.
+  var toc = tocLinks[0].closest('.lesson-toc');
+  var currentId = null;
+  function followActive() {
+    var link = toc && toc.querySelector('a.active');
+    if (!link) return;
+    var t = toc.getBoundingClientRect(), l = link.getBoundingClientRect();
+    toc.scrollTop += l.top - t.top - (toc.clientHeight - l.height) / 2;
+    toc.scrollLeft += l.left - t.left - 12;
+  }
+
   function setActive(id) {
+    if (id !== currentId) {
+      currentId = id;
+      setTimeout(followActive, 350); // Chờ mục con mở xong
+    }
     tocLinks.forEach(function (link) {
       var isActive = link.getAttribute('href') === '#' + id;
       link.classList.toggle('active', isActive);

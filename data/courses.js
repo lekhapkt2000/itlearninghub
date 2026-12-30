@@ -8,6 +8,8 @@
  *   3. Môn có đồ án dùng cổng đồ án: Điền project (trang yêu cầu đồ án).
  * Học kỳ chỉ dùng để chọn môn cho trang chủ và sắp xếp trong admin, không hiện trên trang sinh viên.
  * Môn chưa xếp kỳ: term = '' và status = 'coming-soon', hiện ở nhóm "Sắp mở".
+ * info: Mỗi tuần [số bài tập, số phần nội dung, số từ] để hiện trên thẻ ở đầu trang chủ. 0 bài tập = Chưa có trang bài tập riêng.
+ * viOnly: true = Nội dung tuần chưa có bản tiếng Anh nên trang tiếng Anh không hiện số liệu.
  * Đường dẫn tính từ trang chủ của từng ngôn ngữ (courses/... và en/courses/... song song nhau).
  */
 window.TERMS = [
@@ -17,6 +19,7 @@ window.TERMS = [
 window.COURSES = [
   {
     code: 'IT004',
+    info: [[17, 9, 3857], [25, 8, 2151], [28, 9, 2605], [50, 9, 2581], [16, 9, 2610], [36, 14, 1642]],
     cover: 'assets/img/courses/IT004.svg',
     lucide: 'database',
     field: 'Cơ sở dữ liệu',
@@ -46,6 +49,7 @@ window.COURSES = [
   },
   {
     code: 'IS201',
+    info: [[0, 7, 4341], [0, 7, 3906], [0, 7, 3892], [0, 7, 2444], [0, 6, 1783], [0, 5, 1867]],
     cover: 'assets/img/courses/IS201.svg',
     lucide: 'workflow',
     field: 'Phân tích & thiết kế',
@@ -75,6 +79,7 @@ window.COURSES = [
   },
   {
     code: 'IS355',
+    info: [[0, 15, 2361], [0, 15, 1899], [0, 13, 1979], [0, 12, 1839], [0, 15, 2256], [0, 14, 2812]],
     cover: 'assets/img/courses/IS355.svg',
     lucide: 'blocks',
     field: 'Blockchain & Fintech',
@@ -105,6 +110,8 @@ window.COURSES = [
   },
   {
     code: 'IS210',
+    viOnly: true,
+    info: [[38, 13, 3387], [7, 14, 3309], [30, 12, 2794], [24, 10, 2811], [22, 14, 3900], [12, 13, 3955]],
     cover: 'assets/img/courses/IS210.svg',
     lucide: 'server',
     field: 'Cơ sở dữ liệu',
@@ -134,6 +141,8 @@ window.COURSES = [
   },
   {
     code: 'IS336',
+    viOnly: true,
+    info: [[11, 5, 1091], [15, 6, 958], [15, 6, 949], [17, 6, 1153], [16, 6, 1141], [0, 6, 1222]],
     codeEn: 'ACCT5123',
     cover: 'assets/img/courses/IS336.svg',
     coverEn: 'assets/img/courses/ACCT5123.svg',

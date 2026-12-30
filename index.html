@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="assets/css/base.css?v=41">
-  <link rel="stylesheet" href="assets/css/home.css?v=47">
+  <link rel="stylesheet" href="assets/css/home.css?v=49">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="IT Learning Hub trang chủ"><picture><source srcset="assets/img/logo-mark.png?v=1" media="(max-width: 760px)"><source srcset="assets/img/logo-dark.png?v=1" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/img/logo-light.png?v=1" alt="IT Learning Hub"></picture><span>IT Learning<span> Hub</span></span></a>
+      <a class="brand" href="#top" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="assets/img/logo-mark.png?v=1" alt=""><span>IT Learning Hub</span></a>
       <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
         <a href="#khoa-hoc">Môn học</a><a href="#do-an">Cổng đồ án</a><a href="#gioi-thieu">Giới thiệu</a>
       </nav>
@@ -36,18 +36,10 @@
             <h1>Tuần này <em>học gì?</em></h1>
             <p>Học liệu thực hành miễn phí cho sinh viên Công nghệ Thông tin.</p>
           </div>
-          <div class="term" id="term" aria-hidden="true">
-            <svg viewBox="0 0 150 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path class="c-glow" d="M134 52 72 30v52h52z"/>
-              <path class="c-line" d="M20 60v38h34M37 98v19M27 117h20M80 84h66M136 84v33"/>
-              <path class="c-leg" d="M48 97h30v15h7"/>
-              <path class="c-arm is-back" d="M56 70 72 82l24-6"/>
-              <path class="c-body" d="M32 100c-2-26 4-42 19-42s19 16 16 42z"/>
-              <g class="c-head"><circle class="c-skin" cx="58" cy="38" r="14"/><path class="c-hair" d="M45 47c-9-17 1-30 16-28 8 1 13 6 12 13-8 1-14-1-18-4 0 8-3 14-10 19z"/><path class="c-phone" d="M52 23c-6 5-7 11-4 17"/><rect class="c-ear" x="45" y="36" width="9" height="13" rx="4.5"/></g>
-              <path class="c-laptop" d="M90 81h36l9-29"/>
-              <path class="c-arm" d="M50 72 66 87l32-10"/>
-            </svg>
-            <div class="term-box"><p><span></span><i></i></p><p class="term-out"></p></div>
+          <div class="term" id="term">
+            <p class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Học ở đâu?</span></p>
+            <p class="term-cmd" aria-hidden="true"><span></span><i></i></p>
+            <button type="button" class="term-out" title="Mở tuần này ở thẻ bên dưới"></button>
           </div>
         </div>
         <div class="stage" id="stage"></div>
@@ -108,8 +100,8 @@
 
   <script src="assets/js/main.js?v=20"></script>
   <script src="assets/js/icons.js?v=1"></script>
-  <script src="data/courses.js?v=10"></script>
-  <script src="assets/js/home-art.js?v=2"></script>
-  <script src="assets/js/home.js?v=9"></script>
+  <script src="data/courses.js?v=11"></script>
+  <script src="assets/js/home-art.js?v=4"></script>
+  <script src="assets/js/home.js?v=11"></script>
 </body>
 </html>

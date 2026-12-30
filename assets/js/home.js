@@ -15,6 +15,7 @@
   var T = EN ? {
     week: 'Week', openWeek: 'Open week', openCourse: 'Course page', soon: 'Coming soon', all: 'All', pickWeek: 'Pick a week', portal: 'Open portal',
     open: 'Open', details: 'View details', weeks: 'weeks', hasProject: 'Has project',
+    doTask: 'Exercises', tasks: 'exercises', parts: 'sections', ask: 'whereToLearn', read: function (n) { return 'About ' + n + ' min read'; },
     steps: [
       ['project', 'file-text', 'Requirements'], ['dang-ky-de-tai.html', 'user-plus', 'Register topic'], ['danh-sach-de-tai.html', 'list-checks', 'Topic list'],
       ['tim-nhom.html', 'users', 'Find a group'], ['tien-do.html', 'upload', 'Submit progress'], ['lich-bao-ve.html', 'presentation', 'Final report']
@@ -22,6 +23,7 @@
   } : {
     week: 'Tuần', openWeek: 'Mở tuần', openCourse: 'Trang môn học', soon: 'Sắp mở', all: 'Tất cả', pickWeek: 'Chọn tuần', portal: 'Vào cổng đồ án',
     open: 'Đang mở', details: 'Xem chi tiết', weeks: 'tuần', hasProject: 'Có đồ án',
+    doTask: 'Làm bài tập', tasks: 'bài tập', parts: 'phần nội dung', ask: 'hocODau', read: function (n) { return 'Khoảng ' + n + ' phút đọc'; },
     steps: [
       ['project', 'file-text', 'Yêu cầu'], ['dang-ky-de-tai.html', 'user-plus', 'Đăng ký đề tài'], ['danh-sach-de-tai.html', 'list-checks', 'Danh sách đề tài'],
       ['tim-nhom.html', 'users', 'Tìm nhóm'], ['tien-do.html', 'upload', 'Nộp tiến độ'], ['lich-bao-ve.html', 'presentation', 'Báo cáo cuối kỳ']
@@ -53,18 +55,17 @@
     var active = nowCourses.filter(function (c) { return c.code === saved.course; })[0] || nowCourses[0];
 
     stage.innerHTML =
-      '<div class="stage-bg" aria-hidden="true"></div>' +
       '<div class="stage-tabs" role="tablist">' + nowCourses.map(function (c) {
-        return '<button type="button" role="tab" id="tab-' + esc(c.code) + '" aria-controls="stage-panel" data-code="' + esc(c.code) + '">' + I(c.lucide) + esc(code(c)) + '</button>';
+        return '<button type="button" role="tab" id="tab-' + esc(c.code) + '" aria-controls="stage-panel" data-code="' + esc(c.code) + '" title="' + esc(name(c)) + '">' + I(c.lucide) + esc(code(c)) + '</button>';
       }).join('') + '</div>' +
       '<div class="stage-panel" id="stage-panel" role="tabpanel">' +
-      '<div class="stage-copy"><h2></h2><p class="stage-week" aria-live="polite"><b></b><span></span></p>' +
-      '<div class="stage-actions"><a class="stage-go"><span></span>' + I('arrow-right') + '</a><a class="stage-more">' + T.openCourse + '</a></div></div>' +
+      '<div class="stage-copy"><div class="stage-week" aria-live="polite"><p class="stage-kicker"></p><h2></h2><ul class="stage-topics"></ul><ul class="stage-info"></ul></div>' +
+      '<div class="stage-actions"><a class="stage-go"><span></span>' + I('arrow-right') + '</a><a class="stage-more stage-task">' + T.doTask + '</a><a class="stage-more stage-course">' + T.openCourse + '</a></div></div>' +
       '<div class="stage-art"></div></div>' +
       '<div class="track" role="group" aria-label="' + T.pickWeek + '"></div>';
 
     var q = function (s) { return stage.querySelector(s); };
-    var copy = q('.stage-copy'), artEl = q('.stage-art'), bgEl = q('.stage-bg'), track = q('.track');
+    var copy = q('.stage-copy'), artEl = q('.stage-art'), track = q('.track');
 
     function replay(el, cls) { if (CALM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -73,11 +74,19 @@
     function showWeek(n) {
       var road = active.roadmap || [], item = road[n - 1];
       weeks[active.code] = n;
-      q('.stage-week b').textContent = item ? T.week + ' ' + n : '';
-      q('.stage-week span').textContent = item ? (EN ? item.en : item.vi) : '';
-      q('.stage-go').href = item ? dir(active.path) + 'week-' + n + '.html' : active.path;
+      var info = EN && active.viOnly ? [] : (active.info || [])[n - 1] || [], base = dir(active.path) + 'week-' + n;
+      q('.stage-kicker').textContent = name(active) + (item ? ' · ' + T.week + ' ' + n : '');
+      q('h2').textContent = item ? (EN ? item.en : item.vi) : name(active);
+      q('.stage-topics').innerHTML = item ? (EN ? item.topicsEn : item.topics).split(' · ').map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') : '';
+      q('.stage-info').innerHTML = [
+        info[0] ? ['clipboard-list', info[0] + ' ' + T.tasks] : null,
+        info[1] ? ['book-open', info[1] + ' ' + T.parts] : null,
+        info[2] ? ['clock', T.read(Math.max(5, Math.round(info[2] / 200)))] : null
+      ].filter(Boolean).map(function (x) { return '<li>' + I(x[0]) + x[1] + '</li>'; }).join('');
+      q('.stage-go').href = item ? base + '.html' : active.path;
       q('.stage-go span').textContent = item ? T.openWeek + ' ' + n : T.openCourse;
-      q('.stage-more').hidden = !item;
+      q('.stage-task').hidden = !info[0];
+      q('.stage-task').href = base + '-bai-tap.html';
       track.style.setProperty('--done', road.length > 1 ? (n - 1) / (road.length - 1) : 0);
       track.querySelectorAll('button').forEach(function (b, i) {
         b.setAttribute('aria-pressed', String(i + 1 === n));
@@ -89,7 +98,6 @@
     function showCourse(c) {
       active = c;
       stage.style.setProperty('--stage', 'var(--hue-' + (c.hue || 'blue') + ')');
-      bgEl.innerHTML = window.HubArt ? HubArt.scene(c) : '';
 
       stage.querySelectorAll('[role="tab"]').forEach(function (t) {
         var on = t.getAttribute('data-code') === c.code;
@@ -97,17 +105,15 @@
         t.tabIndex = on ? 0 : -1;
       });
       q('.stage-panel').setAttribute('aria-labelledby', 'tab-' + c.code);
-      q('h2').textContent = name(c);
-      q('.stage-more').href = c.path;
+      q('.stage-course').href = c.path;
       artEl.innerHTML = art(c);
       track.hidden = !(c.roadmap || []).length;
       track.innerHTML = (c.roadmap || []).map(function (r, i) {
-        return '<button type="button" data-week="' + (i + 1) + '" aria-label="' + T.week + ' ' + (i + 1) + ': ' + esc(EN ? r.en : r.vi) + '">' + (i + 1) + '</button>';
+        return '<button type="button" data-week="' + (i + 1) + '" data-name="' + esc(EN ? r.en : r.vi) + '" aria-label="' + T.week + ' ' + (i + 1) + ': ' + esc(EN ? r.en : r.vi) + '">' + (i + 1) + '</button>';
       }).join('');
       showWeek(weekOf(c));
       replay(copy, 'is-swap');
       replay(artEl, 'is-swap');
-      replay(bgEl, 'is-swap');
       replay(track, 'is-swap');
     }
 
@@ -135,39 +141,40 @@
     showCourse(active);
 
     /* ---------- Người gõ code ---------- */
-    var term = document.getElementById('term'), timer, step = 0, typed = '';
+    var term = document.getElementById('term');
     if (!term) return;
-    var cmdEl = term.querySelector('span'), outEl = term.querySelector('.term-out');
-    // Đi hết tuần 1 của các môn rồi sang tuần 2...
-    var reel = [];
-    for (var w = 1; w <= 20; w++) nowCourses.forEach(function (c) { if ((c.roadmap || [])[w - 1]) reel.push([c, w]); });
-
-    // Tô màu cú pháp cho đoạn đã gõ
-    function put(s) {
-      typed = s;
-      cmdEl.innerHTML = esc(s).replace(/^\w+/, '<b>$&</b>').replace(/&#39;\w*(&#39;)?/, '<em>$&</em>').replace(/, (\d+)/, ', <u>$1</u>');
-    }
-    function type(c, n, then) {
-      var item = (c.roadmap || [])[n - 1], text = (EN ? 'thisWeek' : 'tuanNayHocGi') + "('" + code(c) + "'" + (item ? ', ' + n : '') + ')', i = 0;
-      clearTimeout(timer);
-      outEl.textContent = '→ ' + (item ? (EN ? item.en : item.vi) : name(c));
-      if (CALM) { put(text); term.className = 'term is-done'; return; }
-      // Giữ phần đầu giống nhau, chỉ gõ lại đoạn khác
-      while (i < text.length && typed[i] === text[i]) i++;
+    // Terminal: Gõ một từ khóa, trả về tuần có dạy từ khóa đó. Bấm kết quả thì thẻ bên dưới nhảy tới đúng tuần.
+    var cmdEl = term.querySelector('.term-cmd span'), outEl = term.querySelector('.term-out'), words = [], timer, step = 0, hit;
+    nowCourses.forEach(function (c) {
+      (c.roadmap || []).forEach(function (r, i) {
+        (EN ? r.topicsEn : r.topics).split(' · ').forEach(function (w) { if (w.length > 2 && w.length < 17) words.push([w, c, i + 1]); });
+      });
+    });
+    if (!words.length) { term.hidden = true; return; }
+    function put(s) { cmdEl.innerHTML = esc(s).replace(/^\w+/, '<b>$&</b>').replace(/&#39;.*?(&#39;|$)/, '<em>$&</em>'); }
+    function next() {
+      // Bước nhảy 17 để từ khóa đan xen giữa các môn, bỏ qua tuần đang mở bên dưới
+      do { hit = words[(step++ * 17 + 5) % words.length]; } while (hit[1] === active && hit[2] === weeks[active.code] && step < 500);
+      var text = T.ask + "('" + hit[0] + "')", n = 0;
+      if (CALM) { put(text); show(); return; }
       term.className = 'term is-typing';
       (function tick() {
-        var now = typed;
-        if (now.length > i && now !== text.slice(0, now.length)) { put(now.slice(0, -1)); timer = setTimeout(tick, 22); }
-        else if (now.length < text.length) { put(text.slice(0, now.length + 1)); timer = setTimeout(tick, 70); }
-        else { term.className = 'term is-done'; if (then) timer = setTimeout(then, 2600); }
+        put(text.slice(0, ++n));
+        if (n < text.length) timer = setTimeout(tick, 65); else timer = setTimeout(function () { show(); timer = setTimeout(next, 3600); }, 250);
       })();
     }
-    function play() { var r = reel[step++ % reel.length]; type(r[0], r[1], play); }
-
-    if (CALM || !reel.length) type(active, weekOf(active)); else play();
-    stage.addEventListener('click', function (e) {
-      if (e.target.closest('[role="tab"],[data-week]')) type(active, weekOf(active));
+    function show() {
+      term.className = 'term is-done';
+      outEl.innerHTML = '→ <b>' + esc(code(hit[1])) + '</b> · ' + T.week + ' ' + hit[2] + I('arrow-right');
+    }
+    outEl.addEventListener('click', function () {
+      if (!hit || !term.classList.contains('is-done')) return;
+      weeks[hit[1].code] = hit[2];
+      showCourse(hit[1]);
     });
+    term.addEventListener('pointerenter', function () { if (term.classList.contains('is-done')) clearTimeout(timer); });
+    term.addEventListener('pointerleave', function () { if (term.classList.contains('is-done') && !CALM) { clearTimeout(timer); timer = setTimeout(next, 1200); } });
+    next();
   })();
 
   /* ---------- Lưới môn học ---------- */
@@ -181,7 +188,6 @@
         '<span class="cover-status">' + (isOpen(c) ? T.open : T.soon) + '</span></a>' +
         '<div class="course-body"><div class="course-tags"><span class="tag">' + I(c.lucide) + esc(EN ? code(c) : c.englishName) + '</span></div>' +
         '<h3><a href="' + path + '">' + esc(name(c)) + '</a></h3>' +
-        '<p class="course-desc">' + esc(EN ? c.descEn : c.desc) + '</p>' +
         '<ul class="course-meta"><li>' + I('book-open') + esc(c.weeks) + ' ' + T.weeks + '</li>' +
         (c.project ? '<li>' + I('clipboard-list') + T.hasProject + '</li>' : '') + '</ul>' +
         '<a class="outline-button course-cta" href="' + path + '">' + T.details + I('arrow-right') + '</a></div></article>';

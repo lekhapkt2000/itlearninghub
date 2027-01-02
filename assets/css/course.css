@@ -85,9 +85,9 @@
 .answer-cta-icon svg{width:24px;height:24px}
 .answer-cta-body{position:relative;z-index:1;flex:1;min-width:0}
 .answer-cta-body .eyebrow{color:#bfdbfe;margin-bottom:6px}
-.answer-cta-body h3{display:block;margin:0 0 6px;font-size:18px;color:#fff}
-.answer-cta-body h3::before{display:none}
-.answer-cta-body p{margin:0;color:#ffffff;font-size:13.5px;font-weight:500;line-height:1.7;max-width:480px}
+.answer-cta .answer-cta-body h3{display:block;margin:0 0 6px;padding-top:0;border-top:0;font-size:18px;color:#fff}
+.answer-cta .answer-cta-body h3::before{display:none}
+.answer-cta .answer-cta-body p{margin:0;color:#ffffff;font-size:13.5px;font-weight:500;line-height:1.7;max-width:480px}
 .answer-cta .primary-button{position:relative;z-index:1;flex-shrink:0;white-space:nowrap}
 @media(max-width:680px){.answer-cta{flex-direction:column;align-items:flex-start}}
 

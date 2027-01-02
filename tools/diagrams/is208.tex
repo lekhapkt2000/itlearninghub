@@ -1,0 +1,97 @@
+% IS208: Quản lý dự án. Dự án mẫu: Website đặt lịch phòng khám An Bình.
+\tikzset{
+  wbs/.style={action=#1,minimum height=36pt,font=\bfseries\sz{12}},
+  wbs/.default=130pt,
+  leaf/.style={object=#1,minimum height=34pt,font=\sz{11.5},line width=1.1pt},
+  leaf/.default=130pt,
+  bar/.style={draw=primary,fill=tint,line width=1.3pt},
+  hot/.style={draw=primary,fill=primary,line width=1.3pt},
+  grid/.style={draw=edge,line width=.8pt},
+  crit/.style={draw=primary,line width=2.6pt,-{Triangle[length=10pt,width=10pt]}},
+}
+% \gbar{style}{ngày đầu}{ngày cuối}{y}{chữ trong thanh}: 1 ngày = 18pt, gốc x = 110
+\newcommand\gbar[5]{\draw[#1] ({110+18*#2},{#4-13}) rectangle ({110+18*#3},{#4+13});
+  \node[font=\bfseries\sz{11.5}] at ({110+9*(#2+#3)},#4) {#5};}
+
+%% diagram: is208-w3-wbs
+\begin{tikzpicture}
+  \node[wbs=260pt] (r) at (370,20) {\T{Website đặt lịch phòng khám}{Clinic booking website}};
+  \foreach \x/\n/\t in {70/1/{\T{1 Yêu cầu}{1 Requirements}},220/2/{\T{2 Thiết kế}{2 Design}},370/3/{\T{3 Xây dựng}{3 Build}},520/4/{\T{4 Kiểm thử}{4 Test}},670/5/{\T{5 Triển khai}{5 Deploy}}}
+    {\node[wbs] (p\n) at (\x,100) {\t}; \draw[edge] (r.south) -- (370,60) -- (\x,60) -- (p\n.north);}
+  \foreach \x/\y/\t in {
+    70/155/{\T{1.1 Khảo sát, yêu cầu}{1.1 Survey, requirements}},
+    220/155/{\T{2.1 CSDL}{2.1 Database}},220/200/{\T{2.2 Giao diện}{2.2 UI}},
+    370/155/{\T{3.1 Backend}{3.1 Backend}},370/200/{\T{3.2 Giao diện}{3.2 Frontend}},370/245/{\T{3.3 Máy chủ}{3.3 Server}},370/290/{\T{3.4 Tích hợp}{3.4 Integration}},
+    520/155/{\T{4.1 Kịch bản}{4.1 Test cases}},520/200/{\T{4.2 Hệ thống}{4.2 System test}},520/245/{\T{4.3 UAT, sửa lỗi}{4.3 UAT, fixes}},
+    670/155/{\T{5.1 Đào tạo}{5.1 Training}},670/200/{\T{5.2 Bàn giao}{5.2 Handover}}}
+    {\node[leaf] at (\x,\y) {\t};}
+\end{tikzpicture}
+
+%% diagram: is208-w3-phu-thuoc
+\begin{tikzpicture}
+  \foreach \ox/\oy/\n/\d in {0/0/FS/{\T{A xong thì B bắt đầu}{B starts when A finishes}},390/0/SS/{\T{A bắt đầu thì B bắt đầu}{B starts when A starts}},
+      0/150/FF/{\T{A xong thì B mới xong}{B finishes when A finishes}},390/150/SF/{\T{A bắt đầu thì B mới xong}{B finishes when A starts}}}
+    {\node[lbl,anchor=west] at (\ox,\oy) {\n}; \node[note,anchor=west] at (\ox+28,\oy) {\d};}
+  \begin{scope}[every node/.append style={font=\bfseries\sz{12}}]
+  \draw[bar] (20,22) rectangle (150,50) (190,74) rectangle (320,102); \node at (85,36) {A}; \node at (255,88) {B};
+  \draw[flow] (150,36) -- (170,36) -- (170,88) -- (190,88);
+  \draw[bar] (450,22) rectangle (580,50) (450,74) rectangle (640,102); \node at (515,36) {A}; \node at (545,88) {B};
+  \draw[flow] (450,36) -- (425,36) -- (425,88) -- (450,88);
+  \draw[bar] (20,172) rectangle (280,200) (130,224) rectangle (280,252); \node at (150,186) {A}; \node at (205,238) {B};
+  \draw[flow] (280,186) -- (305,186) -- (305,238) -- (280,238);
+  \draw[bar] (560,172) rectangle (690,200) (410,224) rectangle (520,252); \node at (625,186) {A}; \node at (465,238) {B};
+  \draw[flow] (560,186) -- (540,186) -- (540,238) -- (520,238);
+  \end{scope}
+\end{tikzpicture}
+
+%% diagram: is208-w3-duong-gang
+\begin{tikzpicture}
+  \tikzset{t/.style={leaf=92pt,minimum height=44pt},c/.style={wbs=92pt,minimum height=44pt}}
+  \node[c] (a) at (46,110) {A\\\sub{0 - 5}};
+  \node[c] (b) at (190,110) {B\\\sub{5 - 9}};
+  \node[c] (d) at (334,110) {D\\\sub{9 - 21}};
+  \node[c] (g) at (478,110) {G\\\sub{21 - 25}};
+  \node[c] (h) at (622,110) {H\\\sub{25 - 30}};
+  \node[c] (i) at (766,110) {I\\\sub{30 - 34}};
+  \node[t] (c) at (190,30) {C\\\sub{5 - 11}};
+  \node[t] (e) at (334,30) {E\\\sub{11 - 19}};
+  \node[t] (l) at (190,190) {L\\\sub{5 - 8}};
+  \node[t] (f) at (190,265) {F\\\sub{5 - 8}};
+  \node[t] (j) at (766,190) {J\\\sub{30 - 33}};
+  \draw[crit] (a) -- (b); \draw[crit] (b) -- (d); \draw[crit] (d) -- (g); \draw[crit] (g) -- (h); \draw[crit] (h) -- (i);
+  \draw[flow] (a.north) -- (46,30) -- (c); \draw[flow] (c) -- (e); \draw[flow] (e) -- (478,30) -- (g);
+  \draw[flow] (a.south) -- (46,190) -- (l); \draw[flow] (l) -- (478,190) -- (g);
+  \draw[flow] (46,190) -- (46,265) -- (f); \draw[flow] (f) -- (622,265) -- (h);
+  \draw[flow] (694,110) -- (694,190) -- (j);
+\end{tikzpicture}
+
+%% diagram: is208-w5-can-bang
+\begin{tikzpicture}
+  \foreach \d in {5,7,9,11,13,15,17,19,21,23,25}
+    {\draw[grid] ({110+18*\d-90},30) -- ({110+18*\d-90},330); \node[note] at ({110+18*\d-90},14) {\d};}
+  \begin{scope}[shift={(-90,0)}]
+  \foreach \y/\t in {55/{\T{Trước}{Before}},165/{\T{Lùi L}{Delay L}},260/{\T{Đổi người}{Reassign}}}
+    \node[lbl,anchor=west] at (90,\y) {\t};
+  \gbar{bar}{5}{9}{55}{B}\gbar{bar}{9}{21}{55}{D}\gbar{bar}{21}{25}{55}{G}\gbar{hot}{5}{8}{90}{\head{L}}
+  \gbar{bar}{5}{9}{165}{B}\gbar{bar}{9}{21}{165}{D}\gbar{hot}{21}{24}{165}{\head{L}}\gbar{bar}{24}{28}{165}{G}
+  \gbar{bar}{5}{9}{260}{B}\gbar{bar}{9}{21}{260}{D}\gbar{bar}{21}{25}{260}{G}
+  \gbar{bar}{5}{8}{300}{F}\gbar{hot}{8}{11}{300}{\head{L}}
+  \end{scope}
+  \node[note,anchor=west,fill=surface] at (200,90) {\T{Minh làm B và L cùng lúc}{Minh has B and L at once}};
+  \node[note,anchor=west,fill=surface] at (230,300) {\T{Phúc nhận L sau khi xong F}{Phúc takes L after F}};
+  \node[note,anchor=west,fill=surface] at (115,200) {\T{G lùi 3 ngày, cả dự án lùi 3 ngày}{G slips 3 days, so does the project}};
+\end{tikzpicture}
+
+%% diagram: is208-w5-evm
+\begin{tikzpicture}
+  \draw[flow] (60,300) -- (560,300); \draw[flow] (60,300) -- (60,10);
+  \node[note] at (560,318) {\T{ngày}{day}}; \node[note,anchor=west] at (66,14) {\T{triệu đồng}{million VND}};
+  \draw[dep,-] (276,300) -- (276,40); \node[note] at (276,318) {\T{ngày 15}{day 15}};
+  \draw[draw=muted,line width=2.2pt] (60,300) -- (132,276) -- (190,230) -- (276,173.6);
+  \draw[draw=muted,line width=2.2pt,dash pattern=on 5pt off 4pt] (276,173.6) -- (362,131.4) -- (492,97.4) -- (549,65);
+  \draw[draw=primary,line width=2.6pt] (60,300) -- (132,276) -- (190,236) -- (276,186.7);
+  \draw[draw=ink,line width=2.2pt] (60,300) -- (132,273) -- (190,224) -- (276,171.2);
+  \foreach \y/\n/\v/\ly in {171.2/AC/{\T{32,2}{32.2}}/192,173.6/PV/{\T{31,6}{31.6}}/214,186.7/EV/{\T{28,3}{28.3}}/236}
+    {\node[lbl,anchor=west] at (290,\ly) {\n\ = \v};}
+  \node[lbl,anchor=south] at (535,58) {BAC = \T{58,72}{58.72}};
+\end{tikzpicture}

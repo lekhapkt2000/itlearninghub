@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Week 2 Exercises - Analyze requirements from survey notes, find faults in a requirements list and finish the SOW.">
+  <title>Week 2 Exercises · Survey, Requirements and Scope - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../index.html#courses">Courses</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is208/week-2-bai-tap.html">VI</a><a href="week-2-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-2.html">‹ Back to Week 2</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="index.html">IS208</a><span>/</span><a href="week-2.html">Week 2</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 2 · PRACTICE EXERCISES</span>
+        <h1>Week 2 Exercises</h1>
+        <div class="week-meta"><span>IS208</span><span>Survey</span><span>Individual and group</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Read survey notes full of gaps, examine a faulty requirements list and survey your own group's topic.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+        <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+          <p class="eyebrow">EXERCISES</p>
+          <h2>Read the notes and find what was never said</h2>
+          <p>Real survey notes are always incomplete and sometimes contradict themselves. This week also assesses the questions you ask, not just the requirements you list.</p>
+        </section>
+
+        <section class="lesson-section" id="tinh-huong">
+          <p class="eyebrow">THE CASE</p>
+          <h2>Managing academic workload in a faculty</h2>
+          <p>A university needs a system to calculate staff workload. These are the notes from the survey:</p>
+          <ul>
+            <li>Each <strong>faculty</strong> manages its own staff. A staff member has an ID, a name and one title. Each title has a coefficient.</li>
+            <li>A <strong>class</strong> is identified by major, cohort and training unit, such as "Informatics 95 Vinh Long" (part-time) or "Mathematics Education 20" (full-time).</li>
+            <li>One person may teach many subjects in many classes. Several people may share one subject of one class, each with a number of periods.</li>
+            <li>One theory or exercise period counts as 1 standard period. Practice periods are converted with a separate coefficient.</li>
+            <li>Large classes have a multiplier: below 80 students it is 1, from 80 to 139 it is 1.2, from 140 to 179 it is 1.5.</li>
+            <li>Term papers 1, 2 and 3 have 2 credits, a graduation essay has 4 and a graduation thesis has 12. The supervisor gets 2 standard periods per credit.</li>
+            <li>A reader gets 3 periods for each graduation essay, and a reviewer gets 5 periods for each thesis.</li>
+            <li>Each class has one <strong>academic advisor</strong>, who gets 20 periods per term.</li>
+            <li>At year end everyone declares their workload. The dean or vice dean checks it, then the academic office calculates overtime pay.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="bai-loi">
+          <p class="eyebrow">CORE EXERCISE IN CLASS</p>
+          <h2>Analyze the requirements</h2>
+          <p>Work individually, without AI.</p>
+          <ol class="question-list bai-list">
+            <li id="bai-2-1" data-no="2.1">List at least 8 functional requirements and place them in the five groups <a href="week-2.html#chuc-nang">storage, search, calculation, reporting, automation</a>. Cite the note behind each one.<span class="bai-check"><strong>Self-check:</strong> Every group has at least one requirement. Requirements without evidence move to exercise 2.3.</span></li>
+            <li id="bai-2-2" data-no="2.2">Write 4 testable non-functional requirements, one of them about access rights.</li>
+            <li id="bai-2-3" data-no="2.3">Write at least 6 questions to take back to the faculty, ordered by impact. For the most important one, explain what goes wrong if you guess instead of asking.<span class="bai-check"><strong>Self-check:</strong> Try to calculate for a class of 185 students and a subject with practice periods. If you cannot, the notes are still incomplete.</span></li>
+            <li id="bai-2-4" data-no="2.4">In one term, a person teaches 45 theory periods to a class of 100 students, supervises 2 theses and advises one class. Calculate the standard periods. State every assumption you used.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="soi-loi">
+          <p class="eyebrow">FIND THE FAULTS</p>
+          <h2>A list of 14 requirements with 6 problems</h2>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>yeu-cau-loi.csv</strong><span>CSV file · 14 requirements for the An Binh Clinic booking website, with source and priority</span></div>
+            <a class="dark-button" href="../../../assets/file/en/is208/yeu-cau-loi.csv" download>Download file <span>↓</span></a>
+          </div>
+          <p>Find the 6 problems in the file. For each, record the requirement ID, the type of fault and a rewritten version. Possible types:</p>
+          <ol class="question-list">
+            <li><strong>Not testable:</strong> Two readers reach two conclusions.</li>
+            <li><strong>Contradictory:</strong> Two requirements cannot both be true.</li>
+            <li><strong>Out of scope:</strong> Goes against the "not included" part of the <a href="week-2.html#sow-chat">SOW</a>.</li>
+            <li><strong>Duplicate:</strong> The same requirement in other words.</li>
+            <li><strong>No source:</strong> Nobody in the survey said it.</li>
+          </ol>
+          <div class="inline-warning"><strong>False alarms count as mistakes too:</strong> A short requirement is not necessarily vague. Only conclude that it is when you can show two specific readings.</div>
+        </section>
+
+        <section class="lesson-section" id="nhom">
+          <p class="eyebrow">GROUP</p>
+          <h2>Survey for your topic</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-2-5" data-no="2.5">Survey your chosen organization with at least two techniques. Submit notes with the date, the respondent (job title only, no personal details) and the figures collected.<span class="bai-check"><strong>Self-check:</strong> Include at least 3 measured numbers about the current situation.</span></li>
+            <li id="bai-2-6" data-no="2.6">Write a requirements list with ID, source and priority. Each requirement points to a set of notes or a document.</li>
+            <li id="bai-2-7" data-no="2.7">Draw the use case diagram and the main business process. Every use case needs at least one matching functional requirement.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="lab-ai">
+          <p class="eyebrow">AI LAB IN CLASS</p>
+          <h2>Interview a client in 15 minutes</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-AI2-1" data-no="AI2.1">Write a role card for someone in the organization your group plans to survey: 8 facts, including 3 numbers and 2 marked [HIDDEN]. Swap cards with another group and paste theirs into the <a href="week-2.html#ai">client prompt</a> on the interviewers' computer without letting them read it.</li>
+            <li id="bai-AI2-2" data-no="AI2.2">Interview for 15 minutes and take notes. Then compare them with the card: how many of the 8 facts did you get, and which question opened up the hidden ones?<span class="bai-check"><strong>Self-check:</strong> Also find one place where AI <strong>said something not on the card</strong>. If you do not look, your group will take it for a real requirement.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="ve-nha">
+          <p class="eyebrow">HOMEWORK</p>
+          <h2>Lock the scope</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-2-8" data-no="2.8">Write SOW version 2: fix the three mistakes covered in class and add a log of changes since version 1.</li>
+            <li id="bai-2-9" data-no="2.9">Ask AI for 15 more requirements for your topic. Label each one <a href="week-2.html#ai">sourced, unconfirmed or made up</a>, and ask the organization about at least 3 unconfirmed ones.<span class="bai-check"><strong>Self-check:</strong> If all 15 were kept, your group almost certainly did not check them.</span></li>
+            <li id="bai-2-10" data-no="2.10">Swap SOWs with another group. They play the client and ask for one more feature. Record it in the change log with two options and the price of each.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="on-tap">
+          <p class="eyebrow">REVIEW</p>
+          <h2>Questions for the oral check</h2>
+          <ol class="question-list">
+            <li>How do functional and non-functional requirements differ? Name one of yours that is easy to misfile.</li>
+            <li>When does observation give better information than an interview?</li>
+            <li>How does an assumption differ from a constraint?</li>
+            <li>The client says "it's just one quick button". What do you reply, and where do you record it?</li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-2.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 2: Survey, requirements and scope</span></a>
+          <a href="week-3.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 3: WBS, estimation and the critical path</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#courses">Courses</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

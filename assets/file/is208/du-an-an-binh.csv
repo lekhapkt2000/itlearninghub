@@ -1,0 +1,13 @@
+﻿ID,Mã,Tên việc,Số ngày,Việc đứng trước (ID),Người làm,Đơn giá (đồng/giờ)
+1,A,"Khảo sát, yêu cầu",5,,Lan,150000
+2,B,Thiết kế cơ sở dữ liệu,4,1,Minh,140000
+3,C,Thiết kế giao diện,6,1,Hà,120000
+4,D,Lập trình backend,12,2,Minh,140000
+5,E,Lập trình giao diện,8,3,Hà,120000
+6,L,Cấu hình máy chủ,3,1,Minh,140000
+7,F,Viết kịch bản kiểm thử,3,1,Phúc,100000
+8,G,Tích hợp,4,4;5;6,Minh,140000
+9,H,Kiểm thử hệ thống,5,8;7,Phúc,100000
+10,I,"UAT, sửa lỗi",4,9,Minh,140000
+11,J,"Đào tạo, tài liệu",3,9,Lan,150000
+12,K,Bàn giao,0,10;11,,

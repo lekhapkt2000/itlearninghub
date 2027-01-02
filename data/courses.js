@@ -171,12 +171,13 @@ window.COURSES = [
   },
   {
     code: 'IS208',
+    info: [[12, 8, 1478], [12, 8, 1325], [13, 7, 1331], [14, 7, 1301], [14, 7, 1592], [0, 6, 896]],
     cover: 'assets/img/courses/IS208.svg',
     lucide: 'square-kanban',
     field: 'Quản lý dự án',
     fieldEn: 'Project Management',
-    term: '',
-    status: 'coming-soon',
+    term: '2026-1',
+    status: 'active',
     hue: 'slate',
     weeks: 6,
     path: 'courses/is208/index.html',
@@ -184,10 +185,18 @@ window.COURSES = [
     englishName: 'IT Project Management',
     category: 'Chuyên ngành',
     categoryEn: 'Specialization',
-    desc: 'Nguyên lý và công cụ quản lý dự án phần mềm, từ lập kế hoạch đến kiểm soát tiến độ.',
-    descEn: 'Principles and tools for managing software projects, from planning to progress control.',
-    topics: ['Kế hoạch & phạm vi', 'Rủi ro, chi phí, chất lượng', 'Agile/Scrum, Kanban'],
-    topicsEn: ['Planning & scope', 'Risk, cost, quality', 'Agile/Scrum, Kanban'],
-    icon: '<rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M6.3 10l1.8 1.8L11.7 8"/>'
+    desc: 'Lập kế hoạch, theo dõi và gỡ sự cố cho một dự án công nghệ thông tin bằng MS Project, từ phạm vi đến đường găng và EVM.',
+    descEn: 'Plan, track and rescue an IT project in MS Project, from scope to the critical path and earned value.',
+    topics: ['Phạm vi & WBS', 'MS Project', 'Rủi ro & EVM'],
+    topicsEn: ['Scope & WBS', 'MS Project', 'Risk & EVM'],
+    icon: '<rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M6.3 10l1.8 1.8L11.7 8"/>',
+    roadmap: [
+      { vi: 'Khởi động dự án và MS Project', en: 'Project Kickoff & MS Project', topics: 'RASCI · SOW · Lịch làm việc', topicsEn: 'RASCI · SOW · Calendars' },
+      { vi: 'Khảo sát, yêu cầu và phạm vi', en: 'Survey, Requirements & Scope', topics: 'Yêu cầu đo được · Giả định · Thay đổi', topicsEn: 'Testable requirements · Assumptions · Changes' },
+      { vi: 'WBS, ước lượng và đường găng', en: 'WBS, Estimation & Critical Path', topics: 'WBS · PERT · Critical path', topicsEn: 'WBS · PERT · Critical path' },
+      { vi: 'Tài nguyên, chi phí và theo dõi', en: 'Resources, Cost & Tracking', topics: 'Resource · Baseline · Tiến độ thật', topicsEn: 'Resources · Baseline · Actuals' },
+      { vi: 'Cân bằng tài nguyên, rủi ro và EVM', en: 'Leveling, Risk & Earned Value', topics: 'Leveling · Sổ rủi ro · CPI, SPI', topicsEn: 'Leveling · Risk register · CPI, SPI' },
+      { vi: 'Báo cáo đồ án', en: 'Project Report & Defense', topics: 'Trình bày · Mở file · Vấn đáp', topicsEn: 'Presentation · Live file · Q&A' }
+    ]
   }
 ];

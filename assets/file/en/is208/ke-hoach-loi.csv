@@ -1,0 +1,19 @@
+﻿Row,WBS,Task,Days,Predecessors,Person
+1,1,Requirements,,,
+2,1.1,Interview the clinic,2,,Lan
+3,1.2,Write the requirements document,3,2,Lan
+4,2,Design,,,
+5,2.1,Database design,4,3,Minh
+6,2.2,UI design,6,3,Hà
+7,3,Build,,,
+8,3.1,Backend development,45,5,Minh
+9,3.2,Frontend development,8,6;10,Hà
+10,3.3,Integration,4,8;9,Minh
+11,3.4,Write the user guide,2,9,Phúc
+12,4,Testing,,,
+13,4.1,Write test cases,3,3,Phúc
+14,4.2,System testing,5,5;13,Phúc
+15,4.3,Learn more about the technology,10,14,Minh
+16,5,Deployment,,,
+17,5.1,Write the user guide,2,10,Lan
+18,5.2,Hand over to the clinic,1,,Lan

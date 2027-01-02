@@ -1,0 +1,17 @@
+﻿Dòng,Việc,Người,Units,Bắt đầu từ ngày thứ,Số ngày,Số giờ,Đơn giá (đồng/giờ),Thành tiền (đồng)
+1,Phỏng vấn phòng khám,Lan,100%,1,2,16,150000,2400000
+2,Viết tài liệu yêu cầu,Lan,100%,3,3,24,150000,3600000
+3,Thiết kế cơ sở dữ liệu,Minh,100%,6,4,32,140000,4480000
+4,Thiết kế giao diện,Hà,100%,6,6,48,120000,5760000
+5,Cấu hình máy chủ,Minh,100%,6,3,24,140000,3360000
+6,Viết kịch bản kiểm thử,Phúc,100%,6,3,24,100000,2400000
+7,Lập trình backend,Minh,100%,10,12,96,140000,13440000
+8,Lập trình giao diện,Hà,100%,12,8,64,12000,768000
+9,Tích hợp,Minh,100%,22,4,40,140000,5600000
+10,Nhập danh mục bác sĩ,Nhập liệu,300%,22,5,120,60000,7200000
+11,Kiểm thử hệ thống,Phúc,100%,26,5,40,100000,4400000
+12,"UAT, sửa lỗi",,100%,31,4,32,,
+13,Đào tạo,Lan,100%,31,3,24,150000,3600000
+14,Viết tài liệu hướng dẫn,Phúc,50%,31,4,16,100000,1600000
+15,Bàn giao (mốc),Lan,100%,34,0,0,150000,0
+16,Phí tin nhắn (tài nguyên Cost),,,31,,,,1200000

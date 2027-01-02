@@ -1,0 +1,19 @@
+﻿Dòng,WBS,Tên việc,Số ngày,Việc đứng trước,Người làm
+1,1,Yêu cầu,,,
+2,1.1,Phỏng vấn phòng khám,2,,Lan
+3,1.2,Viết tài liệu yêu cầu,3,2,Lan
+4,2,Thiết kế,,,
+5,2.1,Thiết kế cơ sở dữ liệu,4,3,Minh
+6,2.2,Thiết kế giao diện,6,3,Hà
+7,3,Xây dựng,,,
+8,3.1,Lập trình backend,45,5,Minh
+9,3.2,Lập trình giao diện,8,6;10,Hà
+10,3.3,Tích hợp,4,8;9,Minh
+11,3.4,Viết tài liệu hướng dẫn sử dụng,2,9,Phúc
+12,4,Kiểm thử,,,
+13,4.1,Viết kịch bản kiểm thử,3,3,Phúc
+14,4.2,Kiểm thử hệ thống,5,5;13,Phúc
+15,4.3,Tìm hiểu thêm công nghệ,10,14,Minh
+16,5,Triển khai,,,
+17,5.1,Viết tài liệu hướng dẫn sử dụng,2,10,Lan
+18,5.2,Bàn giao cho phòng khám,1,,Lan

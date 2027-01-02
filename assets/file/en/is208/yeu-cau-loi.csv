@@ -1,0 +1,15 @@
+﻿ID,Group,Requirement,Source,Priority
+YC01,Storage,"Store appointments with patient, doctor, date, time and reason",Receptionist interview notes,High
+YC02,Search,Find open slots by specialty and date,Receptionist interview notes,High
+YC03,Automation,Patients may cancel only up to 6 hours before the appointment,Clinic manager interview notes,High
+YC04,Interface,"The interface must be friendly, modern and easy to interact with",Clinic manager interview notes,High
+YC05,Automation,Send a reminder message 24 hours before the appointment,Patient questionnaire,Medium
+YC06,Performance,95% of slot searches return within 2 seconds with 200 concurrent users,Clinic manager interview notes,Medium
+YC07,Automation,Patients pay the consultation fee online by e-wallet when booking,Patient questionnaire,High
+YC08,Reporting,Summarize visits per doctor every week for the clinic manager,Clinic manager interview notes,Medium
+YC09,Automation,Patients may cancel by themselves at any time before the appointment,Receptionist interview notes,High
+YC10,Search,See which times on a given day still accept patients for each specialty,Observation at the front desk,Medium
+YC11,Storage,Recognize patients' faces when they arrive,,Low
+YC12,Security,Receptionist accounts cannot open medical records,Clinic internal rules,High
+YC13,Performance,The system must handle heavy traffic,Clinic manager interview notes,Medium
+YC14,Interface,Minimum font size is 16px and zooming to 200% loses no content,Patient questionnaire,Medium

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Week 3 Exercises - Build a WBS, find the critical path by hand and examine a faulty plan.">
+  <title>Week 3 Exercises · WBS, Estimation and the Critical Path - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub home"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../index.html#courses">Courses</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="../../../courses/is208/week-3-bai-tap.html">VI</a><a href="week-3-bai-tap.html" class="active">EN</a></div><button class="mobile-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Back to Week 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="index.html">IS208</a><span>/</span><a href="week-3.html">Week 3</a><span>/</span>Exercises</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">WEEK 3 · PRACTICE EXERCISES</span>
+        <h1>Week 3 Exercises</h1>
+        <div class="week-meta"><span>IS208</span><span>WBS</span><span>Individual and group</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Find a critical path by hand, build a multi-level WBS in MS Project and examine a faulty plan.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+        <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+          <p class="eyebrow">EXERCISES</p>
+          <h2>Calculate first, then let the software check</h2>
+          <p>MS Project always gives a finish date, even when the plan is wrong. The planner has to spot an absurd number before the client does.</p>
+        </section>
+
+        <section class="lesson-section" id="bai-loi">
+          <p class="eyebrow">CORE EXERCISE IN CLASS</p>
+          <h2>Calculate by hand, then build the schedule</h2>
+          <p>Work individually, without AI.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>ID</th><th>Task</th><th>O</th><th>M</th><th>P</th><th>After</th></tr>
+            <tr><td><strong>A</strong></td><td>Requirements analysis</td><td>3</td><td>4</td><td>5</td><td></td></tr>
+            <tr><td><strong>B</strong></td><td>Design</td><td>4</td><td>6</td><td>8</td><td>A</td></tr>
+            <tr><td><strong>C</strong></td><td>Buy and set up the server</td><td>2</td><td>4</td><td>12</td><td>A</td></tr>
+            <tr><td><strong>D</strong></td><td>Development</td><td>7</td><td>9</td><td>17</td><td>B</td></tr>
+            <tr><td><strong>E</strong></td><td>Migrate old data</td><td>4</td><td>7</td><td>10</td><td>C</td></tr>
+            <tr><td><strong>F</strong></td><td>Testing</td><td>3</td><td>5</td><td>7</td><td>D, E</td></tr>
+          </table></div>
+          <ol class="question-list bai-list">
+            <li id="bai-3-1" data-no="3.1">Calculate each task's expected duration with the PERT formula.<span class="bai-check"><strong>Self-check:</strong> All six results are whole numbers.</span></li>
+            <li id="bai-3-2" data-no="3.2">By hand, calculate early start, early finish, late finish and slack. Write down the critical path and the total days.</li>
+            <li id="bai-3-3" data-no="3.3">Enter it in MS Project with the expected durations, show <code>Critical Tasks</code> and the <code>Total Slack</code> column. Compare with your own work.<span class="bai-check"><strong>Self-check:</strong> If they differ, check holidays and tasks still set to Manually Scheduled.</span></li>
+            <li id="bai-3-4" data-no="3.4">Task C hits its pessimistic case. Does the project slip? Argue from slack first, then check in MS Project.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="wbs-website">
+          <p class="eyebrow">WEBSITE WBS</p>
+          <h2>Build the WBS of a website project</h2>
+          <p>Build the tree below in MS Project and show the WBS column to check the codes. You estimate the durations and must be able to explain them.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Branch</th><th>Inside it</th></tr>
+            <tr><td><strong>1.1 Planning</strong></td><td>Define the product; Stakeholder approval</td></tr>
+            <tr><td><strong>1.2 Definition</strong></td><td>Develop requirements (business, system); Conceptual design (data, process); Architecture design (evaluate, choose a method); Bill of materials; Procure resources (people, hardware, software, leased line)</td></tr>
+            <tr><td><strong>1.3 Construction</strong></td><td>Detailed design (data, business flow, interface, internal standards, industry standards); High-level test plan; Code and unit test (data, logic, web interface); System installation</td></tr>
+            <tr><td><strong>1.4 Testing</strong></td><td>Execution (system, UAT, performance); Defect analysis; Readiness verification</td></tr>
+            <tr><td><strong>1.5 Deployment</strong></td><td>Handover (training, documents, hardware, software); Retire the old system</td></tr>
+            <tr><td><strong>1.6 Project management</strong></td><td>Split it into at least 3 tasks yourself</td></tr>
+          </table></div>
+          <ol class="question-list bai-list">
+            <li id="bai-3-5" data-no="3.5">Build the full tree, with durations and dependencies on every leaf task.<span class="bai-check"><strong>Self-check:</strong> No leaf task lacks a predecessor except the first. Do not link summary rows.</span></li>
+            <li id="bai-3-6" data-no="3.6">Use SS and FF at least once each where they make sense, and add one lag. Write the reason in the task's <code>Notes</code>.</li>
+            <li id="bai-3-7" data-no="3.7">What should "Retire the old system" depend on? State what happens if it is linked wrongly.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="soi-loi">
+          <p class="eyebrow">FIND THE FAULTS</p>
+          <h2>An 18-row plan with at least 7 problems</h2>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>ke-hoach-loi.csv</strong><span>CSV file · 18 rows with WBS code, task name, days, predecessors and person</span></div>
+            <a class="dark-button" href="../../../assets/file/en/is208/ke-hoach-loi.csv" download>Download file <span>↓</span></a>
+          </div>
+          <p>Another group made this plan for An Binh Clinic. Find at least 7 problems, including WBS faults, dependency faults and estimation faults. For each, give the row, the reason and the fix.</p>
+          <div class="inline-warning"><strong>Try entering it in MS Project:</strong> The software reports some faults at once. For others it happily draws a very pretty Gantt chart. The second kind is more dangerous.</div>
+        </section>
+
+        <section class="lesson-section" id="lab-ai">
+          <p class="eyebrow">AI LAB IN CLASS</p>
+          <h2>Blind estimation, people against AI</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-AI3-1" data-no="AI3.1">Choose 5 tasks from your group's WBS. Each person writes O, M and P on paper, <strong>face down</strong>, then everyone reveals at once. The highest and lowest estimators explain themselves. Ask AI only after the group has settled.<span class="bai-check"><strong>Self-check:</strong> The table has 4 columns: spread within the group, agreed number, AI's number, reason for keeping or changing it.</span></li>
+            <li id="bai-AI3-2" data-no="AI3.2">Ask AI to export a level-3 WBS as CSV with ID, Name, Duration and Predecessors, then open it in MS Project. Record every fault you find and which ones showed up only <strong>after</strong> importing.<span class="bai-check"><strong>Self-check:</strong> Include at least one fault in the work itself, not just formatting.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="ve-nha">
+          <p class="eyebrow">HOMEWORK</p>
+          <h2>Your group's plan</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-3-8" data-no="3.8">Build <code>Kehoach.mpp</code> for your topic: a WBS with at least 3 levels, durations, dependencies, milestones and public holidays that fall within the project.<span class="bai-check"><strong>Self-check:</strong> At least 25 leaf tasks and a project management branch.</span></li>
+            <li id="bai-3-9" data-no="3.9">For the 5 largest tasks, record O, M and P and the evidence for each number.</li>
+            <li id="bai-3-10" data-no="3.10">List your resources in a .doc file: people (years of experience, hourly pay, weekly calendar), computers, equipment and software.</li>
+            <li id="bai-3-11" data-no="3.11">Have AI draft a WBS with <a href="cong-cu.html#prompt">prompt P3</a>. Submit a three-column table: AI had it and we missed it, AI made it up, AI forgot it.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="on-tap">
+          <p class="eyebrow">REVIEW</p>
+          <h2>Questions for the oral check</h2>
+          <ol class="question-list">
+            <li>Why can a project have more than one critical path?</li>
+            <li>A task has 2 days of slack. Do you tell the person doing it? Why?</li>
+            <li>When should you split a task further, and when should you stop?</li>
+            <li>Point to a task on your Gantt chart. If it slips 4 days, which tasks move?</li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Week navigation">
+          <a href="week-3.html"><span class="nav-dir">‹ BACK</span><span class="nav-title">Week 3: WBS, estimation and the critical path</span></a>
+          <a href="week-4.html" class="next"><span class="nav-dir">NEXT WEEK ›</span><span class="nav-title">Week 4: Resources, cost and tracking</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">A learning resource hub for Information Technology students</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#courses">Courses</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../../assets/js/main.js?v=21"></script>
+  <script src="../../../assets/js/course.js?v=18"></script>
+</body>
+</html>

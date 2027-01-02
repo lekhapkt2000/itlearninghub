@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Công cụ - MS Project, ProjectLibre, file mẫu, prompt và biểu mẫu dùng cho môn Quản lý dự án.">
+  <title>Công cụ, prompt và biểu mẫu - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="cong-cu.html" class="active">VI</a><a href="../../en/courses/is208/cong-cu.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="../../index.html#mon-hoc">Tất cả môn học <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS208</a><span>/</span>Công cụ</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">IS208 · HƯỚNG DẪN CHUNG</span>
+        <h1>Công cụ, prompt và biểu mẫu</h1>
+        <div class="week-meta"><span>MS Project</span><span>File mẫu</span><span>Prompt</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Cài đủ phần mềm trước Buổi 1 và có sẵn các biểu mẫu để dùng ngay.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS208">
+      <a href="index.html">Tổng quan</a>
+      <a href="danh-gia.html">Đánh giá</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Tuần 6</a>
+      <a href="do-an.html">Đồ án</a>
+      <a href="cong-cu.html" class="active">Công cụ</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TRANG NÀY</span>
+        <a href="#phan-mem" data-toc><b>01</b> Phần mềm</a>
+        <a href="#file-mau" data-toc><b>02</b> File mẫu</a>
+        <a href="#loi-hay-gap" data-toc><b>03</b> Lỗi hay gặp</a>
+        <a href="#prompt" data-toc><b>04</b> Prompt</a>
+        <a href="#bieu-mau" data-toc><b>05</b> Biểu mẫu</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="phan-mem">
+          <p class="eyebrow">01 · PHẦN MỀM</p>
+          <h2>Cần cài gì trước Buổi 1?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Phần mềm</th><th>Dùng để</th><th>Ghi chú</th></tr>
+            <tr><td><strong>Microsoft Project</strong> bản máy tính</td><td>Lập lịch, tài nguyên, baseline, báo cáo</td><td>Chỉ có trên Windows. File nộp có đuôi .mpp</td></tr>
+            <tr><td><strong>ProjectLibre</strong></td><td>Thay thế miễn phí khi tự học ở nhà</td><td>Chạy trên Windows, macOS, Linux. Đọc được .mpp nhưng lưu ra định dạng riêng</td></tr>
+            <tr><td><strong>Word, Excel</strong> hoặc tương đương</td><td>Báo cáo, danh sách tài nguyên</td><td>Xuất thêm .pdf</td></tr>
+            <tr><td><strong>draw.io</strong></td><td>Use case, quy trình</td><td>Miễn phí, chạy trên trình duyệt</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Làm ở nhà bằng ProjectLibre:</strong> Hãy xuất sang XML rồi mở lại bằng MS Project ở phòng máy để kiểm baseline và lưu thành .mpp. Không để đến ngày nộp mới thử.</div>
+        </section>
+
+        <section class="lesson-section" id="file-mau">
+          <p class="eyebrow">02 · FILE MẪU</p>
+          <h2>Dữ liệu dùng trong môn học</h2>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>du-an-an-binh.xml</strong><span>Dự án phòng khám An Bình · 12 việc, 4 tài nguyên, mở được bằng MS Project</span></div>
+            <a class="dark-button" href="../../assets/file/is208/du-an-an-binh.xml" download>Tải file <span>↓</span></a>
+          </div>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>du-an-an-binh.csv</strong><span>Cùng dự án ở dạng bảng, dùng khi phần mềm không mở được XML</span></div>
+            <a class="dark-button" href="../../assets/file/is208/du-an-an-binh.csv" download>Tải file <span>↓</span></a>
+          </div>
+          <p>Mở file XML trong MS Project: <code>File &gt; Open &gt; Browse</code>, đổi loại file thành <code>XML Format</code>, chọn file rồi chọn <code>As a new project</code>. Sau đó lưu lại thành .mpp.</p>
+        </section>
+
+        <section class="lesson-section" id="loi-hay-gap">
+          <p class="eyebrow">03 · LỖI HAY GẶP</p>
+          <h2>MS Project làm điều bạn không muốn</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr>
+            <tr><td>Nối phụ thuộc rồi mà ngày không đổi</td><td>Việc ở chế độ Manually Scheduled</td><td>Chọn việc, bấm <code>Auto Schedule</code></td></tr>
+            <tr><td>Việc bắt đầu muộn hơn đáng lẽ</td><td>Đã gõ ngày vào ô Start, tạo ràng buộc</td><td><code>Task Information &gt; Advanced &gt; Constraint type</code>, chọn As Soon As Possible</td></tr>
+            <tr><td>Duration có dấu chấm hỏi</td><td>Đang là ước lượng</td><td>Gõ lại số ngày, hoặc bỏ chọn Estimated</td></tr>
+            <tr><td>Chi phí bằng 0</td><td>Chưa gán tài nguyên hoặc chưa có Std. Rate</td><td>Kiểm Resource Sheet rồi gán lại</td></tr>
+            <tr><td>Thêm người mà chi phí tăng gấp đôi</td><td>Effort driven đang tắt</td><td>Chọn lại ở dấu tam giác nhỏ cạnh ô</td></tr>
+            <tr><td>Việc 1 ngày kéo sang 2 ngày</td><td>Lịch của người làm khác lịch dự án</td><td>Xem <code>Change Working Time</code> của người đó</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="prompt">
+          <p class="eyebrow">04 · PROMPT</p>
+          <h2>Prompt P1 đến P5</h2>
+          <p>Thay phần trong ngoặc vuông bằng nội dung của nhóm. Xóa tên thật và dữ liệu nội bộ trước khi dán. Prompt theo vai của từng tuần nằm ở mục Học cùng AI trong bài: <a href="week-1.html#ai">Gia sư</a>, <a href="week-2.html#ai">khách hàng</a>, <a href="week-3.html#ai">ước lượng</a>, <a href="week-4.html#ai">thư ký</a>, <a href="week-5.html#ai">diễn tập sự cố</a>, <a href="week-6.html#ai">hội đồng</a>.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P1 - Phản biện SOW (Tuần 1, 2)
+Đây là SOW của nhóm: [dán]. Đóng vai khách hàng khó tính. Liệt kê từng câu có thể
+hiểu theo hai nghĩa, viết ra cả hai nghĩa và hậu quả nếu hai bên hiểu khác nhau.
+Không viết lại SOW.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P2 - Câu hỏi khảo sát (Tuần 1, 2)
+Nhóm sẽ phỏng vấn [chức danh] của [loại tổ chức] về quy trình [tên]. Đề xuất 10 câu
+hỏi mở để lấy số liệu về tần suất, khối lượng, thời gian và chỗ vướng. Với mỗi câu,
+nêu câu trả lời mơ hồ hay gặp và câu hỏi tiếp theo.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P3 - Nháp WBS (Tuần 3)
+Đây là phạm vi, phần không làm và hai cấp WBS đầu tiên của nhóm: [dán]. Đề xuất cấp 3.
+Mỗi việc gồm: Mã, tên, kết quả nộp ra, dòng phạm vi tương ứng. Việc nào không có dòng
+phạm vi tương ứng thì để riêng và nói vì sao cần. Không ước lượng thời gian.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P4 - Rủi ro có căn cứ (Tuần 5)
+Đây là giả định trong SOW, danh sách việc trên đường găng và bảng phân công: [dán].
+Liệt kê tối đa 10 rủi ro, mỗi rủi ro trỏ về đúng một dòng trong các bảng trên, kèm dấu
+hiệu báo trước quan sát được. Không cho điểm xác suất, nhóm sẽ tự chấm.</code></pre></div>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>P5 - Rà soát báo cáo (Tuần 6)
+Đây là cấu trúc 8 chương yêu cầu [dán] và báo cáo của nhóm [dán]. Chỉ ra con số nào
+xuất hiện ở hai chỗ mà không khớp, chương nào thiếu phần bắt buộc. Trích nguyên văn
+chỗ có vấn đề. Không viết lại nội dung.</code></pre></div>
+        </section>
+
+        <section class="lesson-section" id="bieu-mau">
+          <p class="eyebrow">05 · BIỂU MẪU</p>
+          <h2>Bốn mẫu dùng suốt môn học</h2>
+
+          <h3>Nhật ký AI</h3>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Ngày, công cụ     :
+Mục đích          :
+Prompt (hoặc P#)  :
+Kết quả AI        :
+Phần đã sửa, lý do:
+Cách kiểm chứng   :</code></pre></div>
+
+          <h3>Bảng thay đổi phạm vi</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Ngày</th><th>Yêu cầu</th><th>Ảnh hưởng thời gian, chi phí</th><th>Quyết định</th><th>Người duyệt</th></tr>
+            <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+          </table></div>
+
+          <h3>Sổ rủi ro</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mã</th><th>Rủi ro</th><th>Xác suất (1-10)</th><th>Tác hại (1-10)</th><th>Điểm</th><th>Chiến lược, hành động</th><th>Dấu hiệu</th><th>Người theo dõi</th></tr>
+            <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+          </table></div>
+
+          <h3>Báo cáo tiến độ một trang</h3>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mục</th><th>Viết gì</th></tr>
+            <tr><td><strong>Tình trạng</strong></td><td>Đúng hạn, có nguy cơ hoặc trễ, kèm một câu lý do</td></tr>
+            <tr><td><strong>Số liệu</strong></td><td>Ngày kết thúc dự kiến so với baseline, chi phí so với baseline, CPI, SPI</td></tr>
+            <tr><td><strong>Đã xong, sắp làm</strong></td><td>Tối đa 3 việc mỗi phần</td></tr>
+            <tr><td><strong>Cần quyết định</strong></td><td>Một câu hỏi cụ thể, hai lựa chọn, hạn trả lời</td></tr>
+          </table></div>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="do-an.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Yêu cầu đồ án</span></a>
+          <a href="week-1.html" class="next"><span class="nav-dir">BẮT ĐẦU ›</span><span class="nav-title">Tuần 1: Khởi động dự án và MS Project</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="phan-mem"><b>○</b> Phần mềm</li>
+            <li data-section="file-mau"><b>○</b> File mẫu</li>
+            <li data-section="loi-hay-gap"><b>○</b> Lỗi hay gặp</li>
+            <li data-section="prompt"><b>○</b> Prompt</li>
+            <li data-section="bieu-mau"><b>○</b> Biểu mẫu</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=21"></script>
+  <script src="../../assets/js/course.js?v=18"></script>
+</body>
+</html>

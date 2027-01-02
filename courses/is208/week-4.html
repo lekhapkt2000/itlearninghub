@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Tuần 4 - Khai báo tài nguyên và đơn giá, phân công, lưu baseline và cập nhật tiến độ trong MS Project.">
+  <title>Tuần 4 · Tài nguyên, chi phí và theo dõi - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-4.html" class="active">VI</a><a href="../../en/courses/is208/week-4.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="../../index.html#mon-hoc">Tất cả môn học <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS208</a><span>/</span>Tuần 4</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">BUỔI 04</span>
+        <h1>Tài nguyên, chi phí và theo dõi</h1>
+        <div class="week-meta"><span>5 tiết</span><span>Resource</span><span>Baseline</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Biết dự án tốn bao nhiêu, ai đang làm gì, và chỉ ra được thực tế lệch kế hoạch ở đâu.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS208">
+      <a href="index.html">Tổng quan</a>
+      <a href="danh-gia.html">Đánh giá</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html" class="active">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Tuần 6</a>
+      <a href="do-an.html">Đồ án</a>
+      <a href="cong-cu.html">Công cụ</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#buoi-hoc" data-toc><b>01</b> Buổi học</a>
+        <a href="#tai-nguyen" data-toc><b>02</b> Tài nguyên</a>
+        <a href="#phan-cong" data-toc><b>03</b> Phân công</a>
+        <a href="#chi-phi" data-toc><b>04</b> Chi phí</a>
+        <a href="#baseline" data-toc><b>05</b> Baseline</a>
+        <a href="#theo-doi" data-toc><b>06</b> Theo dõi</a>
+        <a href="#ai" data-toc><b>07</b> Học cùng AI</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="buoi-hoc">
+          <p class="eyebrow">01 · BUỔI HỌC</p>
+          <h2>5 tiết hôm nay, lúc nào tắt AI, lúc nào bật?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tiết</th><th>Hoạt động</th><th>AI</th></tr>
+            <tr><td><strong>1</strong></td><td>Ba loại tài nguyên, Effort driven</td><td><strong>Tắt</strong></td></tr>
+            <tr><td><strong>2</strong></td><td>Bài lõi: Phân công An Bình, khớp 59,68 triệu đồng</td><td><strong>Tắt</strong></td></tr>
+            <tr><td><strong>3</strong></td><td>Baseline và cập nhật tiến độ</td><td><strong>Tắt</strong>, chỉ được hỏi AI về thao tác</td></tr>
+            <tr><td><strong>4</strong></td><td>Lab AI: Biến biên bản họp thành số liệu cập nhật</td><td><strong>Bật</strong>: AI trích, người hỏi lại</td></tr>
+            <tr><td><strong>5</strong></td><td>Soi bảng phân công, hoàn thiện file của nhóm</td><td><strong>Kiểm</strong>: Nguồn của từng đơn giá</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="tai-nguyen">
+          <p class="eyebrow">02 · TÀI NGUYÊN</p>
+          <h2>Ba loại tài nguyên</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Loại</th><th>Ví dụ</th><th>Chi phí tính theo</th></tr>
+            <tr><td><strong>Work</strong></td><td>Người, máy thuê theo giờ</td><td>Số giờ làm nhân Std. Rate</td></tr>
+            <tr><td><strong>Material</strong></td><td>Giấy in, thẻ nhớ</td><td>Số lượng dùng nhân đơn giá</td></tr>
+            <tr><td><strong>Cost</strong></td><td>Công tác phí, phí tin nhắn</td><td>Số tiền nhập cho từng việc</td></tr>
+          </table></div>
+          <p>Mở <code>View &gt; Resource Sheet</code> để khai báo. Dữ liệu của dự án An Bình:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Resource Name</th><th>Vai trò</th><th>Max. Units</th><th>Std. Rate</th><th>Lịch</th></tr>
+            <tr><td><strong>Lan</strong></td><td>Quản lý dự án, phân tích</td><td>100%</td><td>150.000/h</td><td>Standard</td></tr>
+            <tr><td><strong>Minh</strong></td><td>Backend</td><td>100%</td><td>140.000/h</td><td>Standard</td></tr>
+            <tr><td><strong>Hà</strong></td><td>Giao diện</td><td>100%</td><td>120.000/h</td><td>Standard</td></tr>
+            <tr><td><strong>Phúc</strong></td><td>Kiểm thử, triển khai</td><td>100%</td><td>100.000/h</td><td>Standard</td></tr>
+            <tr><td><strong>Nhập liệu</strong></td><td>Hai cộng tác viên</td><td>200%</td><td>60.000/h</td><td>Standard</td></tr>
+          </table></div>
+          <div class="definition"><strong>Max.</strong> Units. Năng lực tối đa của tài nguyên. Người làm nửa ngày là 50%, nhóm hai người khai chung một dòng là 200%.</div>
+          <p>Người có lịch riêng thì bấm đúp vào tên, chọn <code>Change Working Time</code>. Ngày nghỉ phép nhập ở <code>Exceptions</code>, tuần làm việc khác thường như 4 ngày x 10 giờ nhập ở <code>Work Weeks &gt; Details</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="phan-cong">
+          <p class="eyebrow">03 · PHÂN CÔNG</p>
+          <h2>Thêm người thì nhanh hơn hay tốn hơn?</h2>
+          <p>Chọn việc rồi vào <code>Resource &gt; Assign Resources</code>. MS Project giữ quan hệ:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Work = Duration x Units</code></pre></div>
+          <p>Lần gán đầu tiên xác định Work. Từ lần sau, thêm người sẽ cho kết quả khác nhau tùy <strong>Task Type</strong> và ô <strong>Effort driven</strong>:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tình huống</th><th>Duration</th><th>Work</th><th>Hợp với</th></tr>
+            <tr><td>Việc 2 tuần, 1 người</td><td>2 tuần</td><td>80 giờ</td><td></td></tr>
+            <tr><td>Thêm 1 người, <strong>tắt</strong> Effort driven</td><td>2 tuần</td><td>160 giờ</td><td>Việc cần cả hai có mặt, như họp, đào tạo</td></tr>
+            <tr><td>Thêm 1 người, <strong>bật</strong> Effort driven, Fixed Units</td><td>1 tuần</td><td>80 giờ, mỗi người 40 giờ</td><td>Việc chia đôi được, như nhập liệu</td></tr>
+          </table></div>
+          <p>Hai tùy chọn nằm ở <code>Task Information &gt; Advanced</code>. Khi vừa đổi người, nhấn dấu tam giác nhỏ cạnh ô để chọn cách MS Project tính lại.</p>
+          <div class="inline-warning"><strong>Chín người không sinh được một em bé trong một tháng:</strong> MS Project chia đôi thời lượng khi bật Effort driven, nhưng ngoài đời người mới cần thời gian làm quen và người cũ phải dừng lại hướng dẫn. Con số phần mềm đưa ra là trường hợp lạc quan nhất.</div>
+        </section>
+
+        <section class="lesson-section" id="chi-phi">
+          <p class="eyebrow">04 · CHI PHÍ</p>
+          <h2>Dự án An Bình tốn bao nhiêu tiền công?</h2>
+          <p>Mỗi việc bằng số ngày nhân 8 giờ nhân đơn giá. Ví dụ việc D: 12 x 8 x 140.000 = 13,44 triệu đồng.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Người</th><th>Việc</th><th>Giờ</th><th>Thành tiền (triệu đồng)</th></tr>
+            <tr><td><strong>Lan</strong></td><td>A, J</td><td>64</td><td>9,60</td></tr>
+            <tr><td><strong>Minh</strong></td><td>B, D, L, G, I</td><td>216</td><td>30,24</td></tr>
+            <tr><td><strong>Hà</strong></td><td>C, E</td><td>112</td><td>13,44</td></tr>
+            <tr><td><strong>Phúc</strong></td><td>F, H</td><td>64</td><td>6,40</td></tr>
+            <tr><td><strong>Tổng</strong></td><td></td><td><strong>456</strong></td><td><strong>59,68</strong></td></tr>
+          </table></div>
+          <p>Xem trong MS Project ở <code>View &gt; Tables &gt; Cost</code>, hoặc thêm cột <code>Cost</code> vào bảng Entry. Đổi đơn vị tiền ở <code>File &gt; Options &gt; Display</code>.</p>
+          <div class="inline-ok"><strong>Chi phí nhân công chưa phải chi phí dự án:</strong> Còn máy chủ, tên miền, phí tin nhắn, đi lại và khoản dự phòng cho rủi ro. Khai báo chúng bằng tài nguyên loại Cost để không bị quên.</div>
+        </section>
+
+        <section class="lesson-section" id="baseline">
+          <p class="eyebrow">05 · BASELINE</p>
+          <h2>Chụp lại kế hoạch trước khi chạy</h2>
+          <div class="definition"><strong>Baseline.</strong> Bản sao của ngày bắt đầu, ngày kết thúc, thời lượng, công sức và chi phí tại thời điểm lưu. MS Project cho lưu 11 bản: Baseline và Baseline 1 đến Baseline 10.</div>
+          <ol class="question-list">
+            <li>Rà lại kế hoạch: Không còn việc quá tải, mọi việc lá đều có người làm và chi phí.</li>
+            <li>Chọn <code>Project &gt; Set Baseline &gt; Set Baseline</code>, áp dụng cho <strong>Entire project</strong>.</li>
+            <li>Hiện thanh so sánh ở tab <code>Format &gt; Baseline</code>.</li>
+            <li>Xem chênh lệch ở <code>View &gt; Tables &gt; Variance</code>.</li>
+          </ol>
+          <p>Chênh lệch ở cột <code>Finish Variance</code> bằng ngày kết thúc hiện tại trừ ngày kết thúc baseline. Số dương là trễ, số âm là sớm.</p>
+          <div class="inline-danger"><strong>Lưu đè baseline là mất luôn bản cũ:</strong> Khi đã chạy dự án mà bấm Set Baseline lần nữa vào cùng một ô, mọi chênh lệch trở về 0 và không khôi phục lại được sau khi lưu file. Bản thứ hai phải lưu vào <strong>Baseline 1</strong>.</div>
+        </section>
+
+        <section class="lesson-section" id="theo-doi">
+          <p class="eyebrow">06 · THEO DÕI</p>
+          <h2>Ghi nhận điều đã thật sự xảy ra</h2>
+          <p>Đặt ngày báo cáo ở <code>Project &gt; Status Date</code> trước khi cập nhật. Có bốn mức độ chi tiết, mức sau chính xác hơn mức trước:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách</th><th>Thao tác</th><th>Dùng khi</th></tr>
+            <tr><td><strong>Cả dự án</strong></td><td><code>Project &gt; Update Project</code>, nhập ngày</td><td>Mọi việc đúng kế hoạch</td></tr>
+            <tr><td><strong>Theo phần trăm</strong></td><td>Nút 25%, 50%, 75%, 100% ở tab Task</td><td>Ước lượng nhanh</td></tr>
+            <tr><td><strong>Theo thời lượng</strong></td><td><code>Mark on Track &gt; Update Tasks</code>, nhập Actual Duration và Remaining Duration</td><td>Việc lâu hơn dự kiến</td></tr>
+            <tr><td><strong>Theo ngày thật</strong></td><td>Cùng hộp thoại, nhập Actual Start và Actual Finish</td><td>Việc bắt đầu muộn hoặc xong sớm</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Hội chứng 90%:</strong> Việc báo xong 90% suốt ba tuần liền vì người làm đoán bằng cảm giác. Thay vì hỏi "xong bao nhiêu phần trăm", hãy hỏi "còn mấy ngày nữa".</div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Việc dự kiến 10 ngày, đã làm 6 ngày và người làm nói cần thêm 6 ngày nữa. Nhập thế nào là đúng?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Đánh dấu 60%</button>
+              <button class="qc-option" type="button" data-correct="false">Đánh dấu 50%, giữ nguyên 10 ngày</button>
+              <button class="qc-option" type="button" data-correct="true">Actual Duration 6 ngày, Remaining Duration 6 ngày</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! MS Project tự tính tổng thành 12 ngày, hoàn thành 50%, và đẩy lùi các việc phía sau đúng 2 ngày nếu chúng phụ thuộc trực tiếp.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="ai">
+          <p class="eyebrow">07 · HỌC CÙNG AI</p>
+          <h2>Vai của AI tuần này: Thư ký dự án</h2>
+          <p>AI đọc biên bản họp và lập bảng cập nhật rất nhanh. Rủi ro nằm ở chỗ người họp nói mơ hồ mà bảng của AI lại rất rõ ràng: Con số ở giữa là do AI đoán. Đây là lời kể trong buổi họp cuối ngày 10 của dự án An Bình:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Lan : Yêu cầu xong đúng ngày 5, phòng khám đã ký.
+Minh: CSDL xong cuối ngày 8. Backend bắt đầu từ ngày 9, chắc khoảng hai tuần nữa.
+Hà  : Giao diện gần xong rồi, còn vướng màn hình đổi lịch.
+Phúc: Kịch bản kiểm thử xong hôm kia. Máy chủ thì hình như Minh làm rồi.</code></pre></div>
+          <p>Prompt buộc AI để trống thay vì đoán:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Từ biên bản họp dưới đây, lập bảng: Việc, Actual Start, Actual
+Duration, Remaining
+Duration, Câu gốc làm căn cứ. Ô nào không có căn cứ rõ ràng thì ghi HỎI LẠI kèm câu hỏi
+và người cần hỏi. Không suy ra con số từ phần trăm hay từ kế hoạch. Biên bản: [dán]</code></pre></div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lời nói</th><th>AI hay điền</th><th>Phải hỏi lại</th></tr>
+            <tr><td>"Khoảng hai tuần nữa"</td><td>14 ngày</td><td>Ngày lịch hay ngày làm việc, tính từ hôm nào?</td></tr>
+            <tr><td>"Gần xong rồi"</td><td>90%</td><td>Còn mấy ngày nữa?</td></tr>
+            <tr><td>"Hình như Minh làm rồi"</td><td>Hoàn thành</td><td>Hỏi thẳng Minh</td></tr>
+          </table></div>
+          <p>AI cũng sẵn sàng đưa ra mức lương trung bình của lập trình viên mà không nói lấy từ đâu, năm nào. Mỗi đơn giá trong Resource Sheet phải có nguồn: Tin tuyển dụng có ngày đăng, báo cáo lương hoặc số liệu từ tổ chức khảo sát.</p>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP TUẦN 4</span>
+              <h3>Phân công, baseline và cập nhật</h3>
+              <p>Khai báo tài nguyên An Bình, khớp đúng 59,68 triệu đồng, lưu baseline rồi cập nhật tiến độ thật.</p>
+            </div>
+            <a class="primary-button" href="week-4-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-3.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 3: WBS, ước lượng và đường găng</span></a>
+          <a href="week-5.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 5: Cân bằng tài nguyên, rủi ro và EVM</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>4<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:66%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="buoi-hoc"><b>○</b> Buổi học</li>
+            <li data-section="tai-nguyen"><b>○</b> Tài nguyên</li>
+            <li data-section="phan-cong"><b>○</b> Phân công</li>
+            <li data-section="chi-phi"><b>○</b> Chi phí</li>
+            <li data-section="baseline"><b>○</b> Baseline</li>
+            <li data-section="theo-doi"><b>○</b> Theo dõi</li>
+            <li data-section="ai"><b>○</b> Học cùng AI</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=21"></script>
+  <script src="../../assets/js/course.js?v=18"></script>
+</body>
+</html>

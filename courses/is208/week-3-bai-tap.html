@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Bài tập Tuần 3 - Dựng WBS, tính đường găng bằng tay và soi lỗi một kế hoạch.">
+  <title>Bài tập Tuần 3 · WBS, ước lượng và đường găng - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-3-bai-tap.html" class="active">VI</a><a href="../../en/courses/is208/week-3-bai-tap.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-3.html">‹ Quay lại Tuần 3</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS208</a><span>/</span><a href="week-3.html">Tuần 3</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 3 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 3</h1>
+        <div class="week-meta"><span>IS208</span><span>WBS</span><span>Cá nhân và nhóm</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Gồm tính đường găng bằng tay, dựng WBS nhiều cấp trong MS Project và soi một kế hoạch có lỗi.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+        <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+          <p class="eyebrow">ĐỀ BÀI</p>
+          <h2>Tự tính trước, để phần mềm kiểm lại sau</h2>
+          <p>MS Project luôn cho ra một ngày kết thúc, kể cả khi kế hoạch sai. Người lập kế hoạch phải nhận ra con số vô lý trước khi khách hàng nhận ra.</p>
+        </section>
+
+        <section class="lesson-section" id="bai-loi">
+          <p class="eyebrow">BÀI LÕI TẠI LỚP</p>
+          <h2>Tính bằng tay rồi dựng lịch</h2>
+          <p>Làm cá nhân, không dùng AI.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mã</th><th>Công việc</th><th>O</th><th>M</th><th>P</th><th>Sau việc</th></tr>
+            <tr><td><strong>A</strong></td><td>Phân tích yêu cầu</td><td>3</td><td>4</td><td>5</td><td></td></tr>
+            <tr><td><strong>B</strong></td><td>Thiết kế</td><td>4</td><td>6</td><td>8</td><td>A</td></tr>
+            <tr><td><strong>C</strong></td><td>Mua và cài máy chủ</td><td>2</td><td>4</td><td>12</td><td>A</td></tr>
+            <tr><td><strong>D</strong></td><td>Lập trình</td><td>7</td><td>9</td><td>17</td><td>B</td></tr>
+            <tr><td><strong>E</strong></td><td>Chuyển dữ liệu cũ</td><td>4</td><td>7</td><td>10</td><td>C</td></tr>
+            <tr><td><strong>F</strong></td><td>Kiểm thử</td><td>3</td><td>5</td><td>7</td><td>D, E</td></tr>
+          </table></div>
+          <ol class="question-list bai-list">
+            <li id="bai-3-1" data-no="3.1">Tính thời lượng kỳ vọng của từng việc bằng công thức PERT.<span class="bai-check"><strong>Tự kiểm tra:</strong> Cả sáu kết quả đều là số nguyên.</span></li>
+            <li id="bai-3-2" data-no="3.2">Tính bằng tay ngày bắt đầu sớm, xong sớm, xong muộn và slack. Ghi đường găng và tổng số ngày.</li>
+            <li id="bai-3-3" data-no="3.3">Nhập vào MS Project với thời lượng kỳ vọng, hiện <code>Critical Tasks</code> và cột <code>Total Slack</code>. So với bài tính tay.<span class="bai-check"><strong>Tự kiểm tra:</strong> Nếu lệch, kiểm tra ngày nghỉ và các việc còn ở chế độ Manually Scheduled.</span></li>
+            <li id="bai-3-4" data-no="3.4">Việc C rơi vào trường hợp bi quan. Dự án có trễ không? Trả lời bằng lập luận về slack trước, kiểm bằng MS Project sau.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="wbs-website">
+          <p class="eyebrow">WBS WEBSITE</p>
+          <h2>Dựng WBS cho dự án Xây dựng website</h2>
+          <p>Dựng cây sau trong MS Project, hiện cột WBS để kiểm tra mã. Thời lượng do bạn tự ước lượng và phải giải thích được.</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nhánh</th><th>Các phần bên trong</th></tr>
+            <tr><td><strong>1.1 Kế hoạch</strong></td><td>Xác định sản phẩm; Sự chấp thuận của các bên</td></tr>
+            <tr><td><strong>1.2 Xác định</strong></td><td>Phát triển yêu cầu (kinh doanh, hệ thống); Thiết kế mức quan niệm (dữ liệu, quy trình); Thiết kế kiến trúc (đánh giá, lựa chọn phương pháp); Lập danh mục vật tư; Mua sắm tài nguyên (nhân lực, phần cứng, phần mềm, thuê đường truyền)</td></tr>
+            <tr><td><strong>1.3 Xây dựng</strong></td><td>Thiết kế chi tiết (dữ liệu, luồng kinh doanh, giao diện, tiêu chuẩn nội bộ, tiêu chuẩn công nghiệp); Kế hoạch kiểm tra cấp cao; Mã và kiểm tra đơn vị (dữ liệu, logic, giao diện web); Cài đặt hệ thống</td></tr>
+            <tr><td><strong>1.4 Kiểm thử</strong></td><td>Thực thi (hệ thống, UAT, hiệu suất); Phân tích lỗi; Kiểm chứng sẵn sàng</td></tr>
+            <tr><td><strong>1.5 Triển khai</strong></td><td>Bàn giao (đào tạo, tài liệu, phần cứng, phần mềm); Ngừng hệ thống cũ</td></tr>
+            <tr><td><strong>1.6 Quản lý dự án</strong></td><td>Tự chia thành ít nhất 3 việc</td></tr>
+          </table></div>
+          <ol class="question-list bai-list">
+            <li id="bai-3-5" data-no="3.5">Dựng đủ cây, mọi việc ở mức lá có thời lượng và phụ thuộc.<span class="bai-check"><strong>Tự kiểm tra:</strong> Không có việc lá nào thiếu việc đứng trước, trừ việc đầu tiên. Không nối phụ thuộc vào dòng tổng.</span></li>
+            <li id="bai-3-6" data-no="3.6">Dùng mỗi kiểu SS và FF ít nhất một lần ở chỗ hợp lý, thêm một lag. Ghi lý do vào <code>Notes</code> của việc đó.</li>
+            <li id="bai-3-7" data-no="3.7">Nhánh "Ngừng hệ thống cũ" nên phụ thuộc vào việc nào? Nêu hậu quả nếu nối sai.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="soi-loi">
+          <p class="eyebrow">SOI LỖI</p>
+          <h2>Kế hoạch 18 dòng có ít nhất 7 vấn đề</h2>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>ke-hoach-loi.csv</strong><span>File CSV · 18 dòng gồm mã WBS, tên việc, số ngày, việc đứng trước, người làm</span></div>
+            <a class="dark-button" href="../../assets/file/is208/ke-hoach-loi.csv" download>Tải file <span>↓</span></a>
+          </div>
+          <p>Kế hoạch này của một nhóm khác làm cho phòng khám An Bình. Tìm ít nhất 7 vấn đề, trong đó có lỗi về WBS, lỗi về phụ thuộc và lỗi về ước lượng. Với mỗi vấn đề ghi dòng, lý do và cách sửa.</p>
+          <div class="inline-warning"><strong>Thử nhập vào MS Project:</strong> Một số lỗi phần mềm sẽ báo ngay, số khác phần mềm vẫn vui vẻ vẽ ra biểu đồ Gantt rất đẹp. Loại thứ hai nguy hiểm hơn.</div>
+        </section>
+
+        <section class="lesson-section" id="lab-ai">
+          <p class="eyebrow">LAB AI TẠI LỚP</p>
+          <h2>Ước lượng kín, người đấu với AI</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-AI3-1" data-no="AI3.1">Chọn 5 việc trong WBS của nhóm. Mỗi người tự viết ba con số O, M, P ra giấy, <strong>úp lại</strong>, rồi mở cùng lúc. Người đưa số cao nhất và thấp nhất giải thích. Chỉ khi nhóm chốt xong mới hỏi AI.<span class="bai-check"><strong>Tự kiểm tra:</strong> Bảng có 4 cột: Khoảng chênh trong nhóm, số nhóm chốt, số của AI, lý do giữ hoặc đổi.</span></li>
+            <li id="bai-AI3-2" data-no="AI3.2">Nhờ AI xuất WBS cấp 3 thành bảng CSV gồm ID, Name, Duration, Predecessors rồi mở trong MS Project. Ghi lại mọi lỗi phát hiện được và lỗi nào chỉ thấy <strong>sau khi</strong> nhập.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có ít nhất một lỗi về nghiệp vụ, không chỉ lỗi định dạng.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="ve-nha">
+          <p class="eyebrow">VỀ NHÀ</p>
+          <h2>Kế hoạch của nhóm</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-3-8" data-no="3.8">Dựng <code>Kehoach.mpp</code> cho đề tài: WBS ít nhất 3 cấp, thời lượng, phụ thuộc, mốc, ngày nghỉ lễ rơi vào thời gian dự án.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có từ 25 việc lá trở lên và nhánh quản lý dự án.</span></li>
+            <li id="bai-3-9" data-no="3.9">Với 5 việc lớn nhất, ghi ba con số O, M, P và căn cứ của từng con số.</li>
+            <li id="bai-3-10" data-no="3.10">Lập danh sách tài nguyên trong file .doc: Người (số năm kinh nghiệm, lương mỗi giờ, lịch tuần), máy, thiết bị, phần mềm.</li>
+            <li id="bai-3-11" data-no="3.11">Nhờ AI nháp WBS bằng <a href="cong-cu.html#prompt">prompt P3</a>. Nộp bảng ba cột: AI có mà nhóm thiếu, AI bịa, AI quên.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="on-tap">
+          <p class="eyebrow">ÔN TẬP</p>
+          <h2>Câu hỏi cho phần vấn đáp</h2>
+          <ol class="question-list">
+            <li>Vì sao một dự án có thể có nhiều hơn một đường găng?</li>
+            <li>Việc có slack 2 ngày, bạn có báo cho người làm biết con số đó không? Vì sao?</li>
+            <li>Khi nào nên chia nhỏ thêm một việc, khi nào nên dừng?</li>
+            <li>Chỉ một việc trên Gantt của nhóm. Nếu việc đó trễ 4 ngày thì những việc nào bị đẩy lùi?</li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-3.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 3: WBS, ước lượng và đường găng</span></a>
+          <a href="week-4.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 4: Tài nguyên, chi phí và theo dõi</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=21"></script>
+  <script src="../../assets/js/course.js?v=18"></script>
+</body>
+</html>

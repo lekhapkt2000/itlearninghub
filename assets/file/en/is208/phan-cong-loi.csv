@@ -1,0 +1,17 @@
+﻿Row,Task,Person,Units,Starts on day,Days,Hours,Rate (VND/hour),Amount (VND)
+1,Interview the clinic,Lan,100%,1,2,16,150000,2400000
+2,Write the requirements document,Lan,100%,3,3,24,150000,3600000
+3,Database design,Minh,100%,6,4,32,140000,4480000
+4,UI design,Hà,100%,6,6,48,120000,5760000
+5,Server setup,Minh,100%,6,3,24,140000,3360000
+6,Write test cases,Phúc,100%,6,3,24,100000,2400000
+7,Backend development,Minh,100%,10,12,96,140000,13440000
+8,Frontend development,Hà,100%,12,8,64,12000,768000
+9,Integration,Minh,100%,22,4,40,140000,5600000
+10,Enter the doctor list,Data entry,300%,22,5,120,60000,7200000
+11,System testing,Phúc,100%,26,5,40,100000,4400000
+12,"UAT, bug fixing",,100%,31,4,32,,
+13,Training,Lan,100%,31,3,24,150000,3600000
+14,Write the user guide,Phúc,50%,31,4,16,100000,1600000
+15,Handover (milestone),Lan,100%,34,0,0,150000,0
+16,Message fees (Cost resource),,,31,,,,1200000

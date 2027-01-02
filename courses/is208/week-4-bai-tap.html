@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Bài tập Tuần 4 - Gán tài nguyên, tính chi phí, lưu baseline và cập nhật tiến độ trong MS Project.">
+  <title>Bài tập Tuần 4 · Tài nguyên, chi phí và theo dõi - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-4-bai-tap.html" class="active">VI</a><a href="../../en/courses/is208/week-4-bai-tap.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="week-4.html">‹ Quay lại Tuần 4</a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS208</a><span>/</span><a href="week-4.html">Tuần 4</a><span>/</span>Bài tập</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">TUẦN 4 · BÀI TẬP THỰC HÀNH</span>
+        <h1>Bài tập Tuần 4</h1>
+        <div class="week-meta"><span>IS208</span><span>Resource, Baseline</span><span>Cá nhân và nhóm</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px">Gồm khai báo tài nguyên, phân công, lưu baseline và cập nhật tiến độ cho dự án An Bình.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-content" style="max-width:1000px;margin:28px auto 0">
+        <section class="lesson-section" style="padding-top:0;border-top:0" id="de-bai">
+          <p class="eyebrow">ĐỀ BÀI</p>
+          <h2>Từ một lịch đẹp đến một lịch có người làm và có giá tiền</h2>
+          <p>Kế hoạch chưa có tài nguyên thì chưa phải kế hoạch. Tuần này mỗi con số trên màn hình phải khớp với con số bạn tính tay.</p>
+        </section>
+
+        <section class="lesson-section" id="bai-loi">
+          <p class="eyebrow">BÀI LÕI TẠI LỚP</p>
+          <h2>Tài nguyên và phân công</h2>
+          <p>Làm cá nhân, không dùng AI. Dùng lịch An Bình đã dựng theo <a href="week-3.html#duong-gang">bảng 12 dòng ở Tuần 3</a>.</p>
+          <ol class="question-list bai-list">
+            <li id="bai-4-1" data-no="4.1">Khai báo Lan, Minh, Hà, Phúc trong Resource Sheet theo <a href="week-4.html#tai-nguyen">bảng tài nguyên</a>, rồi gán đúng người cho từng việc.<span class="bai-check"><strong>Tự kiểm tra:</strong> Tổng chi phí đúng 59,68 triệu đồng và tổng Work đúng 456 giờ.</span></li>
+            <li id="bai-4-2" data-no="4.2">Phúc nghỉ phép thứ Hai và thứ Ba của tuần diễn ra việc H. Nhập vào lịch riêng của Phúc. Ngày kết thúc dự án đổi thế nào, chi phí có đổi không? Dự đoán trước, kiểm sau.</li>
+            <li id="bai-4-3" data-no="4.3">Thêm tài nguyên Cost tên "Phí tin nhắn", gán cho việc I với giá trị 1,2 triệu đồng.</li>
+            <li id="bai-4-4" data-no="4.4">Gán thêm Hà vào việc G hai lần, một lần tắt và một lần bật Effort driven. Ghi Duration, Work, Cost của cả hai trường hợp vào một bảng và nhận xét. Sau đó hoàn tác về một người.<span class="bai-check"><strong>Tự kiểm tra:</strong> Lần bật Effort driven phải cho Duration giảm một nửa còn Work giữ nguyên.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="theo-doi">
+          <p class="eyebrow">THEO DÕI</p>
+          <h2>Baseline và cập nhật tiến độ</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-4-5" data-no="4.5">Bỏ ngày nghỉ của Phúc ở bài 4.2, lưu baseline cho cả dự án, hiện thanh baseline trên Gantt và mở bảng Variance.<span class="bai-check"><strong>Tự kiểm tra:</strong> Ngay sau khi lưu, mọi ô Variance bằng 0. Tên Minh có thể hiện đỏ trong Resource Sheet, cứ để nguyên, Tuần 5 sẽ xử lý.</span></li>
+            <li id="bai-4-6" data-no="4.6">Cập nhật tiến độ tại <strong>cuối ngày 15</strong> theo bảng dưới. Không dùng nút phần trăm cho việc D và E.</li>
+          </ol>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Việc</th><th>Thực tế</th></tr>
+            <tr><td><strong>A</strong></td><td>Đúng kế hoạch</td></tr>
+            <tr><td><strong>B</strong></td><td>Xong sớm 1 ngày</td></tr>
+            <tr><td><strong>C</strong></td><td>Xong trễ 2 ngày</td></tr>
+            <tr><td><strong>D</strong></td><td>Bắt đầu đúng ngày baseline, cần tổng cộng 14 ngày</td></tr>
+            <tr><td><strong>E</strong></td><td>Bắt đầu ngay sau C, dự kiến vẫn mất 8 ngày</td></tr>
+            <tr><td><strong>L, F</strong></td><td>Đúng kế hoạch</td></tr>
+          </table></div>
+          <ol class="question-list bai-list">
+            <li id="bai-4-7" data-no="4.7">Ngày bàn giao mới là ngày thứ mấy của dự án? Việc nào gây ra độ trễ? Slack 2 ngày của nhánh giao diện còn lại bao nhiêu?</li>
+            <li id="bai-4-8" data-no="4.8">Viết báo cáo tiến độ tối đa 120 từ cho trưởng phòng khám, người không biết Gantt là gì.<span class="bai-check"><strong>Tự kiểm tra:</strong> Có ngày bàn giao mới, nguyên nhân và <strong>một</strong> việc cần khách hàng quyết định.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="soi-loi">
+          <p class="eyebrow">SOI LỖI</p>
+          <h2>Bảng phân công 16 dòng có 6 vấn đề</h2>
+          <div class="download-card">
+            <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 9l4 4 4-4"/><path d="M4 16.5h12"/></svg></span>
+            <div class="download-card-body"><strong>phan-cong-loi.csv</strong><span>File CSV · 16 dòng gồm việc, người, units, số ngày, số giờ, đơn giá, thành tiền</span></div>
+            <a class="dark-button" href="../../assets/file/is208/phan-cong-loi.csv" download>Tải file <span>↓</span></a>
+          </div>
+          <p>Tìm 6 vấn đề. Có vấn đề thấy ngay trong một dòng, có vấn đề chỉ lộ ra khi so các dòng với nhau.</p>
+          <div class="inline-ok"><strong>Gợi ý cách làm:</strong> Lập thêm cột tính lại Work và Cost, sau đó lọc theo từng người và xếp theo ngày.</div>
+        </section>
+
+        <section class="lesson-section" id="lab-ai">
+          <p class="eyebrow">LAB AI TẠI LỚP</p>
+          <h2>Từ lời nói đến con số</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-AI4-1" data-no="AI4.1">Đưa <a href="week-4.html#ai">biên bản họp ngày 10</a> cho AI hai lần: Một lần chỉ nói "lập bảng cập nhật tiến độ", một lần dùng prompt có HỎI LẠI. So sánh từng ô.<span class="bai-check"><strong>Tự kiểm tra:</strong> Liệt kê đủ các ô lần đầu AI đã tự điền mà biên bản không nói.</span></li>
+            <li id="bai-AI4-2" data-no="AI4.2">Ghi âm hoặc chép lại 3 phút nhóm tự báo cáo tiến độ đồ án, rồi làm lại quy trình trên. Thành viên nào phải trả lời nhiều câu HỎI LẠI nhất, và lần sau nên báo cáo thế nào?<span class="bai-check"><strong>Tự kiểm tra:</strong> Xóa tên thật trước khi dán vào công cụ AI.</span></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="ve-nha">
+          <p class="eyebrow">VỀ NHÀ</p>
+          <h2>Kế hoạch có người và có giá</h2>
+          <ol class="question-list bai-list">
+            <li id="bai-4-9" data-no="4.9">Hoàn thiện <code>Kehoach.mpp</code> của nhóm: Resource Sheet, lịch riêng, phân công cho mọi việc lá, chi phí ngoài nhân công. Mỗi đơn giá có nguồn.<span class="bai-check"><strong>Tự kiểm tra:</strong> Lọc các việc không có tài nguyên, kết quả phải rỗng, trừ các mốc.</span></li>
+            <li id="bai-4-10" data-no="4.10">Lưu baseline, sau đó lưu thành file mới <code>DuLieuThucTe.mpp</code>. Từ nay <code>Kehoach.mpp</code> không sửa nữa.</li>
+            <li id="bai-4-11" data-no="4.11">Chọn các <a href="do-an.html#su-co">thẻ sự cố</a> cho đồ án và cập nhật thực tế đến khoảng giữa dự án.</li>
+            <li id="bai-4-12" data-no="4.12">Đưa bảng chi phí cho AI và yêu cầu tìm khoản bị thiếu. Kiểm lại từng gợi ý: Khoản nào thật sự cần, khoản nào không thuộc dự án này?</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="on-tap">
+          <p class="eyebrow">ÔN TẬP</p>
+          <h2>Câu hỏi cho phần vấn đáp</h2>
+          <ol class="question-list">
+            <li>Gán thêm người mà Duration không đổi. Vì sao và sửa ở đâu?</li>
+            <li>Vì sao không được cập nhật thực tế khi chưa lưu baseline?</li>
+            <li>Người có Max. Units 50% được gán 100% cho một việc. Chuyện gì xảy ra?</li>
+            <li>Dự án tốn đúng ngân sách đến hôm nay. Vì sao điều đó chưa chắc là tin tốt?</li>
+          </ol>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-4.html"><span class="nav-dir">‹ QUAY LẠI</span><span class="nav-title">Tuần 4: Tài nguyên, chi phí và theo dõi</span></a>
+          <a href="week-5.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 5: Cân bằng tài nguyên, rủi ro và EVM</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=21"></script>
+  <script src="../../assets/js/course.js?v=18"></script>
+</body>
+</html>

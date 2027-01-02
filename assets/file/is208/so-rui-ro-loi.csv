@@ -1,0 +1,13 @@
+﻿Mã,Rủi ro,Xác suất,Tác hại,Điểm,Ưu tiên,Chiến lược,Hành động,Dấu hiệu báo trước,Người theo dõi
+R01,Minh nghỉ việc khi backend đang dở,3,9,27,Trung bình,Giảm thiểu,Hà đọc mã của Minh mỗi tuần,Minh xin nghỉ phép nhiều,Lan
+R02,Quy tắc hủy lịch thay đổi giữa chừng,7,5,35,Trung bình,Giảm thiểu,Làm màn hình cấu hình thay vì ghi cứng trong mã,Hai người trả lời khác nhau về quy tắc,Lan
+R03,Dịch vụ gửi tin nhắn ngừng hoạt động,2,6,12,Thấp,Chuyển giao,Ghi cam kết bồi thường vào hợp đồng,Tỉ lệ gửi lỗi trên 2%,Phúc
+R04,Máy chủ thử nghiệm đã hỏng từ hôm qua,10,7,70,Cao,Giảm thiểu,Mượn máy khác để chạy thử,Không đăng nhập được máy chủ,Minh
+R05,Bác sĩ không thu xếp được thời gian phỏng vấn,6,6,26,Trung bình,Giảm thiểu,Gửi bảng hỏi trước và hẹn hai khung giờ,Chưa xác nhận lịch sau 2 ngày,Lan
+R06,Đợt thanh toán thứ hai bị chậm,4,8,32,Trung bình,Né tránh,Để sẵn 10 triệu đồng dự phòng để trả lương,Chưa nhận biên bản nghiệm thu đợt một,Lan
+R07,Lộ dữ liệu sức khỏe của bệnh nhân,2,10,20,Trung bình,Giảm thiểu,Phân quyền theo vai trò và ghi lại mọi lần xem,Có lượt xem ngoài giờ làm việc,Minh
+R08,Người duyệt đi công tác đúng tuần nghiệm thu,5,7,35,Thấp,Giảm thiểu,Xin chỉ định người duyệt thay bằng văn bản,Chưa chốt lịch nghiệm thu trước 2 tuần,Lan
+R09,Rủi ro về nhân sự,5,5,25,Trung bình,Giảm thiểu,Quan tâm tới nhân viên,Tinh thần làm việc giảm,Lan
+R10,Tính năng mới xen vào mà không được tính thêm thời gian,7,6,42,Cao,Giảm thiểu,Ghi mọi yêu cầu vào bảng thay đổi và chờ duyệt,Có hơn 2 yêu cầu miệng trong một tuần,
+R11,Kỳ nghỉ lễ rơi vào giai đoạn kiểm thử,3,4,12,Thấp,Né tránh,Dời giai đoạn kiểm thử sang sau kỳ nghỉ,Tích hợp trễ hơn 2 ngày,Phúc
+R12,Bệnh nhân lớn tuổi không tự đặt lịch được,5,8,40,Cao,Giảm thiểu,Cho 10 người lớn tuổi dùng thử trước khi xây dựng,Hơn 3 người dùng thử bỏ cuộc,Hà

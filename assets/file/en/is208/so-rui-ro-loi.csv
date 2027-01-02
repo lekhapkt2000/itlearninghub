@@ -1,0 +1,13 @@
+﻿ID,Risk,Probability,Impact,Score,Priority,Strategy,Action,Warning sign,Watched by
+R01,Minh quits with the backend half done,3,9,27,Medium,Mitigate,Hà reads Minh's code every week,Minh takes a lot of leave,Lan
+R02,The cancellation rule changes midway,7,5,35,Medium,Mitigate,Build a settings screen instead of hard-coding,Two people give different answers about the rule,Lan
+R03,The message service goes down,2,6,12,Low,Transfer,Put compensation in the contract,More than 2% of messages fail,Phúc
+R04,The test server has been broken since yesterday,10,7,70,High,Mitigate,Borrow another machine for testing,Nobody can log in to the server,Minh
+R05,Doctors cannot find time for interviews,6,6,26,Medium,Mitigate,Send a questionnaire first and offer two time slots,No confirmation after 2 days,Lan
+R06,The second payment is late,4,8,32,Medium,Avoid,Keep 10 million VND in reserve to pay salaries,No acceptance record for the first payment yet,Lan
+R07,Patients' health data leaks,2,10,20,Medium,Mitigate,Role-based access and a log of every view,Records viewed outside working hours,Minh
+R08,The approver is away in the acceptance week,5,7,35,Low,Mitigate,Ask for a substitute approver in writing,Acceptance date not fixed 2 weeks ahead,Lan
+R09,Staffing risk,5,5,25,Medium,Mitigate,Care for the staff,Lower morale,Lan
+R10,New features slip in without extra time,7,6,42,High,Mitigate,Record every request in the change log and wait for approval,More than 2 verbal requests in a week,
+R11,A public holiday falls in the testing phase,3,4,12,Low,Avoid,Move the testing phase to after the holiday,Integration is more than 2 days late,Phúc
+R12,Older patients cannot book by themselves,5,8,40,High,Mitigate,Let 10 older people try it before building,More than 3 trial users give up,Hà

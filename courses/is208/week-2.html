@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IS208 Tuần 2 - Khảo sát hiện trạng, viết yêu cầu đo được, chốt phạm vi trong SOW và quản lý thay đổi.">
+  <title>Tuần 2 · Khảo sát, yêu cầu và phạm vi - IS208</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon-512.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=43">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=71">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="IT Learning Hub trang chủ"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a>
+      </nav>
+      <div class="topbar-actions"><div class="lang-switch"><a href="week-2.html" class="active">VI</a><a href="../../en/courses/is208/week-2.html">EN</a></div><button class="mobile-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button><a class="outline-button" href="../../index.html#mon-hoc">Tất cả môn học <span>›</span></a></div>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <p class="breadcrumb"><a href="../../index.html">Trang chủ</a><span>/</span><a href="index.html">IS208</a><span>/</span>Tuần 2</p>
+    <div class="week-header">
+      <div class="week-header-content">
+        <span class="week-tag">BUỔI 02</span>
+        <h1>Khảo sát, yêu cầu và phạm vi</h1>
+        <div class="week-meta"><span>5 tiết</span><span>Khảo sát</span><span>Phạm vi</span></div>
+        <p style="max-width:680px;color:var(--muted);font-size:13px;margin-top:10px"><strong>Mục tiêu:</strong> Hỏi đúng người, viết được yêu cầu kiểm tra được và khóa phạm vi bằng một bản SOW chặt chẽ.</p>
+      </div>
+      <div class="week-header-illustration" aria-hidden="true">
+        <div class="whi-card whi-card-back"></div>
+        <div class="whi-card whi-card-front">
+          <div class="whi-table">
+            <div class="whi-row whi-row-head"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+            <div class="whi-row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="whi-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><path d="M10 10l7.5 7.5"/><path d="M15 13l2-2"/><path d="M16.5 15.5l1.5-1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Điều hướng IS208">
+      <a href="index.html">Tổng quan</a>
+      <a href="danh-gia.html">Đánh giá</a>
+      <a href="week-1.html">Tuần 1</a>
+      <a href="week-2.html" class="active">Tuần 2</a>
+      <a href="week-3.html">Tuần 3</a>
+      <a href="week-4.html">Tuần 4</a>
+      <a href="week-5.html">Tuần 5</a>
+      <a href="week-6.html">Tuần 6</a>
+      <a href="do-an.html">Đồ án</a>
+      <a href="cong-cu.html">Công cụ</a>
+    </nav>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label="Mục lục">
+        <span class="side-label">TRONG TUẦN NÀY</span>
+        <a href="#buoi-hoc" data-toc><b>01</b> Buổi học</a>
+        <a href="#khao-sat" data-toc><b>02</b> Khảo sát</a>
+        <a href="#ky-thuat" data-toc><b>03</b> Kỹ thuật</a>
+        <a href="#chuc-nang" data-toc><b>04</b> Chức năng</a>
+        <a href="#phi-chuc-nang" data-toc><b>05</b> Phi chức năng</a>
+        <a href="#sow-chat" data-toc><b>06</b> SOW chặt</a>
+        <a href="#thay-doi" data-toc><b>07</b> Thay đổi</a>
+        <a href="#ai" data-toc><b>08</b> Học cùng AI</a>
+      </nav>
+      <div class="lesson-content">
+        <section class="lesson-section" id="buoi-hoc">
+          <p class="eyebrow">01 · BUỔI HỌC</p>
+          <h2>5 tiết hôm nay, lúc nào tắt AI, lúc nào bật?</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Tiết</th><th>Hoạt động</th><th>AI</th></tr>
+            <tr><td><strong>1</strong></td><td>Khảo sát ba mặt, bốn kỹ thuật thu thập</td><td><strong>Tắt</strong></td></tr>
+            <tr><td><strong>2</strong></td><td>Bài lõi: Đọc ghi chép khảo sát của một khoa</td><td><strong>Tắt</strong>: Tự tìm chỗ thiếu</td></tr>
+            <tr><td><strong>3</strong></td><td>Lab AI: Phỏng vấn khách hàng do AI đóng vai</td><td><strong>Bật</strong>: Luyện đặt câu hỏi</td></tr>
+            <tr><td><strong>4</strong></td><td>Viết lại yêu cầu, soi bảng 14 yêu cầu</td><td><strong>Kiểm</strong>: Gắn nhãn nguồn cho từng yêu cầu</td></tr>
+            <tr><td><strong>5</strong></td><td>Nhóm đổi SOW, đóng vai khách đòi thêm tính năng</td><td><strong>Tắt</strong>: Người thật mặc cả với người thật</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="khao-sat">
+          <p class="eyebrow">02 · KHẢO SÁT</p>
+          <h2>Khảo sát ba mặt của tổ chức</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Mặt</th><th>Cần biết</th><th>Câu hỏi ở phòng khám An Bình</th></tr>
+            <tr><td><strong>Tổ chức</strong></td><td>Sơ đồ phòng ban, ai quyết định, ai dùng hệ thống</td><td>Ai được hủy lịch của bệnh nhân?</td></tr>
+            <tr><td><strong>Nghiệp vụ</strong></td><td>Có mấy quy trình, mỗi quy trình gồm bước nào, tần suất, khối lượng, vướng ở đâu</td><td>Một ngày có bao nhiêu cuộc gọi đặt lịch, bao nhiêu cuộc nhỡ?</td></tr>
+            <tr><td><strong>Tin học</strong></td><td>Phần cứng, phần mềm, mạng, trình độ sử dụng</td><td>Lịch hẹn đang lưu ở sổ giấy, Excel hay phần mềm?</td></tr>
+          </table></div>
+          <p>Kết quả khảo sát phải có <strong>con số</strong>. "Tổng đài thường quá tải" không giúp được gì. "Mỗi sáng có khoảng 60 cuộc gọi, 15 cuộc không ai bắt máy" thì cho biết hệ thống phải giải quyết điều gì và đo thành công ra sao.</p>
+        </section>
+
+        <section class="lesson-section" id="ky-thuat">
+          <p class="eyebrow">03 · KỸ THUẬT</p>
+          <h2>Bốn cách thu thập thông tin</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Cách</th><th>Mạnh ở</th><th>Yếu ở</th><th>Dùng khi</th></tr>
+            <tr><td><strong>Phỏng vấn</strong></td><td>Hỏi sâu, hỏi được lý do</td><td>Tốn thời gian, phụ thuộc người hỏi</td><td>Gặp người quyết định, người nắm quy trình</td></tr>
+            <tr><td><strong>Bảng hỏi</strong></td><td>Nhiều người, dễ tổng hợp</td><td>Không hỏi lại được</td><td>Cần ý kiến của bệnh nhân</td></tr>
+            <tr><td><strong>Nghiên cứu tài liệu</strong></td><td>Có số liệu, biểu mẫu thật</td><td>Tài liệu có thể đã cũ</td><td>Bắt đầu khảo sát, trước khi phỏng vấn</td></tr>
+            <tr><td><strong>Quan sát</strong></td><td>Thấy việc thật, khác với lời kể</td><td>Người bị quan sát có thể làm khác đi</td><td>Nghi quy trình trên giấy không giống thực tế</td></tr>
+          </table></div>
+          <div class="inline-ok"><strong>Dùng ít nhất hai cách cho một thông tin quan trọng:</strong> Người quản lý nói "đặt lịch mất 1 phút", quan sát 10 cuộc gọi lại thấy trung bình 4 phút. Chênh lệch đó là phát hiện đáng giá nhất của buổi khảo sát.</div>
+        </section>
+
+        <section class="lesson-section" id="chuc-nang">
+          <p class="eyebrow">04 · YÊU CẦU CHỨC NĂNG</p>
+          <h2>Năm nhóm yêu cầu chức năng</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nhóm</th><th>Hệ thống phải</th><th>Ví dụ</th></tr>
+            <tr><td><strong>Lưu trữ</strong></td><td>Ghi lại thông tin gì</td><td>Lưu lịch hẹn gồm bệnh nhân, bác sĩ, ngày giờ, lý do khám</td></tr>
+            <tr><td><strong>Tra cứu</strong></td><td>Tìm theo tiêu chí nào</td><td>Tìm lịch trống theo chuyên khoa và ngày</td></tr>
+            <tr><td><strong>Tính toán</strong></td><td>Tính theo công thức nào</td><td>Số lịch còn trống bằng số suất của ca trừ số lịch đã xác nhận</td></tr>
+            <tr><td><strong>Báo cáo</strong></td><td>Tổng hợp gì, cho ai, khi nào</td><td>Số lượt khám theo bác sĩ, mỗi tuần, cho trưởng phòng khám</td></tr>
+            <tr><td><strong>Tự động</strong></td><td>Tự làm gì khi có sự kiện nào</td><td>Gửi tin nhắn nhắc lịch trước giờ khám 24 giờ</td></tr>
+          </table></div>
+        </section>
+
+        <section class="lesson-section" id="phi-chuc-nang">
+          <p class="eyebrow">05 · YÊU CẦU PHI CHỨC NĂNG</p>
+          <h2>Viết sao cho kiểm tra được</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Loại</th><th>Viết chưa đạt</th><th>Viết lại để kiểm tra được</th></tr>
+            <tr><td><strong>Giao diện</strong></td><td>Giao diện đẹp, dễ dùng</td><td>8 trên 10 người dùng thử đặt được lịch trong 2 phút mà không cần hướng dẫn</td></tr>
+            <tr><td><strong>Hiệu suất</strong></td><td>Hệ thống chạy nhanh</td><td>95% lượt tìm lịch trống trả kết quả trong 2 giây khi có 200 người dùng cùng lúc</td></tr>
+            <tr><td><strong>Vận hành</strong></td><td>Hoạt động ổn định</td><td>Hoạt động 24/7, tổng thời gian ngừng không quá 4 giờ mỗi tháng</td></tr>
+            <tr><td><strong>Bảo mật</strong></td><td>Dữ liệu an toàn</td><td>Nhân viên lễ tân không xem được nội dung bệnh án, mọi lần xem đều được ghi lại</td></tr>
+            <tr><td><strong>Văn hóa, pháp lý</strong></td><td>Đúng quy định</td><td>Giá hiển thị bằng đồng, có bước xin đồng ý khi thu dữ liệu sức khỏe</td></tr>
+          </table></div>
+          <div class="definition"><strong>Yêu cầu kiểm tra được.</strong> Hai người không quen nhau đọc cùng một yêu cầu, tự kiểm tra và đi đến cùng một kết luận đạt hay không đạt.</div>
+          <div class="quick-check">
+            <p class="eyebrow">KIỂM TRA NHANH</p>
+            <p class="qc-question">Yêu cầu nào dưới đây kiểm tra được?</p>
+            <div class="qc-options">
+              <button class="qc-option" type="button" data-correct="false">Hệ thống phải thân thiện với người lớn tuổi</button>
+              <button class="qc-option" type="button" data-correct="true">Cỡ chữ tối thiểu 16px và có thể phóng to 200% mà không mất nội dung</button>
+              <button class="qc-option" type="button" data-correct="false">Hệ thống phải hiện đại, bắt kịp xu hướng</button>
+            </div>
+            <div class="qc-feedback correct">✓ Chính xác! Có con số và điều kiện rõ ràng nên ai đo cũng ra cùng kết quả.</div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="sow-chat">
+          <p class="eyebrow">06 · VIẾT SOW CHO CHẶT</p>
+          <h2>Ba lỗi khiến SOW mất tác dụng</h2>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Lỗi</th><th>Ví dụ</th><th>Viết lại</th></tr>
+            <tr><td><strong>Giả định viết thành câu hỏi</strong></td><td>Khách hàng có cung cấp máy chủ không?</td><td>Khách hàng cung cấp máy chủ trước ngày thứ 20. Nếu trễ, ngày bàn giao lùi tương ứng</td></tr>
+            <tr><td><strong>Bỏ trống phần không làm</strong></td><td>Nội dung không làm: (trống)</td><td>Không làm thanh toán trực tuyến, không làm ứng dụng di động, không nhập lại hồ sơ giấy cũ</td></tr>
+            <tr><td><strong>Ràng buộc không có giới hạn trên</strong></td><td>Khoảng 2 tháng, khoảng 5.000 USD</td><td>Mục tiêu 2 tháng, tối đa 2,5 tháng. Mục tiêu 5.000 USD, tối đa 6.000 USD</td></tr>
+          </table></div>
+          <p>Giả định sai là nguồn rủi ro. Mỗi giả định trong SOW sẽ thành ít nhất một dòng trong sổ rủi ro ở <a href="week-5.html#rui-ro">Tuần 5</a>.</p>
+        </section>
+
+        <section class="lesson-section" id="thay-doi">
+          <p class="eyebrow">07 · QUẢN LÝ THAY ĐỔI</p>
+          <h2>Khi khách hàng muốn thêm một chút</h2>
+          <div class="definition"><strong>Scope creep.</strong> Phạm vi phình dần qua nhiều yêu cầu nhỏ không được ghi nhận, không được tính thêm thời gian và chi phí.</div>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>#</th><th>Ngày</th><th>Yêu cầu thay đổi</th><th>Ảnh hưởng</th><th>Quyết định</th><th>Người duyệt</th></tr>
+            <tr><td>1</td><td>Ngày 12</td><td>Bệnh nhân chỉ được hủy lịch trước giờ khám 6 giờ</td><td>Thêm 1 ngày backend, không đổi ngày bàn giao</td><td>Chấp nhận</td><td>Trưởng phòng khám</td></tr>
+            <tr><td>2</td><td>Ngày 18</td><td>Xác thực đăng nhập bằng mã gửi qua tin nhắn</td><td>Thêm 3 ngày backend, lùi bàn giao 3 ngày, thêm phí tin nhắn</td><td>Chuyển sang giai đoạn 2</td><td>Trưởng phòng khám</td></tr>
+          </table></div>
+          <div class="inline-warning"><strong>Từ chối không phải lựa chọn duy nhất:</strong> Với mỗi thay đổi, đưa ra ít nhất hai phương án kèm giá phải trả, ví dụ làm ngay và lùi 3 ngày, hoặc làm ngay và bỏ một tính năng khác.</div>
+        </section>
+
+        <section class="lesson-section" id="ai">
+          <p class="eyebrow">08 · HỌC CÙNG AI</p>
+          <h2>Vai của AI tuần này: Khách hàng khó phỏng vấn</h2>
+          <p>Đi khảo sát thật chỉ có một cơ hội, nên tập trước với AI. Một nhóm viết <strong>thẻ vai</strong> có thông tin giấu kín, nhóm khác phỏng vấn mà không được xem thẻ.</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre><code>Bạn đóng vai [chức danh] của [loại tổ chức]. Thông tin bạn
+biết: [dán thẻ vai].
+Quy tắc: Trả lời ngắn, đúng kiểu người bận rộn. Chỉ nói con số khi được hỏi đúng vào
+con số đó. Có hai điều trong thẻ đánh dấu [GIẤU], chỉ nói ra khi người hỏi hỏi về
+ngoại lệ hoặc về lần gần nhất xảy ra sự cố. Không biết thì nói không biết, không tự
+thêm thông tin. Khi tôi gõ HẾT GIỜ, thoát vai và cho biết tôi đã bỏ sót điều gì.</code></pre></div>
+          <p>AI cũng viết yêu cầu rất trôi chảy, kể cả yêu cầu không ai cần. Với từng yêu cầu AI đề xuất, gắn một nhãn:</p>
+          <div class="table-wrap"><table class="ref-table">
+            <tr><th>Nhãn</th><th>Ý nghĩa</th><th>Việc phải làm</th></tr>
+            <tr><td><strong>Có nguồn</strong></td><td>Có trong biên bản phỏng vấn hoặc tài liệu</td><td>Ghi số biên bản hoặc trang tài liệu</td></tr>
+            <tr><td><strong>Hợp lý, chưa xác nhận</strong></td><td>Có vẻ cần nhưng chưa ai nói</td><td>Đưa vào danh sách hỏi lại khách hàng</td></tr>
+            <tr><td><strong>Bịa</strong></td><td>Không liên quan hoặc trái với khảo sát</td><td>Xóa và ghi vào nhật ký AI</td></tr>
+          </table></div>
+          <div class="inline-danger"><strong>Phỏng vấn AI không phải là khảo sát:</strong> Cuộc trò chuyện với AI chỉ để tập. Đưa nó vào báo cáo như lời của khách hàng thật là bịa số liệu.</div>
+          <div class="answer-cta">
+            <div class="answer-cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4M8 12h4"/></svg></div>
+            <div class="answer-cta-body">
+              <span class="eyebrow">BÀI TẬP TUẦN 2</span>
+              <h3>Khảo sát và viết yêu cầu</h3>
+              <p>Phân tích bài toán quản lý công tác chuyên môn trong trường đại học, soi bảng 14 yêu cầu và hoàn thiện SOW của nhóm.</p>
+            </div>
+            <a class="primary-button" href="week-2-bai-tap.html">Xem đề bài <span>›</span></a>
+          </div>
+        </section>
+        <nav class="week-nav-links" aria-label="Điều hướng tuần">
+          <a href="week-1.html"><span class="nav-dir">‹ TUẦN TRƯỚC</span><span class="nav-title">Tuần 1: Khởi động dự án và MS Project</span></a>
+          <a href="week-3.html" class="next"><span class="nav-dir">TUẦN TIẾP THEO ›</span><span class="nav-title">Tuần 3: WBS, ước lượng và đường găng</span></a>
+        </nav>
+      </div>
+      <aside class="learning-panel">
+        <div class="panel-box panel-progress">
+          <span class="side-label">TIẾN ĐỘ</span>
+          <strong>2<span>/6 tuần</span></strong>
+          <div class="mini-progress"><b style="width:33%"></b></div>
+        </div>
+        <div class="panel-box">
+          <span class="side-label">BẠN ĐANG HỌC</span>
+          <ul class="checklist">
+            <li data-section="buoi-hoc"><b>○</b> Buổi học</li>
+            <li data-section="khao-sat"><b>○</b> Khảo sát</li>
+            <li data-section="ky-thuat"><b>○</b> Kỹ thuật</li>
+            <li data-section="chuc-nang"><b>○</b> Chức năng</li>
+            <li data-section="phi-chuc-nang"><b>○</b> Phi chức năng</li>
+            <li data-section="sow-chat"><b>○</b> SOW chặt</li>
+            <li data-section="thay-doi"><b>○</b> Thay đổi</li>
+            <li data-section="ai"><b>○</b> Học cùng AI</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+      <div class="brand"><img class="brand-mark" src="../../assets/img/logo-light.png?v=1" alt="IT Learning Hub"></div>
+      <p class="footer-tagline">Kho học liệu dành cho sinh viên Công nghệ Thông tin</p>
+      </div>
+    <nav class="footer-links"><a href="../../index.html#mon-hoc">Môn học</a><a href="../../index.html#thong-tin">Thông tin</a><a href="../../index.html#lien-he">Liên hệ</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 IT Learning Hub</div>
+  </footer>
+  <script src="../../assets/js/main.js?v=21"></script>
+  <script src="../../assets/js/course.js?v=18"></script>
+</body>
+</html>

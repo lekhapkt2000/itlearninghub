@@ -1,0 +1,15 @@
+﻿Mã,Nhóm,Yêu cầu,Nguồn,Ưu tiên
+YC01,Lưu trữ,"Lưu lịch hẹn gồm bệnh nhân, bác sĩ, ngày giờ và lý do khám",Biên bản phỏng vấn lễ tân,Cao
+YC02,Tra cứu,Tìm lịch trống theo chuyên khoa và ngày,Biên bản phỏng vấn lễ tân,Cao
+YC03,Tự động,Bệnh nhân chỉ được hủy lịch trước giờ khám ít nhất 6 giờ,Biên bản phỏng vấn trưởng phòng khám,Cao
+YC04,Giao diện,"Giao diện phải thân thiện, hiện đại và dễ tương tác",Biên bản phỏng vấn trưởng phòng khám,Cao
+YC05,Tự động,Gửi tin nhắn nhắc lịch trước giờ khám 24 giờ,Bảng hỏi bệnh nhân,Trung bình
+YC06,Hiệu suất,95% lượt tìm lịch trống trả kết quả trong 2 giây khi có 200 người dùng cùng lúc,Biên bản phỏng vấn trưởng phòng khám,Trung bình
+YC07,Tự động,Bệnh nhân thanh toán phí khám trực tuyến bằng ví điện tử khi đặt lịch,Bảng hỏi bệnh nhân,Cao
+YC08,Báo cáo,Tổng hợp số lượt khám theo bác sĩ mỗi tuần cho trưởng phòng khám,Biên bản phỏng vấn trưởng phòng khám,Trung bình
+YC09,Tự động,Bệnh nhân được tự hủy lịch vào bất kỳ lúc nào trước giờ khám,Biên bản phỏng vấn lễ tân,Cao
+YC10,Tra cứu,Xem các khung giờ còn nhận khám trong một ngày của từng chuyên khoa,Quan sát tại quầy,Trung bình
+YC11,Lưu trữ,Nhận diện khuôn mặt bệnh nhân khi đến khám,,Thấp
+YC12,Bảo mật,Tài khoản lễ tân không mở được nội dung bệnh án,Quy định nội bộ của phòng khám,Cao
+YC13,Hiệu suất,Hệ thống phải chịu được lượng truy cập lớn,Biên bản phỏng vấn trưởng phòng khám,Trung bình
+YC14,Giao diện,Cỡ chữ tối thiểu 16px và phóng to 200% không mất nội dung,Bảng hỏi bệnh nhân,Trung bình
